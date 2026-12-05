@@ -28,6 +28,17 @@ jobs:
       - name: Tests with coverage floors
         run: make test-python
 
+  benchmark:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - name: Install
+        run: uv sync --frozen
+      - name: Wall-clock budgets
+        run: make bench
+
   web:
     runs-on: ubuntu-latest
     steps:

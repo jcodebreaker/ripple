@@ -267,6 +267,8 @@ addopts = [
     "--import-mode=importlib",
     "--strict-markers",
     "--strict-config",
+    "-m",
+    "not benchmark",
 ]
 pythonpath = ["tools"]
 asyncio_mode = "auto"
@@ -274,6 +276,7 @@ asyncio_default_fixture_loop_scope = "function"
 xfail_strict = true
 markers = [
     "golden: numeric golden outputs that later refactors must leave unchanged",
+    "benchmark: wall-clock budgets, run apart from the gate by make bench",
 ]
 
 [tool.coverage.run]

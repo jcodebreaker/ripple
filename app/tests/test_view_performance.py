@@ -12,6 +12,8 @@ from ripple_engine.plan.model import slot_ref
 from ripple_testing import make_snapshot
 from ripple_testing.engine import beta, fresh_spec, set_slot, wide_kb
 
+pytestmark = pytest.mark.benchmark
+
 NODES = 42
 CHANGED_SLOTS = 12
 

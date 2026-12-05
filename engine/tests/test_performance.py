@@ -8,6 +8,8 @@ from ripple_contracts.models import ScenarioSpec
 from ripple_engine import create_engine
 from ripple_testing.engine import fresh_spec, wide_kb
 
+pytestmark = pytest.mark.benchmark
+
 NODES = 42
 
 
