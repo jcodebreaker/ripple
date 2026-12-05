@@ -2095,6 +2095,8 @@ Categories: "Leadership shocks", "Spending shocks". Titles: "What if {short_name
 
 ### 9.6 Extraction, verification, confidence, merge
 
+Pins P19 (claim IDs), P21 (one scorer and normaliser in contracts) and P22 (merge and write-back fixed point) in DECISIONS.md refine this section and win where they differ.
+
 1. **Fetch and snapshot.** Each lead's URL is fetched once; the text is stored with `kb.add_document` (content hash, tier from the source: `sec.gov` is `filing`; a company's own domain is `company_ir`; anything else is `news`).
 2. **Extract.** Windows of at most 12,000 characters around mentions of the two entities' names and aliases go to the extractor with the owned slot descriptions.
 3. **Verify (deterministic, three checks).** (a) The quote, normalised as in section 6.2, is a substring of the normalised snapshot; `span_start` and `span_end` are located in the stored text. (b) If the claim has a value, the number parsed from the quote by code (percent, "one-fifth"-style words are not accepted) equals it within 0.0005 as a fraction. (c) Subject and object resolve to the slot's entities by alias match within the quote or within 600 characters either side of it. Outcome: `exact` if all hold; `partial` if (a) and (c) hold and the claim has no value (existence evidence); `failed` otherwise. Failed claims are emitted as `evidence.added` with `accepted = false` and are not stored.
@@ -2380,7 +2382,7 @@ Environment: no Anthropic credentials set.
 11. "What if Apple's CEO left?" (no fixture) returns a knowledge-base-only result flagged as such.
 12. "What if oil hits $120?" is refused with a plain-language message.
 13. Track record shows one ledger entry per finished run, `chain_ok = true`, and the kill-test verdict.
-14. Running the same question twice produces identical final numbers (same spec hash, same seed).
+14. Running the same question twice produces identical final numbers (same final spec hash, same seed); the second run's v0 may differ because it starts from the edges the first run wrote back (P22).
 15. Stopping and restarting the server keeps past runs available in the sidebar.
 16. `data/reports/kill_test.md` exists with a verdict and the tables of section 7.4.
 17. With credentials added later (`ANTHROPIC_API_KEY` in `.env`), health reports `live`, a question completes within the cost cap, `run.done.cost_usd` is positive, and the findings carry real source links. This item is checked when the user provides credentials and does not block Phase 1 sign-off.

@@ -13,7 +13,7 @@ from ripple_contracts.enums import (
     SlotStatus,
 )
 from ripple_contracts.grid import scenario_grid
-from ripple_contracts.hashing import content_hash
+from ripple_contracts.hashing import spec_input_hash
 from ripple_contracts.models import (
     PIPELINE_VERSION,
     AnalogueSet,
@@ -31,7 +31,6 @@ from ripple_contracts.models import (
 from ripple_contracts.protocols import KnowledgeBase
 from ripple_contracts.testing.fake_players import build_player, policy_slot
 
-SPEC_HASH_EXCLUDED = frozenset({"spec_id", "run_id", "created_at", "input_hash"})
 FAST_ONSET = {Calendar.US: 0.05, Calendar.JP: 2.5, Calendar.KR: 2.5, Calendar.TW: 3.5}
 DRIFT_ONSET = {Calendar.US: 17.0, Calendar.JP: 26.5, Calendar.KR: 26.5, Calendar.TW: 27.5}
 PRIOR_PARAMS = (
@@ -216,4 +215,4 @@ def build_fake_spec(shock: Shock, kb: KnowledgeBase, run_id: str) -> ScenarioSpe
         created_at=datetime.combine(shock.as_of, time(), tzinfo=UTC),
         input_hash="",
     )
-    return spec.model_copy(update={"input_hash": content_hash(spec, SPEC_HASH_EXCLUDED)})
+    return spec.model_copy(update={"input_hash": spec_input_hash(spec)})
