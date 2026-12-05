@@ -16,6 +16,7 @@ from ripple_contracts.models import (
 from ripple_contracts.testing.fake_numbers import NodeFinal
 
 Z80 = 1.2816
+Z90 = 1.6449
 QUANTILE_RATIOS = (-1.2835, -1.0, -0.5263, 0.0, 0.5263, 1.0, 1.2835)
 ARRIVAL_TAU_HOURS = 24.0
 FINAL_SESSIONS = 21.0
@@ -113,9 +114,13 @@ def _bands(spec: ScenarioSpec, item: NodeFinal) -> tuple[QuantileSeries, Band]:
     idio_pct = item.node.state.idio_vol_daily * 100.0
     noise = [Z80 * idio_pct * math.sqrt(elapsed_sessions(g)) for g in spec.grid]
     combined = [math.hypot(s, n) for s, n in zip(spread, noise, strict=True)]
+    wide = [c * Z90 / Z80 for c in combined]
     total = Band(
+        p05=[rounded(m - w) for m, w in zip(p50, wide, strict=True)],
         p10=[rounded(m - c) for m, c in zip(p50, combined, strict=True)],
+        p50=[rounded(m) for m in p50],
         p90=[rounded(m + c) for m, c in zip(p50, combined, strict=True)],
+        p95=[rounded(m + w) for m, w in zip(p50, wide, strict=True)],
     )
     return _quantiles(p50, spread), total
 

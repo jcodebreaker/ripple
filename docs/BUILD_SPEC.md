@@ -746,8 +746,11 @@ class QuantileSeries(Model):
 
 
 class Band(Model):
+    p05: list[float]
     p10: list[float]
+    p50: list[float]
     p90: list[float]
+    p95: list[float]
 
 
 class Baseline(Model):
@@ -1290,7 +1293,7 @@ class Settings(BaseSettings):
         "p50": [0.0, -5.9, -7.1], "p75": [0.0, -3.4, -3.6], "p90": [0.0, -1.2, -0.4],
         "p95": [0.0, 0.3, 1.7]
       },
-      "total": {"p10": [0.0, -12.4, -21.0], "p90": [0.0, 0.1, 7.2]},
+      "total": {"p05": [0.0, -15.9, -27.3], "p10": [0.0, -12.4, -21.0], "p50": [0.0, -6.2, -7.0], "p90": [0.0, 0.1, 7.2], "p95": [0.0, 3.6, 13.5]},
       "baseline": {
         "source": "proxy_ewma_realised", "label": "Usual range (volatility proxy)",
         "implied_vol_annual": 0.42, "half_width_80": [0.0, 3.4, 15.5]
@@ -1315,7 +1318,7 @@ class Settings(BaseSettings):
         "p50": [0.0, -1.4, -1.9], "p75": [0.0, -0.8, -1.0], "p90": [0.0, -0.3, -0.2],
         "p95": [0.0, 0.0, 0.3]
       },
-      "total": {"p10": [0.0, -4.6, -12.9], "p90": [0.0, 1.5, 8.7]},
+      "total": {"p05": [0.0, -6.4, -19.0], "p10": [0.0, -4.6, -12.9], "p50": [0.0, -1.6, -2.1], "p90": [0.0, 1.5, 8.7], "p95": [0.0, 3.3, 14.8]},
       "baseline": {
         "source": "proxy_ewma_realised", "label": "Usual range (volatility proxy)",
         "implied_vol_annual": 0.31, "half_width_80": [0.0, 2.5, 11.5]

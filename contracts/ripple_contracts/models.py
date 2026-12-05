@@ -313,8 +313,11 @@ class QuantileSeries(Model):
 
 
 class Band(Model):
+    p05: list[float]
     p10: list[float]
+    p50: list[float]
     p90: list[float]
+    p95: list[float]
 
 
 class Baseline(Model):

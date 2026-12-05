@@ -77,3 +77,8 @@ These resolve small gaps the bootstrap found between the spec and the shared fak
 | P4 | Ledger order | `ledger_entries` returns newest first |
 | P5 | Claim IDs | `sha256(f"{doc_id}:{span_start}:{span_end}:{slot_kind}").hexdigest()[:16]`, shared by data and research |
 | P6 | Empty settings | `Settings` uses `env_ignore_empty=True`; an empty `ANTHROPIC_API_KEY` counts as absent |
+| P7 | Research mode for health | `ripple_research.resolve_research_mode(settings) -> ResearchMode` is the one place that turns `auto` into `live` or `offline`; the app calls it by name and never reads the key; explicit settings win |
+| P8 | App wiring | The app container finds `ripple_data.open_kb`, `ripple_data.open_filing_source`, `ripple_engine.create_engine` and `ripple_research.create_orchestrator` by name at runtime; fakes mode stores runs in `var/ripple_fakes.db` so it never creates `var/ripple.db` |
+| P9 | Total band quantiles | `Band` carries `p05`, `p10`, `p50`, `p90`, `p95`. The engine computes all five from its runs; the ledger's `total_p05..p95` copy them at the final horizon. Nothing derives tail quantiles from a distributional assumption |
+| P10 | Credential check | `resolve_research_mode` asks the Anthropic SDK whether it resolved a credential (`AsyncAnthropic()` has a non-empty `api_key` or `auth_token`); Ripple code never reads, logs or stores the key; the probe is injectable for tests |
+| P11 | Query ledger | Research keeps the query ledger in memory per run in Phase 1; no `KnowledgeBase` method is added |
