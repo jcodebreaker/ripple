@@ -45,7 +45,7 @@
 | 37 | Seed exposures without a disclosed size | Skip the edge; estimate a number; class prior | A fixed, documented class prior with very low weight, flagged inferred | Keeps real relationships in the graph without inventing a figure |
 | 38 | Seed documents in a public repository | Full filings; trimmed public filings; none | Trimmed SEC and company-published text only; no news text | Quote checks need stored text; public filings are safe to keep |
 | 39 | Price data in the repository | Commit a cache; fetch on first run | Not committed; fetched on first `make run` | Yahoo data is not ours to republish |
-| 40 | Company logos | Reuse the mock's logos; initials | Initials on tinted avatars | Logos are trademarks and the repository is public; see "Needs the user" |
+| 40 | Company logos | Reuse the mock's logos; initials | Real logos, with initials as fallback | The user chose logos on 4 December 2026, knowing the repository is public. Logos are trademarks of their owners, used only to identify each company; sources are listed in `app/web/assets/logos/manifest.json` |
 | 41 | Task runner | make; just | make | Already on the machine |
 | 42 | Type checker | mypy strict; pyright strict | mypy strict with the Pydantic plugin | All-Python toolchain |
 | 43 | Comments and docstrings | Docstrings on public functions; none | None anywhere, enforced by a CI script and ruff | The user's instruction; meaning lives in names, types and the READMEs |
@@ -60,7 +60,20 @@ None of these blocks the build. Each has a default that is already in place.
 
 1. **Claude access and spending.** Live research needs an Anthropic key or sign-in, and each question then costs roughly $3–5. *Default:* the app runs in replay mode with no key and no cost; when you add a key, each question is capped at $5 unless you raise it.
 2. **Price data.** Prices come from Yahoo Finance through an unofficial library. That is fine for a private prototype, not for a product others pay for or rely on. *Default:* keep Yahoo for now, label it on screen, never publish the raw prices; budget for a paid feed (prices and options) before showing this to customers.
-3. **The public repository.** Three small calls: whether to show company logos (they are trademarks), which licence the code carries, and whether "Ripple" stays as the name (it is also a well-known crypto company). *Default:* initials instead of logos, no licence file (all rights reserved), "Ripple" as a working title.
+3. **The public repository.** Three small calls: whether to show company logos (they are trademarks), which licence the code carries, and whether "Ripple" stays as the name (it is also a well-known crypto company). *Decided:* real company logos (user, 4 December 2026). *Default for the rest:* no licence file (all rights reserved), "Ripple" as a working title.
 4. **SEC contact address.** The SEC asks automated readers to identify themselves with a contact email. *Default:* a generic placeholder, never your details; if the SEC starts refusing requests, give us a non-personal project address.
 5. **Advice wording.** The app shows price ranges for real companies, which can read as investment advice. *Default:* a "research prototype, not investment advice" line on every screen; get a legal view before sharing it outside your own circle.
 6. **Only if the kill test fails.** If links between companies do not predict moves better than the plain sector effect, the honest product is an exposure map without price ranges. *Default:* we finish the build, show you the result, and wait for your call before any outside demo.
+
+## Coordinator pins after bootstrap (4 December 2026)
+
+These resolve small gaps the bootstrap found between the spec and the shared fakes. The fakes in `contracts/ripple_contracts/testing/` are the reference; builders A and C match them.
+
+| # | Topic | Pinned behaviour |
+|---|---|---|
+| P1 | Ledger hash | The hashed content excludes both `entry_hash` and `ledger_id` (the id is derived from the hash) |
+| P2 | Current graph | An edge version is current when `superseded_at IS NULL AND valid_to IS NULL` |
+| P3 | `upsert_edge` | An open incoming version supersedes the current open version of the same `edge_id`; a closed incoming version supersedes only the version with the same `valid_from`; `superseded_at` is the incoming `recorded_at` (no clock reads) |
+| P4 | Ledger order | `ledger_entries` returns newest first |
+| P5 | Claim IDs | `sha256(f"{doc_id}:{span_start}:{span_end}:{slot_kind}").hexdigest()[:16]`, shared by data and research |
+| P6 | Empty settings | `Settings` uses `env_ignore_empty=True`; an empty `ANTHROPIC_API_KEY` counts as absent |

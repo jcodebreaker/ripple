@@ -1,0 +1,44 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - name: Install
+        run: uv sync --frozen
+      - name: Format
+        run: uv run ruff format --check .
+      - name: Lint
+        run: uv run ruff check .
+      - name: No comments or docstrings
+        run: uv run python tools/check_no_comments.py
+      - name: Types
+        run: make typecheck
+      - name: Tests with coverage floors
+        run: make test-python
+
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - name: Install
+        if: hashFiles('app/package.json') != ''
+        run: npm ci --prefix app
+      - name: Lint
+        if: hashFiles('app/package.json') != ''
+        run: npm run lint --prefix app
+      - name: Tests
+        if: hashFiles('app/package.json') != ''
+        run: npm test --prefix app

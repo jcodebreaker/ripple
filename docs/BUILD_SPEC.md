@@ -1212,7 +1212,9 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    model_config = SettingsConfigDict(env_prefix="RIPPLE_", env_file=".env", extra="ignore")
+    model_config = SettingsConfigDict(
+        env_prefix="RIPPLE_", env_file=".env", env_ignore_empty=True, extra="ignore"
+    )
 
     db_path: Path = Path("var/ripple.db")
     docs_dir: Path = Path("var/docs")
@@ -2184,7 +2186,7 @@ Errors use `{error: {code, message}}` with 400, 404, 409, 429 or 500. An unsuppo
 | "Now" strip | The chapter containing t: `tag` and rendered `text` |
 | "Most affected" | Non-hub nodes ordered by `rank`; first 8 shown, "Show all N companies"; row value `effect.p50(t)`, "in {time}" before `onset_hours`, "Reacting…" while `|value| < 0.05`; bar scaled to the largest `|effect.p50[final]|`; a small up or down marker when `rank` differs from `rank_prev` |
 | "How the shock spreads" | Hub at the centre; the 12 highest-ranked non-hub nodes plus any `via` ancestors; ring 1 for hop 1, ring 2 for hop 2 or more; angle by grouping children near their `via` parent; node radius from `mcap_usd` (clamped 15–36); one curve per node from its `via` parent; travelling dot between the parent's and the node's onset; edge solid when its exposure slot's confidence is 0.75 or more, dashed when lower or inferred, pulsing while its slot is `researching` (from `slot.status`); fills, labels and tooltips as in the reference |
-| Avatars | Initials on the reference's hue-tinted background, hue derived from a stable hash of `entity_id` (no company logos; see DECISIONS) |
+| Avatars | Company logos from `app/web/assets/logos/` as described in its `manifest.json` (per entity: file, background colour, scale, source). Logo on its background inside the circle, as in `docs/ui-reference.html`, in every avatar: list rows, network nodes (logo badge inside the node, coloured ring shows the move, faded until reached), drawers, chips, event table. Fallback when an entity has no manifest entry or the image fails to load: initials on a hue-tinted background, hue from a stable hash of `entity_id`. Logos are served as static files, never inlined as base64 in modules |
 | "Who is deciding" | One row per `players[]` entry; state "Waiting" before the first move, "Acting" between moves, "Decided" from `decision_t_hours`; subtitle is the current move's text |
 | "What happens, in order" | `timeline[]`; columns When (`wallOf`, relative time), What (rendered text), Kind (same colours), Who (`entity_id` or player); click jumps the playhead and opens the drawer |
 | Research log (new card, below the timeline, same `.card` and `.tbl` styles) | Rows from `agent.status`, `evidence.added` (quote excerpt, accepted or rejected, link to the source URL), `edge.updated`, `sim.diff` (rendered `cause`); columns When, Finding, Kind, Source |

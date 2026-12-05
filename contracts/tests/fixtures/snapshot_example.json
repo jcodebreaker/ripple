@@ -1,0 +1,129 @@
+{
+  "snapshot_id": "run_3f9a1c0b7d2e:v2",
+  "run_id": "run_3f9a1c0b7d2e",
+  "version": 2,
+  "stage": "final",
+  "preliminary": false,
+  "created_at": "2026-12-04T18:31:07Z",
+  "n_runs": 10000,
+  "seed": 8123450917,
+  "spec_id": "run_3f9a1c0b7d2e:s2",
+  "spec_hash": "b1946ac92492d2347c6235b4d2611184",
+  "pipeline_version": "p1.0.0",
+  "engine_version": "0.1.0",
+  "contract_version": "1.0.0",
+  "hub_id": "nvda",
+  "meta": {
+    "title": "What if Nvidia's CEO left?",
+    "category": "Leadership shocks",
+    "horizon_days": 30,
+    "clock_label": "Monday's close",
+    "n_sources": 14,
+    "research_mode": "offline",
+    "unfilled_slot_ids": ["edge:nvda>meta:customer:exposure"],
+    "flags": []
+  },
+  "grid": [
+    {"i": 0, "t_hours": 0.0, "kind": "intraday", "us_sessions": 0, "label": "Now"},
+    {"i": 1, "t_hours": 23.5, "kind": "close", "us_sessions": 1, "label": "Day 1"},
+    {"i": 2, "t_hours": 720.0, "kind": "close", "us_sessions": 21, "label": "Day 30"}
+  ],
+  "nodes": [
+    {
+      "entity_id": "nvda", "name": "Nvidia", "short_name": "Nvidia", "ticker": "NVDA",
+      "role": "The shock", "hop": 0, "via_id": null,
+      "lag_class": "immediate", "onset_hours": 0.0, "timing_confidence": "prior",
+      "effect": {
+        "p05": [0.0, -14.2, -17.9], "p10": [0.0, -11.6, -14.8], "p25": [0.0, -8.3, -10.4],
+        "p50": [0.0, -5.9, -7.1], "p75": [0.0, -3.4, -3.6], "p90": [0.0, -1.2, -0.4],
+        "p95": [0.0, 0.3, 1.7]
+      },
+      "total": {"p10": [0.0, -12.4, -21.0], "p90": [0.0, 0.1, 7.2]},
+      "baseline": {
+        "source": "proxy_ewma_realised", "label": "Usual range (volatility proxy)",
+        "implied_vol_annual": 0.42, "half_width_80": [0.0, 3.4, 15.5]
+      },
+      "sigma_units_final": -0.59, "prob_down": 0.91,
+      "confidence": 0.71, "confidence_level": 2, "mcap_usd": 3380000000000.0,
+      "rank": 0, "rank_prev": 0,
+      "drivers": [
+        {"slot_id": "shock:analogues", "label": "Past sudden CEO exits", "share": 0.78, "evidence_ids": ["clm_9c1e77aa01b2c3d4"]},
+        {"slot_id": "player:peer_buyers:policy", "label": "Cloud buyers' response", "share": 0.22, "evidence_ids": []}
+      ],
+      "why": {"text": "The shock starts here. Past sudden exits at comparable companies set the size of the first move.", "refs": []},
+      "watch": {"text": "Who the board names, and how fast.", "refs": []},
+      "flags": []
+    },
+    {
+      "entity_id": "tsmc", "name": "Taiwan Semiconductor Manufacturing", "short_name": "TSMC", "ticker": "TSM",
+      "role": "Makes Nvidia's chips", "hop": 1, "via_id": "nvda",
+      "lag_class": "immediate", "onset_hours": 0.05, "timing_confidence": "prior",
+      "effect": {
+        "p05": [0.0, -4.1, -5.6], "p10": [0.0, -3.3, -4.5], "p25": [0.0, -2.2, -3.0],
+        "p50": [0.0, -1.4, -1.9], "p75": [0.0, -0.8, -1.0], "p90": [0.0, -0.3, -0.2],
+        "p95": [0.0, 0.0, 0.3]
+      },
+      "total": {"p10": [0.0, -4.6, -12.9], "p90": [0.0, 1.5, 8.7]},
+      "baseline": {
+        "source": "proxy_ewma_realised", "label": "Usual range (volatility proxy)",
+        "implied_vol_annual": 0.31, "half_width_80": [0.0, 2.5, 11.5]
+      },
+      "sigma_units_final": -0.21, "prob_down": 0.93,
+      "confidence": 0.86, "confidence_level": 3, "mcap_usd": 1860000000000.0,
+      "rank": 1, "rank_prev": 2,
+      "drivers": [
+        {"slot_id": "edge:nvda>tsmc:supplier:exposure", "label": "Share of TSMC sales from Nvidia", "share": 0.64, "evidence_ids": ["clm_4be02d6f7a8899c0"]},
+        {"slot_id": null, "label": "Whole AI-chip trade moving together", "share": 0.36, "evidence_ids": []}
+      ],
+      "why": {"text": "Manufactures Nvidia's chips. About {{s:edge:nvda>tsmc:supplier:exposure}} of its sales come from Nvidia.", "refs": ["s:edge:nvda>tsmc:supplier:exposure"]},
+      "watch": {"text": "Its monthly sales report.", "refs": []},
+      "flags": []
+    }
+  ],
+  "players": [
+    {
+      "player": {
+        "player_id": "peer_buyers", "name": "Cloud buyers", "who": "Microsoft, Alphabet, Amazon, Meta",
+        "member_ids": ["msft", "googl", "amzn", "meta"],
+        "sees": "Risk to the chip supply their AI plans depend on.",
+        "actions": [
+          {"action_id": "hold", "label": "Keep orders steady", "description": "No change to orders."},
+          {"action_id": "trim", "label": "Slow some orders", "description": "Defer about a tenth of orders."},
+          {"action_id": "counter", "label": "Move orders to rivals", "description": "Shift about a tenth of orders to other chip makers."}
+        ],
+        "decision_t_hours": 48.0
+      },
+      "policy": {
+        "player_id": "peer_buyers", "action_ids": ["hold", "trim", "counter"],
+        "rows": [
+          {"bucket": "mild", "probs": [0.85, 0.10, 0.05], "rationale": "Orders are committed quarters ahead.", "precedent": "Base rate"},
+          {"bucket": "moderate", "probs": [0.70, 0.19, 0.11], "rationale": "Some buyers hedge supply risk.", "precedent": "Base rate"},
+          {"bucket": "severe", "probs": [0.50, 0.30, 0.20], "rationale": "A long vacuum invites second sourcing.", "precedent": "Base rate"}
+        ],
+        "source": "blend", "blend_lambda": 0.5
+      },
+      "histogram": [
+        {"action_id": "hold", "label": "Keep orders steady", "share": 0.71},
+        {"action_id": "trim", "label": "Slow some orders", "share": 0.18},
+        {"action_id": "counter", "label": "Move orders to rivals", "share": 0.11}
+      ],
+      "moves": [
+        {"t_hours": 17.0, "text": {"text": "Checking how exposed they are", "refs": []}},
+        {"t_hours": 48.0, "text": {"text": "Keep orders steady in {{p:peer_buyers:hold}} of runs", "refs": ["p:peer_buyers:hold"]}}
+      ]
+    }
+  ],
+  "scenarios": [
+    {"scenario_id": "hold", "label": "Buyers keep orders steady", "action_id": "hold", "probability": 0.71, "hub_p50_final": -6.2, "node_p50_final": {"nvda": -6.2, "tsmc": -1.6}},
+    {"scenario_id": "trim", "label": "Buyers slow some orders", "action_id": "trim", "probability": 0.18, "hub_p50_final": -9.0, "node_p50_final": {"nvda": -9.0, "tsmc": -2.6}},
+    {"scenario_id": "counter", "label": "Buyers move orders to rivals", "action_id": "counter", "probability": 0.11, "hub_p50_final": -10.1, "node_p50_final": {"nvda": -10.1, "tsmc": -2.4}}
+  ],
+  "timeline": [
+    {"t_hours": 0.0, "kind": "SHOCK", "text": {"text": "Nvidia announces its CEO is leaving, just after the market closes.", "refs": []}, "entity_id": "nvda", "player_id": null},
+    {"t_hours": 48.0, "kind": "AGENT", "text": {"text": "Cloud buyers decide: keep orders steady in {{p:peer_buyers:hold}} of runs.", "refs": ["p:peer_buyers:hold"]}, "entity_id": null, "player_id": "peer_buyers"}
+  ],
+  "chapters": [
+    {"a_hours": 0.0, "b_hours": 0.25, "tag": "The news", "text": {"text": "<b>Nvidia announces its CEO is leaving.</b> The market has just closed, so the first reaction comes in after-hours trading.", "refs": []}},
+    {"a_hours": 0.25, "b_hours": 720.01, "tag": "After hours", "text": {"text": "<b>Nvidia falls in late trading.</b>", "refs": []}}
+  ]
+}

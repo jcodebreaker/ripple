@@ -1,0 +1,159 @@
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ripple"
+version = "0.1.0"
+description = "Market what-if research prototype: how a shock spreads through linked companies."
+readme = "README.md"
+requires-python = "==3.12.*"
+dependencies = [
+    "anthropic==2.17.0",
+    "beautifulsoup4==4.15.0",
+    "fastapi==0.165.1",
+    "httpx==0.29.0",
+    "lxml==6.2.1",
+    "numpy==2.5.5",
+    "pandas==3.1.2",
+    "pydantic==2.14.4",
+    "pydantic-settings==2.16.4",
+    "scipy==1.18.1",
+    "sse-starlette==3.7.1",
+    "structlog==26.1.0",
+    "typer==0.29.3",
+    "uvicorn==0.55.0",
+    "yfinance==1.8.0",
+]
+
+[project.scripts]
+ripple = "ripple_app.cli:main"
+ripple-data = "ripple_data.cli:main"
+ripple-engine = "ripple_engine.cli:main"
+ripple-research = "ripple_research.cli:main"
+
+[dependency-groups]
+dev = [
+    "hypothesis==6.170.28",
+    "lxml-stubs==0.5.1",
+    "mypy==2.4.1",
+    "pandas-stubs==3.1.2.261202",
+    "pytest==9.2.0",
+    "pytest-asyncio==1.5.0",
+    "pytest-cov==7.1.0",
+    "pytest-socket==0.8.1",
+    "ruff==0.17.6",
+    "scipy-stubs==1.18.1.1",
+    "types-beautifulsoup4==4.12.0.20250516",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = [
+    "contracts/ripple_contracts",
+    "data/ripple_data",
+    "engine/ripple_engine",
+    "research/ripple_research",
+    "app/ripple_app",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["contracts", "data", "engine", "research", "app", "tools", "."]
+extend-exclude = ["var", "docs"]
+
+[tool.ruff.lint]
+select = [
+    "E",
+    "F",
+    "W",
+    "I",
+    "B",
+    "UP",
+    "SIM",
+    "RUF",
+    "ERA",
+    "ANN",
+    "C4",
+    "PT",
+    "TID",
+    "BLE",
+    "T20",
+    "N",
+    "C90",
+    "PLR0915",
+    "S",
+]
+allowed-confusables = ["–", "’", "−"]
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**" = ["S101"]
+"contracts/ripple_contracts/errors.py" = ["N818"]
+"data/ripple_data/sources/yfinance_source.py" = ["TID251"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.ruff.lint.flake8-tidy-imports]
+ban-relative-imports = "all"
+
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+"os.environ".msg = "Read configuration through ripple_contracts.settings.Settings."
+"os.getenv".msg = "Read configuration through ripple_contracts.settings.Settings."
+"yfinance".msg = "Only ripple_data.sources.yfinance_source may import yfinance."
+
+[tool.ruff.lint.isort]
+known-first-party = [
+    "ripple_contracts",
+    "ripple_data",
+    "ripple_engine",
+    "ripple_research",
+    "ripple_app",
+    "check_no_comments",
+]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+disallow_any_explicit = true
+warn_unreachable = true
+plugins = ["pydantic.mypy"]
+mypy_path = "contracts:data:engine:research:app:tools"
+
+[[tool.mypy.overrides]]
+module = ["yfinance", "yfinance.*"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["ripple_data.sources.yfinance_source"]
+disallow_any_explicit = false
+
+[tool.pydantic-mypy]
+init_forbid_extra = true
+init_typed = true
+warn_required_dynamic_aliases = true
+
+[tool.pytest.ini_options]
+addopts = [
+    "--disable-socket",
+    "--allow-unix-socket",
+    "--import-mode=importlib",
+    "--strict-markers",
+    "--strict-config",
+]
+pythonpath = ["tools"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+xfail_strict = true
+
+[tool.coverage.run]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+exclude_also = [
+    "if TYPE_CHECKING:",
+    "if __name__ == .__main__.:",
+    "class .*\\(Protocol\\):",
+]

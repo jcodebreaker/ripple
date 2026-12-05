@@ -1,21 +1,25 @@
-# secrets
 .env
 .env.*
 !.env.example
-# python
 .venv/
 __pycache__/
 *.pyc
 .pytest_cache/
 .ruff_cache/
-# node
+.mypy_cache/
+.hypothesis/
+.coverage
+.coverage.*
+htmlcov/
+dist/
 node_modules/
-# local data and caches (rebuilt by ingestion scripts)
+var/
 data/cache/
 data/raw/
 *.sqlite
 *.sqlite-journal
 *.db
+*.db-wal
+*.db-shm
 *.duckdb
-# os
 .DS_Store

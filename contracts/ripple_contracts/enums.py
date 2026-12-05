@@ -1,0 +1,206 @@
+from enum import StrEnum
+
+
+class ShockClass(StrEnum):
+    CUSTOMER_SPEND_CUT = "customer_spend_cut"
+    KEY_PERSON_DEPARTURE = "key_person_departure"
+
+
+class EdgeType(StrEnum):
+    SUPPLIER = "supplier"
+    CUSTOMER = "customer"
+    RIVAL = "rival"
+
+
+class ExposureKind(StrEnum):
+    REV_SHARE = "rev_share"
+    COGS_SHARE = "cogs_share"
+    OVERLAP_SCORE = "overlap_score"
+
+
+class ExposureBasis(StrEnum):
+    DISCLOSED = "disclosed"
+    DERIVED = "derived"
+    CLASS_PRIOR = "class_prior"
+
+
+class LagClass(StrEnum):
+    IMMEDIATE = "immediate"
+    NEXT_SESSION = "next_session"
+    DRIFT = "drift"
+
+
+class SourceTier(StrEnum):
+    FILING = "filing"
+    COMPANY_IR = "company_ir"
+    VENDOR = "vendor"
+    NEWS = "news"
+    INFERENCE = "inference"
+    HUMAN = "human"
+
+
+class ReviewStatus(StrEnum):
+    AUTO = "auto"
+    HUMAN_VERIFIED = "human_verified"
+    DISPUTED = "disputed"
+
+
+class VerifierResult(StrEnum):
+    EXACT = "exact"
+    PARTIAL = "partial"
+    FAILED = "failed"
+
+
+class SlotKind(StrEnum):
+    EDGE_EXPOSURE = "edge_exposure"
+    EDGE_EXISTS = "edge_exists"
+    EDGE_SIGN = "edge_sign"
+    PRICED_IN = "priced_in"
+    SHOCK_MAGNITUDE = "shock_magnitude"
+    ANALOGUE_SET = "analogue_set"
+    PLAYER_POLICY = "player_policy"
+
+
+class SlotStatus(StrEnum):
+    KB = "kb"
+    OPEN = "open"
+    RESEARCHING = "researching"
+    FILLED = "filled"
+    UNFILLED = "unfilled"
+
+
+class DistKind(StrEnum):
+    POINT = "point"
+    BETA = "beta"
+    BERNOULLI = "bernoulli"
+    NORMAL = "normal"
+    LOGNORMAL = "lognormal"
+    STUDENT_T = "student_t"
+
+
+class Stage(StrEnum):
+    V0 = "v0"
+    V1 = "v1"
+    FINAL = "final"
+
+
+class ResearchMode(StrEnum):
+    LIVE = "live"
+    OFFLINE = "offline"
+
+
+class Calendar(StrEnum):
+    US = "US"
+    TW = "TW"
+    KR = "KR"
+    JP = "JP"
+
+
+class RoleClass(StrEnum):
+    CLOUD_BUYER = "cloud_buyer"
+    DEVICE_MAKER = "device_maker"
+    CHIP_DESIGNER = "chip_designer"
+    FOUNDRY = "foundry"
+    MEMORY = "memory"
+    EQUIPMENT = "equipment"
+    PACKAGING = "packaging"
+    SERVER_MAKER = "server_maker"
+    NETWORKING = "networking"
+    POWER_COOLING = "power_cooling"
+    COMPONENTS = "components"
+
+
+class IvSource(StrEnum):
+    PROXY_EWMA_REALISED = "proxy_ewma_realised"
+    OPTIONS = "options"
+
+
+class ParamSource(StrEnum):
+    FITTED = "fitted"
+    PRIOR = "prior"
+
+
+class Onset(StrEnum):
+    SUDDEN = "sudden"
+    PLANNED = "planned"
+
+
+class Successor(StrEnum):
+    INSIDER = "insider"
+    OUTSIDER = "outsider"
+    UNNAMED = "unnamed"
+
+
+class SeverityBucket(StrEnum):
+    MILD = "mild"
+    MODERATE = "moderate"
+    SEVERE = "severe"
+
+
+class PolicySource(StrEnum):
+    BASE_RATE = "base_rate"
+    BLEND = "blend"
+
+
+class TimelineKind(StrEnum):
+    SHOCK = "SHOCK"
+    MARKET = "MARKET"
+    AGENT = "AGENT"
+    SIGNAL = "SIGNAL"
+
+
+class GridKind(StrEnum):
+    INTRADAY = "intraday"
+    CLOSE = "close"
+
+
+class TimingConfidence(StrEnum):
+    FITTED = "fitted"
+    PRIOR = "prior"
+
+
+class AgentRole(StrEnum):
+    STRUCTURER = "structurer"
+    PLANNER = "planner"
+    LINK_RESEARCHER = "link_researcher"
+    ANALOGUE_RESEARCHER = "analogue_researcher"
+    PLAYER_PROFILER = "player_profiler"
+    EXTRACTOR = "extractor"
+
+
+class AgentState(StrEnum):
+    STARTED = "started"
+    SEARCHING = "searching"
+    READING = "reading"
+    DONE = "done"
+    STOPPED = "stopped"
+
+
+class EdgeChange(StrEnum):
+    CREATED = "created"
+    CONFIRMED = "confirmed"
+    REVISED = "revised"
+    REJECTED = "rejected"
+
+
+class DiffField(StrEnum):
+    MEDIAN = "median"
+    RANGE = "range"
+    RANK = "rank"
+
+
+class ClaimUnit(StrEnum):
+    FRACTION = "fraction"
+    USD = "usd"
+    COUNT = "count"
+    TEXT = "text"
+
+
+class EventWindow(StrEnum):
+    REACTION_1 = "reaction_1"
+    DRIFT_2_21 = "drift_2_21"
+
+
+class EventSeries(StrEnum):
+    FIRM = "firm"
+    THEME = "theme"
