@@ -122,21 +122,48 @@ def test_coverage_opens_uncertain_slots(spec: ScenarioSpec) -> None:
 
 def test_diff_reports_changes_and_rank_prev() -> None:
     kb = InMemoryKB()
-    first = make_snapshot(make_spec(kb=kb), stage=Stage.V0, version=1)
+    before = make_spec(kb=kb)
+    first = make_snapshot(before, stage=Stage.V0, version=1)
     edge = kb.edges_between(["nvda", "tsmc"])[0]
     kb.upsert_edge(edge.model_copy(update={"exposure_mean": 0.9, "confidence": 0.3}))
-    second = make_snapshot(make_spec(kb=kb), stage=Stage.V1, version=2, previous=first)
+    after = make_spec(kb=kb)
+    second = make_snapshot(after, stage=Stage.V1, version=2, previous=first)
     tsmc = next(n for n in second.nodes if n.entity_id == "tsmc")
     assert tsmc.rank_prev == next(n.rank for n in first.nodes if n.entity_id == "tsmc")
-    items = ENGINE.diff(first, second)
+    items = ENGINE.diff(before, first, after, second)
     fields = {i.field for i in items if i.entity_id == "tsmc"}
     assert fields == {DiffField.MEDIAN, DiffField.RANGE, DiffField.RANK}
-    assert all(
-        i.cause_slot_id == "edge:nvda>tsmc:supplier:exposure"
-        for i in items
-        if i.entity_id == "tsmc"
+    assert {i.cause_slot_id for i in items} == {"edge:nvda>tsmc:supplier:exposure"}
+    assert FakeEngine().diff(before, first, after, second) == items
+
+
+def test_diff_of_one_spec_is_empty_at_any_stage_or_run_count(spec: ScenarioSpec) -> None:
+    first = ENGINE.simulate(spec, Stage.V1, 1, 2000)
+    final = ENGINE.simulate(spec, Stage.FINAL, 2, 10000, previous=first)
+    assert ENGINE.diff(spec, first, spec, final) == []
+    moved = first.model_copy(update={"nodes": list(reversed(first.nodes))})
+    assert ENGINE.diff(spec, moved, spec, final) == []
+
+
+def test_diff_rejects_a_spec_that_did_not_produce_the_snapshot(spec: ScenarioSpec) -> None:
+    snapshot = ENGINE.simulate(spec, Stage.V0, 1, 2000)
+    other = spec.model_copy(update={"input_hash": "0" * 64})
+    with pytest.raises(ValidationFailed):
+        ENGINE.diff(other, snapshot, spec, snapshot)
+    with pytest.raises(ValidationFailed):
+        ENGINE.diff(spec, snapshot, other, snapshot)
+
+
+def test_diff_without_a_changed_slot_names_no_cause(spec: ScenarioSpec) -> None:
+    first = ENGINE.simulate(spec, Stage.V0, 1, 2000)
+    other = spec.model_copy(update={"input_hash": "0" * 64})
+    node = first.nodes[1]
+    shifted = node.model_copy(update={"rank": node.rank + 1})
+    later = first.model_copy(
+        update={"spec_hash": other.input_hash, "nodes": [first.nodes[0], shifted]}
     )
-    assert ENGINE.diff(first, first) == []
+    items = ENGINE.diff(spec, first, other, later)
+    assert [(i.field, i.cause_slot_id) for i in items] == [(DiffField.RANK, None)]
 
 
 def test_provenance_resolves_every_value_id_form() -> None:

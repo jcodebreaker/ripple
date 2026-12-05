@@ -96,8 +96,14 @@ class FakeEngine:
             chapters=chapters(spec),
         )
 
-    def diff(self, previous: Snapshot, current: Snapshot) -> list[DiffItem]:
-        return diff_snapshots(previous, current)
+    def diff(
+        self,
+        previous_spec: ScenarioSpec,
+        previous: Snapshot,
+        current_spec: ScenarioSpec,
+        current: Snapshot,
+    ) -> list[DiffItem]:
+        return diff_snapshots(previous_spec, previous, current_spec, current)
 
     def provenance(
         self, spec: ScenarioSpec, snapshot: Snapshot, value_id: str, kb: KnowledgeBase

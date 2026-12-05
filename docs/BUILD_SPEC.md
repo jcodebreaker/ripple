@@ -1197,7 +1197,13 @@ class Engine(Protocol):
         n_runs: int,
         previous: Snapshot | None = None,
     ) -> Snapshot: ...
-    def diff(self, previous: Snapshot, current: Snapshot) -> list[DiffItem]: ...
+    def diff(
+        self,
+        previous_spec: ScenarioSpec,
+        previous: Snapshot,
+        current_spec: ScenarioSpec,
+        current: Snapshot,
+    ) -> list[DiffItem]: ...
     def provenance(
         self, spec: ScenarioSpec, snapshot: Snapshot, value_id: str, kb: KnowledgeBase
     ) -> ValueProvenance: ...
@@ -1206,6 +1212,8 @@ class Engine(Protocol):
 class Orchestrator(Protocol):
     def run(self, request: RunRequest) -> AsyncIterator[RunEvent]: ...
 ```
+
+`Engine.diff` takes each snapshot together with the spec that produced it (DECISIONS P17). It is a pure function of its four arguments: an engine keeps no memory of earlier calls, so a new process, or a different engine instance, returns the same items. It raises `ValidationFailed` when `previous.spec_hash != previous_spec.input_hash` or `current.spec_hash != current_spec.input_hash`. The caller already holds both specs (the orchestrator built them) or loads them with `kb.load_spec`.
 
 ### 4.5 `ripple_contracts/settings.py`
 
@@ -1945,10 +1953,21 @@ Zero LLM calls happen inside the simulation.
   - A `point` slot, a slot that fixing does not change, and any slot when the relevant variance is 0 have VOI 0. Values are clipped to [0, 1].
   - Slots with `voi ≥ 0.02` and `confidence < 0.8` get `status = open`, in both families; the rest keep their status. The gap round's `voi ≥ 0.05` (section 9.1) also applies to both. Parameters and market state are not slots and have no VOI.
   - Cost: two shared passes plus one per slot, all at 500 runs, inside the 3 s budget of section 8.9.
-- **Drivers** per node: a deterministic pass with every slot and parameter at its mean decomposes the final effect into the theme term, one term per first-hop edge on a path to the node, and the secondary-shock term; `share` is each term's absolute size over the sum, top four kept. Edge terms carry the edge's exposure slot ID and evidence IDs.
+- **Drivers** per node: a deterministic pass with every slot and parameter at its mean decomposes the final effect into the theme term, one term per first-hop edge on a path to the node, and the secondary-shock term; `share` is each term's absolute size over the sum, top four kept. Edge terms carry the edge's exposure slot ID and evidence IDs. Drivers describe what a node's move is made of; they are not used to explain a change between snapshots (that is `diff`, below), so they do not need to carry the `exists`, `sign`, `shock:priced_in` or `shock:magnitude` slots.
 - **Node confidence:** share-weighted mean of driver slot confidences (the theme term counts as 0.6; the analogue slot uses its own). `confidence_level`: 3 at 0.75 or more, 2 at 0.45 or more, else 1.
 - **Ranks:** by `|effect p50|` at the end, hub first as rank 0. `rank_prev` from the `previous` snapshot.
-- **`diff(previous, current)`:** one `DiffItem` per node whose final median moved by more than `max(0.3, 0.03 × W)` points (`W` is the node's final 80% effect width, `p90 − p10`, in the current snapshot; DECISIONS P14), whose 80% width changed by more than 20%, or whose rank changed; `cause_slot_id` is the changed slot with the largest driver share for that node; `cause` is a template such as "{name} range narrowed: revenue share confirmed in a filing".
+- **`diff(previous_spec, previous, current_spec, current)`** says what the change of inputs did to the numbers, and which input did it. It is stateless (section 4.4) and never reports Monte Carlo noise, because the two published snapshots are never compared with each other to decide whether something changed: they come from different seeds (section 8.9) and often from different run counts (DECISIONS P15).
+  1. **Same inputs, nothing to say.** If `previous_spec.input_hash == current_spec.input_hash`, return `[]`. No simulation runs.
+  2. **Matched baseline.** Otherwise re-simulate `previous_spec` with the current snapshot's `seed` and `n_runs` (common random numbers: every draw whose slot or parameter did not change is identical in both passes). Only final effects are needed: per node the median, `p10`, `p90` and the rank by `|median|` (hub rank 0, ties by entity ID). No total paths, drivers or texts. Below, `b` is this matched baseline, `a` the current snapshot, and `W = p90 − p10` of the final effect.
+  3. **Detection, on the matched pair `b → a`:**
+     - `median`: `|a.p50 − b.p50| > max(0.3, 0.03 × W_a)` (DECISIONS P14).
+     - `range`: `W_b > 0` and `|W_a − W_b| / W_b > 0.2`.
+     - `rank`: the node's rank differs, and it traded places with at least one node j whose gap to it, `|p50_i| − |p50_j|`, moved by more than 0.1 points between `b` and `a`. A swap of two near-tied names is not news.
+  4. **Consistency with the screen.** An item is emitted only if the published values moved the same way: the sign of `current − previous` for that field (median, width, or rank) equals the sign of `a − b`. `DiffItem.before` and `.after` are the published values (`previous` and `current`), so an item never contradicts what the user saw.
+  5. **Cause, by reverting** (DECISIONS P16). Candidates are the slots present in both specs whose `dist`, `analogues` or `policy` differ; any slot family qualifies, including `shock:priced_in`, `shock:magnitude`, `edge:*:exists` and `edge:*:sign`. Runs only if step 4 left at least one item. One 500-run pass of `current_spec` and, per candidate s, one 500-run pass of `current_spec` with s put back to its `previous_spec` version, all on `Streams(current.seed)` (final effects only). The contribution of s to an item is how much reverting it changes that item's quantity: `|Δ p50_i|` for `median`, `|Δ W_i|` for `range`, and `|Δ (|p50_i| − |p50_j|)|` for `rank`, j being the traded-places node with the largest gap move in step 3. `cause_slot_id` is the candidate with the largest contribution (ties by slot ID), provided that contribution is at least a quarter of the item's matched change from step 3; otherwise `cause_slot_id` is `None`. It need not be one of the node's drivers.
+  6. **Text.** `cause` is "{headline}: {slot label, first letter lowered} {phrase}." with the phrase taken from how the slot changed (new evidence, better supported, less certain, revised, updated), for example "{name} range narrowed: revenue share confirmed in a filing". With no named slot the reason is "model inputs were updated".
+  7. **Order:** nodes by current rank (hub first); within a node `median`, `range`, `rank`. The UI's toast shows the first item, so the first item is the most affected name.
+  - Cost: one matched pass at the current run count plus 500-run passes for the candidates, only when the inputs changed. Budgets in section 8.9. `sim.diff` is emitted after its `sim.snapshot`, so the picture never waits for the explanation.
 - **`provenance(spec, snapshot, value_id, kb)`** resolves a value ID to its number, unit, drivers, the evidence behind those drivers' slots (quote, URL, title, tier, date) and the parameters involved.
 - **Texts** (`why`, `watch`, `timeline`, `chapters`, labels) are produced by code templates keyed by shock class, edge type, role class and sign of the median; they contain entity names and value-ID tokens, never typed figures. Chapter windows are fixed: 0–0.25 "The news", 0.25–2.5 "After hours", 2.5–17 "Asia trades", 17–23.5 "US opens", 23.5–71.5 "Days 2–3", 71.5–167.5 "Week 1", 167.5–720 "Weeks 2–4".
 - **Consistency flag:** if the mean of `shock:priced_in` exceeds 0.5 and the hub's `|effect p50|` at the first close exceeds twice its baseline half-width there, add the flag `priced_in_conflict` to the hub. Phase 1 flags only.
@@ -1987,7 +2006,8 @@ Every prior is listed with its rationale in `engine/DECISIONS.md` and is exposed
 
 - `seed = int(sha256(spec.input_hash + ":" + stage + ":" + str(n_runs)).hexdigest()[:15], 16)`. Sub-streams come from `numpy.random.SeedSequence(seed).spawn(...)` in a fixed order, so adding a draw later does not reorder existing ones.
 - `simulate` with the same spec, stage and run count returns identical numbers on any machine.
-- Budgets: 2,000 runs under 0.5 s; 10,000 runs under 2 s; `coverage` under 3 s for a 42-node spec.
+- Because `input_hash`, stage and run count all enter the seed, two snapshots of one run never share random numbers. Nothing may decide that a number "changed" by comparing two snapshots directly; `diff` re-simulates the earlier spec on the later snapshot's seed and run count (section 8.7, DECISIONS P15). The seed rule itself does not change.
+- Budgets: 2,000 runs under 0.5 s; 10,000 runs under 2 s; `coverage` under 3 s for a 42-node spec; `diff` of a 42-node spec with 12 changed slots under 0.5 s against a 2,000-run snapshot and under 1 s against a 10,000-run snapshot (a final-effects-only pass of the fixtures takes about 10 ms at 2,000 runs and 40 ms at 10,000); `diff` of two snapshots of the same spec under 10 ms.
 - `engine.version = "0.1.0"`.
 
 ---
@@ -2005,11 +2025,12 @@ Code orchestrates; models fill slots. The orchestrator owns ordering, budgets, d
 | 2 | `engine.build_spec`; `kb.save_spec`; `engine.simulate(v0, n = v0_runs)`; `kb.save_snapshot` | `sim.snapshot` (v0, `preliminary = true`) |
 | 3 | `engine.coverage(spec)` | `slot.status` |
 | 4 | Round 1: plan; run sub-agents concurrently; fetch, extract, verify, score; merge fills into a new spec version; write verified edges back with `kb.upsert_edge` | `agent.status`, `evidence.added`, `edge.updated`, `player.policy`, `slot.status` |
-| 5 | `engine.simulate(v1, n = v0_runs, previous = v0)`; `engine.diff` | `sim.snapshot` (v1), `sim.diff` |
+| 5 | `engine.simulate(v1, n = v0_runs, previous = v0)`; `engine.diff(spec_v0, v0, spec_v1, v1)` | `sim.snapshot` (v1), `sim.diff` |
 | 6 | Gap round: `engine.coverage` on the new spec; if any open slot has `voi ≥ 0.05` and budget remains, plan and run once more for those slots only | as round 1 |
-| 7 | `engine.simulate(final, n = final_runs, previous = v1)`; `engine.diff`; `kb.ledger_append` | `sim.snapshot` (final, `preliminary = false`), `sim.diff` |
+| 7 | `engine.simulate(final, n = final_runs, previous = v1)`; `engine.diff(spec_v1, v1, spec_final, final)`; `kb.ledger_append` | `sim.snapshot` (final, `preliminary = false`), `sim.diff` |
 | 8 | Finish | `run.done` |
 
+- The orchestrator keeps, next to each snapshot, the exact spec it was simulated from, and passes both to `engine.diff`. A `sim.diff` event is emitted after every snapshot except v0, with an empty `changes` list when nothing changed.
 - Latency targets: `shock.parsed` under 3 s, v0 under 10 s, v1 at 60 to 90 s (live), final under 4 minutes.
 - **Forked runs.** With `parent_run_id` set: load the parent's latest spec, apply `assumption_overrides` to the shock (and `shock.features`, `shock:magnitude`), keep all research slots, bump the spec version, and go straight to step 7. Events: `run.started`, `shock.parsed`, `sim.snapshot` (final), `run.done`. Target under 3 s.
 - **No fixture and no credentials** for a question: steps 4 to 6 are skipped, the final snapshot carries the meta flag `research_skipped`, and every non-KB slot keeps its prior.
@@ -2264,7 +2285,11 @@ Errors use `{error: {code, message}}` with 400, 404, 409, 429 or 500. An unsuppo
   - Property tests (`hypothesis`):
     1. Quantile ordering: `p05 ≤ p10 ≤ p25 ≤ p50 ≤ p75 ≤ p90 ≤ p95` at every grid point; `total` band contains the `effect` median.
     2. Determinism: same spec, stage and run count give identical snapshots; a different spec hash gives a different seed.
-    3. Uncertainty monotonicity: lowering any edge's `exposure n_eff` or `p_exists` (toward 0.5) never narrows the destination's final 80% effect width beyond Monte Carlo tolerance; raising a slot's confidence never widens it.
+    3. Uncertainty monotonicity, relative to pass-through (DECISIONS P18), on both fixtures and for any edge. The *edge-induced component* `X` of the destination's final effect is, run by run under common random numbers, the destination's final effect minus the same with that edge's `exists` draw set to 0. Its *relative spread* is `r(X) = sqrt(mean(X²)) / mean(|X|)` (1 for a constant; undefined, and the case skipped, when `X` is identically 0).
+       - Loosening: lowering the edge's `exposure n_eff`, or lowering its `p_exists`, never lowers `r(X)` by more than 2% at 3,000 runs.
+       - Tightening, which is how research expresses more confidence in the numbers (section 9.6): raising `exposure n_eff`, or raising `p_exists`, never raises `r(X)` by more than 2%.
+       - `confidence` alone is a label: changing only a slot's `confidence` leaves every simulated number identical, and raising it never lowers any node's `confidence`.
+       - The absolute 80% width is deliberately not constrained. Pass-through is concave in exposure (`e^α`, `α = 0.5`), so a less certain exposure has a lower expected pass-through, and a link that may not exist passes less on average; under a key-person shock the destination's range is mostly the hub's move times that pass-through, so its absolute width can shrink while the link's own share of the uncertainty grows.
     4. Zero shock: zero magnitude, or zero `R1` and `D`, gives zero effect everywhere.
     5. Sign: with all rival edges removed and positive κ, every supplier's median has the hub's sign for key-person shocks and is non-positive for spend cuts.
     6. Monotone exposure: raising one supplier edge's exposure mean never shrinks that supplier's `|median|`.
@@ -2277,7 +2302,15 @@ Errors use `{error: {code, message}}` with 400, 404, 409, 429 or 500. An unsuppo
   - Coverage on both fixtures: at least one `edge:*` slot is opened; at least one `edge:*` slot has `voi ≥ 0.05`; no slot with `confidence ≥ 0.8` changes status; `shock:analogues` keeps the highest VOI of the shock family.
   - Convergence: on the fixtures, the 2,000-run and 10,000-run final medians of each of the top five nodes differ by less than `max(0.25, 0.025 × W)` points, where `W` is that node's final 80% effect width (`p90 − p10`) in the 10,000-run snapshot. The test also asserts that this tolerance is below the `diff` median threshold of section 8.7 for every node, so Monte Carlo noise between v1 and final never shows as a change.
   - Performance budgets of section 8.9, asserted with generous margins.
-  - `diff` reports a narrowed range when a slot's `n_eff` rises, and names that slot as the cause.
+  - `diff` (section 8.7), on both fixtures:
+    - No noise: for one spec simulated 21 times across stages and run counts (2,000 and 10,000), every pair gives `[]`.
+    - No noise beside a real change: after changing one hub edge's exposure, no item appears for a node that the matched pair leaves unchanged (no path from that edge).
+    - A narrowed range is reported when a slot's `n_eff` rises, and that slot is named as the cause.
+    - Each of these changes, made alone and large enough to move the hub or a top-five node, yields at least one item and every item names the changed slot: `shock:priced_in`, `shock:magnitude` (spend cut), a hub edge's `exposure`, its `exists`, a rival edge's `sign`, and the player policy.
+    - With two slots changed, each item names the one whose reverting moves that node more.
+    - Stateless: a freshly created engine returns the same items as the instance that simulated both snapshots; `MonteCarloEngine` holds no spec memory.
+    - A snapshot paired with a spec of another hash raises `InvalidSpecError`.
+    - Every emitted item's `before` and `after` equal the published snapshots' values and move in the item's stated direction.
 - **Done when:** the above, plus section 3.7, and `engine/DECISIONS.md` lists every prior with its rationale.
 
 ### 12.3 Package C: `research/` (agents and orchestration)

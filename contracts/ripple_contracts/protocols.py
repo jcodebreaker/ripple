@@ -82,7 +82,13 @@ class Engine(Protocol):
         n_runs: int,
         previous: Snapshot | None = None,
     ) -> Snapshot: ...
-    def diff(self, previous: Snapshot, current: Snapshot) -> list[DiffItem]: ...
+    def diff(
+        self,
+        previous_spec: ScenarioSpec,
+        previous: Snapshot,
+        current_spec: ScenarioSpec,
+        current: Snapshot,
+    ) -> list[DiffItem]: ...
     def provenance(
         self, spec: ScenarioSpec, snapshot: Snapshot, value_id: str, kb: KnowledgeBase
     ) -> ValueProvenance: ...
