@@ -1,3 +1,4 @@
+import fcntl
 import gc
 import os
 import sqlite3
@@ -19,7 +20,6 @@ from ripple_testing.data import load_mini_into, make_entry
 from ripple_testing.mini_kb import load_mini_kb
 
 WRITES = 40
-FD_SLACK = 2
 READS = 80
 
 
@@ -96,12 +96,27 @@ def test_threads_share_one_kb_without_errors_or_torn_reads(tmp_path: Path) -> No
     kb.close()
 
 
-def _open_files() -> int:
-    return len(os.listdir("/dev/fd"))
+BATCH = 10
+PROC_FDS = Path("/proc/self/fd")
+F_GETPATH: int = getattr(fcntl, "F_GETPATH", 50)
+
+
+def _target(fd: int) -> str:
+    try:
+        if PROC_FDS.is_dir():
+            return os.readlink(PROC_FDS / str(fd))
+        return fcntl.fcntl(fd, F_GETPATH, bytes(1024)).rstrip(b"\0").decode()
+    except OSError:
+        return ""
+
+
+def _open_files(root: Path) -> int:
+    prefix = str(root.resolve())
+    return sum(_target(int(fd)).startswith(prefix) for fd in os.listdir("/dev/fd"))
 
 
 def _batch(kb: SqliteKB) -> None:
-    threads = [threading.Thread(target=kb.ledger_entries, args=(1,)) for _ in range(10)]
+    threads = [threading.Thread(target=kb.ledger_entries, args=(1,)) for _ in range(BATCH)]
     _run_all(threads)
     del threads
     gc.collect()
@@ -111,17 +126,17 @@ def test_short_lived_threads_do_not_leak_connections(tmp_path: Path) -> None:
     kb = SqliteKB(tmp_path / "t.db", tmp_path / "docs")
     load_mini_into(kb, load_mini_kb())
     gc.collect()
-    files_at_start = _open_files()
+    assert _open_files(tmp_path) > 0
     _batch(kb)
-    files_after_one_batch = _open_files()
+    files_after_one_batch = _open_files(tmp_path)
     for _ in range(19):
         _batch(kb)
         assert kb.database.open_connections == 1
-    assert _open_files() <= files_after_one_batch + FD_SLACK
+    assert _open_files(tmp_path) < files_after_one_batch + BATCH
     kb.close()
     gc.collect()
     assert kb.database.open_connections == 0
-    assert _open_files() <= files_at_start + FD_SLACK
+    assert _open_files(tmp_path) == 0
 
 
 def _broken_commit(db: Database) -> None:
