@@ -26,9 +26,9 @@ from ripple_contracts.models import (
 )
 from ripple_contracts.settings import Settings
 from ripple_research.errors import InvalidSlotError
-from ripple_research.merge import best_exposure, evidence_pool, merge_exposure
 from ripple_research.slotref import edge_ref
-from ripple_research.writeback import EdgeFill, same_version, updated_edge
+from ripple_research.slots.merge import best_exposure, evidence_pool, merge_exposure
+from ripple_research.slots.writeback import EdgeFill, same_version, updated_edge
 from ripple_testing import InMemoryKB
 from ripple_testing.research import (
     MSFT_QUESTION,

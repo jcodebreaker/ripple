@@ -1,15 +1,15 @@
 import pytest
 
 from ripple_contracts.enums import ClaimUnit, EdgeType, VerifierResult
-from ripple_research.sentences import (
+from ripple_research.text.sentences import (
     HEADING_LINE_CHARS,
     covers,
     narrow_bounds,
     previous_sentence,
     sentence_bounds,
 )
-from ripple_research.tie import DISQUALIFIED, SCOPED, SPLIT
-from ripple_research.verify import ClaimCheck, Verification, verify_claim
+from ripple_research.verify.quotes import ClaimCheck, Verification, verify_claim
+from ripple_research.verify.tie import DISQUALIFIED, SCOPED, SPLIT
 from ripple_testing.research import annual_meta, research_kb
 
 UNIVERSE = research_kb().list_entities()

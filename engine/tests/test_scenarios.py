@@ -1,6 +1,6 @@
 import numpy as np
 
-from ripple_engine.scenarios import groups, shares
+from ripple_engine.simulate.outcomes import groups, shares
 
 
 def test_shares_and_groups() -> None:

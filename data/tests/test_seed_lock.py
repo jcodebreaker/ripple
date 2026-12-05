@@ -8,7 +8,7 @@ from typer.testing import CliRunner
 from ripple_data import cli
 from ripple_data.build import SEED_DIR
 from ripple_data.errors import SeedInvalidError
-from ripple_data.kb.sqlite_kb import SqliteKB
+from ripple_data.kb.store import SqliteKB
 from ripple_data.seeding.files import EDGES_FILE, SeedFiles
 from ripple_data.seeding.lock import (
     LOCK_FILE,

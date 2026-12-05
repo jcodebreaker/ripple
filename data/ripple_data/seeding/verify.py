@@ -6,7 +6,7 @@ from ripple_contracts.enums import ExposureBasis, ShockClass, SlotKind
 from ripple_contracts.evidence import find_span
 from ripple_contracts.models import Entity
 from ripple_contracts.refs import EdgeId
-from ripple_data.documents import text_sha256
+from ripple_data.doc_ids import text_sha256
 from ripple_data.seeding.claim_rules import ClaimRules
 from ripple_data.seeding.files import SeedDocument, SeedFiles
 from ripple_data.seeding.lock import LOCK_HEAD, chain_problems, check_lock, read_lock, version_key

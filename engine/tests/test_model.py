@@ -5,8 +5,8 @@ from ripple_contracts.enums import DistKind
 from ripple_contracts.models import ScenarioSpec
 from ripple_contracts.refs import MAGNITUDE, PRICED_IN, PolicySlot
 from ripple_engine.errors import InvalidSpecError
-from ripple_engine.model import compile_model
-from ripple_engine.priors import POOLED_PHI
+from ripple_engine.params.priors import POOLED_PHI
+from ripple_engine.plan.model import compile_model
 
 
 def test_compile_reads_slots_and_params(key_spec: ScenarioSpec) -> None:

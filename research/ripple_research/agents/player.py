@@ -2,9 +2,9 @@ from dataclasses import replace
 
 from ripple_research.agents.common import agent_request
 from ripple_research.agents.runner import AgentTask, run_agent
-from ripple_research.context import RunContext
 from ripple_research.prompts import load_prompt
 from ripple_research.schemas import PolicyProposal
+from ripple_research.state.context import RunContext
 
 PLAYER_TOOLS = ("kb_lookup",)
 

@@ -12,9 +12,9 @@ import pytest
 
 from ripple_contracts.errors import RippleError
 from ripple_contracts.models import Edge
-from ripple_data.db import Database
 from ripple_data.errors import StorageConflictError, StorageError
-from ripple_data.kb.sqlite_kb import SqliteKB
+from ripple_data.kb.db import Database
+from ripple_data.kb.store import SqliteKB
 from ripple_testing.data import load_mini_into, make_entry
 from ripple_testing.mini_kb import load_mini_kb
 

@@ -9,7 +9,7 @@ from ripple_contracts.errors import ValidationFailed
 from ripple_contracts.models import EventRecord, EvidenceAdded, RunError, RunRequest, Slot
 from ripple_contracts.settings import Settings
 from ripple_engine import create_engine
-from ripple_research.analogues import (
+from ripple_research.agents.analogue_check import (
     BAD_LENGTH,
     NO_DATE,
     NO_TICKER,
@@ -18,17 +18,17 @@ from ripple_research.analogues import (
     add_analogues,
     event_id,
 )
-from ripple_research.budget import RunBudget
-from ripple_research.context import RunContext
-from ripple_research.dates import first_date, source_date
-from ripple_research.documents import DocumentStore
-from ripple_research.event_rules import DUPLICATE
-from ripple_research.events import EventLog
-from ripple_research.findings import AnalogueFindings
-from ripple_research.offline_parser import parse_question
+from ripple_research.agents.findings import AnalogueFindings
+from ripple_research.backends.budget import RunBudget
+from ripple_research.question.parse import parse_question
+from ripple_research.question.shock import build_shock
 from ripple_research.schemas import FeatureTag, ProposedEvent
-from ripple_research.sessions import NEW_YORK
-from ripple_research.shock_builder import build_shock
+from ripple_research.state.context import RunContext
+from ripple_research.state.documents import DocumentStore
+from ripple_research.state.event_log import EventLog
+from ripple_research.text.dates import first_date, source_date
+from ripple_research.verify.events import DUPLICATE
+from ripple_research.verify.sessions import NEW_YORK
 from ripple_testing import FakeFilingSource, InMemoryKB
 from ripple_testing.research import MSFT_QUESTION, FakeClock, annual_meta, research_kb_data
 

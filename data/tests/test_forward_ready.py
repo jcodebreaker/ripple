@@ -5,13 +5,13 @@ import pytest
 
 from ripple_contracts.enums import Calendar
 from ripple_data.errors import DataError
-from ripple_data.factor_model import PricePanel
-from ripple_data.frames import FloatSeries
-from ripple_data.kb.sqlite_kb import SqliteKB
+from ripple_data.kb.store import SqliteKB
 from ripple_data.killtest import dataset
 from ripple_data.killtest.blocks import GraphSource
 from ripple_data.killtest.dataset import DaySets, HubDayBuilder
 from ripple_data.killtest.runner import Context, forward_inputs, holdout_candidates
+from ripple_data.market.factors import PricePanel
+from ripple_data.market.frames import FloatSeries
 from ripple_testing.data import synthetic_closes
 from ripple_testing.data_forward import bump, entity, forward_closes, forward_world
 

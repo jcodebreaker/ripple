@@ -3,10 +3,10 @@ from datetime import date, datetime
 
 from ripple_contracts.errors import NotFoundError
 from ripple_contracts.models import Edge, Entity, Subgraph
-from ripple_data.db import Database
+from ripple_data.kb.db import Database
 from ripple_data.kb.edge_versions import is_replaced_by, is_visible, same_content
 from ripple_data.kb.rows import edge_from, entity_from, entity_values
-from ripple_data.timefmt import dt_text, opt_date_text, opt_dt_text
+from ripple_data.kb.timefmt import dt_text, opt_date_text, opt_dt_text
 
 INSERT_EDGE = (
     "INSERT INTO edge (edge_id, src_id, dst_id, type, exposure_kind, exposure_basis, "

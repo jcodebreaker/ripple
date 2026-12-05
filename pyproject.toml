@@ -71,6 +71,114 @@ source_modules = [
 ]
 forbidden_modules = ["ripple_testing"]
 
+[[tool.importlinter.contracts]]
+id = "contracts-layers"
+name = "Contracts: protocols on top, then results, models, dists and refs, enums, leaves"
+type = "layers"
+containers = ["ripple_contracts"]
+exhaustive = true
+layers = [
+    "protocols",
+    "evidence | grid | results | value_refs",
+    "models",
+    "dists | refs",
+    "enums",
+    "errors | hashing | settings",
+]
+
+[[tool.importlinter.contracts]]
+id = "engine-layers"
+name = "Engine: entry points, sensitivity and spec, simulate, plan, kernels, params, leaves"
+type = "layers"
+containers = ["ripple_engine"]
+exhaustive = true
+layers = [
+    "cli",
+    "engine",
+    "sensitivity | spec",
+    "simulate",
+    "plan",
+    "kernels",
+    "params",
+    "arrays | errors | units | version",
+]
+
+[[tool.importlinter.contracts]]
+id = "engine-spec-liftable"
+name = "The spec builder does not depend on the simulation"
+type = "forbidden"
+source_modules = ["ripple_engine.spec"]
+forbidden_modules = ["ripple_engine.kernels", "ripple_engine.plan", "ripple_engine.simulate"]
+
+[[tool.importlinter.contracts]]
+id = "engine-internals"
+name = "Other packages do not reach into the engine's plan or kernels, except timing"
+type = "forbidden"
+source_modules = ["ripple_app", "ripple_data", "ripple_research"]
+allow_indirect_imports = true
+forbidden_modules = [
+    "ripple_engine.plan",
+    "ripple_engine.kernels.layout",
+    "ripple_engine.kernels.pass_through",
+    "ripple_engine.kernels.sector",
+    "ripple_engine.kernels.hub_reaction",
+    "ripple_engine.kernels.actions",
+]
+
+[[tool.importlinter.contracts]]
+id = "research-layers"
+name = "Research: run, agents and question, slots, verify, state, backends and text, leaves"
+type = "layers"
+containers = ["ripple_research"]
+exhaustive = true
+layers = [
+    "run",
+    "agents | question",
+    "slots",
+    "verify",
+    "state",
+    "backends | text",
+    "clock | concurrency | prompts | roles | schemas | slotref | viewer",
+    "errors",
+]
+
+[[tool.importlinter.contracts]]
+id = "data-layers"
+name = "Data: cli, build and kill test, factory, sources, market, seeding, kb, leaves"
+type = "layers"
+containers = ["ripple_data"]
+exhaustive = true
+layers = [
+    "cli",
+    "build | killtest",
+    "factory",
+    "sources",
+    "market",
+    "seeding",
+    "kb",
+    "doc_ids | errors | logs",
+]
+
+[[tool.importlinter.contracts]]
+id = "app-layers"
+name = "App: cli, api, container, runs and view, leaves"
+type = "layers"
+containers = ["ripple_app"]
+exhaustive = true
+layers = [
+    "cli",
+    "api",
+    "container",
+    "runs | view",
+    "errors | log",
+]
+
+[[tool.importlinter.contracts]]
+id = "no-sibling-cycles"
+name = "No import cycles between sibling modules"
+type = "acyclic_siblings"
+ancestors = ["ripple_app", "ripple_contracts", "ripple_data", "ripple_engine", "ripple_research"]
+
 [tool.ruff]
 line-length = 100
 target-version = "py312"

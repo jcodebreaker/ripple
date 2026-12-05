@@ -19,12 +19,13 @@ from ripple_contracts.enums import (
 from ripple_contracts.models import Edge, Entity, MarketState, ScenarioSpec, Slot
 from ripple_contracts.refs import EdgeSlot, SlotRef, parse_slot_ref
 from ripple_engine.arrays import FloatArray
-from ripple_engine.coverage import shock_fixed
-from ripple_engine.model import Model, compile_model
-from ripple_engine.paths import final_effect
-from ripple_engine.sampling import Streams, draw
-from ripple_engine.simulation import Outcome, run
-from ripple_engine.spec_builder import build_spec, with_hash
+from ripple_engine.params.draws import Streams
+from ripple_engine.plan.model import Model, compile_model
+from ripple_engine.plan.sampling import draw
+from ripple_engine.sensitivity.coverage import shock_fixed
+from ripple_engine.simulate.paths import final_effect
+from ripple_engine.simulate.run import Outcome, run
+from ripple_engine.spec.build import build_spec, with_hash
 from ripple_testing import InMemoryKB, make_shock
 from ripple_testing.mini_kb import MiniKBData, load_mini_kb
 

@@ -15,7 +15,10 @@ from ripple_contracts.enums import (
 )
 from ripple_contracts.evidence import scored_evidence
 from ripple_contracts.models import Claim, Document, Evidence, Slot
-from ripple_research.merge import (
+from ripple_research.agents.planner import gap_slot, validate_plan
+from ripple_research.roles import GAP_ROUND_CAPS, ROUND_ONE_CAPS
+from ripple_research.schemas import Assignment, Plan, PolicyProposal, ProposedRow
+from ripple_research.slots.merge import (
     blend,
     lambda_policy,
     merge_exists,
@@ -24,9 +27,6 @@ from ripple_research.merge import (
     merge_priced_in,
     valid_proposal,
 )
-from ripple_research.planner import gap_slot, validate_plan
-from ripple_research.roles import GAP_ROUND_CAPS, ROUND_ONE_CAPS
-from ripple_research.schemas import Assignment, Plan, PolicyProposal, ProposedRow
 from ripple_testing import make_spec
 
 AS_OF = date(2026, 12, 4)

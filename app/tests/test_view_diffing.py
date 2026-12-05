@@ -8,7 +8,7 @@ from ripple_contracts.enums import DiffField, DistKind, EdgeType, Stage
 from ripple_contracts.models import DiffItem, Edge, ScenarioSpec, Snapshot
 from ripple_contracts.refs import MAGNITUDE, PRICED_IN, EdgeSlot, PolicySlot, SlotRef
 from ripple_engine.errors import InvalidSpecError
-from ripple_engine.spec_builder import with_hash
+from ripple_engine.spec.build import with_hash
 from ripple_testing import make_snapshot
 from ripple_testing.engine import beta, point, set_slot
 

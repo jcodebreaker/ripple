@@ -11,16 +11,16 @@ from ripple_contracts.errors import ValidationFailed
 from ripple_contracts.models import Edge, EdgeUpdated, Evidence, RunError, RunRequest, Slot
 from ripple_contracts.settings import Settings
 from ripple_engine import create_engine
-from ripple_research import round as research_round
-from ripple_research.budget import RunBudget
-from ripple_research.context import RunContext
-from ripple_research.documents import DocumentStore
-from ripple_research.edge_slots import refresh_edge_slots
+from ripple_research.backends.budget import RunBudget
 from ripple_research.errors import AgentFailedError
-from ripple_research.events import EventLog
-from ripple_research.offline_parser import parse_question
-from ripple_research.round import RoundState, finalize_round
-from ripple_research.shock_builder import build_shock
+from ripple_research.question.parse import parse_question
+from ripple_research.question.shock import build_shock
+from ripple_research.run import round as research_round
+from ripple_research.run.round import RoundState, finalize_round
+from ripple_research.slots.edges import refresh_edge_slots
+from ripple_research.state.context import RunContext
+from ripple_research.state.documents import DocumentStore
+from ripple_research.state.event_log import EventLog
 from ripple_testing import FakeFilingSource, InMemoryKB
 from ripple_testing.research import NVDA_QUESTION, FakeClock, research_kb_data, run_with
 

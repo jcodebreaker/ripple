@@ -18,6 +18,8 @@ The shared contracts every Ripple package builds on: Pydantic models, enums, pro
 | `hashing` | `canonical_json(model, exclude=...)` and `content_hash(model, exclude)` |
 | `grid` | `scenario_grid()`, the fixed 32-point scenario clock |
 
+The modules stay flat; import-linter keeps their order: `protocols` > `evidence` | `grid` | `results` | `value_refs` > `models` > `dists` | `refs` > `enums` > `errors` | `hashing` | `settings`.
+
 ## Test
 
 ```sh

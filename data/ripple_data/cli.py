@@ -8,6 +8,7 @@ from ripple_contracts.errors import RippleError
 from ripple_contracts.settings import Settings
 from ripple_data.build import SEED_DIR, run_build
 from ripple_data.factory import open_edgar, open_sqlite_kb
+from ripple_data.kb.stats import collect_stats, render_stats
 from ripple_data.killtest.markdown import verdict_paragraph
 from ripple_data.killtest.runner import run_killtest
 from ripple_data.logs import configure_logging
@@ -16,7 +17,6 @@ from ripple_data.seeding.lock import extend_lock
 from ripple_data.seeding.snapshot import snapshot_seed
 from ripple_data.seeding.verify import verify_seed
 from ripple_data.sources.yfinance_source import YFinanceSource
-from ripple_data.stats import collect_stats, render_stats
 
 REPORT_DIR = Path(__file__).resolve().parent.parent / "reports"
 

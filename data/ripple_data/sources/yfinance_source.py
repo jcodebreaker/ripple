@@ -12,8 +12,8 @@ from yfinance.exceptions import YFException
 from ripple_contracts.enums import IvSource
 from ripple_contracts.errors import ExternalSourceError
 from ripple_contracts.models import Bar, ImpliedVol
-from ripple_data.frames import FloatSeries
-from ripple_data.returns import annualise, ewma_std
+from ripple_data.market.frames import FloatSeries
+from ripple_data.market.returns import annualise, ewma_std
 
 SOURCE_NAME = "yfinance_prototype"
 FX_SYMBOLS = {"KRW": "KRW=X", "TWD": "TWD=X", "JPY": "JPY=X"}

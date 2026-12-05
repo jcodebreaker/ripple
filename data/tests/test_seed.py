@@ -19,11 +19,11 @@ from ripple_contracts.evidence import find_span, normalise
 from ripple_contracts.models import Document
 from ripple_contracts.refs import EdgeId
 from ripple_data.build import SEED_DIR
-from ripple_data.documents import make_document
+from ripple_data.doc_ids import make_document
 from ripple_data.errors import SeedInvalidError
-from ripple_data.kb.sqlite_kb import SqliteKB
-from ripple_data.seed_loader import lag_class_for, load_seed, slot_id_for
+from ripple_data.kb.store import SqliteKB
 from ripple_data.seeding.files import EDGES_FILE, EVENTS_FILE, SeedFiles
+from ripple_data.seeding.load import lag_class_for, load_seed, slot_id_for
 from ripple_data.seeding.numbers import percent_fractions, quote_supports
 from ripple_data.seeding.snapshot import snapshot_seed, trim
 from ripple_data.seeding.verify import verify_seed

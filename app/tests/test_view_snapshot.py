@@ -15,8 +15,8 @@ from ripple_contracts.refs import PRICED_IN
 from ripple_contracts.results import NodeResult, SimResult
 from ripple_engine import create_engine
 from ripple_engine.errors import InvalidSpecError
-from ripple_engine.model import slot_ref
-from ripple_engine.spec_builder import with_hash
+from ripple_engine.plan.model import slot_ref
+from ripple_engine.spec.build import with_hash
 from ripple_testing import InMemoryKB, make_shock, make_snapshot
 from ripple_testing.engine import beta, point, set_slot
 

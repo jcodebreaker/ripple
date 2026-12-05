@@ -3,7 +3,7 @@ import pytest
 
 from ripple_contracts.grid import scenario_grid
 from ripple_contracts.models import ScenarioSpec
-from ripple_engine.timing import (
+from ripple_engine.kernels.timing import (
     arrival,
     drift_ramp,
     elapsed_sessions,

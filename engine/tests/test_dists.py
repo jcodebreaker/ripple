@@ -19,7 +19,7 @@ from ripple_contracts.dists import (
     StudentTParams,
 )
 from ripple_contracts.enums import DistKind
-from ripple_engine import dists
+from ripple_engine.params import dists
 
 U = np.linspace(0.001, 0.999, 401)
 

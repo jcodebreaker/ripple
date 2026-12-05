@@ -13,7 +13,7 @@ from ripple_contracts.models import Bar, Document, ImpliedVol
 from ripple_contracts.settings import Settings
 from ripple_data import cli, open_filing_source, open_kb
 from ripple_data.build import SEED_DIR, run_build
-from ripple_data.documents import make_document
+from ripple_data.doc_ids import make_document
 from ripple_data.errors import DataError
 from ripple_data.factory import open_sqlite_kb
 from ripple_data.killtest import runner as killtest_runner

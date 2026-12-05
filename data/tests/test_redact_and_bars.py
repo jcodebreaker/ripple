@@ -2,7 +2,7 @@ from datetime import UTC, date, datetime
 
 from ripple_contracts.enums import Calendar
 from ripple_contracts.models import Bar
-from ripple_data.prices import complete_bars, last_complete_day
+from ripple_data.market.prices import complete_bars, last_complete_day
 from ripple_data.seeding.redact import REDACTED, personal_data, redact
 
 

@@ -6,8 +6,8 @@ from pathlib import Path
 
 from app_support import Runs, client_for, fake_settings
 
+from ripple_app.api.app import create_app
 from ripple_app.container import Container
-from ripple_app.main import create_app
 from ripple_contracts.enums import ResearchMode
 from ripple_contracts.models import Budget, RunEvent, RunRequest, RunStarted
 from ripple_contracts.protocols import Orchestrator

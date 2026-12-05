@@ -6,8 +6,8 @@ import pytest
 from ripple_app.view.snapshot import baseline
 from ripple_contracts.enums import IvSource
 from ripple_contracts.models import ScenarioSpec
-from ripple_engine.quantiles import rounded
-from ripple_engine.timing import half_width_80
+from ripple_engine.kernels.timing import half_width_80
+from ripple_engine.simulate.quantiles import rounded
 
 
 def test_baseline_labels(key_spec: ScenarioSpec) -> None:

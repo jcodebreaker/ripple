@@ -2,7 +2,7 @@ import numpy as np
 
 from ripple_contracts.enums import RoleClass, SeverityBucket, ShockClass
 from ripple_contracts.models import PolicyRow
-from ripple_engine.players import (
+from ripple_engine.params.players import (
     actions,
     base_rate_policy,
     build_player,

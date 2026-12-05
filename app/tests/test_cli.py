@@ -11,11 +11,11 @@ from lifecycle_support import DONE, Stepper, started, wrap
 from typer.testing import CliRunner
 
 from ripple_app import cli as cli_module
-from ripple_app.deps import Services
-from ripple_app.main import create_app
-from ripple_app.run_manager import RunManager
-from ripple_app.run_store import RunStore
-from ripple_app.server import GRACEFUL_SHUTDOWN_S, RippleServer, build_server
+from ripple_app.api.app import create_app
+from ripple_app.api.deps import Services
+from ripple_app.api.server import GRACEFUL_SHUTDOWN_S, RippleServer, build_server
+from ripple_app.runs.manager import RunManager
+from ripple_app.runs.store import RunStore
 from ripple_contracts.enums import ResearchMode
 from ripple_contracts.models import RunEvent, RunRequest
 from ripple_contracts.settings import Settings
@@ -59,7 +59,7 @@ SERVE_PROBE = """
 import sys
 from typer.testing import CliRunner
 from ripple_app import cli
-from ripple_app.server import RippleServer
+from ripple_app.api.server import RippleServer
 RippleServer.run = lambda self, sockets=None: None
 result = CliRunner().invoke(cli.cli, ["serve"])
 assert result.exit_code == 0, result.output

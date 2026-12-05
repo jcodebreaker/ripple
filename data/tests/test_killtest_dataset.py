@@ -3,14 +3,14 @@ import pytest
 
 from ripple_contracts.enums import Calendar, EdgeType, RoleClass
 from ripple_contracts.models import Entity
-from ripple_data.factor_model import PricePanel
-from ripple_data.frames import FloatSeries
 from ripple_data.killtest import dataset
 from ripple_data.killtest.dataset import THRESHOLD, HubDayBuilder
 from ripple_data.killtest.evaluate import predict
 from ripple_data.killtest.graph import build_graph
 from ripple_data.killtest.models import Fit, FloatArray, Options
-from ripple_data.returns import GAP, ewma_std
+from ripple_data.market.factors import PricePanel
+from ripple_data.market.frames import FloatSeries
+from ripple_data.market.returns import GAP, ewma_std
 from ripple_testing.data import make_edge, synthetic_closes
 
 US_NAMES = [f"U{i:02d}" for i in range(26)]

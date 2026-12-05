@@ -8,11 +8,11 @@ from ripple_contracts.models import ScenarioSpec, Snapshot
 from ripple_contracts.refs import MAGNITUDE, PRICED_IN
 from ripple_engine import create_engine
 from ripple_engine.arrays import FloatArray
-from ripple_engine.drivers import node_terms
-from ripple_engine.model import compile_model
-from ripple_engine.paths import final_effect
-from ripple_engine.sampling import mean_draws
-from ripple_engine.simulation import run
+from ripple_engine.plan.model import compile_model
+from ripple_engine.plan.sampling import mean_draws
+from ripple_engine.simulate.drivers import node_terms
+from ripple_engine.simulate.paths import final_effect
+from ripple_engine.simulate.run import run
 from ripple_testing import InMemoryKB
 from ripple_testing.engine import few_events, point, set_slot
 from ripple_testing.goldens.core import Json, dump

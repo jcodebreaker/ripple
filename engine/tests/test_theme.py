@@ -7,9 +7,9 @@ import pytest
 from ripple_contracts.enums import ShockClass
 from ripple_contracts.models import ScenarioSpec
 from ripple_engine.errors import InvalidSpecError
-from ripple_engine.model import compile_model
-from ripple_engine.sampling import mean_draws
-from ripple_engine.theme import theme_exposure, theme_moves
+from ripple_engine.kernels.sector import theme_exposure, theme_moves
+from ripple_engine.plan.model import compile_model
+from ripple_engine.plan.sampling import mean_draws
 
 
 def test_key_person_theme_scales_the_hub_move(key_spec: ScenarioSpec) -> None:

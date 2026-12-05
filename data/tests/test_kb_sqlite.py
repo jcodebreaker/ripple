@@ -8,11 +8,11 @@ from pydantic import ValidationError
 from ripple_contracts.enums import ShockClass
 from ripple_contracts.errors import ExternalSourceError, NotFoundError
 from ripple_contracts.models import Bar, Edge
-from ripple_data.db import Database, connect
-from ripple_data.documents import make_document
+from ripple_data.doc_ids import make_document
 from ripple_data.errors import StorageConflictError, StorageError
+from ripple_data.kb.db import Database, connect
 from ripple_data.kb.edge_versions import is_visible, same_content
-from ripple_data.kb.sqlite_kb import SqliteKB
+from ripple_data.kb.store import SqliteKB
 from ripple_testing.mini_kb import load_mini_kb
 
 TABLES = {

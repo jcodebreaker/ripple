@@ -4,7 +4,7 @@ from datetime import date
 from ripple_contracts.dists import Point
 from ripple_contracts.errors import NotFoundError
 from ripple_contracts.models import PIPELINE_VERSION, Bar, MarketState, ModelParam
-from ripple_data.db import Database
+from ripple_data.kb.db import Database
 from ripple_data.kb.rows import market_state_from, param_from
 
 THEME_VOL_PARAM = "theme_vol_daily"

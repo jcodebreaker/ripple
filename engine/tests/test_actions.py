@@ -1,7 +1,7 @@
 import numpy as np
 
 from ripple_contracts.models import ScenarioSpec
-from ripple_engine.actions import (
+from ripple_engine.kernels.actions import (
     buckets,
     choose,
     expected,
@@ -10,9 +10,9 @@ from ripple_engine.actions import (
     one_hot,
     player_config,
 )
-from ripple_engine.layout import build_layout
-from ripple_engine.model import compile_model
-from ripple_engine.sampling import mean_draws
+from ripple_engine.kernels.layout import build_layout
+from ripple_engine.plan.model import compile_model
+from ripple_engine.plan.sampling import mean_draws
 
 POLICY = np.array([[0.85, 0.10, 0.05], [0.70, 0.20, 0.10], [0.50, 0.30, 0.20]])
 

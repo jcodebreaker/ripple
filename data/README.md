@@ -19,11 +19,15 @@ The package owns the SQLite knowledge base behind the `KnowledgeBase` protocol, 
   - `stats` prints counts from the knowledge base.
   - `snapshot-seed` (authoring only, uses the network) re-fetches every seed document and rewrites `seed/docs/` and `seed/documents.jsonl`.
 
+## Layout
+
+One folder per component, kept in order by import-linter: `cli` > `build` | `killtest` > `factory` > `sources` > `market` (frames, returns, factors, reactions, state, prices) > `seeding` (including `load`) > `kb` (the SQLite store, schema access, ledger, stats, time format) > the root leaves (`doc_ids`, `errors`, `logs`). `schema.sql` stays at the package root.
+
 ## Data flow
 
 1. `seed/` holds the hand-curated inputs: `entities.csv`, `edges.jsonl` (each edge version with its claims, append-only), `edges.lock.jsonl` (hashes of locked versions), `fiscal_year_ends.csv` (periods of report of annual filings, from EDGAR), `documents.jsonl` plus trimmed snapshots in `docs/<sha256>.txt`, `events.jsonl`, `priors.json` and `earnings_days.csv` (hub earnings filing dates from EDGAR, used by one kill-test sensitivity).
-2. `seeding/verify.py` checks quotes, numbers and priors; `seed_loader.py` writes entities, documents, claims (spans located in the stored text), edges (fields derived as in section 6.2) and events.
-3. `prices.py` fetches bars through the `MarketDataSource` into `price_bar` (under `var/`, never committed); `factor_model.py` and `returns.py` build log returns, the rolling market model, abnormal returns and the theme factor; `market_state.py` and `events.py` turn them into `market_state` rows and event reactions.
+2. `seeding/verify.py` checks quotes, numbers and priors; `seeding/load.py` writes entities, documents, claims (spans located in the stored text), edges (fields derived as in section 6.2) and events.
+3. `market/prices.py` fetches bars through the `MarketDataSource` into `price_bar` (under `var/`, never committed); `market/factors.py` and `market/returns.py` build log returns, the rolling market model, abnormal returns and the theme factor; `market/state.py` and `market/reactions.py` turn them into `market_state` rows and event reactions.
 4. `killtest/` selects hub-move days (`dataset.py`), builds the exposure graph (`graph.py`), fits phi and kappa (`fitting.py`), scores B1, B2, M and B1* (`metrics.py`, `evaluate.py`), runs the placebos (`placebo.py`, `matched.py`), the variants (`blocks.py`) and the forward block (`forward*.py`, `ranges.py`), and writes the reports (`report.py`, `markdown.py`) and parameters (`params.py`). `runner.py` ties it together; `holdout_file.py` guards the one-time holdout. `ripple_testing.data_forward` builds the synthetic forward world the tests use.
 
 ## Develop

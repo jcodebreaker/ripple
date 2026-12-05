@@ -1,6 +1,6 @@
 from ripple_contracts.enums import Calendar, ExposureBasis, LagClass
 from ripple_contracts.models import Edge, ScenarioSpec
-from ripple_engine.routes import Route, find_routes, link_score, timing
+from ripple_engine.spec.routes import Route, find_routes, link_score, timing
 from ripple_testing import InMemoryKB
 
 

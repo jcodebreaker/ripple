@@ -2,16 +2,17 @@ from ripple_contracts.enums import Stage
 from ripple_contracts.models import ScenarioSpec, Shock, Slot
 from ripple_contracts.protocols import KnowledgeBase
 from ripple_contracts.results import SimResult
-from ripple_engine import coverage, spec_builder
 from ripple_engine.errors import InvalidSpecError
-from ripple_engine.model import compile_model
-from ripple_engine.result import build_result, run_simulation
-from ripple_engine.spec_builder import verify_hash
+from ripple_engine.plan.model import compile_model
+from ripple_engine.sensitivity import coverage
+from ripple_engine.simulate.result import build_result, run_simulation
+from ripple_engine.spec import build
+from ripple_engine.spec.build import verify_hash
 
 
 class MonteCarloEngine:
     def build_spec(self, shock: Shock, kb: KnowledgeBase, run_id: str) -> ScenarioSpec:
-        return spec_builder.build_spec(shock, kb, run_id)
+        return build.build_spec(shock, kb, run_id)
 
     def coverage(self, spec: ScenarioSpec) -> list[Slot]:
         return coverage.coverage(verify_hash(spec))

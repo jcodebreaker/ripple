@@ -9,7 +9,7 @@ from ripple_contracts.models import ModelParam
 from ripple_contracts.settings import Settings
 from ripple_data.errors import DataError
 from ripple_data.factory import open_sqlite_kb
-from ripple_data.kb.sqlite_kb import SqliteKB
+from ripple_data.kb.store import SqliteKB
 from ripple_data.killtest.blocks import GraphSource, development_block, frozen_block
 from ripple_data.killtest.dataset import Candidate, DaySets, HubDayBuilder, Observed
 from ripple_data.killtest.fitting import fit_all
@@ -27,7 +27,7 @@ from ripple_data.killtest.params import fitted_params
 from ripple_data.killtest.placebo import PLACEBO_DRAWS, placebo_mappings
 from ripple_data.killtest.rendering import write_reports
 from ripple_data.killtest.report import INTEGRITY, VERSION, KillReport, block_json, report_json
-from ripple_data.prices import load_panel
+from ripple_data.market.prices import load_panel
 from ripple_data.seeding.files import SeedFiles
 
 VERSION_1_FILE = "kill_test_v1.json"

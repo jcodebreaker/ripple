@@ -2,9 +2,9 @@ import numpy as np
 
 from ripple_contracts.enums import Calendar, EdgeType, RoleClass
 from ripple_contracts.models import Edge, Entity
-from ripple_data.factor_model import PricePanel
-from ripple_data.frames import FloatSeries
 from ripple_data.killtest.dataset import HubDayBuilder
+from ripple_data.market.factors import PricePanel
+from ripple_data.market.frames import FloatSeries
 from ripple_testing.data import make_edge, synthetic_closes
 
 HUBS = ("HA", "HB")

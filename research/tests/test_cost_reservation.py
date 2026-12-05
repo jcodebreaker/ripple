@@ -12,11 +12,10 @@ from ripple_contracts.models import RunDone, RunError, RunRequest
 from ripple_contracts.settings import Settings
 from ripple_engine import create_engine
 from ripple_research import create_orchestrator
+from ripple_research.backends.budget import RunBudget
 from ripple_research.backends.charging import Retry, reserved_call
-from ripple_research.budget import RunBudget
-from ripple_research.errors import AgentFailedError, CallOverBudgetError
-from ripple_research.fixtures import load_manifest
-from ripple_research.pricing import (
+from ripple_research.backends.fixtures import load_manifest
+from ripple_research.backends.pricing import (
     HAIKU_LONG,
     PRICES,
     SEARCH_RESULT_TOKENS,
@@ -25,6 +24,7 @@ from ripple_research.pricing import (
     cost_usd,
     reachable_models,
 )
+from ripple_research.errors import AgentFailedError, CallOverBudgetError
 from ripple_research.roles import EXTRACTION_CONCURRENCY, HAIKU, OPUS, SONNET
 from ripple_testing import FakeFilingSource
 from ripple_testing.research import FIXTURES, NVDA_QUESTION, FakeClock, research_kb

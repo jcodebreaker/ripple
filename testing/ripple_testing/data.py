@@ -21,10 +21,10 @@ from ripple_contracts.models import (
     LedgerNode,
     ModelParam,
 )
-from ripple_data.factor_model import FACTOR_SYMBOLS
-from ripple_data.frames import FloatSeries
 from ripple_data.kb.market import THEME_VOL_PARAM
-from ripple_data.kb.sqlite_kb import SqliteKB
+from ripple_data.kb.store import SqliteKB
+from ripple_data.market.factors import FACTOR_SYMBOLS
+from ripple_data.market.frames import FloatSeries
 from ripple_testing.mini_kb import MiniKBData
 
 NOW = datetime(2026, 12, 4, tzinfo=UTC)

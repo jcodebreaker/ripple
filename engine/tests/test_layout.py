@@ -4,7 +4,7 @@ import pytest
 from ripple_contracts.enums import EdgeType
 from ripple_contracts.models import ScenarioSpec
 from ripple_engine.errors import InvalidSpecError
-from ripple_engine.layout import build_layout
+from ripple_engine.kernels.layout import build_layout
 
 
 def test_layout_indexes_nodes_and_edges(key_spec: ScenarioSpec) -> None:

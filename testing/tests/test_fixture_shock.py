@@ -1,6 +1,6 @@
 import pytest
 
-from ripple_app.ids import parse_count, spec_version_of
+from ripple_app.runs.ids import parse_count, spec_version_of
 from ripple_contracts.enums import Onset, ShockClass, Successor
 from ripple_contracts.hashing import shock_content_id
 from ripple_testing import InMemoryKB

@@ -6,8 +6,8 @@ from typing import cast
 
 from app_support import Runs, client_for, fake_settings
 
+from ripple_app.api.app import create_app
 from ripple_app.container import Container
-from ripple_app.main import create_app
 from ripple_contracts.protocols import KnowledgeBase
 from ripple_contracts.settings import Settings
 from ripple_testing.app.container import build_fake_container

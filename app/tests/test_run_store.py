@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 from app_support import Runs, client_for, fake_app, fake_settings
 
-from ripple_app.run_store import RunStore
+from ripple_app.runs.store import RunStore
 from ripple_contracts.enums import ResearchMode, Stage
 from ripple_contracts.errors import NotFoundError
 from ripple_contracts.models import RunDone, RunEvent, RunSummary

@@ -1,10 +1,10 @@
 from ripple_contracts.enums import SlotKind
 from ripple_research.agents.common import agent_request, evidence_quotes, slot_value
 from ripple_research.agents.runner import AgentTask, run_agent
-from ripple_research.context import RunContext
 from ripple_research.roles import GAP_LINK_DEADLINE_S
 from ripple_research.schemas import Lead, LeadBatch
 from ripple_research.slotref import slot_entity_ids
+from ripple_research.state.context import RunContext
 
 LINK_TOOLS = ("edgar_search", "edgar_fetch", "kb_lookup")
 

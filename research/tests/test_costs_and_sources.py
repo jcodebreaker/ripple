@@ -7,21 +7,21 @@ import pytest
 from anthropic.types.beta import BetaMessageParam, BetaToolResultBlockParam
 
 from ripple_contracts.enums import AgentRole, AgentState
+from ripple_research.agents.tools import ResearchTools
 from ripple_research.backends.base import CallRequest
+from ripple_research.backends.budget import AgentLimits, RunBudget
 from ripple_research.backends.live import LiveBackend
-from ripple_research.backends.live_request import (
+from ripple_research.backends.pricing import priced_model
+from ripple_research.backends.request import (
     MAX_SOURCE_URLS,
     seen_urls,
     structuring_messages,
 )
-from ripple_research.budget import AgentLimits, RunBudget
-from ripple_research.documents import DocumentStore
-from ripple_research.pricing import priced_model
-from ripple_research.query_ledger import QueryLedger
 from ripple_research.roles import HAIKU, OPUS, REQUEST_MAX_TOKENS, SONNET
 from ripple_research.schemas import LeadBatch
-from ripple_research.tools import ResearchTools
-from ripple_research.windows import WINDOW_CHARS, extraction_windows
+from ripple_research.state.documents import DocumentStore
+from ripple_research.state.queries import QueryLedger
+from ripple_research.text.windows import WINDOW_CHARS, extraction_windows
 from ripple_testing import FakeFilingSource, InMemoryKB
 from ripple_testing.research import FakeClock, research_kb
 

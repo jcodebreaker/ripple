@@ -3,7 +3,8 @@ import math
 import numpy as np
 import pytest
 
-from ripple_engine.quantiles import (
+from ripple_engine.kernels.timing import half_width_80
+from ripple_engine.simulate.quantiles import (
     band,
     band_quantiles,
     effect_quantiles,
@@ -12,7 +13,6 @@ from ripple_engine.quantiles import (
     rounded,
     sigma_units,
 )
-from ripple_engine.timing import half_width_80
 
 
 def test_quantiles_and_series() -> None:

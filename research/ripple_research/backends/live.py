@@ -16,8 +16,16 @@ from ripple_research.backends.base import (
     ToolExecutor,
     ToolOutcome,
 )
+from ripple_research.backends.budget import AgentBudget
 from ripple_research.backends.charging import SETTLE_GRACE_S, Retry, reserved_call
-from ripple_research.backends.live_request import (
+from ripple_research.backends.pricing import (
+    TokenUsage,
+    call_ceiling_usd,
+    cost_usd,
+    priced_model,
+    reachable_models,
+)
+from ripple_research.backends.request import (
     CreateArgs,
     create_args,
     first_message,
@@ -26,20 +34,12 @@ from ripple_research.backends.live_request import (
     structuring_args,
     structuring_messages,
 )
-from ripple_research.budget import AgentBudget
 from ripple_research.clock import Clock
 from ripple_research.errors import (
     AgentFailedError,
     AgentRefusedError,
     AgentTruncatedError,
     CallOverBudgetError,
-)
-from ripple_research.pricing import (
-    TokenUsage,
-    call_ceiling_usd,
-    cost_usd,
-    priced_model,
-    reachable_models,
 )
 from ripple_research.roles import WEB_SEARCH_MAX_USES
 

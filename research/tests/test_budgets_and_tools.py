@@ -7,18 +7,18 @@ import pytest
 from ripple_contracts.enums import AgentRole, ShockClass, SourceTier
 from ripple_contracts.errors import BudgetExceeded
 from ripple_contracts.models import Document, FilingHit, SlotStatusChanged
+from ripple_research.agents.extract import WindowCounter, group_leads
+from ripple_research.agents.tools import ResearchTools, windows_around
+from ripple_research.backends.budget import AgentBudget, AgentLimits, RunBudget
 from ripple_research.backends.live import LiveBackend
-from ripple_research.budget import AgentBudget, AgentLimits, RunBudget
-from ripple_research.documents import DocumentStore
+from ripple_research.backends.pricing import TokenUsage, cost_usd, priced_model
 from ripple_research.errors import UrlNotAllowedError
-from ripple_research.events import EventLog
-from ripple_research.extractor import WindowCounter, group_leads
-from ripple_research.pricing import TokenUsage, cost_usd, priced_model
-from ripple_research.query_ledger import QueryLedger, query_key
 from ripple_research.roles import HAIKU, OPUS, ROLE_TABLE
 from ripple_research.schemas import Lead
-from ripple_research.tools import ResearchTools, windows_around
-from ripple_research.windows import WINDOW_CHARS, extraction_windows
+from ripple_research.state.documents import DocumentStore
+from ripple_research.state.event_log import EventLog
+from ripple_research.state.queries import QueryLedger, query_key
+from ripple_research.text.windows import WINDOW_CHARS, extraction_windows
 from ripple_testing import FakeFilingSource, InMemoryKB
 from ripple_testing.research import FakeClock
 

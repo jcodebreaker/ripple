@@ -3,7 +3,7 @@ from dataclasses import dataclass
 from ripple_contracts.models import Driver, ScenarioSpec, Slot
 from ripple_contracts.refs import ANALOGUES, EdgeSlot, PolicySlot, SlotRef
 from ripple_contracts.results import AnalogueTerm, Contribution, LinkTerm, PlayerTerm, ThemeTerm
-from ripple_engine.quantiles import round_one
+from ripple_engine.simulate.quantiles import round_one
 
 THEME_LABEL = "The whole AI-chip trade moving together"
 THEME_CONFIDENCE = 0.6

@@ -5,9 +5,9 @@ import pytest
 from app_support import Runs, fake_app
 from fastapi.testclient import TestClient
 
+from ripple_app.api.app import TRUSTED_HOSTS
+from ripple_app.api.server import BIND_HOSTS, is_loopback, require_loopback
 from ripple_app.errors import ContainerError
-from ripple_app.main import TRUSTED_HOSTS
-from ripple_app.server import BIND_HOSTS, is_loopback, require_loopback
 from ripple_contracts.settings import Settings
 
 HUGE = "9" * 25

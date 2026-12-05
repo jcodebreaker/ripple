@@ -19,7 +19,7 @@ from ripple_contracts.protocols import KnowledgeBase
 from ripple_contracts.settings import Settings
 from ripple_engine import create_engine
 from ripple_research import create_orchestrator
-from ripple_research.fixtures import default_fixture_root
+from ripple_research.backends.fixtures import default_fixture_root
 from ripple_testing import FakeFilingSource, InMemoryKB
 from ripple_testing.mini_kb import MiniKBData, load_mini_kb
 

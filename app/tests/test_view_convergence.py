@@ -1,7 +1,7 @@
 from ripple_app.view.diff import MEDIAN_THRESHOLD, MEDIAN_WIDTH_SHARE, Finals, finals
 from ripple_contracts.enums import Stage
 from ripple_contracts.models import ScenarioSpec
-from ripple_engine.diffing import replay
+from ripple_engine.sensitivity.diff import replay
 from ripple_testing import make_snapshot
 
 TOP = 5

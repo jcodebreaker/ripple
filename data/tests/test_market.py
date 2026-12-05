@@ -14,9 +14,9 @@ from ripple_contracts.enums import (
 )
 from ripple_contracts.models import Bar, Entity, EventRecord
 from ripple_data.errors import InsufficientHistoryError
-from ripple_data.events import compute_reactions, window_reactions
-from ripple_data.factor_model import PricePanel, calendar_for_symbol, closes_from_bars
-from ripple_data.market_state import compute_market_state, theme_vol_daily
+from ripple_data.market.factors import PricePanel, calendar_for_symbol, closes_from_bars
+from ripple_data.market.reactions import compute_reactions, window_reactions
+from ripple_data.market.state import compute_market_state, theme_vol_daily
 
 
 def _entity(symbol: str, calendar: Calendar = Calendar.US) -> Entity:

@@ -5,7 +5,7 @@ import pytest
 from fastapi import FastAPI
 from typer.testing import CliRunner
 
-from ripple_app.server import RippleServer
+from ripple_app.api.server import RippleServer
 from ripple_contracts.models import ScenarioSpec
 from ripple_engine import cli as engine_cli
 from ripple_testing import cli as dev_cli

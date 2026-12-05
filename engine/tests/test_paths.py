@@ -3,8 +3,10 @@ import itertools
 import numpy as np
 
 from ripple_contracts.models import ScenarioSpec
-from ripple_engine.model import compile_model
-from ripple_engine.paths import (
+from ripple_engine.params.draws import Streams
+from ripple_engine.plan.model import compile_model
+from ripple_engine.plan.sampling import draw
+from ripple_engine.simulate.paths import (
     brownian,
     decision_hours,
     effect_block,
@@ -12,8 +14,7 @@ from ripple_engine.paths import (
     node_terms,
     summarise,
 )
-from ripple_engine.sampling import Streams, draw
-from ripple_engine.simulation import run
+from ripple_engine.simulate.run import run
 
 
 def test_summary_shapes_and_final_consistency(key_spec: ScenarioSpec) -> None:

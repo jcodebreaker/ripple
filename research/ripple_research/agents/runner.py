@@ -7,10 +7,10 @@ from ripple_contracts.enums import AgentRole, AgentState
 from ripple_contracts.errors import BudgetExceeded, RippleError
 from ripple_contracts.models import AgentStatus, RunError
 from ripple_research.backends.base import CallRequest, CallResult
-from ripple_research.budget import AgentLimits
-from ripple_research.context import RunContext
+from ripple_research.backends.budget import AgentLimits
 from ripple_research.errors import AgentFailedError, error_code
 from ripple_research.roles import role_config
+from ripple_research.state.context import RunContext
 
 DEADLINE_GRACE_S = 30.0
 

@@ -4,9 +4,9 @@ from collections.abc import Callable
 from pathlib import Path
 
 from ripple_data.build import SEED_DIR
-from ripple_data.kb.sqlite_kb import SqliteKB
-from ripple_data.seed_loader import load_seed
+from ripple_data.kb.store import SqliteKB
 from ripple_data.seeding.files import EDGES_FILE, SeedFiles
+from ripple_data.seeding.load import load_seed
 
 type Record = dict[str, object]
 

@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from ripple_contracts.enums import EdgeType, ShockClass
 from ripple_contracts.models import Edge, ScenarioSpec, Shock, Slot, SpecNode
 from ripple_contracts.refs import ANALOGUES, MAGNITUDE, PRICED_IN, EdgeSlot
-from ripple_engine.dists import mean
+from ripple_engine.params.dists import mean
 
 KEY_PERSON_HUB_MOVE = -6.0
 SPEND_CUT_HUB_MOVE = -1.5

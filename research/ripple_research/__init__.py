@@ -2,15 +2,15 @@ from pathlib import Path
 
 from ripple_contracts.protocols import Engine, FilingSource, KnowledgeBase, Orchestrator
 from ripple_contracts.settings import Settings
+from ripple_research.backends.fixtures import default_fixture_root
 from ripple_research.clock import Clock, SystemClock
-from ripple_research.fixtures import default_fixture_root
-from ripple_research.mode import (
+from ripple_research.run.mode import (
     CredentialProbe,
     anthropic_credentials_present,
     resolve_research_mode,
 )
-from ripple_research.orchestrator import ResearchOrchestrator, Services
-from ripple_research.setup import ClientFactory, SetupConfig, default_client
+from ripple_research.run.orchestrator import ResearchOrchestrator, Services
+from ripple_research.run.setup import ClientFactory, SetupConfig, default_client
 from ripple_research.viewer import Viewer
 
 

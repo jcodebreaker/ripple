@@ -6,7 +6,7 @@ from pydantic import BaseModel
 
 from ripple_contracts.enums import Calendar, RoleClass
 from ripple_contracts.models import Document, Entity
-from ripple_data.documents import doc_id_for, storage_path_for
+from ripple_data.doc_ids import doc_id_for, storage_path_for
 from ripple_data.seeding.models import PriorTable, SeedEdge, SeedEvent, SeedSource
 
 ENTITIES_FILE = "entities.csv"

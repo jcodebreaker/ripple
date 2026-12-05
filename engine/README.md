@@ -2,7 +2,7 @@
 
 The simulation engine (BUILD_SPEC section 8, work package 12.2). It turns a `ScenarioSpec` into a `SimResult` (`ripple_contracts.results`): Monte Carlo quantiles of how a shock at one company spreads through its suppliers, customers and rivals over 30 days. It returns numbers only; every label, sentence, chapter, ranking, diff explanation and provenance lookup is built by the app's view (`ripple_app.view`).
 
-The engine is a pure, deterministic function of the spec and holds no state between calls. It is seeded from the spec hash, vectorised in NumPy, makes no LLM or network calls and reads no clock while simulating. Published numbers are rounded to 6 decimals (`quantiles.rounded`, `round_one`); the per-node breakdown (`Contribution`, one tagged term per theme, analogues, link or player) is left unrounded so the view's shares match the old output exactly.
+The engine is a pure, deterministic function of the spec and holds no state between calls. It is seeded from the spec hash, vectorised in NumPy, makes no LLM or network calls and reads no clock while simulating. Published numbers are rounded to 6 decimals (`simulate/quantiles`: `rounded`, `round_one`); the per-node breakdown (`Contribution`, one tagged term per theme, analogues, link or player) is left unrounded so the view's shares match the old output exactly.
 
 ## Entry points
 
@@ -10,19 +10,21 @@ The engine is a pure, deterministic function of the spec and holds no state betw
   - `build_spec(shock, kb, run_id)` reads the knowledge base and freezes everything the simulation needs, including every parameter, so an old spec replays the same after priors change.
   - `coverage(spec)` scores each slot's value of information (shock slots against the whole picture, edge and player slots given the shock) and opens the uncertain ones.
   - `simulate(spec, stage, n_runs) -> SimResult`: the engine version (`ripple_engine.version.ENGINE_VERSION`, carried only on the result); per node (in spec order) the effect and total quantile series, the usual 80% range, sigma units, the chance of a fall, the priced-in conflict check and the breakdown by channel and link; the player's action shares and the per-action medians as ordered pairs; the few-analogues check; the seed. It rejects a spec whose `input_hash` does not match its content, a spec missing a parameter it reads or a slot ID that does not parse, its `shock:priced_in` slot or its player's policy slot, and a player whose members are empty, repeated, outside the spec or include the shocked company.
-- `ripple_engine.diffing.replay(spec, seed, n_runs)` and `attribute(previous_spec, current_spec, seed, slot_ids)` are the numeric half of a diff: final p10, p50 and p90 per node for a spec on given random numbers, and the same with each changed slot put back one at a time. The app decides what changed and words it.
+- `ripple_engine.sensitivity.diff.replay(spec, seed, n_runs)` and `attribute(previous_spec, current_spec, seed, slot_ids)` are the numeric half of a diff: final p10, p50 and p90 per node for a spec on given random numbers, and the same with each changed slot put back one at a time. The app decides what changed and words it.
 - CLI `ripple-engine`:
   - `ripple-engine simulate --spec spec.json --stage final --runs 10000 --out result.json` writes the `SimResult` (`--runs` defaults to `Settings().final_runs`).
 
 ## Data flow
 
-1. `spec_builder` takes the 2-hop neighbourhood of the shocked company, keeps the companies that have a market state, finds each one's best route (`routes`), and writes one slot per uncertain input (`slots`, `players`). Fitted parameters from the knowledge base are shrunk towards the priors in `priors`.
-2. `model` compiles the spec into arrays (`layout`): node order, edge index arrays, onsets and volatilities. `parameters.resolve` reads the parameter names once and returns typed handles grouped by kernel (network, reaction, timing, responses, recalibration); truncation and clipping are properties of a handle, not of its name.
-3. `sampling` draws every slot and parameter with Latin hypercube uniforms and inverse CDFs (`dists`, over the typed `Dist` union in `ripple_contracts.dists`), each from its own named sub-stream. `redraw` and `fix_slot` take a typed `SlotRef` from `ripple_contracts.refs`.
-4. `simulation` combines the hub's reaction (`base_reaction`), the theme channel (`theme`), the graph channel (`graph`) and the player's response (`actions`, `players`).
-5. `paths` spreads the effects over the time grid (`timing`) and adds everyday noise; `quantiles` summarises them.
-6. `result` assembles the `SimResult` with `drivers` (the mean-input breakdown by channel and link) and `scenarios` (action shares and per-action medians).
-7. `coverage` and `diffing` work on top of the same model.
+The package is one folder per component; import-linter keeps the order `cli` > `engine` > `sensitivity` | `spec` > `simulate` > `plan` > `kernels` > `params` > leaves (`arrays`, `errors`, `units`, `version`), and `spec` never imports `kernels`, `plan` or `simulate`.
+
+1. `spec/build` takes the 2-hop neighbourhood of the shocked company, keeps the companies that have a market state, finds each one's best route (`spec/routes`), and writes one slot per uncertain input (`spec/slots`, `params/players`). Fitted parameters from the knowledge base are shrunk towards the priors in `params/priors`.
+2. `plan/model` compiles the spec into arrays (`kernels/layout`): node order, edge index arrays, onsets and volatilities. `params/resolve` reads the parameter names once and returns typed handles grouped by kernel (network, reaction, timing, responses, recalibration); truncation and clipping are properties of a handle, not of its name.
+3. `plan/sampling` draws every slot and parameter with Latin hypercube uniforms and inverse CDFs (`params/dists`, over the typed `Dist` union in `ripple_contracts.dists`), each from its own named sub-stream (`params/draws` holds the streams and the `Draws` record). `redraw` and `fix_slot` take a typed `SlotRef` from `ripple_contracts.refs`.
+4. `simulate/run` combines the hub's reaction (`kernels/hub_reaction`), the sector channel (`kernels/sector`), the pass-through channel (`kernels/pass_through`) and the player's response (`kernels/actions`, `params/players`).
+5. `simulate/paths` spreads the effects over the time grid (`kernels/timing`) and adds everyday noise; `simulate/quantiles` summarises them.
+6. `simulate/result` assembles the `SimResult` with `simulate/drivers` (the mean-input breakdown by channel and link) and `simulate/outcomes` (action shares and per-action medians).
+7. `sensitivity/coverage` and `sensitivity/diff` work on top of the same model.
 
 ## Develop
 

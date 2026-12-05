@@ -21,8 +21,8 @@ from ripple_contracts.models import (
 from ripple_contracts.settings import Settings
 from ripple_engine import create_engine
 from ripple_research import create_orchestrator
-from ripple_research import round as research_round_module
-from ripple_research.fixtures import load_manifest
+from ripple_research.backends.fixtures import load_manifest
+from ripple_research.run import round as research_round_module
 from ripple_testing import FakeFilingSource
 from ripple_testing.research import (
     FIXTURES,

@@ -5,7 +5,7 @@ from pathlib import Path
 import httpx
 
 from ripple_contracts.settings import Settings
-from ripple_data.kb.sqlite_kb import SqliteKB
+from ripple_data.kb.store import SqliteKB
 from ripple_data.sources.edgar import EdgarClient
 
 type Handler = Callable[[httpx.Request], httpx.Response]

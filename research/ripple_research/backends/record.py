@@ -7,8 +7,14 @@ from ripple_contracts.enums import AgentState, ShockClass
 from ripple_contracts.models import Document, FilingHit, FilingMeta
 from ripple_contracts.protocols import FilingSource
 from ripple_research.backends.base import CallRequest, CallResult, LLMBackend, ProgressSink
+from ripple_research.backends.fixtures import (
+    MANIFEST,
+    FixtureCall,
+    FixtureDocument,
+    FixtureStep,
+    Manifest,
+)
 from ripple_research.clock import Clock
-from ripple_research.fixtures import MANIFEST, FixtureCall, FixtureDocument, FixtureStep, Manifest
 
 MS_PER_S = 1000.0
 RECORDED_WITH = "live recording"

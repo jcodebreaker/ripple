@@ -5,13 +5,13 @@ from pathlib import Path
 
 from ripple_contracts.settings import Settings
 from ripple_data.factory import open_sqlite_kb
-from ripple_data.kb.sqlite_kb import SqliteKB
+from ripple_data.kb.store import SqliteKB
 from ripple_data.killtest.blocks import GraphSource
 from ripple_data.killtest.dataset import Candidate, DaySets, HubDayBuilder, Observed
 from ripple_data.killtest.holdout_file import HOLDOUT_FILE
 from ripple_data.killtest.models import DayObs
 from ripple_data.killtest.runner import holdout_candidates
-from ripple_data.prices import load_panel
+from ripple_data.market.prices import load_panel
 from ripple_data.seeding.files import SeedFiles
 
 SQLITE_SUFFIXES = ("", "-wal", "-shm")

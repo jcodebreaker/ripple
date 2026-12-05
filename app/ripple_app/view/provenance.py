@@ -30,8 +30,8 @@ from ripple_contracts.value_refs import (
     ValueRef,
     parse_value_ref,
 )
-from ripple_engine import dists
-from ripple_engine.priors import POOLED_PHI, THEME_VOL
+from ripple_engine.params import dists
+from ripple_engine.params.priors import POOLED_PHI, THEME_VOL
 
 type Unit = Literal["pct", "fraction", "usd"]
 type Resolved = tuple[float, Unit, str, list[Driver]]

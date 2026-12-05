@@ -14,7 +14,7 @@ from ripple_contracts.errors import NotFoundError
 from ripple_contracts.hashing import spec_input_hash
 from ripple_contracts.models import MarketState, ScenarioSpec
 from ripple_contracts.refs import ANALOGUES, MAGNITUDE, PRICED_IN, PolicySlot
-from ripple_engine.spec_builder import build_spec, market_states
+from ripple_engine.spec.build import build_spec, market_states
 from ripple_testing import InMemoryKB, make_shock
 from ripple_testing.mini_kb import load_mini_kb
 

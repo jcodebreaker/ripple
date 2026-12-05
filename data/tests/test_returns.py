@@ -7,8 +7,8 @@ import pytest
 from hypothesis import given
 from hypothesis import strategies as st
 
-from ripple_data.frames import FloatSeries
-from ripple_data.returns import (
+from ripple_data.market.frames import FloatSeries
+from ripple_data.market.returns import (
     EWMA_LAMBDA,
     GAP,
     abnormal,

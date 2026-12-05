@@ -1,6 +1,6 @@
 from ripple_contracts.models import ScenarioSpec
 from ripple_contracts.refs import PRICED_IN
-from ripple_engine.diffing import CAUSE_RUNS, attribute, replay
+from ripple_engine.sensitivity.diff import CAUSE_RUNS, attribute, replay
 from ripple_testing.engine import beta, set_slot
 
 SEED = 12345

@@ -13,10 +13,11 @@ from ripple_contracts.refs import (
     EdgeSlot,
     PolicySlot,
 )
-from ripple_engine.dists import truncated_normal_mean
-from ripple_engine.model import compile_model, slot_ref
-from ripple_engine.sampling import Streams, draw, fix_slot, mean_draws, redraw, simulation_seed
-from ripple_engine.spec_builder import with_hash
+from ripple_engine.params.dists import truncated_normal_mean
+from ripple_engine.params.draws import Streams
+from ripple_engine.plan.model import compile_model, slot_ref
+from ripple_engine.plan.sampling import draw, fix_slot, mean_draws, redraw, simulation_seed
+from ripple_engine.spec.build import with_hash
 from ripple_testing.app.fixture_engine import simulation_seed as fake_seed
 from ripple_testing.engine import beta, few_events, point, set_slot
 

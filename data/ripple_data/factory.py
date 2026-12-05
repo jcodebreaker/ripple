@@ -1,7 +1,7 @@
 from ripple_contracts.protocols import FilingSource, KnowledgeBase
 from ripple_contracts.settings import Settings
-from ripple_data.kb.sqlite_kb import SqliteKB
-from ripple_data.prices import StoredReactions
+from ripple_data.kb.store import SqliteKB
+from ripple_data.market.prices import StoredReactions
 from ripple_data.sources.edgar import EdgarClient
 
 

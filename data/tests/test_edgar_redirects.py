@@ -8,7 +8,7 @@ import pytest
 from ripple_contracts.enums import SourceTier
 from ripple_contracts.errors import ExternalSourceError
 from ripple_data.errors import DisallowedUrlError
-from ripple_data.kb.sqlite_kb import SqliteKB
+from ripple_data.kb.store import SqliteKB
 from ripple_testing.data_http import edgar_client, page
 
 FILING = "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm"

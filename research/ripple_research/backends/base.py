@@ -5,7 +5,7 @@ from typing import Protocol
 from pydantic import BaseModel
 
 from ripple_contracts.enums import AgentRole, AgentState
-from ripple_research.budget import AgentLimits, RunBudget
+from ripple_research.backends.budget import AgentLimits, RunBudget
 from ripple_research.roles import Effort
 
 type ProgressSink = Callable[[AgentState, str], Awaitable[None]]

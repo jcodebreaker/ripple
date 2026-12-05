@@ -10,7 +10,7 @@ from ripple_contracts.models import RunRequest, RunStarted
 from ripple_contracts.settings import Settings
 from ripple_engine import create_engine
 from ripple_research import create_orchestrator
-from ripple_research.fixtures import load_manifest
+from ripple_research.backends.fixtures import load_manifest
 from ripple_testing import FakeFilingSource, InMemoryKB
 from ripple_testing.research import FakeClock
 

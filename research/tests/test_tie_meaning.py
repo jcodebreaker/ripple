@@ -4,9 +4,17 @@ import pytest
 
 from ripple_contracts.enums import ClaimUnit, EdgeType, SourceTier, VerifierResult
 from ripple_contracts.models import Entity, FilingMeta
-from ripple_research.filing import EXHIBIT, NO_META, NOT_ANNUAL, cover_end, fiscal_end
-from ripple_research.sentences import narrow_bounds, sentence_bounds
-from ripple_research.tie import (
+from ripple_research.text.sentences import narrow_bounds, sentence_bounds
+from ripple_research.verify.filing import EXHIBIT, NO_META, NOT_ANNUAL, cover_end, fiscal_end
+from ripple_research.verify.quotes import (
+    CUT_NUMBER,
+    NOT_EDGE,
+    NOT_FILING,
+    ClaimCheck,
+    Verification,
+    verify_claim,
+)
+from ripple_research.verify.tie import (
     CALENDAR,
     DISQUALIFIED,
     FUTURE,
@@ -14,14 +22,6 @@ from ripple_research.tie import (
     RANGE,
     RUN_TOGETHER,
     YEAR_END,
-)
-from ripple_research.verify import (
-    CUT_NUMBER,
-    NOT_EDGE,
-    NOT_FILING,
-    ClaimCheck,
-    Verification,
-    verify_claim,
 )
 from ripple_testing.research import annual_meta, research_kb
 

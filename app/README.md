@@ -6,9 +6,13 @@
 
 - `ripple serve` starts uvicorn on `RIPPLE_HOST:RIPPLE_PORT` (default `127.0.0.1:8787`). It binds only to `127.0.0.1`, `localhost` or `::1`, accepts only `127.0.0.1`, `localhost` and `[::1]` in the `Host` header, and on Ctrl-C marks live runs interrupted and closes open streams before waiting at most 3 s. The same server on the synthetic fakes and the fixture orchestrator, with no database and no network, is `ripple-dev serve` from the development-only `testing` package.
 - `ripple research "<question>" [--offline] [--jsonl <file>]` runs one question through the real research orchestrator, knowledge base and engine, and prints one JSON event per line.
-- `ripple_app.main.create_app(settings=None, build=build_real_container, heartbeat_s=15.0) -> FastAPI` builds the app for tests or embedding; tests pass `ripple_testing.app.container.build_fake_container`.
+- `ripple_app.api.app.create_app(settings=None, build=build_real_container, heartbeat_s=15.0) -> FastAPI` builds the app for tests or embedding; tests pass `ripple_testing.app.container.build_fake_container`.
 - `ripple_app.container.build_real_container(settings) -> Container` wires the knowledge base, filing source and orchestrator, handing research the engine and the app's `SnapshotViewer`.
 - `ripple_app.view` is the presentation layer the engine used to hold. `snapshot.compose(spec, result, version, previous)` turns the engine's `SimResult` into the `Snapshot` contract: names, labels, the usual-range label, driver labels and shares, confidence, ranks, why and watch sentences (`texts`), timeline, chapters and meta (`story`), the player's histogram, moves and scenario labels (`players`). `diff.diff` decides which medians, ranges and ranks changed enough to report and words the cause, using the engine's `replay` and `attribute`. `provenance.provenance` parses a value ID once into a typed `ValueRef` (`ripple_contracts.value_refs`) and resolves it to its slots, parameters and evidence; `value_ids.token` writes a `ValueRef` into text. `viewer.SnapshotViewer` implements research's `Viewer` port with these.
+
+## Layout
+
+One folder per component, kept in order by import-linter: `cli` > `api` (the FastAPI app, request models, dependencies, SSE, server, routes) > `container` > `runs` (run manager, run store, terminal-event rule, IDs, clock) | `view` > the root leaves (`errors`, `log`). The web root is `app/web`, two levels above `api/app.py`.
 
 ## Endpoints
 

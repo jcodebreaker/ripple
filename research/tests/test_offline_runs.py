@@ -11,8 +11,8 @@ from ripple_contracts.models import (
     RunEvent,
     SimSnapshot,
 )
-from ripple_research.fixtures import load_manifest
-from ripple_research.grammar import NOT_TEMPLATE
+from ripple_research.backends.fixtures import load_manifest
+from ripple_research.text.grammar import NOT_TEMPLATE
 from ripple_testing.research import FIXTURES, MSFT_QUESTION, NVDA_QUESTION, Runner, research_kb
 
 

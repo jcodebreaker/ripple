@@ -33,7 +33,7 @@ from ripple_contracts.models import (
     MarketState,
     ModelParam,
 )
-from ripple_data.timefmt import dt_parse, opt_date_parse, opt_dt_parse
+from ripple_data.kb.timefmt import dt_parse, opt_date_parse, opt_dt_parse
 
 DIST: TypeAdapter[Dist] = TypeAdapter(Dist)
 

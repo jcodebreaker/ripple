@@ -18,13 +18,13 @@ from ripple_contracts.refs import (
 )
 from ripple_contracts.results import SimResult
 from ripple_engine import create_engine
-from ripple_engine.coverage import coverage
-from ripple_engine.model import slot_ref
-from ripple_engine.players import ACTION_IDS
-from ripple_engine.sampling import simulation_seed
-from ripple_engine.simulation import Outcome
-from ripple_engine.spec_builder import with_hash
-from ripple_engine.timing import arrival, half_width_80
+from ripple_engine.kernels.timing import arrival, half_width_80
+from ripple_engine.params.players import ACTION_IDS
+from ripple_engine.plan.model import slot_ref
+from ripple_engine.plan.sampling import simulation_seed
+from ripple_engine.sensitivity.coverage import coverage
+from ripple_engine.simulate.run import Outcome
+from ripple_engine.spec.build import with_hash
 from ripple_testing.engine import (
     beta,
     chain_kb,

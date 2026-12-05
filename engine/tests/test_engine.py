@@ -5,9 +5,10 @@ from ripple_contracts.enums import DistKind, Stage
 from ripple_contracts.models import ScenarioSpec
 from ripple_contracts.protocols import Engine
 from ripple_contracts.results import SimResult
-from ripple_engine import MonteCarloEngine, create_engine, priors
+from ripple_engine import MonteCarloEngine, create_engine
 from ripple_engine.errors import InvalidSpecError
-from ripple_engine.spec_builder import with_hash
+from ripple_engine.params import priors
+from ripple_engine.spec.build import with_hash
 from ripple_engine.version import ENGINE_VERSION
 from ripple_testing import InMemoryKB, make_shock
 

@@ -8,6 +8,10 @@ The research layer. It turns a what-if question into a shock, asks the engine fo
 - `ripple_research.resolve_research_mode(settings) -> ResearchMode`: the one place that turns `auto` into `live` or `offline` (decision P7). The orchestrator uses it too, so `/api/health` and runs always agree.
 - Command line: `ripple research "<question>" [--offline] [--jsonl <file>]` in the app, which composes the real packages, and `ripple-dev research ...` on the in-memory knowledge base, fake engine and fake filings. Both print one JSON event per line. Research itself imports only the contracts package.
 
+## Layout
+
+One folder per component, kept in order by import-linter: `run` (orchestrator, round, fork, specs, ledger, setup, mode) > `agents` (agent roles, planner, extraction, analogue checks) | `question` (structurer, offline parser, shock builder) > `slots` (merge, pools, write-back, edge slots) > `verify` (quotes, tie, filing, claims, event rules, sessions) > `state` (run context, documents, event log, query ledger) > `backends` (live, record, replay, pricing, budget, fixtures) | `text` (names, numbers, dates, sentences, grammar, windows) > the root leaves (`clock`, `concurrency`, `prompts`, `roles`, `schemas`, `slotref`, `viewer`) > `errors`. The prompt files stay in `prompts/` at the root.
+
 ## Data flow
 
 1. `run.started`; the mode is resolved.

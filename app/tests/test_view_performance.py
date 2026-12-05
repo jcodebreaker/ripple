@@ -8,7 +8,7 @@ from ripple_contracts.dists import Beta
 from ripple_contracts.enums import ShockClass, Stage
 from ripple_contracts.models import ScenarioSpec
 from ripple_contracts.refs import PRICED_IN
-from ripple_engine.model import slot_ref
+from ripple_engine.plan.model import slot_ref
 from ripple_testing import make_snapshot
 from ripple_testing.engine import beta, fresh_spec, set_slot, wide_kb
 

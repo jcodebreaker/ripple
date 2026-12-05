@@ -5,9 +5,9 @@ from types import ModuleType
 import pytest
 from app_support import client_for
 
+from ripple_app.api.app import create_app
 from ripple_app.container import REPORTS_DIR, build_real_container, resolve_mode
 from ripple_app.errors import ContainerError
-from ripple_app.main import create_app
 from ripple_app.view.viewer import SnapshotViewer
 from ripple_contracts.enums import ResearchMode
 from ripple_contracts.models import RunRequest

@@ -7,7 +7,7 @@ import anthropic
 import httpx2
 from anthropic.types.beta import BetaMessage
 
-from ripple_research.budget import RunBudget
+from ripple_research.backends.budget import RunBudget
 from ripple_research.errors import AgentFailedError
 
 RETRY_DELAY_S = 0.5

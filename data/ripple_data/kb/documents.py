@@ -3,10 +3,10 @@ from pathlib import Path
 from ripple_contracts.errors import NotFoundError, ValidationFailed
 from ripple_contracts.evidence import scored_evidence
 from ripple_contracts.models import Claim, Document, Evidence
-from ripple_data.db import Database
-from ripple_data.documents import doc_id_for, storage_path_for, text_sha256
+from ripple_data.doc_ids import doc_id_for, storage_path_for, text_sha256
+from ripple_data.kb.db import Database
 from ripple_data.kb.rows import claim_from, document_from
-from ripple_data.timefmt import dt_text, opt_date_text
+from ripple_data.kb.timefmt import dt_text, opt_date_text
 
 
 def _document_values(d: Document) -> tuple[object, ...]:

@@ -3,7 +3,7 @@ from collections.abc import Callable
 
 from ripple_contracts.enums import ShockClass
 from ripple_contracts.models import EventReaction, EventRecord
-from ripple_data.db import Database
+from ripple_data.kb.db import Database
 from ripple_data.kb.rows import event_from, reaction_from
 
 type ReactionFn = Callable[[EventRecord], list[EventReaction]]

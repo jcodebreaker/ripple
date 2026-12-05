@@ -5,11 +5,11 @@ from pydantic import BaseModel
 from ripple_contracts.errors import NotFoundError
 from ripple_contracts.models import Slot
 from ripple_research.agents.runner import AgentTask, limits_for
+from ripple_research.agents.tools import ResearchTools
 from ripple_research.backends.base import CallRequest
-from ripple_research.context import RunContext
 from ripple_research.prompts import load_prompt
 from ripple_research.roles import role_config
-from ripple_research.tools import ResearchTools
+from ripple_research.state.context import RunContext
 
 
 def evidence_quotes(context: RunContext, slot: Slot) -> list[str]:

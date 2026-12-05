@@ -2,11 +2,11 @@ import numpy as np
 import pytest
 
 from ripple_contracts.models import ScenarioSpec
-from ripple_engine.drivers import node_terms
-from ripple_engine.model import compile_model
-from ripple_engine.paths import final_effect
-from ripple_engine.sampling import mean_draws
-from ripple_engine.simulation import run
+from ripple_engine.plan.model import compile_model
+from ripple_engine.plan.sampling import mean_draws
+from ripple_engine.simulate.drivers import node_terms
+from ripple_engine.simulate.paths import final_effect
+from ripple_engine.simulate.run import run
 
 
 def test_terms_add_up_to_the_mean_pass(any_spec: ScenarioSpec) -> None:

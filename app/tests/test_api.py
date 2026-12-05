@@ -3,7 +3,7 @@ from pathlib import Path
 from app_support import Runs, client_for, fake_app
 from fastapi.testclient import TestClient
 
-from ripple_app.api_models import AppConfig, EntityDetail, Excerpt, Health, LedgerView
+from ripple_app.api.models import AppConfig, EntityDetail, Excerpt, Health, LedgerView
 from ripple_contracts.models import (
     CONTRACT_VERSION,
     Entity,

@@ -4,9 +4,10 @@ import numpy as np
 import pytest
 
 from ripple_contracts.models import ScenarioSpec
-from ripple_engine.model import compile_model
-from ripple_engine.sampling import Streams, draw, mean_draws
-from ripple_engine.simulation import hub_moves, is_active, run, severity
+from ripple_engine.params.draws import Streams
+from ripple_engine.plan.model import compile_model
+from ripple_engine.plan.sampling import draw, mean_draws
+from ripple_engine.simulate.run import hub_moves, is_active, run, severity
 
 
 def test_hub_moves_follow_section_eight_two(key_spec: ScenarioSpec) -> None:

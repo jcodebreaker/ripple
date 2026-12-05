@@ -2,8 +2,8 @@ from typing import NamedTuple
 
 from ripple_contracts.errors import NotFoundError
 from ripple_contracts.models import ScenarioSpec, Snapshot
-from ripple_data.db import Database
-from ripple_data.timefmt import dt_text
+from ripple_data.kb.db import Database
+from ripple_data.kb.timefmt import dt_text
 
 
 class Queries(NamedTuple):

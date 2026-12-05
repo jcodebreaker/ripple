@@ -6,8 +6,7 @@ from ripple_contracts.dists import Normal, NormalParams, Point, PointParams
 from ripple_contracts.enums import DistKind, ParamSource, ShockClass
 from ripple_contracts.models import PIPELINE_VERSION, ModelParam
 from ripple_engine.errors import InvalidSpecError
-from ripple_engine.parameters import resolve
-from ripple_engine.priors import (
+from ripple_engine.params.priors import (
     POOLED_PHI,
     THEME_VOL,
     overlay,
@@ -15,6 +14,7 @@ from ripple_engine.priors import (
     shrink,
     theme_vol_param,
 )
+from ripple_engine.params.resolve import resolve
 from ripple_testing import make_shock
 
 SPEC_PRIORS = {

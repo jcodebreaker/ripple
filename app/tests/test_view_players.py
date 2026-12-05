@@ -2,7 +2,7 @@ import numpy as np
 
 from ripple_app.view.players import histogram, scenario_label, scenarios
 from ripple_contracts.models import ScenarioSpec
-from ripple_engine.scenarios import player_outcome
+from ripple_engine.simulate.outcomes import player_outcome
 
 
 def test_histogram_and_scenarios(key_spec: ScenarioSpec) -> None:

@@ -7,10 +7,10 @@ from ripple_app.view.texts import literal, template
 from ripple_contracts.enums import DiffField
 from ripple_contracts.models import DiffItem, ScenarioSpec, Slot, Snapshot
 from ripple_contracts.results import Attribution, FinalQuantiles
-from ripple_engine import dists
-from ripple_engine.diffing import attribute, replay
 from ripple_engine.errors import InvalidSpecError
-from ripple_engine.spec_builder import verify_hash
+from ripple_engine.params import dists
+from ripple_engine.sensitivity.diff import attribute, replay
+from ripple_engine.spec.build import verify_hash
 
 MEDIAN_THRESHOLD = 0.3
 MEDIAN_WIDTH_SHARE = 0.03

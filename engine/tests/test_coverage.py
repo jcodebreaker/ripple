@@ -4,7 +4,8 @@ import pytest
 from ripple_contracts.enums import SlotStatus
 from ripple_contracts.models import ScenarioSpec
 from ripple_contracts.refs import ANALOGUES, MAGNITUDE, ShockSlot, parse_slot_ref
-from ripple_engine.coverage import (
+from ripple_engine.plan.model import compile_model
+from ripple_engine.sensitivity.coverage import (
     OPEN_CONFIDENCE,
     OPEN_VOI,
     coverage,
@@ -14,7 +15,6 @@ from ripple_engine.coverage import (
     slot_voi,
     with_voi,
 )
-from ripple_engine.model import compile_model
 from ripple_testing.engine import few_events, point, set_slot
 
 GAP_VOI = 0.05

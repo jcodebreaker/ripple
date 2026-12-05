@@ -6,11 +6,11 @@ from typing import Annotated
 
 import typer
 
+from ripple_app.api.app import Builder, create_app
+from ripple_app.api.server import build_server
 from ripple_app.container import build_real_container
 from ripple_app.errors import ContainerError
 from ripple_app.log import configure_logging, get_logger
-from ripple_app.main import Builder, create_app
-from ripple_app.server import build_server
 from ripple_contracts.models import RunRequest
 from ripple_contracts.protocols import Orchestrator
 from ripple_contracts.settings import Settings

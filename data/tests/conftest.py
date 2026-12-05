@@ -4,8 +4,8 @@ from pathlib import Path
 import pytest
 
 from ripple_contracts.protocols import KnowledgeBase
-from ripple_data.factor_model import PricePanel
-from ripple_data.kb.sqlite_kb import SqliteKB
+from ripple_data.kb.store import SqliteKB
+from ripple_data.market.factors import PricePanel
 from ripple_testing import InMemoryKB
 from ripple_testing.data import load_mini_into, synthetic_closes
 from ripple_testing.goldens.database import frozen_database_problem

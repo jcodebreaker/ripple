@@ -4,7 +4,7 @@ import structlog
 
 from ripple_contracts.evidence import find_span
 from ripple_contracts.models import Document
-from ripple_data.documents import storage_path_for, text_sha256
+from ripple_data.doc_ids import storage_path_for, text_sha256
 from ripple_data.errors import SeedInvalidError
 from ripple_data.seeding.files import SeedDocument, SeedFiles, quotes_by_url
 from ripple_data.seeding.redact import redact

@@ -7,17 +7,17 @@ import pytest
 from anthropic.types.beta import BetaMessage
 
 from ripple_contracts.errors import BudgetExceeded
+from ripple_research.backends.budget import RunBudget, micro_usd
 from ripple_research.backends.charging import Retry, reserved_call, retryable
 from ripple_research.backends.live import LiveBackend
-from ripple_research.budget import RunBudget, micro_usd
-from ripple_research.errors import AgentFailedError, CallOverBudgetError
-from ripple_research.pricing import (
+from ripple_research.backends.pricing import (
     HAIKU_LONG,
     PRICES,
     SEARCH_RESULT_TOKENS,
     call_ceiling_usd,
     search_contexts,
 )
+from ripple_research.errors import AgentFailedError, CallOverBudgetError
 from ripple_research.roles import HAIKU, OPUS, SONNET
 from ripple_testing.research import FakeClock
 

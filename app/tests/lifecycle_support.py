@@ -3,7 +3,7 @@ import sqlite3
 from collections.abc import AsyncIterator
 from datetime import UTC, datetime
 
-from ripple_app.run_store import RunStore
+from ripple_app.runs.store import RunStore
 from ripple_contracts.enums import ResearchMode
 from ripple_contracts.models import (
     Budget,

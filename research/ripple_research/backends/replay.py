@@ -1,9 +1,9 @@
 from pydantic import BaseModel, ValidationError
 
 from ripple_research.backends.base import CallRequest, CallResult, ProgressSink
+from ripple_research.backends.fixtures import FixtureCall, Manifest
 from ripple_research.clock import Clock
 from ripple_research.errors import FixtureInvalidError, FixtureKeyMissingError
-from ripple_research.fixtures import FixtureCall, Manifest
 
 MS_PER_S = 1000.0
 HAND_AUTHORED = "hand-authored"

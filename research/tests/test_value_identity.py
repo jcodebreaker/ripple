@@ -14,12 +14,12 @@ from ripple_contracts.enums import (
 )
 from ripple_contracts.evidence import scored_evidence
 from ripple_contracts.models import Claim, Document, Evidence, Slot
-from ripple_research.claims import ClaimInput, check_claim
-from ripple_research.merge import best_exposure, evidence_pool, latest_period, merge_exposure
-from ripple_research.pools import stored_evidence
 from ripple_research.schemas import ExtractedClaim
 from ripple_research.slotref import edge_ref
-from ripple_research.writeback import EdgeFill, updated_edge
+from ripple_research.slots.merge import best_exposure, evidence_pool, latest_period, merge_exposure
+from ripple_research.slots.pools import stored_evidence
+from ripple_research.slots.writeback import EdgeFill, updated_edge
+from ripple_research.verify.claims import ClaimInput, check_claim
 from ripple_testing.research import annual_meta, research_kb
 
 NOW = datetime(2026, 12, 4, tzinfo=UTC)

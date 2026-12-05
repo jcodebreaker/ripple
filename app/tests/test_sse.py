@@ -3,7 +3,7 @@ import json
 from app_support import Runs
 from fastapi.testclient import TestClient
 
-from ripple_app.sse import format_event, is_terminal, resume_point
+from ripple_app.api.sse import format_event, is_terminal, resume_point
 from ripple_contracts.models import RunError, RunEvent
 
 

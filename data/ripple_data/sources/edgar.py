@@ -14,7 +14,7 @@ from ripple_contracts.errors import ExternalSourceError
 from ripple_contracts.evidence import host_of, tier_from_url
 from ripple_contracts.models import Document, FilingHit, FilingMeta
 from ripple_contracts.settings import Settings
-from ripple_data.documents import make_document
+from ripple_data.doc_ids import make_document
 from ripple_data.sources.clock import Clock, SystemClock
 from ripple_data.sources.edgar_index import accepted_in, filing_date_in, filing_meta_in
 from ripple_data.sources.edgar_models import SearchHit, SearchResponse, Submissions

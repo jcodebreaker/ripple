@@ -10,8 +10,8 @@ from ripple_app.view.drivers import (
 )
 from ripple_contracts.models import ScenarioSpec
 from ripple_contracts.refs import MAGNITUDE, PRICED_IN
-from ripple_engine.drivers import node_terms
-from ripple_engine.model import compile_model
+from ripple_engine.plan.model import compile_model
+from ripple_engine.simulate.drivers import node_terms
 
 
 def test_tsmc_drivers_name_its_exposure(key_spec: ScenarioSpec) -> None:

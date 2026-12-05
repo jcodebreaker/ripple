@@ -3,19 +3,19 @@ import pytest
 
 from ripple_contracts.enums import ShockClass
 from ripple_contracts.models import ScenarioSpec
-from ripple_engine import graph
-from ripple_engine.model import compile_model
-from ripple_engine.sampling import mean_draws
-from ripple_engine.spec_builder import with_hash
+from ripple_engine.kernels import pass_through
+from ripple_engine.plan.model import compile_model
+from ripple_engine.plan.sampling import mean_draws
+from ripple_engine.spec.build import with_hash
 from ripple_testing.engine import chain_kb, column, fresh_spec, point, simulate_raw
 
 
 def test_edge_weights_combine_sign_kappa_exposure_and_existence(key_spec: ScenarioSpec) -> None:
     model = compile_model(key_spec)
     draws = mean_draws(model)
-    weights = graph.edge_weights(model.layout, draws)
+    weights = pass_through.edge_weights(model.layout, draws)
     i = [e.edge_id for e in model.layout.edges].index("nvda>tsmc:supplier")
-    kappa = graph.kappa_matrix(model.layout, draws)[0, i]
+    kappa = pass_through.kappa_matrix(model.layout, draws)[0, i]
     assert weights[0, i] == kappa * 0.12**0.5 * 0.98
     rival = [e.edge_id for e in model.layout.edges].index("nvda>amd:rival")
     assert weights[0, rival] < 0.0
@@ -28,22 +28,22 @@ def test_push_and_spread_on_a_known_graph(key_spec: ScenarioSpec) -> None:
     weights[0, tsmc_asml] = 0.5
     first = np.zeros((1, layout.n_nodes))
     first[0, layout.index("tsmc")] = 2.0
-    pushed = graph.push(weights, first, layout)
+    pushed = pass_through.push(weights, first, layout)
     assert pushed[0, layout.index("asml")] == 1.0
-    total = graph.spread(weights, first, np.array([0.5]), layout)
+    total = pass_through.spread(weights, first, np.array([0.5]), layout)
     assert total[0, layout.index("asml")] == 0.5
     assert total[0, layout.index("tsmc")] == 2.0
 
 
 def test_hub_is_cut_out_and_demand_targets_suppliers(cut_spec: ScenarioSpec) -> None:
     layout = compile_model(cut_spec).layout
-    free = graph.hub_free(layout)
+    free = pass_through.hub_free(layout)
     assert not free[layout.from_hub()].any()
     base = np.ones((1, len(layout.edges)))
-    demand = graph.demand(layout, base, np.array([0.2]))
+    demand = pass_through.demand(layout, base, np.array([0.2]))
     assert demand[0, layout.index("nvda")] == -0.2
     assert demand[0, layout.index("tsmc")] == 0.0
-    impulse = graph.from_hub(layout, base, np.array([2.0]))
+    impulse = pass_through.from_hub(layout, base, np.array([2.0]))
     assert impulse[0, layout.index("amd")] == 2.0
 
 
@@ -55,7 +55,7 @@ def test_third_hop_is_weighted_by_delta_squared(key_spec: ScenarioSpec) -> None:
         weights[0, ids.index(pair)] = weight
     first = np.zeros((1, layout.n_nodes))
     first[0, layout.index("meta")] = 1.0
-    total = graph.spread(weights, first, np.array([0.5]), layout)
+    total = pass_through.spread(weights, first, np.array([0.5]), layout)
     expected = {"meta": 1.0, "nvda": 0.5 * 0.5, "tsmc": 0.5**2 * 0.5 * 0.4, "asml": 0.0}
     for entity_id, value in expected.items():
         assert total[0, layout.index(entity_id)] == pytest.approx(value)

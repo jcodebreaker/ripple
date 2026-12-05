@@ -1,7 +1,7 @@
 import asyncio
 from collections.abc import AsyncIterator, Awaitable, Callable
 
-from ripple_app.clock import Clock, utc_now
+from ripple_app.runs.clock import Clock, utc_now
 from ripple_contracts.enums import ResearchMode, Stage
 from ripple_contracts.errors import NotFoundError
 from ripple_contracts.models import (

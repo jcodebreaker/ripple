@@ -7,7 +7,7 @@ import pytest
 from ripple_contracts.enums import EventSeries, EventWindow, ShockClass
 from ripple_contracts.models import AnalogueSet, EventReaction, EventRecord, ScenarioSpec
 from ripple_contracts.refs import ANALOGUES
-from ripple_engine.base_reaction import (
+from ripple_engine.kernels.hub_reaction import (
     analogue_events,
     distance,
     fit_window,

@@ -8,9 +8,9 @@ from anthropic.types.beta import BetaMessage, BetaMessageParam
 
 from ripple_contracts.enums import AgentRole, AgentState
 from ripple_research.backends.base import CallRequest
+from ripple_research.backends.budget import AgentLimits, RunBudget
 from ripple_research.backends.charging import Retry, reserved_call
 from ripple_research.backends.live import LiveBackend, drop_paused_turns
-from ripple_research.budget import AgentLimits, RunBudget
 from ripple_research.roles import HAIKU, REQUEST_MAX_TOKENS, SONNET
 from ripple_research.schemas import LeadBatch
 from ripple_testing.research import FakeClock

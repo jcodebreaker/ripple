@@ -13,6 +13,7 @@ from ripple_contracts.models import RunDone, RunError, RunRequest
 from ripple_contracts.settings import Settings
 from ripple_engine import create_engine
 from ripple_research import create_orchestrator
+from ripple_research.backends.budget import RunBudget
 from ripple_research.backends.charging import (
     MAX_RETRY_WAIT_S,
     Retry,
@@ -20,10 +21,9 @@ from ripple_research.backends.charging import (
     reserved_call,
     retry_delay,
 )
+from ripple_research.backends.fixtures import load_manifest
 from ripple_research.backends.live import LiveBackend
-from ripple_research.budget import RunBudget
 from ripple_research.errors import AgentFailedError, CallOverBudgetError
-from ripple_research.fixtures import load_manifest
 from ripple_research.roles import HAIKU
 from ripple_testing import FakeFilingSource
 from ripple_testing.research import FIXTURES, NVDA_QUESTION, FakeClock, research_kb

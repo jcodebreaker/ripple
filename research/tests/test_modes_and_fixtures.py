@@ -12,22 +12,22 @@ from ripple_contracts.errors import NotFoundError, ValidationFailed
 from ripple_contracts.settings import Settings
 from ripple_research import resolve_research_mode
 from ripple_research.backends.base import CallRequest
+from ripple_research.backends.budget import AgentLimits
+from ripple_research.backends.fixtures import FixtureFilingSource, find_scenario, load_manifest
 from ripple_research.backends.live import LiveBackend
 from ripple_research.backends.record import FixtureRecorder, RecordingBackend, RecordingFilingSource
 from ripple_research.backends.replay import ReplayBackend
-from ripple_research.budget import AgentLimits
 from ripple_research.errors import (
     FixtureInvalidError,
     FixtureKeyMissingError,
     UnsupportedQuestionError,
 )
-from ripple_research.fixtures import FixtureFilingSource, find_scenario, load_manifest
-from ripple_research.mode import anthropic_credentials_present
-from ripple_research.offline_parser import parse_question
+from ripple_research.question.parse import parse_question
+from ripple_research.question.shock import apply_overrides, build_shock
+from ripple_research.question.structurer import from_structured
 from ripple_research.roles import OPUS
+from ripple_research.run.mode import anthropic_credentials_present
 from ripple_research.schemas import Plan, StructuredShock
-from ripple_research.shock_builder import apply_overrides, build_shock
-from ripple_research.structurer import from_structured
 from ripple_testing import FakeFilingSource, InMemoryKB
 from ripple_testing.research import FIXTURES, FakeClock
 

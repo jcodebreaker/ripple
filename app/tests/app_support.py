@@ -5,7 +5,7 @@ from pathlib import Path
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from ripple_app.main import create_app
+from ripple_app.api.app import create_app
 from ripple_contracts.settings import Settings
 from ripple_testing.app.container import build_fake_container
 

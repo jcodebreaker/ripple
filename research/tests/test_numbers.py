@@ -3,14 +3,14 @@ from hypothesis import given
 from hypothesis import strategies as st
 
 from ripple_contracts.enums import ClaimUnit, EdgeType, VerifierResult
-from ripple_research.numbers import (
+from ripple_research.text.numbers import (
     claimed_year,
     cuts_a_number,
     has_fraction_character,
     parse_numbers,
     year_mentions,
 )
-from ripple_research.verify import CUT_NUMBER, ClaimCheck, locate_quote, verify_claim
+from ripple_research.verify.quotes import CUT_NUMBER, ClaimCheck, locate_quote, verify_claim
 from ripple_testing import InMemoryKB
 from ripple_testing.research import annual_meta
 
