@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ripple</title>
+<link rel="stylesheet" href="/styles/tokens.css">
+<link rel="stylesheet" href="/styles/shell.css">
+<link rel="stylesheet" href="/styles/cards.css">
+<link rel="stylesheet" href="/styles/chart.css">
+<link rel="stylesheet" href="/styles/network.css">
+<link rel="stylesheet" href="/styles/drawer.css">
+<link rel="stylesheet" href="/styles/dock.css">
+<script type="module" src="/js/main.js"></script>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="2.4" fill="#F1F1F6"/><circle cx="11" cy="11" r="6" stroke="#F1F1F6" stroke-opacity=".55" stroke-width="1.4"/><circle cx="11" cy="11" r="9.6" stroke="#F1F1F6" stroke-opacity=".22" stroke-width="1.4"/></svg>
+      <b>Ripple</b><span class="ws" id="modeTag">Offline</span>
+    </div>
+    <nav class="nav" id="nav">
+      <button class="on" data-k="sim"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="1.6"/><circle cx="8" cy="8" r="4.2" opacity=".7"/><circle cx="8" cy="8" r="6.8" opacity=".4"/></svg>Simulations</button>
+      <button data-k="co"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2.5" y="5" width="5" height="8.5" rx="1"/><rect x="8.5" y="2.5" width="5" height="11" rx="1"/></svg>Companies<span class="count num" id="coCount"></span></button>
+      <button data-k="src"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 2.5h7l3 3v8H3z"/><path d="M5.5 8h5M5.5 10.5h5"/></svg>Sources</button>
+      <button data-k="rec"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 12.5l3.5-4 3 2.5 4.5-6"/><path d="M10.5 5h3v3"/></svg>Track record</button>
+      <button data-k="al"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 11V7a4 4 0 018 0v4l1 1.5H3z"/><path d="M6.5 14h3"/></svg>Alerts</button>
+    </nav>
+    <div class="sect">Recent what-ifs</div>
+    <nav class="nav recent" id="recent"></nav>
+    <div class="side-foot" id="foot"></div>
+  </aside>
+
+  <main class="main" id="main">
+    <div class="top" id="top">
+      <label class="search">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>
+        <input id="ask" placeholder="Ask a what-if…" autocomplete="off" aria-label="Ask a what-if">
+        <span class="kbd">⌘K</span>
+      </label>
+      <div class="sp"></div>
+      <button class="ibtn" title="Alerts" data-soon><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 11V7a4 4 0 018 0v4l1 1.5H3z"/><path d="M6.5 14h3"/></svg></button>
+      <div class="me">R</div>
+    </div>
+
+    <div class="wrap" id="simView">
+      <div class="crumb"><button id="crumbHome">Simulations</button><span>/</span><span id="crumbCat">New what-if</span></div>
+      <div class="head">
+        <div>
+          <h1 id="title">Ask a what-if to start</h1>
+          <div class="meta" id="metaLine">Type a question above, or pick one from Recent what-ifs</div>
+        </div>
+        <div class="sp"></div>
+        <button class="pill" id="sourcesPill"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 2.5h7l3 3v8H3z"/><path d="M5.5 8h5M5.5 10.5h5"/></svg>Sources</button>
+        <button class="pill primary" data-soon><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 10V2.5M5 5.5l3-3 3 3"/><path d="M3 9v4.5h10V9"/></svg>Share</button>
+      </div>
+
+      <div class="actions" id="actions">
+        <div class="note"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="6"/><path d="M8 7.5V11M8 5h.01"/></svg>Change an assumption to re-run</div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><div class="l">Market value moved</div><div class="v num" id="sVal">—</div><div class="s" id="sValS">Across all companies</div></div>
+        <div class="stat"><div class="l">Companies reached</div><div class="v num" id="sReach">—</div><div class="s" id="sReachS">The shock is starting</div></div>
+        <div class="stat"><div class="l" id="sBigL">Biggest mover</div><div class="v num" id="sBig">—</div><div class="s" id="sBigS">Waiting for the first ring</div></div>
+        <div class="stat"><div class="l" id="sRangeL">Usual monthly range</div><div class="v num" id="sRange">—</div><div class="s" id="sRangeS">Volatility proxy, not options data</div></div>
+      </div>
+
+      <div class="grid">
+        <section class="card" id="hero">
+          <div class="ch"><h2 id="heroTitle">Share price, simulated</h2><div class="sp"></div>
+            <div class="legend"><span><i class="sw"></i>Middle run</span><span><i class="sw band"></i>8 in 10 runs</span><span><i class="sw dash"></i><span id="rangeLegend">Usual range (proxy)</span></span></div>
+          </div>
+          <div class="big">
+            <div class="v num" id="hV">—</div>
+            <div class="vs" id="hVs">since Monday’s close<br><span id="hCap">— in market value</span></div>
+          </div>
+          <div class="insight" id="insight"></div>
+          <div class="chart" id="chart"></div>
+          <div class="now"><span class="tag" id="nowTag">The news</span><span id="nowTxt">Waiting for the first picture…</span></div>
+        </section>
+
+        <section class="card">
+          <div class="ch"><h2>Most affected</h2><div class="sp"></div><span class="hint">Expected by day 30</span></div>
+          <div class="rows" id="list"></div>
+          <button class="more" id="more" hidden><span class="pl">+0</span><span id="moreTxt">Show all</span></button>
+        </section>
+
+        <section class="card">
+          <div class="ch"><h2>How the shock spreads</h2><div class="sp"></div><span class="hint">Click any company</span></div>
+          <div class="net" id="net"><div class="ntip" id="ntip"></div></div>
+          <div class="nleg"><span><i class="lg-dn"></i>Falling</span><span><i class="lg-up"></i>Rising</span><span><i class="lg-wait"></i>Not reached yet</span><span><i class="lg-acc"></i>Shock travelling</span></div>
+        </section>
+
+        <section class="card">
+          <div class="ch"><h2>Who is deciding</h2><div class="sp"></div><span class="hint">AI players</span></div>
+          <div class="rows ag" id="agents"></div>
+        </section>
+      </div>
+
+      <section class="card spaced">
+        <div class="ch"><h2>What happens, in order</h2><div class="sp"></div><span class="hint">Click a row to jump there</span></div>
+        <div class="tbl" id="tbl"></div>
+      </section>
+
+      <section class="card spaced">
+        <div class="ch"><h2>Research log</h2><div class="sp"></div><span class="hint" id="logHint">What the research found, as it happens</span></div>
+        <div class="tbl" id="log"></div>
+      </section>
+    </div>
+
+    <div class="wrap" id="ledgerView" hidden>
+      <div class="crumb"><button id="ledgerBack">Simulations</button><span>/</span><span>Track record</span></div>
+      <div class="head"><div><h1>Track record</h1><div class="meta" id="ledgerMeta"></div></div></div>
+      <section class="card spaced">
+        <div class="ch"><h2>Forecast ledger</h2><div class="sp"></div><span class="hint">Every finished run, hash-chained</span></div>
+        <div class="tbl" id="ledgerTbl"></div>
+      </section>
+      <div class="verdict" id="verdict"></div>
+    </div>
+  </main>
+</div>
+
+<div class="dock" id="dock">
+  <button class="play" id="play" aria-label="Play or pause"></button>
+  <div class="clock"><b id="cMain">Minute 0</b><small id="cSub">Mon 16:30 ET</small></div>
+  <div class="scrub" id="scrub"><div class="tr0"></div><div class="tr1" id="sFill"></div><div class="knob" id="knob"></div></div>
+  <button class="spd" id="spd" title="Playback speed"></button>
+  <button class="ibtn" id="restart" title="Start again"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8a5 5 0 105-5H5"/><path d="M6.5 1L4.5 3l2 2"/></svg></button>
+</div>
+
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="dh" id="dh"></div>
+  <div class="db" id="db"></div>
+</aside>
+<div class="toast" id="toast"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3.5 8.5l3 3 6-7"/></svg><span id="toastTxt"></span></div>
+</body>
+</html>

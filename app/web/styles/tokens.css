@@ -1,0 +1,22 @@
+:root{
+  --bg:#131319; --side:#0E0E13; --card:#1B1B23; --card2:#21212B; --pop:#262631;
+  --line:rgba(190,192,215,.10); --line2:rgba(190,192,215,.17); --line3:rgba(190,192,215,.28);
+  --fill:rgba(190,192,215,.07); --fill2:rgba(190,192,215,.12); --fill3:rgba(190,192,215,.18);
+  --t1:#FFFFFF; --t2:#DEDEE6; --t3:#A2A2AE; --t4:#6E6E7B;
+  --acc:#A9B4FF; --acc2:#7F8CF0;
+  --dn:#F0876A; --up:#5FC99B; --warn:#E5C07B; --violet:#B9A3FF; --teal:#6CCFC4;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--t2)}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue","Segoe UI",Roboto,sans-serif;font-size:15px;line-height:24px;font-weight:400;
+  -webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+.sup{font-size:.56em;vertical-align:.7em;margin-left:1px;letter-spacing:0;line-height:0}
+svg{display:block}
+:focus-visible{outline:2px solid var(--acc2);outline-offset:2px;border-radius:8px}
+a{color:inherit}
+.num.pending{color:var(--t4)}
+[hidden]{display:none!important}

@@ -1,0 +1,10 @@
+Synthetic test document about Nvidia. Every figure in it is invented for tests.
+
+In this synthetic record, Nvidia accounted for about 12% of the revenue of TSMC.
+In this synthetic record, Nvidia accounted for about 25% of the revenue of SK Hynix.
+In this synthetic record, Nvidia accounted for about 10% of the revenue of Micron.
+In this synthetic record, Nvidia supplied about 60% of the relevant purchases of Super Micro.
+In this synthetic record, Nvidia supplied about 30% of the relevant purchases of Microsoft.
+In this synthetic record, Nvidia supplied about 10% of the relevant purchases of Meta.
+In this synthetic record, AMD competes with Nvidia in overlapping product markets.
+In this synthetic record, Broadcom competes with Nvidia in overlapping product markets.

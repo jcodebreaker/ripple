@@ -1,0 +1,6 @@
+Synthetic test document about Microsoft. Every figure in it is invented for tests.
+
+In this synthetic record, Microsoft accounted for about 16% of the revenue of Nvidia.
+In this synthetic record, Microsoft accounted for about 8% of the revenue of AMD.
+In this synthetic record, Microsoft accounted for about 7% of the revenue of Vertiv.
+In this synthetic record, Microsoft accounted for about 20% of the revenue of Arista.
