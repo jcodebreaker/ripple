@@ -1,0 +1,21 @@
+# secrets
+.env
+.env.*
+!.env.example
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+# node
+node_modules/
+# local data and caches (rebuilt by ingestion scripts)
+data/cache/
+data/raw/
+*.sqlite
+*.sqlite-journal
+*.db
+*.duckdb
+# os
+.DS_Store
