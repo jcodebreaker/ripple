@@ -1,0 +1,2543 @@
+{
+  "spec_id": "run_000000000001:s1",
+  "spec_version": 1,
+  "run_id": "run_000000000001",
+  "shock": {
+    "shock_id": "shk_customer_spend_cut_msft",
+    "shock_class": "customer_spend_cut",
+    "target_id": "msft",
+    "question": "What if Microsoft cut data-center spending by 20%?",
+    "title": "What if Microsoft cut data-center spending by 20%?",
+    "category": "Spending shocks",
+    "onset": "sudden",
+    "successor": null,
+    "magnitude": 0.2,
+    "horizon_days": 30,
+    "priced_in_prior": 0.05,
+    "features": {
+      "onset": "sudden",
+      "size": "large"
+    },
+    "assumptions": [
+      {
+        "key": "size",
+        "label": "Size of the cut",
+        "options": [
+          {
+            "value": "small",
+            "label": "Small"
+          },
+          {
+            "value": "large",
+            "label": "Large"
+          }
+        ],
+        "value": "large"
+      }
+    ],
+    "as_of": "2026-12-04"
+  },
+  "nodes": [
+    {
+      "entity": {
+        "entity_id": "msft",
+        "name": "Microsoft",
+        "short_name": "Microsoft",
+        "ticker": "MSFT",
+        "yf_symbol": "MSFT",
+        "alt_yf_symbol": null,
+        "country": "US",
+        "calendar": "US",
+        "currency": "USD",
+        "role": "Chip buyer",
+        "role_class": "cloud_buyer",
+        "is_hub": true,
+        "founder_led": false,
+        "cik": null,
+        "aliases": [
+          "Microsoft Corporation"
+        ]
+      },
+      "state": {
+        "entity_id": "msft",
+        "as_of": "2026-12-03",
+        "last_close": 450.0,
+        "mcap_usd": 3400000000000.0,
+        "vol_ewma_annual": 0.26,
+        "idio_vol_daily": 0.011,
+        "beta_market": 1.0,
+        "beta_theme": 0.4,
+        "implied_vol_annual": 0.26,
+        "iv_source": "proxy_ewma_realised",
+        "price_source": "synthetic"
+      },
+      "hop": 0,
+      "via_id": null,
+      "lag_class": "immediate",
+      "onset_hours": 0.0
+    },
+    {
+      "entity": {
+        "entity_id": "amd",
+        "name": "Advanced Micro Devices",
+        "short_name": "AMD",
+        "ticker": "AMD",
+        "yf_symbol": "AMD",
+        "alt_yf_symbol": null,
+        "country": "US",
+        "calendar": "US",
+        "currency": "USD",
+        "role": "Rival chip maker",
+        "role_class": "chip_designer",
+        "is_hub": false,
+        "founder_led": false,
+        "cik": null,
+        "aliases": [
+          "Advanced Micro Devices, Inc."
+        ]
+      },
+      "state": {
+        "entity_id": "amd",
+        "as_of": "2026-12-03",
+        "last_close": 150.0,
+        "mcap_usd": 240000000000.0,
+        "vol_ewma_annual": 0.52,
+        "idio_vol_daily": 0.024,
+        "beta_market": 1.7,
+        "beta_theme": 1.3,
+        "implied_vol_annual": 0.52,
+        "iv_source": "proxy_ewma_realised",
+        "price_source": "synthetic"
+      },
+      "hop": 1,
+      "via_id": "msft",
+      "lag_class": "immediate",
+      "onset_hours": 0.05
+    },
+    {
+      "entity": {
+        "entity_id": "anet",
+        "name": "Arista Networks",
+        "short_name": "Arista",
+        "ticker": "ANET",
+        "yf_symbol": "ANET",
+        "alt_yf_symbol": null,
+        "country": "US",
+        "calendar": "US",
+        "currency": "USD",
+        "role": "Networking",
+        "role_class": "networking",
+        "is_hub": false,
+        "founder_led": true,
+        "cik": null,
+        "aliases": [
+          "Arista Networks, Inc."
+        ]
+      },
+      "state": {
+        "entity_id": "anet",
+        "as_of": "2026-12-03",
+        "last_close": 100.0,
+        "mcap_usd": 130000000000.0,
+        "vol_ewma_annual": 0.44,
+        "idio_vol_daily": 0.019,
+        "beta_market": 1.4,
+        "beta_theme": 0.9,
+        "implied_vol_annual": 0.44,
+        "iv_source": "proxy_ewma_realised",
+        "price_source": "synthetic"
+      },
+      "hop": 1,
+      "via_id": "msft",
+      "lag_class": "immediate",
+      "onset_hours": 0.05
+    },
+    {
+      "entity": {
+        "entity_id": "nvda",
+        "name": "Nvidia",
+        "short_name": "Nvidia",
+        "ticker": "NVDA",
+        "yf_symbol": "NVDA",
+        "alt_yf_symbol": null,
+        "country": "US",
+        "calendar": "US",
+        "currency": "USD",
+        "role": "The shock",
+        "role_class": "chip_designer",
+        "is_hub": true,
+        "founder_led": true,
+        "cik": null,
+        "aliases": [
+          "NVIDIA Corporation",
+          "NVIDIA"
+        ]
+      },
+      "state": {
+        "entity_id": "nvda",
+        "as_of": "2026-12-03",
+        "last_close": 180.0,
+        "mcap_usd": 4400000000000.0,
+        "vol_ewma_annual": 0.48,
+        "idio_vol_daily": 0.021,
+        "beta_market": 1.6,
+        "beta_theme": 1.4,
+        "implied_vol_annual": 0.48,
+        "iv_source": "proxy_ewma_realised",
+        "price_source": "synthetic"
+      },
+      "hop": 1,
+      "via_id": "msft",
+      "lag_class": "immediate",
+      "onset_hours": 0.05
+    },
+    {
+      "entity": {
+        "entity_id": "vrt",
+        "name": "Vertiv Holdings",
+        "short_name": "Vertiv",
+        "ticker": "VRT",
+        "yf_symbol": "VRT",
+        "alt_yf_symbol": null,
+        "country": "US",
+        "calendar": "US",
+        "currency": "USD",
+        "role": "Data-center power",
+        "role_class": "power_cooling",
+        "is_hub": false,
+        "founder_led": false,
+        "cik": null,
+        "aliases": [
+          "Vertiv Holdings Co"
+        ]
+      },
+      "state": {
+        "entity_id": "vrt",
+        "as_of": "2026-12-03",
+        "last_close": 120.0,
+        "mcap_usd": 45000000000.0,
+        "vol_ewma_annual": 0.55,
+        "idio_vol_daily": 0.025,
+        "beta_market": 1.5,
+        "beta_theme": 0.9,
+        "implied_vol_annual": 0.55,
+        "iv_source": "proxy_ewma_realised",
+        "price_source": "synthetic"
+      },
+      "hop": 1,
+      "via_id": "msft",
+      "lag_class": "immediate",
+      "onset_hours": 0.05
+    },
+    {
+      "entity": {
+        "entity_id": "avgo",
+        "name": "Broadcom",
+        "short_name": "Broadcom",
+        "ticker": "AVGO",
+        "yf_symbol": "AVGO",
+        "alt_yf_symbol": null,
+        "country": "US",
+        "calendar": "US",
+        "currency": "USD",
+        "role": "Custom AI chips",
+        "role_class": "chip_designer",
+        "is_hub": false,
+        "founder_led": false,
+        "cik": null,
+        "aliases": [
+          "Broadcom Inc."
+        ]
+      },
+      "state": {
+        "entity_id": "avgo",
+        "as_of": "2026-12-03",
+        "last_close": 220.0,
+        "mcap_usd": 1000000000000.0,
+        "vol_ewma_annual": 0.42,
+        "idio_vol_daily": 0.018,
+        "beta_market": 1.4,
+        "beta_theme": 1.1,
+        "implied_vol_annual": 0.42,
+        "iv_source": "proxy_ewma_realised",
+        "price_source": "synthetic"
+      },
+      "hop": 2,
+      "via_id": "nvda",
+      "lag_class": "drift",
+      "onset_hours": 17.0
+    },
+    {
+      "entity": {
+        "entity_id": "meta",
+        "name": "Meta Platforms",
+        "short_name": "Meta",
+        "ticker": "META",
+        "yf_symbol": "META",
+        "alt_yf_symbol": null,
+        "country": "US",
+        "calendar": "US",
+        "currency": "USD",
+        "role": "Chip buyer",
+        "role_class": "cloud_buyer",
+        "is_hub": true,
+        "founder_led": true,
+        "cik": null,
+        "aliases": [
+          "Meta Platforms, Inc.",
+          "Facebook"
+        ]
+      },
+      "state": {
+        "entity_id": "meta",
+        "as_of": "2026-12-03",
+        "last_close": 600.0,
+        "mcap_usd": 1500000000000.0,
+        "vol_ewma_annual": 0.36,
+        "idio_vol_daily": 0.016,
+        "beta_market": 1.2,
+        "beta_theme": 0.5,
+        "implied_vol_annual": 0.36,
+        "iv_source": "proxy_ewma_realised",
+        "price_source": "synthetic"
+      },
+      "hop": 2,
+      "via_id": "nvda",
+      "lag_class": "drift",
+      "onset_hours": 17.0
+    },
+    {
+      "entity": {
+        "entity_id": "mu",
+        "name": "Micron Technology",
+        "short_name": "Micron",
+        "ticker": "MU",
+        "yf_symbol": "MU",
+        "alt_yf_symbol": null,
+        "country": "US",
+        "calendar": "US",
+        "currency": "USD",
+        "role": "Memory supplier",
+        "role_class": "memory",
+        "is_hub": false,
+        "founder_led": false,
+        "cik": null,
+        "aliases": [
+          "Micron Technology, Inc."
+        ]
+      },
+      "state": {
+        "entity_id": "mu",
+        "as_of": "2026-12-03",
+        "last_close": 110.0,
+        "mcap_usd": 120000000000.0,
+        "vol_ewma_annual": 0.5,
+        "idio_vol_daily": 0.022,
+        "beta_market": 1.5,
+        "beta_theme": 1.2,
+        "implied_vol_annual": 0.5,
+        "iv_source": "proxy_ewma_realised",
+        "price_source": "synthetic"
+      },
+      "hop": 2,
+      "via_id": "nvda",
+      "lag_class": "drift",
+      "onset_hours": 17.0
+    },
+    {
+      "entity": {
+        "entity_id": "skhynix",
+        "name": "SK Hynix",
+        "short_name": "SK Hynix",
+        "ticker": "000660",
+        "yf_symbol": "000660.KS",
+        "alt_yf_symbol": null,
+        "country": "KR",
+        "calendar": "KR",
+        "currency": "KRW",
+        "role": "Memory supplier",
+        "role_class": "memory",
+        "is_hub": false,
+        "founder_led": false,
+        "cik": null,
+        "aliases": [
+          "SK hynix Inc.",
+          "Hynix"
+        ]
+      },
+      "state": {
+        "entity_id": "skhynix",
+        "as_of": "2026-12-03",
+        "last_close": 250000.0,
+        "mcap_usd": 130000000000.0,
+        "vol_ewma_annual": 0.46,
+        "idio_vol_daily": 0.02,
+        "beta_market": 1.2,
+        "beta_theme": 1.1,
+        "implied_vol_annual": 0.46,
+        "iv_source": "proxy_ewma_realised",
+        "price_source": "synthetic"
+      },
+      "hop": 2,
+      "via_id": "nvda",
+      "lag_class": "drift",
+      "onset_hours": 26.5
+    },
+    {
+      "entity": {
+        "entity_id": "smci",
+        "name": "Super Micro Computer",
+        "short_name": "Super Micro",
+        "ticker": "SMCI",
+        "yf_symbol": "SMCI",
+        "alt_yf_symbol": null,
+        "country": "US",
+        "calendar": "US",
+        "currency": "USD",
+        "role": "Server maker",
+        "role_class": "server_maker",
+        "is_hub": false,
+        "founder_led": true,
+        "cik": null,
+        "aliases": [
+          "Supermicro"
+        ]
+      },
+      "state": {
+        "entity_id": "smci",
+        "as_of": "2026-12-03",
+        "last_close": 40.0,
+        "mcap_usd": 24000000000.0,
+        "vol_ewma_annual": 0.8,
+        "idio_vol_daily": 0.04,
+        "beta_market": 1.8,
+        "beta_theme": 1.5,
+        "implied_vol_annual": 0.8,
+        "iv_source": "proxy_ewma_realised",
+        "price_source": "synthetic"
+      },
+      "hop": 2,
+      "via_id": "nvda",
+      "lag_class": "drift",
+      "onset_hours": 17.0
+    },
+    {
+      "entity": {
+        "entity_id": "tsmc",
+        "name": "Taiwan Semiconductor Manufacturing",
+        "short_name": "TSMC",
+        "ticker": "TSM",
+        "yf_symbol": "TSM",
+        "alt_yf_symbol": "2330.TW",
+        "country": "TW",
+        "calendar": "US",
+        "currency": "USD",
+        "role": "Makes Nvidia's chips",
+        "role_class": "foundry",
+        "is_hub": true,
+        "founder_led": false,
+        "cik": null,
+        "aliases": [
+          "Taiwan Semiconductor Manufacturing Company Limited",
+          "Taiwan Semiconductor"
+        ]
+      },
+      "state": {
+        "entity_id": "tsmc",
+        "as_of": "2026-12-03",
+        "last_close": 200.0,
+        "mcap_usd": 1100000000000.0,
+        "vol_ewma_annual": 0.34,
+        "idio_vol_daily": 0.014,
+        "beta_market": 1.3,
+        "beta_theme": 1.0,
+        "implied_vol_annual": 0.34,
+        "iv_source": "proxy_ewma_realised",
+        "price_source": "synthetic"
+      },
+      "hop": 2,
+      "via_id": "nvda",
+      "lag_class": "drift",
+      "onset_hours": 17.0
+    }
+  ],
+  "edges": [
+    {
+      "edge_id": "meta>avgo:supplier",
+      "src_id": "meta",
+      "dst_id": "avgo",
+      "type": "supplier",
+      "exposure_kind": "rev_share",
+      "exposure_basis": "class_prior",
+      "exposure_mean": 0.05,
+      "exposure_n_eff": 2.0,
+      "p_exists": 0.9,
+      "sign_prior": 0.95,
+      "lag_class": "drift",
+      "period": "FY2025",
+      "confidence": 0.513,
+      "tier": "inference",
+      "review_status": "auto",
+      "inferred": true,
+      "derivation": "Synthetic class prior: relationship documented, size undisclosed.",
+      "valid_from": "2025-01-01",
+      "valid_to": null,
+      "recorded_at": "2026-12-01T00:00:00Z",
+      "superseded_at": null,
+      "pipeline_version": "p1.0.0",
+      "evidence_ids": [
+        "clm_76a052ad97d597f0"
+      ]
+    },
+    {
+      "edge_id": "meta>nvda:supplier",
+      "src_id": "meta",
+      "dst_id": "nvda",
+      "type": "supplier",
+      "exposure_kind": "rev_share",
+      "exposure_basis": "disclosed",
+      "exposure_mean": 0.09,
+      "exposure_n_eff": 53.3,
+      "p_exists": 0.98,
+      "sign_prior": 0.95,
+      "lag_class": "immediate",
+      "period": "FY2025",
+      "confidence": 0.855,
+      "tier": "filing",
+      "review_status": "auto",
+      "inferred": false,
+      "derivation": null,
+      "valid_from": "2025-01-01",
+      "valid_to": null,
+      "recorded_at": "2026-12-01T00:00:00Z",
+      "superseded_at": null,
+      "pipeline_version": "p1.0.0",
+      "evidence_ids": [
+        "clm_420f6660e4227189"
+      ]
+    },
+    {
+      "edge_id": "msft>amd:supplier",
+      "src_id": "msft",
+      "dst_id": "amd",
+      "type": "supplier",
+      "exposure_kind": "rev_share",
+      "exposure_basis": "disclosed",
+      "exposure_mean": 0.08,
+      "exposure_n_eff": 53.3,
+      "p_exists": 0.98,
+      "sign_prior": 0.95,
+      "lag_class": "immediate",
+      "period": "FY2025",
+      "confidence": 0.855,
+      "tier": "filing",
+      "review_status": "auto",
+      "inferred": false,
+      "derivation": null,
+      "valid_from": "2025-01-01",
+      "valid_to": null,
+      "recorded_at": "2026-12-01T00:00:00Z",
+      "superseded_at": null,
+      "pipeline_version": "p1.0.0",
+      "evidence_ids": [
+        "clm_8b0c7a61735c88d7"
+      ]
+    },
+    {
+      "edge_id": "msft>anet:supplier",
+      "src_id": "msft",
+      "dst_id": "anet",
+      "type": "supplier",
+      "exposure_kind": "rev_share",
+      "exposure_basis": "disclosed",
+      "exposure_mean": 0.2,
+      "exposure_n_eff": 53.3,
+      "p_exists": 0.98,
+      "sign_prior": 0.95,
+      "lag_class": "immediate",
+      "period": "FY2025",
+      "confidence": 0.855,
+      "tier": "filing",
+      "review_status": "auto",
+      "inferred": false,
+      "derivation": null,
+      "valid_from": "2025-01-01",
+      "valid_to": null,
+      "recorded_at": "2026-12-01T00:00:00Z",
+      "superseded_at": null,
+      "pipeline_version": "p1.0.0",
+      "evidence_ids": [
+        "clm_22449b4ba7f084b9"
+      ]
+    },
+    {
+      "edge_id": "msft>nvda:supplier",
+      "src_id": "msft",
+      "dst_id": "nvda",
+      "type": "supplier",
+      "exposure_kind": "rev_share",
+      "exposure_basis": "disclosed",
+      "exposure_mean": 0.16,
+      "exposure_n_eff": 53.3,
+      "p_exists": 0.98,
+      "sign_prior": 0.95,
+      "lag_class": "immediate",
+      "period": "FY2025",
+      "confidence": 0.855,
+      "tier": "filing",
+      "review_status": "auto",
+      "inferred": false,
+      "derivation": null,
+      "valid_from": "2025-01-01",
+      "valid_to": null,
+      "recorded_at": "2026-12-01T00:00:00Z",
+      "superseded_at": null,
+      "pipeline_version": "p1.0.0",
+      "evidence_ids": [
+        "clm_ad37d8b46d15fa51"
+      ]
+    },
+    {
+      "edge_id": "msft>vrt:supplier",
+      "src_id": "msft",
+      "dst_id": "vrt",
+      "type": "supplier",
+      "exposure_kind": "rev_share",
+      "exposure_basis": "disclosed",
+      "exposure_mean": 0.07,
+      "exposure_n_eff": 53.3,
+      "p_exists": 0.98,
+      "sign_prior": 0.95,
+      "lag_class": "immediate",
+      "period": "FY2025",
+      "confidence": 0.855,
+      "tier": "filing",
+      "review_status": "auto",
+      "inferred": false,
+      "derivation": null,
+      "valid_from": "2025-01-01",
+      "valid_to": null,
+      "recorded_at": "2026-12-01T00:00:00Z",
+      "superseded_at": null,
+      "pipeline_version": "p1.0.0",
+      "evidence_ids": [
+        "clm_2e4a76e5d88a2573"
+      ]
+    },
+    {
+      "edge_id": "nvda>amd:rival",
+      "src_id": "nvda",
+      "dst_id": "amd",
+      "type": "rival",
+      "exposure_kind": "overlap_score",
+      "exposure_basis": "class_prior",
+      "exposure_mean": 0.5,
+      "exposure_n_eff": 4.0,
+      "p_exists": 1.0,
+      "sign_prior": 0.4,
+      "lag_class": "drift",
+      "period": "FY2025",
+      "confidence": 0.513,
+      "tier": "inference",
+      "review_status": "auto",
+      "inferred": true,
+      "derivation": "Synthetic class prior: relationship documented, size undisclosed.",
+      "valid_from": "2025-01-01",
+      "valid_to": null,
+      "recorded_at": "2026-12-01T00:00:00Z",
+      "superseded_at": null,
+      "pipeline_version": "p1.0.0",
+      "evidence_ids": [
+        "clm_a5ee156cf5c408b4"
+      ]
+    },
+    {
+      "edge_id": "nvda>avgo:rival",
+      "src_id": "nvda",
+      "dst_id": "avgo",
+      "type": "rival",
+      "exposure_kind": "overlap_score",
+      "exposure_basis": "class_prior",
+      "exposure_mean": 0.25,
+      "exposure_n_eff": 4.0,
+      "p_exists": 0.9,
+      "sign_prior": 0.4,
+      "lag_class": "drift",
+      "period": "FY2025",
+      "confidence": 0.513,
+      "tier": "inference",
+      "review_status": "auto",
+      "inferred": true,
+      "derivation": "Synthetic class prior: relationship documented, size undisclosed.",
+      "valid_from": "2025-01-01",
+      "valid_to": null,
+      "recorded_at": "2026-12-01T00:00:00Z",
+      "superseded_at": null,
+      "pipeline_version": "p1.0.0",
+      "evidence_ids": [
+        "clm_0cd11c348f8c8987"
+      ]
+    },
+    {
+      "edge_id": "nvda>meta:customer",
+      "src_id": "nvda",
+      "dst_id": "meta",
+      "type": "customer",
+      "exposure_kind": "cogs_share",
+      "exposure_basis": "class_prior",
+      "exposure_mean": 0.1,
+      "exposure_n_eff": 2.0,
+      "p_exists": 0.9,
+      "sign_prior": 0.85,
+      "lag_class": "drift",
+      "period": "FY2025",
+      "confidence": 0.513,
+      "tier": "inference",
+      "review_status": "auto",
+      "inferred": true,
+      "derivation": "Synthetic class prior: relationship documented, size undisclosed.",
+      "valid_from": "2025-01-01",
+      "valid_to": null,
+      "recorded_at": "2026-12-01T00:00:00Z",
+      "superseded_at": null,
+      "pipeline_version": "p1.0.0",
+      "evidence_ids": [
+        "clm_9ae32e317c780ab2"
+      ]
+    },
+    {
+      "edge_id": "nvda>msft:customer",
+      "src_id": "nvda",
+      "dst_id": "msft",
+      "type": "customer",
+      "exposure_kind": "cogs_share",
+      "exposure_basis": "disclosed",
+      "exposure_mean": 0.3,
+      "exposure_n_eff": 53.3,
+      "p_exists": 0.98,
+      "sign_prior": 0.85,
+      "lag_class": "immediate",
+      "period": "FY2025",
+      "confidence": 0.855,
+      "tier": "filing",
+      "review_status": "auto",
+      "inferred": false,
+      "derivation": null,
+      "valid_from": "2025-01-01",
+      "valid_to": null,
+      "recorded_at": "2026-12-01T00:00:00Z",
+      "superseded_at": null,
+      "pipeline_version": "p1.0.0",
+      "evidence_ids": [
+        "clm_cd5a5a208105d062"
+      ]
+    },
+    {
+      "edge_id": "nvda>mu:supplier",
+      "src_id": "nvda",
+      "dst_id": "mu",
+      "type": "supplier",
+      "exposure_kind": "rev_share",
+      "exposure_basis": "disclosed",
+      "exposure_mean": 0.1,
+      "exposure_n_eff": 53.3,
+      "p_exists": 0.98,
+      "sign_prior": 0.95,
+      "lag_class": "immediate",
+      "period": "FY2025",
+      "confidence": 0.855,
+      "tier": "filing",
+      "review_status": "auto",
+      "inferred": false,
+      "derivation": null,
+      "valid_from": "2025-01-01",
+      "valid_to": null,
+      "recorded_at": "2026-12-01T00:00:00Z",
+      "superseded_at": null,
+      "pipeline_version": "p1.0.0",
+      "evidence_ids": [
+        "clm_5e212bddc37c3755"
+      ]
+    },
+    {
+      "edge_id": "nvda>skhynix:supplier",
+      "src_id": "nvda",
+      "dst_id": "skhynix",
+      "type": "supplier",
+      "exposure_kind": "rev_share",
+      "exposure_basis": "disclosed",
+      "exposure_mean": 0.25,
+      "exposure_n_eff": 53.3,
+      "p_exists": 0.98,
+      "sign_prior": 0.95,
+      "lag_class": "next_session",
+      "period": "FY2025",
+      "confidence": 0.855,
+      "tier": "filing",
+      "review_status": "auto",
+      "inferred": false,
+      "derivation": null,
+      "valid_from": "2025-01-01",
+      "valid_to": null,
+      "recorded_at": "2026-12-01T00:00:00Z",
+      "superseded_at": null,
+      "pipeline_version": "p1.0.0",
+      "evidence_ids": [
+        "clm_b15f5978132c2a45"
+      ]
+    },
+    {
+      "edge_id": "nvda>smci:customer",
+      "src_id": "nvda",
+      "dst_id": "smci",
+      "type": "customer",
+      "exposure_kind": "cogs_share",
+      "exposure_basis": "disclosed",
+      "exposure_mean": 0.6,
+      "exposure_n_eff": 53.3,
+      "p_exists": 0.98,
+      "sign_prior": 0.85,
+      "lag_class": "immediate",
+      "period": "FY2025",
+      "confidence": 0.855,
+      "tier": "filing",
+      "review_status": "auto",
+      "inferred": false,
+      "derivation": null,
+      "valid_from": "2025-01-01",
+      "valid_to": null,
+      "recorded_at": "2026-12-01T00:00:00Z",
+      "superseded_at": null,
+      "pipeline_version": "p1.0.0",
+      "evidence_ids": [
+        "clm_70b8f55c6ec6e240"
+      ]
+    },
+    {
+      "edge_id": "nvda>tsmc:supplier",
+      "src_id": "nvda",
+      "dst_id": "tsmc",
+      "type": "supplier",
+      "exposure_kind": "rev_share",
+      "exposure_basis": "disclosed",
+      "exposure_mean": 0.12,
+      "exposure_n_eff": 53.3,
+      "p_exists": 0.98,
+      "sign_prior": 0.95,
+      "lag_class": "immediate",
+      "period": "FY2025",
+      "confidence": 0.855,
+      "tier": "filing",
+      "review_status": "auto",
+      "inferred": false,
+      "derivation": null,
+      "valid_from": "2025-01-01",
+      "valid_to": null,
+      "recorded_at": "2026-12-01T00:00:00Z",
+      "superseded_at": null,
+      "pipeline_version": "p1.0.0",
+      "evidence_ids": [
+        "clm_f1eb577fb7c4eaf6"
+      ]
+    }
+  ],
+  "slots": [
+    {
+      "slot_id": "edge:meta>avgo:supplier:exposure",
+      "kind": "edge_exposure",
+      "subject_id": "avgo",
+      "label": "Share of Broadcom sales from Meta",
+      "dist": {
+        "kind": "beta",
+        "params": {
+          "mean": 0.05,
+          "n_eff": 2.0
+        }
+      },
+      "analogues": null,
+      "policy": null,
+      "confidence": 0.513,
+      "n_eff": 2.0,
+      "status": "kb",
+      "evidence_ids": [
+        "clm_76a052ad97d597f0"
+      ],
+      "age_days": 3,
+      "voi": null,
+      "owner": null
+    },
+    {
+      "slot_id": "edge:meta>avgo:supplier:exists",
+      "kind": "edge_exists",
+      "subject_id": "avgo",
+      "label": "Whether Meta and Broadcom are linked",
+      "dist": {
+        "kind": "bernoulli",
+        "params": {
+          "p": 0.9
+        }
+      },
+      "analogues": null,
+      "policy": null,
+      "confidence": 0.513,
+      "n_eff": 2.0,
+      "status": "kb",
+      "evidence_ids": [
+        "clm_76a052ad97d597f0"
+      ],
+      "age_days": 3,
+      "voi": null,
+      "owner": null
+    },
+    {
+      "slot_id": "edge:meta>nvda:supplier:exposure",
+      "kind": "edge_exposure",
+      "subject_id": "nvda",
+      "label": "Share of Nvidia sales from Meta",
+      "dist": {
+        "kind": "beta",
+        "params": {
+          "mean": 0.09,
+          "n_eff": 53.3
+        }
+      },
+      "analogues": null,
+      "policy": null,
+      "confidence": 0.855,
+      "n_eff": 53.3,
+      "status": "kb",
+      "evidence_ids": [
+        "clm_420f6660e4227189"
+      ],
+      "age_days": 3,
+      "voi": null,
+      "owner": null
+    },
+    {
+      "slot_id": "edge:meta>nvda:supplier:exists",
+      "kind": "edge_exists",
+      "subject_id": "nvda",
+      "label": "Whether Meta and Nvidia are linked",
+      "dist": {
+        "kind": "bernoulli",
+        "params": {
+          "p": 0.98
+        }
+      },
+      "analogues": null,
+      "policy": null,
+      "confidence": 0.855,
+      "n_eff": 53.3,
+      "status": "kb",
+      "evidence_ids": [
+        "clm_420f6660e4227189"
+      ],
+      "age_days": 3,
+      "voi": null,
+      "owner": null
+    },
+    {
+      "slot_id": "edge:msft>amd:supplier:exposure",
+      "kind": "edge_exposure",
+      "subject_id": "amd",
+      "label": "Share of AMD sales from Microsoft",
+      "dist": {
+        "kind": "beta",
+        "params": {
+          "mean": 0.08,
+          "n_eff": 53.3
+        }
+      },
+      "analogues": null,
+      "policy": null,
+      "confidence": 0.855,
+      "n_eff": 53.3,
+      "status": "kb",
+      "evidence_ids": [
+        "clm_8b0c7a61735c88d7"
+      ],
+      "age_days": 3,
+      "voi": null,
+      "owner": null
+    },
+    {
+      "slot_id": "edge:msft>amd:supplier:exists",
+      "kind": "edge_exists",
+      "subject_id": "amd",
+      "label": "Whether Microsoft and AMD are linked",
+      "dist": {
+        "kind": "bernoulli",
+        "params": {
+          "p": 0.98
+        }
+      },
+      "analogues": null,
+      "policy": null,
+      "confidence": 0.855,
+      "n_eff": 53.3,
+      "status": "kb",
+      "evidence_ids": [
+        "clm_8b0c7a61735c88d7"
+      ],
+      "age_days": 3,
+      "voi": null,
+      "owner": null
+    },
+    {
+      "slot_id": "edge:msft>anet:supplier:exposure",
+      "kind": "edge_exposure",
+      "subject_id": "anet",
+      "label": "Share of Arista sales from Microsoft",
+      "dist": {
+        "kind": "beta",
+        "params": {
+          "mean": 0.2,
+          "n_eff": 53.3
+        }
+      },
+      "analogues": null,
+      "policy": null,
+      "confidence": 0.855,
+      "n_eff": 53.3,
+      "status": "kb",
+      "evidence_ids": [
+        "clm_22449b4ba7f084b9"
+      ],
+      "age_days": 3,
+      "voi": null,
+      "owner": null
+    },
+    {
+      "slot_id": "edge:msft>anet:supplier:exists",
+      "kind": "edge_exists",
+      "subject_id": "anet",
+      "label": "Whether Microsoft and Arista are linked",
+      "dist": {
+        "kind": "bernoulli",
+        "params": {
+          "p": 0.98
+        }
+      },
+      "analogues": null,
+      "policy": null,
+      "confidence": 0.855,
+      "n_eff": 53.3,
+      "status": "kb",
+      "evidence_ids": [
+        "clm_22449b4ba7f084b9"
+      ],
+      "age_days": 3,
+      "voi": null,
+      "owner": null
+    },
+    {
+      "slot_id": "edge:msft>nvda:supplier:exposure",
+      "kind": "edge_exposure",
+      "subject_id": "nvda",
+      "label": "Share of Nvidia sales from Microsoft",
+      "dist": {
+        "kind": "beta",
+        "params": {
+          "mean": 0.16,
+          "n_eff": 53.3
+        }
+      },
+      "analogues": null,
+      "policy": null,
+      "confidence": 0.855,
+      "n_eff": 53.3,
+      "status": "kb",
+      "evidence_ids": [
+        "clm_ad37d8b46d15fa51"
+      ],
+      "age_days": 3,
+      "voi": null,
+      "owner": null
+    },
+    {
+      "slot_id": "edge:msft>nvda:supplier:exists",
+      "kind": "edge_exists",
+      "subject_id": "nvda",
+      "label": "Whether Microsoft and Nvidia are linked",
+      "dist": {
+        "kind": "bernoulli",
+        "params": {
+          "p": 0.98
+        }
+      },
+      "analogues": null,
+      "policy": null,
+      "confidence": 0.855,
+      "n_eff": 53.3,
+      "status": "kb",
+      "evidence_ids": [
+        "clm_ad37d8b46d15fa51"
+      ],
+      "age_days": 3,
+      "voi": null,
+      "owner": null
+    },
+    {
+      "slot_id": "edge:msft>vrt:supplier:exposure",
+      "kind": "edge_exposure",
+      "subject_id": "vrt",
+      "label": "Share of Vertiv sales from Microsoft",
+      "dist": {
+        "kind": "beta",
+        "params": {
+          "mean": 0.07,
+          "n_eff": 53.3
+        }
+      },
+      "analogues": null,
+      "policy": null,
+      "confidence": 0.855,
+      "n_eff": 53.3,
+      "status": "kb",
+      "evidence_ids": [
+        "clm_2e4a76e5d88a2573"
+      ],
+      "age_days": 3,
+      "voi": null,
+      "owner": null
+    },
+    {
+      "slot_id": "edge:msft>vrt:supplier:exists",
+      "kind": "edge_exists",
+      "subject_id": "vrt",
+      "label": "Whether Microsoft and Vertiv are linked",
+      "dist": {
+        "kind": "bernoulli",
+        "params": {
+          "p": 0.98
+        }
+      },
+      "analogues": null,
+      "policy": null,
+      "confidence": 0.855,
+      "n_eff": 53.3,
+      "status": "kb",
+      "evidence_ids": [
+        "clm_2e4a76e5d88a2573"
+      ],
+      "age_days": 3,
+      "voi": null,
+      "owner": null
+    },
+    {
+      "slot_id": "edge:nvda>amd:rival:exposure",
+      "kind": "edge_exposure",
+      "subject_id": "amd",
+      "label": "Product overlap of AMD with Nvidia",
+      "dist": {
+        "kind": "beta",
+        "params": {
+          "mean": 0.5,
+          "n_eff": 4.0
+        }
+      },
+      "analogues": null,
+      "policy": null,
+      "confidence": 0.513,
+      "n_eff": 4.0,
+      "status": "kb",
+      "evidence_ids": [
+        "clm_a5ee156cf5c408b4"
+      ],
+      "age_days": 3,
+      "voi": null,
+      "owner": null
+    },
+    {
+      "slot_id": "edge:nvda>amd:rival:exists",
+      "kind": "edge_exists",
+      "subject_id": "amd",
+      "label": "Whether Nvidia and AMD are linked",
+      "dist": {
+        "kind": "bernoulli",
+        "params": {
+          "p": 1.0
+        }
+      },
+      "analogues": null,
+      "policy": null,
+      "confidence": 0.513,
+      "n_eff": 4.0,
+      "status": "kb",
+      "evidence_ids": [
+        "clm_a5ee156cf5c408b4"
+      ],
+      "age_days": 3,
+      "voi": null,
+      "owner": null
+    },
+    {
+      "slot_id": "edge:nvda>amd:rival:sign",
+      "kind": "edge_sign",
+      "subject_id": "amd",
+      "label": "Whether AMD moves with Nvidia",
+      "dist": {
+        "kind": "bernoulli",
+        "params": {
+          "p": 0.4
+        }
+      },
+      "analogues": null,
+      "policy": null,
+      "confidence": 0.513,
+      "n_eff": 4.0,
+      "status": "kb",
+      "evidence_ids": [
+        "clm_a5ee156cf5c408b4"
+      ],
+      "age_days": 3,
+      "voi": null,
+      "owner": null
+    },
+    {
+      "slot_id": "edge:nvda>avgo:rival:exposure",
+      "kind": "edge_exposure",
+      "subject_id": "avgo",
+      "label": "Product overlap of Broadcom with Nvidia",
+      "dist": {
+        "kind": "beta",
+        "params": {
+          "mean": 0.25,
+          "n_eff": 4.0
+        }
+      },
+      "analogues": null,
+      "policy": null,
+      "confidence": 0.513,
+      "n_eff": 4.0,
+      "status": "kb",
+      "evidence_ids": [
+        "clm_0cd11c348f8c8987"
+      ],
+      "age_days": 3,
+      "voi": null,
+      "owner": null
+    },
+    {
+      "slot_id": "edge:nvda>avgo:rival:exists",
+      "kind": "edge_exists",
+      "subject_id": "avgo",
+      "label": "Whether Nvidia and Broadcom are linked",
+      "dist": {
+        "kind": "bernoulli",
+        "params": {
+          "p": 0.9
+        }
+      },
+      "analogues": null,
+      "policy": null,
+      "confidence": 0.513,
+      "n_eff": 4.0,
+      "status": "kb",
+      "evidence_ids": [
+        "clm_0cd11c348f8c8987"
+      ],
+      "age_days": 3,
+      "voi": null,
+      "owner": null
+    },
+    {
+      "slot_id": "edge:nvda>avgo:rival:sign",
+      "kind": "edge_sign",
+      "subject_id": "avgo",
+      "label": "Whether Broadcom moves with Nvidia",
+      "dist": {
+        "kind": "bernoulli",
+        "params": {
+          "p": 0.4
+        }
+      },
+      "analogues": null,
+      "policy": null,
+      "confidence": 0.513,
+      "n_eff": 4.0,
+      "status": "kb",
+      "evidence_ids": [
+        "clm_0cd11c348f8c8987"
+      ],
+      "age_days": 3,
+      "voi": null,
+      "owner": null
+    },
+    {
+      "slot_id": "edge:nvda>meta:customer:exposure",
+      "kind": "edge_exposure",
+      "subject_id": "meta",
+      "label": "Share of Meta purchases from Nvidia",
+      "dist": {
+        "kind": "beta",
+        "params": {
+          "mean": 0.1,
+          "n_eff": 2.0
+        }
+      },
+      "analogues": null,
+      "policy": null,
+      "confidence": 0.513,
+      "n_eff": 2.0,
+      "status": "kb",
+      "evidence_ids": [
+        "clm_9ae32e317c780ab2"
+      ],
+      "age_days": 3,
+      "voi": null,
+      "owner": null
+    },
+    {
+      "slot_id": "edge:nvda>meta:customer:exists",
+      "kind": "edge_exists",
+      "subject_id": "meta",
+      "label": "Whether Nvidia and Meta are linked",
+      "dist": {
+        "kind": "bernoulli",
+        "params": {
+          "p": 0.9
+        }
+      },
+      "analogues": null,
+      "policy": null,
+      "confidence": 0.513,
+      "n_eff": 2.0,
+      "status": "kb",
+      "evidence_ids": [
+        "clm_9ae32e317c780ab2"
+      ],
+      "age_days": 3,
+      "voi": null,
+      "owner": null
+    },
+    {
+      "slot_id": "edge:nvda>msft:customer:exposure",
+      "kind": "edge_exposure",
+      "subject_id": "msft",
+      "label": "Share of Microsoft purchases from Nvidia",
+      "dist": {
+        "kind": "beta",
+        "params": {
+          "mean": 0.3,
+          "n_eff": 53.3
+        }
+      },
+      "analogues": null,
+      "policy": null,
+      "confidence": 0.855,
+      "n_eff": 53.3,
+      "status": "kb",
+      "evidence_ids": [
+        "clm_cd5a5a208105d062"
+      ],
+      "age_days": 3,
+      "voi": null,
+      "owner": null
+    },
+    {
+      "slot_id": "edge:nvda>msft:customer:exists",
+      "kind": "edge_exists",
+      "subject_id": "msft",
+      "label": "Whether Nvidia and Microsoft are linked",
+      "dist": {
+        "kind": "bernoulli",
+        "params": {
+          "p": 0.98
+        }
+      },
+      "analogues": null,
+      "policy": null,
+      "confidence": 0.855,
+      "n_eff": 53.3,
+      "status": "kb",
+      "evidence_ids": [
+        "clm_cd5a5a208105d062"
+      ],
+      "age_days": 3,
+      "voi": null,
+      "owner": null
+    },
+    {
+      "slot_id": "edge:nvda>mu:supplier:exposure",
+      "kind": "edge_exposure",
+      "subject_id": "mu",
+      "label": "Share of Micron sales from Nvidia",
+      "dist": {
+        "kind": "beta",
+        "params": {
+          "mean": 0.1,
+          "n_eff": 53.3
+        }
+      },
+      "analogues": null,
+      "policy": null,
+      "confidence": 0.855,
+      "n_eff": 53.3,
+      "status": "kb",
+      "evidence_ids": [
+        "clm_5e212bddc37c3755"
+      ],
+      "age_days": 3,
+      "voi": null,
+      "owner": null
+    },
+    {
+      "slot_id": "edge:nvda>mu:supplier:exists",
+      "kind": "edge_exists",
+      "subject_id": "mu",
+      "label": "Whether Nvidia and Micron are linked",
+      "dist": {
+        "kind": "bernoulli",
+        "params": {
+          "p": 0.98
+        }
+      },
+      "analogues": null,
+      "policy": null,
+      "confidence": 0.855,
+      "n_eff": 53.3,
+      "status": "kb",
+      "evidence_ids": [
+        "clm_5e212bddc37c3755"
+      ],
+      "age_days": 3,
+      "voi": null,
+      "owner": null
+    },
+    {
+      "slot_id": "edge:nvda>skhynix:supplier:exposure",
+      "kind": "edge_exposure",
+      "subject_id": "skhynix",
+      "label": "Share of SK Hynix sales from Nvidia",
+      "dist": {
+        "kind": "beta",
+        "params": {
+          "mean": 0.25,
+          "n_eff": 53.3
+        }
+      },
+      "analogues": null,
+      "policy": null,
+      "confidence": 0.855,
+      "n_eff": 53.3,
+      "status": "kb",
+      "evidence_ids": [
+        "clm_b15f5978132c2a45"
+      ],
+      "age_days": 3,
+      "voi": null,
+      "owner": null
+    },
+    {
+      "slot_id": "edge:nvda>skhynix:supplier:exists",
+      "kind": "edge_exists",
+      "subject_id": "skhynix",
+      "label": "Whether Nvidia and SK Hynix are linked",
+      "dist": {
+        "kind": "bernoulli",
+        "params": {
+          "p": 0.98
+        }
+      },
+      "analogues": null,
+      "policy": null,
+      "confidence": 0.855,
+      "n_eff": 53.3,
+      "status": "kb",
+      "evidence_ids": [
+        "clm_b15f5978132c2a45"
+      ],
+      "age_days": 3,
+      "voi": null,
+      "owner": null
+    },
+    {
+      "slot_id": "edge:nvda>smci:customer:exposure",
+      "kind": "edge_exposure",
+      "subject_id": "smci",
+      "label": "Share of Super Micro purchases from Nvidia",
+      "dist": {
+        "kind": "beta",
+        "params": {
+          "mean": 0.6,
+          "n_eff": 53.3
+        }
+      },
+      "analogues": null,
+      "policy": null,
+      "confidence": 0.855,
+      "n_eff": 53.3,
+      "status": "kb",
+      "evidence_ids": [
+        "clm_70b8f55c6ec6e240"
+      ],
+      "age_days": 3,
+      "voi": null,
+      "owner": null
+    },
+    {
+      "slot_id": "edge:nvda>smci:customer:exists",
+      "kind": "edge_exists",
+      "subject_id": "smci",
+      "label": "Whether Nvidia and Super Micro are linked",
+      "dist": {
+        "kind": "bernoulli",
+        "params": {
+          "p": 0.98
+        }
+      },
+      "analogues": null,
+      "policy": null,
+      "confidence": 0.855,
+      "n_eff": 53.3,
+      "status": "kb",
+      "evidence_ids": [
+        "clm_70b8f55c6ec6e240"
+      ],
+      "age_days": 3,
+      "voi": null,
+      "owner": null
+    },
+    {
+      "slot_id": "edge:nvda>tsmc:supplier:exposure",
+      "kind": "edge_exposure",
+      "subject_id": "tsmc",
+      "label": "Share of TSMC sales from Nvidia",
+      "dist": {
+        "kind": "beta",
+        "params": {
+          "mean": 0.12,
+          "n_eff": 53.3
+        }
+      },
+      "analogues": null,
+      "policy": null,
+      "confidence": 0.855,
+      "n_eff": 53.3,
+      "status": "kb",
+      "evidence_ids": [
+        "clm_f1eb577fb7c4eaf6"
+      ],
+      "age_days": 3,
+      "voi": null,
+      "owner": null
+    },
+    {
+      "slot_id": "edge:nvda>tsmc:supplier:exists",
+      "kind": "edge_exists",
+      "subject_id": "tsmc",
+      "label": "Whether Nvidia and TSMC are linked",
+      "dist": {
+        "kind": "bernoulli",
+        "params": {
+          "p": 0.98
+        }
+      },
+      "analogues": null,
+      "policy": null,
+      "confidence": 0.855,
+      "n_eff": 53.3,
+      "status": "kb",
+      "evidence_ids": [
+        "clm_f1eb577fb7c4eaf6"
+      ],
+      "age_days": 3,
+      "voi": null,
+      "owner": null
+    },
+    {
+      "slot_id": "shock:priced_in",
+      "kind": "priced_in",
+      "subject_id": "msft",
+      "label": "How much the market already expects",
+      "dist": {
+        "kind": "beta",
+        "params": {
+          "mean": 0.05,
+          "n_eff": 10.0
+        }
+      },
+      "analogues": null,
+      "policy": null,
+      "confidence": 0.3,
+      "n_eff": 10.0,
+      "status": "kb",
+      "evidence_ids": [],
+      "age_days": null,
+      "voi": null,
+      "owner": null
+    },
+    {
+      "slot_id": "shock:magnitude",
+      "kind": "shock_magnitude",
+      "subject_id": "msft",
+      "label": "Size of the spending cut",
+      "dist": {
+        "kind": "point",
+        "params": {
+          "value": 0.2
+        }
+      },
+      "analogues": null,
+      "policy": null,
+      "confidence": 1.0,
+      "n_eff": 1.0,
+      "status": "kb",
+      "evidence_ids": [],
+      "age_days": null,
+      "voi": null,
+      "owner": null
+    },
+    {
+      "slot_id": "shock:analogues",
+      "kind": "analogue_set",
+      "subject_id": "msft",
+      "label": "Past spending cuts by big buyers",
+      "dist": null,
+      "analogues": {
+        "event_ids": [
+          "evt_syn_scc_01",
+          "evt_syn_scc_02",
+          "evt_syn_scc_03",
+          "evt_syn_scc_04",
+          "evt_syn_scc_05",
+          "evt_syn_scc_06"
+        ]
+      },
+      "policy": null,
+      "confidence": 0.2,
+      "n_eff": 6.0,
+      "status": "kb",
+      "evidence_ids": [],
+      "age_days": null,
+      "voi": null,
+      "owner": null
+    },
+    {
+      "slot_id": "player:peer_buyers:policy",
+      "kind": "player_policy",
+      "subject_id": "peer_buyers",
+      "label": "How other cloud buyers respond",
+      "dist": null,
+      "analogues": null,
+      "policy": {
+        "player_id": "peer_buyers",
+        "action_ids": [
+          "hold",
+          "trim",
+          "counter"
+        ],
+        "rows": [
+          {
+            "bucket": "mild",
+            "probs": [
+              0.85,
+              0.1,
+              0.05
+            ],
+            "rationale": "Orders are committed quarters ahead.",
+            "precedent": "Base rate"
+          },
+          {
+            "bucket": "moderate",
+            "probs": [
+              0.7,
+              0.2,
+              0.1
+            ],
+            "rationale": "Some buyers hedge their supply risk.",
+            "precedent": "Base rate"
+          },
+          {
+            "bucket": "severe",
+            "probs": [
+              0.5,
+              0.3,
+              0.2
+            ],
+            "rationale": "A long disruption invites second sourcing.",
+            "precedent": "Base rate"
+          }
+        ],
+        "source": "base_rate",
+        "blend_lambda": 0.5
+      },
+      "confidence": 0.3,
+      "n_eff": 3.0,
+      "status": "kb",
+      "evidence_ids": [],
+      "age_days": null,
+      "voi": null,
+      "owner": null
+    }
+  ],
+  "params": [
+    {
+      "name": "action_counter_raise",
+      "dist": {
+        "kind": "point",
+        "params": {
+          "value": 0.05
+        }
+      },
+      "source": "prior",
+      "n_obs": 0,
+      "note": "Assumed, not fitted. Spend raise of the counter action under a spending cut.",
+      "pipeline_version": "p1.0.0"
+    },
+    {
+      "name": "action_trim_cut",
+      "dist": {
+        "kind": "point",
+        "params": {
+          "value": 0.1
+        }
+      },
+      "source": "prior",
+      "n_obs": 0,
+      "note": "Assumed, not fitted. Order cut of the trim action.",
+      "pipeline_version": "p1.0.0"
+    },
+    {
+      "name": "class_return_multiplier:customer_spend_cut",
+      "dist": {
+        "kind": "point",
+        "params": {
+          "value": 0.0
+        }
+      },
+      "source": "prior",
+      "n_obs": 0,
+      "note": "Assumed, not fitted. A buyer's own share-price reaction is not what hits its suppliers.",
+      "pipeline_version": "p1.0.0"
+    },
+    {
+      "name": "class_return_multiplier:key_person_departure",
+      "dist": {
+        "kind": "point",
+        "params": {
+          "value": 0.5
+        }
+      },
+      "source": "prior",
+      "n_obs": 0,
+      "note": "Assumed, not fitted. Key-person shocks pass mostly through the theme, half through the graph.",
+      "pipeline_version": "p1.0.0"
+    },
+    {
+      "name": "delta_hop",
+      "dist": {
+        "kind": "normal",
+        "params": {
+          "mu": 0.5,
+          "sigma": 0.1
+        }
+      },
+      "source": "prior",
+      "n_obs": 0,
+      "note": "Assumed, not fitted. Decay per extra hop.",
+      "pipeline_version": "p1.0.0"
+    },
+    {
+      "name": "exposure_alpha",
+      "dist": {
+        "kind": "point",
+        "params": {
+          "value": 0.5
+        }
+      },
+      "source": "prior",
+      "n_obs": 0,
+      "note": "Assumed, not fitted. Concavity of h(e) = e^alpha.",
+      "pipeline_version": "p1.0.0"
+    },
+    {
+      "name": "k_drift",
+      "dist": {
+        "kind": "point",
+        "params": {
+          "value": 1.2
+        }
+      },
+      "source": "prior",
+      "n_obs": 0,
+      "note": "Assumed, not fitted. Arrival shape for drifting names.",
+      "pipeline_version": "p1.0.0"
+    },
+    {
+      "name": "k_immediate",
+      "dist": {
+        "kind": "point",
+        "params": {
+          "value": 1.0
+        }
+      },
+      "source": "prior",
+      "n_obs": 0,
+      "note": "Assumed, not fitted. Arrival shape for immediate names.",
+      "pipeline_version": "p1.0.0"
+    },
+    {
+      "name": "k_next_session",
+      "dist": {
+        "kind": "point",
+        "params": {
+          "value": 1.0
+        }
+      },
+      "source": "prior",
+      "n_obs": 0,
+      "note": "Assumed, not fitted. Arrival shape for next-session names.",
+      "pipeline_version": "p1.0.0"
+    },
+    {
+      "name": "kappa_customer",
+      "dist": {
+        "kind": "normal",
+        "params": {
+          "mu": 0.368,
+          "sigma": 0.24
+        }
+      },
+      "source": "fitted",
+      "n_obs": 30,
+      "note": "Synthetic value for tests. Shrunk toward its prior.",
+      "pipeline_version": "p1.0.0"
+    },
+    {
+      "name": "kappa_rev",
+      "dist": {
+        "kind": "lognormal",
+        "params": {
+          "median": 1.5,
+          "sigma": 0.5
+        }
+      },
+      "source": "prior",
+      "n_obs": 0,
+      "note": "Assumed, not fitted. Share-price change per unit of revenue change.",
+      "pipeline_version": "p1.0.0"
+    },
+    {
+      "name": "kappa_rival",
+      "dist": {
+        "kind": "normal",
+        "params": {
+          "mu": 0.23599999999999996,
+          "sigma": 0.24
+        }
+      },
+      "source": "fitted",
+      "n_obs": 30,
+      "note": "Synthetic value for tests. Shrunk toward its prior.",
+      "pipeline_version": "p1.0.0"
+    },
+    {
+      "name": "kappa_supplier",
+      "dist": {
+        "kind": "normal",
+        "params": {
+          "mu": 0.7264705882352941,
+          "sigma": 0.2572478777137633
+        }
+      },
+      "source": "fitted",
+      "n_obs": 30,
+      "note": "Synthetic value for tests. Shrunk toward its prior.",
+      "pipeline_version": "p1.0.0"
+    },
+    {
+      "name": "kernel_gamma",
+      "dist": {
+        "kind": "point",
+        "params": {
+          "value": 1.0
+        }
+      },
+      "source": "prior",
+      "n_obs": 0,
+      "note": "Assumed, not fitted. Analogue kernel bandwidth.",
+      "pipeline_version": "p1.0.0"
+    },
+    {
+      "name": "lambda_policy",
+      "dist": {
+        "kind": "point",
+        "params": {
+          "value": 0.5
+        }
+      },
+      "source": "prior",
+      "n_obs": 0,
+      "note": "Assumed, not fitted. Weight of a researched policy.",
+      "pipeline_version": "p1.0.0"
+    },
+    {
+      "name": "m_ref",
+      "dist": {
+        "kind": "point",
+        "params": {
+          "value": 0.2
+        }
+      },
+      "source": "prior",
+      "n_obs": 0,
+      "note": "Assumed, not fitted. Reference cut size for scaling.",
+      "pipeline_version": "p1.0.0"
+    },
+    {
+      "name": "phi_theme:msft",
+      "dist": {
+        "kind": "normal",
+        "params": {
+          "mu": 0.28688524590163933,
+          "sigma": 0.07682212795973759
+        }
+      },
+      "source": "fitted",
+      "n_obs": 8,
+      "note": "Synthetic value for tests. Shrunk toward its prior.",
+      "pipeline_version": "p1.0.0"
+    },
+    {
+      "name": "phi_theme:nvda",
+      "dist": {
+        "kind": "normal",
+        "params": {
+          "mu": 0.31311475409836065,
+          "sigma": 0.07682212795973759
+        }
+      },
+      "source": "fitted",
+      "n_obs": 12,
+      "note": "Synthetic value for tests. Shrunk toward its prior.",
+      "pipeline_version": "p1.0.0"
+    },
+    {
+      "name": "phi_theme_pooled",
+      "dist": {
+        "kind": "normal",
+        "params": {
+          "mu": 0.3,
+          "sigma": 0.08944271909999159
+        }
+      },
+      "source": "fitted",
+      "n_obs": 30,
+      "note": "Synthetic value for tests. Shrunk toward its prior.",
+      "pipeline_version": "p1.0.0"
+    },
+    {
+      "name": "recalibration",
+      "dist": {
+        "kind": "point",
+        "params": {
+          "value": 1.0
+        }
+      },
+      "source": "prior",
+      "n_obs": 0,
+      "note": "Assumed, not fitted. Noise multiplier; fitted in Phase 2.",
+      "pipeline_version": "p1.0.0"
+    },
+    {
+      "name": "shrink_kappa0",
+      "dist": {
+        "kind": "point",
+        "params": {
+          "value": 5.0
+        }
+      },
+      "source": "prior",
+      "n_obs": 0,
+      "note": "Assumed, not fitted. Prior weight of the class mean.",
+      "pipeline_version": "p1.0.0"
+    },
+    {
+      "name": "tau_drift_h",
+      "dist": {
+        "kind": "lognormal",
+        "params": {
+          "median": 72.0,
+          "sigma": 0.3
+        }
+      },
+      "source": "prior",
+      "n_obs": 0,
+      "note": "Assumed, not fitted. Arrival time scale in hours for drifting names and for player responses.",
+      "pipeline_version": "p1.0.0"
+    },
+    {
+      "name": "tau_immediate_h",
+      "dist": {
+        "kind": "lognormal",
+        "params": {
+          "median": 0.75,
+          "sigma": 0.3
+        }
+      },
+      "source": "prior",
+      "n_obs": 0,
+      "note": "Assumed, not fitted. Arrival time scale in hours for immediate names.",
+      "pipeline_version": "p1.0.0"
+    },
+    {
+      "name": "tau_next_session_h",
+      "dist": {
+        "kind": "lognormal",
+        "params": {
+          "median": 1.5,
+          "sigma": 0.3
+        }
+      },
+      "source": "prior",
+      "n_obs": 0,
+      "note": "Assumed, not fitted. Arrival time scale in hours for names that trade in the next session.",
+      "pipeline_version": "p1.0.0"
+    },
+    {
+      "name": "theme_vol_daily",
+      "dist": {
+        "kind": "point",
+        "params": {
+          "value": 0.019
+        }
+      },
+      "source": "fitted",
+      "n_obs": 250,
+      "note": "Daily volatility of the semiconductor theme factor, from prices.",
+      "pipeline_version": "p1.0.0"
+    }
+  ],
+  "events": [
+    {
+      "event_id": "evt_syn_scc_01",
+      "shock_class": "customer_spend_cut",
+      "entity_id": null,
+      "yf_symbol": "SYNC1",
+      "name": "Synthetic spending cut 1",
+      "event_date": "2014-11-01",
+      "features": {
+        "onset": "sudden",
+        "size": "large"
+      },
+      "magnitude": 0.2,
+      "source_url": "https://example.com/synthetic/events/scc-1",
+      "quote": "Synthetic event for tests; no real filing.",
+      "reactions": [
+        {
+          "window": "reaction_1",
+          "series": "firm",
+          "car_pct": -3.5,
+          "z": -1.8,
+          "sigma_daily": 0.018
+        },
+        {
+          "window": "drift_2_21",
+          "series": "firm",
+          "car_pct": -2.9,
+          "z": -0.7,
+          "sigma_daily": 0.018
+        },
+        {
+          "window": "reaction_1",
+          "series": "theme",
+          "car_pct": -2.8,
+          "z": -1.44,
+          "sigma_daily": 0.018
+        },
+        {
+          "window": "drift_2_21",
+          "series": "theme",
+          "car_pct": -2.32,
+          "z": -0.56,
+          "sigma_daily": 0.018
+        }
+      ]
+    },
+    {
+      "event_id": "evt_syn_scc_02",
+      "shock_class": "customer_spend_cut",
+      "entity_id": null,
+      "yf_symbol": "SYNC2",
+      "name": "Synthetic spending cut 2",
+      "event_date": "2015-12-02",
+      "features": {
+        "onset": "planned",
+        "size": "small"
+      },
+      "magnitude": 0.08,
+      "source_url": "https://example.com/synthetic/events/scc-2",
+      "quote": "Synthetic event for tests; no real filing.",
+      "reactions": [
+        {
+          "window": "reaction_1",
+          "series": "firm",
+          "car_pct": -1.1,
+          "z": -0.6,
+          "sigma_daily": 0.018
+        },
+        {
+          "window": "drift_2_21",
+          "series": "firm",
+          "car_pct": -0.4,
+          "z": -0.1,
+          "sigma_daily": 0.018
+        },
+        {
+          "window": "reaction_1",
+          "series": "theme",
+          "car_pct": -0.88,
+          "z": -0.48,
+          "sigma_daily": 0.018
+        },
+        {
+          "window": "drift_2_21",
+          "series": "theme",
+          "car_pct": -0.32,
+          "z": -0.08,
+          "sigma_daily": 0.018
+        }
+      ]
+    },
+    {
+      "event_id": "evt_syn_scc_03",
+      "shock_class": "customer_spend_cut",
+      "entity_id": null,
+      "yf_symbol": "SYNC3",
+      "name": "Synthetic spending cut 3",
+      "event_date": "2016-10-03",
+      "features": {
+        "onset": "sudden",
+        "size": "small"
+      },
+      "magnitude": 0.1,
+      "source_url": "https://example.com/synthetic/events/scc-3",
+      "quote": "Synthetic event for tests; no real filing.",
+      "reactions": [
+        {
+          "window": "reaction_1",
+          "series": "firm",
+          "car_pct": -2.0,
+          "z": -1.1,
+          "sigma_daily": 0.018
+        },
+        {
+          "window": "drift_2_21",
+          "series": "firm",
+          "car_pct": -1.6,
+          "z": -0.4,
+          "sigma_daily": 0.018
+        },
+        {
+          "window": "reaction_1",
+          "series": "theme",
+          "car_pct": -1.6,
+          "z": -0.88,
+          "sigma_daily": 0.018
+        },
+        {
+          "window": "drift_2_21",
+          "series": "theme",
+          "car_pct": -1.28,
+          "z": -0.32,
+          "sigma_daily": 0.018
+        }
+      ]
+    },
+    {
+      "event_id": "evt_syn_scc_04",
+      "shock_class": "customer_spend_cut",
+      "entity_id": null,
+      "yf_symbol": "SYNC4",
+      "name": "Synthetic spending cut 4",
+      "event_date": "2017-11-04",
+      "features": {
+        "onset": "planned",
+        "size": "large"
+      },
+      "magnitude": 0.25,
+      "source_url": "https://example.com/synthetic/events/scc-4",
+      "quote": "Synthetic event for tests; no real filing.",
+      "reactions": [
+        {
+          "window": "reaction_1",
+          "series": "firm",
+          "car_pct": -2.6,
+          "z": -1.3,
+          "sigma_daily": 0.018
+        },
+        {
+          "window": "drift_2_21",
+          "series": "firm",
+          "car_pct": -3.8,
+          "z": -0.9,
+          "sigma_daily": 0.018
+        },
+        {
+          "window": "reaction_1",
+          "series": "theme",
+          "car_pct": -2.08,
+          "z": -1.04,
+          "sigma_daily": 0.018
+        },
+        {
+          "window": "drift_2_21",
+          "series": "theme",
+          "car_pct": -3.04,
+          "z": -0.72,
+          "sigma_daily": 0.018
+        }
+      ]
+    },
+    {
+      "event_id": "evt_syn_scc_05",
+      "shock_class": "customer_spend_cut",
+      "entity_id": null,
+      "yf_symbol": "SYNC5",
+      "name": "Synthetic spending cut 5",
+      "event_date": "2018-12-05",
+      "features": {
+        "onset": "sudden",
+        "size": "large"
+      },
+      "magnitude": 0.3,
+      "source_url": "https://example.com/synthetic/events/scc-5",
+      "quote": "Synthetic event for tests; no real filing.",
+      "reactions": [
+        {
+          "window": "reaction_1",
+          "series": "firm",
+          "car_pct": -4.4,
+          "z": -2.2,
+          "sigma_daily": 0.018
+        },
+        {
+          "window": "drift_2_21",
+          "series": "firm",
+          "car_pct": -2.1,
+          "z": -0.5,
+          "sigma_daily": 0.018
+        },
+        {
+          "window": "reaction_1",
+          "series": "theme",
+          "car_pct": -3.52,
+          "z": -1.76,
+          "sigma_daily": 0.018
+        },
+        {
+          "window": "drift_2_21",
+          "series": "theme",
+          "car_pct": -1.68,
+          "z": -0.4,
+          "sigma_daily": 0.018
+        }
+      ]
+    },
+    {
+      "event_id": "evt_syn_scc_06",
+      "shock_class": "customer_spend_cut",
+      "entity_id": null,
+      "yf_symbol": "SYNC6",
+      "name": "Synthetic spending cut 6",
+      "event_date": "2019-10-06",
+      "features": {
+        "onset": "planned",
+        "size": "small"
+      },
+      "magnitude": null,
+      "source_url": "https://example.com/synthetic/events/scc-6",
+      "quote": "Synthetic event for tests; no real filing.",
+      "reactions": [
+        {
+          "window": "reaction_1",
+          "series": "firm",
+          "car_pct": -0.6,
+          "z": -0.3,
+          "sigma_daily": 0.018
+        },
+        {
+          "window": "drift_2_21",
+          "series": "firm",
+          "car_pct": 0.5,
+          "z": 0.1,
+          "sigma_daily": 0.018
+        },
+        {
+          "window": "reaction_1",
+          "series": "theme",
+          "car_pct": -0.48,
+          "z": -0.24,
+          "sigma_daily": 0.018
+        },
+        {
+          "window": "drift_2_21",
+          "series": "theme",
+          "car_pct": 0.4,
+          "z": 0.08,
+          "sigma_daily": 0.018
+        }
+      ]
+    }
+  ],
+  "players": [
+    {
+      "player_id": "peer_buyers",
+      "name": "Other cloud buyers",
+      "who": "Meta",
+      "member_ids": [
+        "meta"
+      ],
+      "sees": "Microsoft pulling back, and what it says about demand.",
+      "actions": [
+        {
+          "action_id": "hold",
+          "label": "Keep spending plans",
+          "description": "No change to spending."
+        },
+        {
+          "action_id": "trim",
+          "label": "Follow with cuts",
+          "description": "Each buyer cuts some spending with its suppliers."
+        },
+        {
+          "action_id": "counter",
+          "label": "Step in",
+          "description": "Each buyer raises some spending with its suppliers."
+        }
+      ],
+      "decision_t_hours": 48.0
+    }
+  ],
+  "grid": [
+    {
+      "i": 0,
+      "t_hours": 0.0,
+      "kind": "intraday",
+      "us_sessions": 0,
+      "label": "Now"
+    },
+    {
+      "i": 1,
+      "t_hours": 0.25,
+      "kind": "intraday",
+      "us_sessions": 0,
+      "label": null
+    },
+    {
+      "i": 2,
+      "t_hours": 1.0,
+      "kind": "intraday",
+      "us_sessions": 0,
+      "label": null
+    },
+    {
+      "i": 3,
+      "t_hours": 2.5,
+      "kind": "intraday",
+      "us_sessions": 0,
+      "label": null
+    },
+    {
+      "i": 4,
+      "t_hours": 3.5,
+      "kind": "intraday",
+      "us_sessions": 0,
+      "label": null
+    },
+    {
+      "i": 5,
+      "t_hours": 6.0,
+      "kind": "intraday",
+      "us_sessions": 0,
+      "label": null
+    },
+    {
+      "i": 6,
+      "t_hours": 9.0,
+      "kind": "intraday",
+      "us_sessions": 0,
+      "label": null
+    },
+    {
+      "i": 7,
+      "t_hours": 17.0,
+      "kind": "intraday",
+      "us_sessions": 0,
+      "label": null
+    },
+    {
+      "i": 8,
+      "t_hours": 18.0,
+      "kind": "intraday",
+      "us_sessions": 0,
+      "label": null
+    },
+    {
+      "i": 9,
+      "t_hours": 20.0,
+      "kind": "intraday",
+      "us_sessions": 0,
+      "label": null
+    },
+    {
+      "i": 10,
+      "t_hours": 23.5,
+      "kind": "close",
+      "us_sessions": 1,
+      "label": "Day 1"
+    },
+    {
+      "i": 11,
+      "t_hours": 47.5,
+      "kind": "close",
+      "us_sessions": 2,
+      "label": "Day 2"
+    },
+    {
+      "i": 12,
+      "t_hours": 71.5,
+      "kind": "close",
+      "us_sessions": 3,
+      "label": "Day 3"
+    },
+    {
+      "i": 13,
+      "t_hours": 95.5,
+      "kind": "close",
+      "us_sessions": 4,
+      "label": "Day 4"
+    },
+    {
+      "i": 14,
+      "t_hours": 167.5,
+      "kind": "close",
+      "us_sessions": 5,
+      "label": "Day 7"
+    },
+    {
+      "i": 15,
+      "t_hours": 191.5,
+      "kind": "close",
+      "us_sessions": 6,
+      "label": "Day 8"
+    },
+    {
+      "i": 16,
+      "t_hours": 215.5,
+      "kind": "close",
+      "us_sessions": 7,
+      "label": "Day 9"
+    },
+    {
+      "i": 17,
+      "t_hours": 239.5,
+      "kind": "close",
+      "us_sessions": 8,
+      "label": "Day 10"
+    },
+    {
+      "i": 18,
+      "t_hours": 263.5,
+      "kind": "close",
+      "us_sessions": 9,
+      "label": "Day 11"
+    },
+    {
+      "i": 19,
+      "t_hours": 335.5,
+      "kind": "close",
+      "us_sessions": 10,
+      "label": "Day 14"
+    },
+    {
+      "i": 20,
+      "t_hours": 359.5,
+      "kind": "close",
+      "us_sessions": 11,
+      "label": "Day 15"
+    },
+    {
+      "i": 21,
+      "t_hours": 383.5,
+      "kind": "close",
+      "us_sessions": 12,
+      "label": "Day 16"
+    },
+    {
+      "i": 22,
+      "t_hours": 407.5,
+      "kind": "close",
+      "us_sessions": 13,
+      "label": "Day 17"
+    },
+    {
+      "i": 23,
+      "t_hours": 431.5,
+      "kind": "close",
+      "us_sessions": 14,
+      "label": "Day 18"
+    },
+    {
+      "i": 24,
+      "t_hours": 503.5,
+      "kind": "close",
+      "us_sessions": 15,
+      "label": "Day 21"
+    },
+    {
+      "i": 25,
+      "t_hours": 527.5,
+      "kind": "close",
+      "us_sessions": 16,
+      "label": "Day 22"
+    },
+    {
+      "i": 26,
+      "t_hours": 551.5,
+      "kind": "close",
+      "us_sessions": 17,
+      "label": "Day 23"
+    },
+    {
+      "i": 27,
+      "t_hours": 575.5,
+      "kind": "close",
+      "us_sessions": 18,
+      "label": "Day 24"
+    },
+    {
+      "i": 28,
+      "t_hours": 599.5,
+      "kind": "close",
+      "us_sessions": 19,
+      "label": "Day 25"
+    },
+    {
+      "i": 29,
+      "t_hours": 671.5,
+      "kind": "close",
+      "us_sessions": 20,
+      "label": "Day 28"
+    },
+    {
+      "i": 30,
+      "t_hours": 695.5,
+      "kind": "close",
+      "us_sessions": 21,
+      "label": "Day 29"
+    },
+    {
+      "i": 31,
+      "t_hours": 720.0,
+      "kind": "close",
+      "us_sessions": 21,
+      "label": "Day 30"
+    }
+  ],
+  "pipeline_version": "p1.0.0",
+  "created_at": "2026-12-04T00:00:00Z",
+  "input_hash": "eba8af7f5dd9471c8662a7758b67d3612486908329117917ea55db93ee7500f3"
+}

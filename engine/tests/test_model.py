@@ -1,0 +1,89 @@
+import pytest
+
+from ripple_contracts.models import ScenarioSpec
+from ripple_engine.errors import InvalidSpecError
+from ripple_engine.ids import MAGNITUDE, PRICED_IN, policy_slot
+from ripple_engine.model import compile_model
+from ripple_engine.priors import POOLED_PHI
+
+
+def test_compile_reads_slots_and_params(key_spec: ScenarioSpec) -> None:
+    model = compile_model(key_spec)
+    assert len(model.exposure) == len(model.layout.edges)
+    assert sum(s is not None for s in model.sign) == 3
+    assert model.phi_name == "phi_theme:nvda"
+    assert model.param_mean("m_ref") == 0.2
+    assert model.magnitude.params == {"value": 0.0}
+    assert model.player is not None
+    with pytest.raises(InvalidSpecError):
+        model.param("missing")
+
+
+def test_missing_magnitude_slot_uses_the_stated_size(cut_spec: ScenarioSpec) -> None:
+    trimmed = cut_spec.model_copy(
+        update={"slots": [s for s in cut_spec.slots if s.slot_id != MAGNITUDE]}
+    )
+    model = compile_model(trimmed)
+    assert model.magnitude.params == {"value": 0.2}
+    assert model.phi_name == "phi_theme:msft"
+    no_magnitude = trimmed.model_copy(
+        update={"shock": trimmed.shock.model_copy(update={"magnitude": None})}
+    )
+    with pytest.raises(InvalidSpecError):
+        compile_model(no_magnitude)
+
+
+def test_missing_priced_in_slot_is_rejected(any_spec: ScenarioSpec) -> None:
+    trimmed = any_spec.model_copy(
+        update={"slots": [s for s in any_spec.slots if s.slot_id != PRICED_IN]}
+    )
+    with pytest.raises(InvalidSpecError, match="shock:priced_in"):
+        compile_model(trimmed)
+
+
+def test_player_without_policy_slot_is_rejected(any_spec: ScenarioSpec) -> None:
+    slot_id = policy_slot(any_spec.players[0].player_id)
+    without = any_spec.model_copy(
+        update={"slots": [s for s in any_spec.slots if s.slot_id != slot_id]}
+    )
+    with pytest.raises(InvalidSpecError, match="no policy slot"):
+        compile_model(without)
+    emptied = [
+        s.model_copy(update={"policy": None}) if s.slot_id == slot_id else s for s in any_spec.slots
+    ]
+    with pytest.raises(InvalidSpecError, match="no policy slot"):
+        compile_model(any_spec.model_copy(update={"slots": emptied}))
+
+
+@pytest.mark.parametrize(
+    ("members", "problem"),
+    [
+        ([], "no members"),
+        (["meta", "meta"], "duplicate members"),
+        (["nvda"], "the shocked company"),
+        (["googl"], "outside the spec: googl"),
+    ],
+)
+def test_bad_player_members_are_rejected(
+    key_spec: ScenarioSpec, members: list[str], problem: str
+) -> None:
+    player = key_spec.players[0].model_copy(update={"member_ids": members})
+    with pytest.raises(InvalidSpecError, match=problem):
+        compile_model(key_spec.model_copy(update={"players": [player]}))
+
+
+def test_pooled_phi_when_hub_has_none(key_spec: ScenarioSpec) -> None:
+    params = [p for p in key_spec.params if not p.name.startswith("phi_theme:")]
+    assert compile_model(key_spec.model_copy(update={"params": params})).phi_name == POOLED_PHI
+
+
+def test_invalid_specs_are_rejected(key_spec: ScenarioSpec) -> None:
+    with pytest.raises(InvalidSpecError):
+        compile_model(key_spec.model_copy(update={"grid": []}))
+    edge_slot = f"edge:{key_spec.edges[0].edge_id}:exposure"
+    with pytest.raises(InvalidSpecError):
+        compile_model(
+            key_spec.model_copy(
+                update={"slots": [s for s in key_spec.slots if s.slot_id != edge_slot]}
+            )
+        )

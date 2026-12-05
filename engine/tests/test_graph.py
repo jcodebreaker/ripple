@@ -1,0 +1,77 @@
+import numpy as np
+import pytest
+
+from ripple_contracts.enums import ShockClass
+from ripple_contracts.models import ScenarioSpec
+from ripple_engine import graph
+from ripple_engine.model import compile_model
+from ripple_engine.sampling import mean_draws
+from ripple_engine.spec_builder import with_hash
+from ripple_engine.testing import chain_kb, column, fresh_spec, point, simulate_raw
+
+
+def test_edge_weights_combine_sign_kappa_exposure_and_existence(key_spec: ScenarioSpec) -> None:
+    model = compile_model(key_spec)
+    draws = mean_draws(model)
+    weights = graph.edge_weights(model.layout, draws)
+    i = [e.edge_id for e in model.layout.edges].index("nvda>tsmc:supplier")
+    kappa = graph.kappa_matrix(model.layout, draws)[0, i]
+    assert weights[0, i] == kappa * 0.12**0.5 * 0.98
+    rival = [e.edge_id for e in model.layout.edges].index("nvda>amd:rival")
+    assert weights[0, rival] < 0.0
+
+
+def test_push_and_spread_on_a_known_graph(key_spec: ScenarioSpec) -> None:
+    layout = compile_model(key_spec).layout
+    weights = np.zeros((1, len(layout.edges)))
+    tsmc_asml = [e.edge_id for e in layout.edges].index("tsmc>asml:supplier")
+    weights[0, tsmc_asml] = 0.5
+    first = np.zeros((1, layout.n_nodes))
+    first[0, layout.index("tsmc")] = 2.0
+    pushed = graph.push(weights, first, layout)
+    assert pushed[0, layout.index("asml")] == 1.0
+    total = graph.spread(weights, first, np.array([0.5]), layout)
+    assert total[0, layout.index("asml")] == 0.5
+    assert total[0, layout.index("tsmc")] == 2.0
+
+
+def test_hub_is_cut_out_and_demand_targets_suppliers(cut_spec: ScenarioSpec) -> None:
+    layout = compile_model(cut_spec).layout
+    free = graph.hub_free(layout)
+    assert not free[layout.from_hub()].any()
+    base = np.ones((1, len(layout.edges)))
+    demand = graph.demand(layout, base, np.array([0.2]))
+    assert demand[0, layout.index("nvda")] == -0.2
+    assert demand[0, layout.index("tsmc")] == 0.0
+    impulse = graph.from_hub(layout, base, np.array([2.0]))
+    assert impulse[0, layout.index("amd")] == 2.0
+
+
+def test_third_hop_is_weighted_by_delta_squared(key_spec: ScenarioSpec) -> None:
+    layout = compile_model(key_spec).layout
+    ids = [(e.src_id, e.dst_id) for e in layout.edges]
+    weights = np.zeros((1, len(layout.edges)))
+    for pair, weight in ((("meta", "nvda"), 0.5), (("nvda", "tsmc"), 0.4), (("tsmc", "asml"), 0.5)):
+        weights[0, ids.index(pair)] = weight
+    first = np.zeros((1, layout.n_nodes))
+    first[0, layout.index("meta")] = 1.0
+    total = graph.spread(weights, first, np.array([0.5]), layout)
+    expected = {"meta": 1.0, "nvda": 0.5 * 0.5, "tsmc": 0.5**2 * 0.5 * 0.4, "asml": 0.0}
+    for entity_id, value in expected.items():
+        assert total[0, layout.index(entity_id)] == pytest.approx(value)
+
+
+@pytest.mark.parametrize(
+    ("shock_class", "hub"),
+    [(ShockClass.KEY_PERSON_DEPARTURE, "nvda"), (ShockClass.CUSTOMER_SPEND_CUT, "msft")],
+)
+def test_hop_decay_holds_on_a_strong_chain(shock_class: ShockClass, hub: str) -> None:
+    spec = fresh_spec(shock_class, chain_kb((0.9, 0.9), hub))
+    strong = point(1.5)
+    params = [
+        p.model_copy(update={"dist": strong}) if p.name == "kappa_supplier" else p
+        for p in spec.params
+    ]
+    spec = with_hash(spec.model_copy(update={"params": params}))
+    medians = np.abs(np.median(simulate_raw(spec, 2000, 3).final, axis=0))
+    assert medians[column(spec, "b")] < 0.9 * medians[column(spec, "a")]
