@@ -11,11 +11,13 @@ from ripple_research.mode import (
 )
 from ripple_research.orchestrator import ResearchOrchestrator, Services
 from ripple_research.setup import ClientFactory, SetupConfig, default_client
+from ripple_research.viewer import Viewer
 
 
 def create_orchestrator(
     kb: KnowledgeBase,
     engine: Engine,
+    viewer: Viewer,
     filings: FilingSource,
     settings: Settings,
     *,
@@ -32,7 +34,7 @@ def create_orchestrator(
         client_factory=client_factory,
         clock=clock or SystemClock(),
     )
-    return ResearchOrchestrator(Services(kb, engine, filings, settings, setup))
+    return ResearchOrchestrator(Services(kb, engine, viewer, filings, settings, setup))
 
 
-__all__ = ["ResearchOrchestrator", "create_orchestrator", "resolve_research_mode"]
+__all__ = ["ResearchOrchestrator", "Viewer", "create_orchestrator", "resolve_research_mode"]

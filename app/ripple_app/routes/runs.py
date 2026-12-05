@@ -8,6 +8,7 @@ from ripple_app.deps import Services, ServicesDep
 from ripple_app.errors import ApiError
 from ripple_app.ids import parse_count, spec_version_of
 from ripple_app.sse import event_stream, resume_point
+from ripple_app.view.provenance import provenance
 from ripple_contracts.errors import NotFoundError
 from ripple_contracts.models import RunSummary, SimSnapshot, Snapshot, ValueProvenance
 
@@ -103,4 +104,4 @@ async def value(
     container = services.container
     current = find_snapshot(services, run_id, version)
     spec = container.kb.load_spec(run_id, spec_version_of(current.spec_id))
-    return container.engine.provenance(spec, current, value_id, container.kb)
+    return provenance(spec, current, value_id, container.kb)

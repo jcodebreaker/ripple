@@ -32,6 +32,7 @@ from ripple_research.setup import ResearchSetup, SetupConfig, live_setup, offlin
 from ripple_research.simulate import RESEARCH_SKIPPED, Simulated, simulate
 from ripple_research.specs import commit_spec, save_first_spec
 from ripple_research.structurer import structure
+from ripple_research.viewer import Viewer
 
 FATAL_CODE = "internal_error"
 SETTLED = frozenset({SlotStatus.FILLED, SlotStatus.UNFILLED})
@@ -41,6 +42,7 @@ SETTLED = frozenset({SlotStatus.FILLED, SlotStatus.UNFILLED})
 class Services:
     kb: KnowledgeBase
     engine: Engine
+    viewer: Viewer
     filings: FilingSource
     settings: Settings
     setup: SetupConfig
@@ -92,8 +94,9 @@ async def research(context: RunContext, v0: Simulated) -> Simulated:
 
 def finish(context: RunContext, previous: Simulated, flags: list[str]) -> None:
     version = previous.snapshot.version + 1
-    final = simulate(context, Stage.FINAL, version, previous, flags).snapshot
-    entry = context.kb.ledger_append(ledger_entry(context, final))
+    simulated = simulate(context, Stage.FINAL, version, previous, flags)
+    final = simulated.snapshot
+    entry = context.kb.ledger_append(ledger_entry(context, simulated))
     unfilled = [s.slot_id for s in context.working_spec().slots if s.status == SlotStatus.UNFILLED]
     context.log.emit(
         RunDone(
@@ -119,6 +122,7 @@ class ResearchOrchestrator:
             settings=services.settings,
             kb=services.kb,
             engine=services.engine,
+            viewer=services.viewer,
             filings=services.filings,
             clock=clock,
             log=EventLog(request.run_id, clock),

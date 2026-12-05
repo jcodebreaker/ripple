@@ -1,7 +1,7 @@
 import numpy as np
 
 from ripple_contracts.enums import GridKind
-from ripple_contracts.models import GridPoint
+from ripple_contracts.models import GridPoint, ScenarioSpec
 from ripple_engine.arrays import BoolArray, FloatArray
 from ripple_engine.units import PERCENT, TRADING_DAYS
 
@@ -42,3 +42,7 @@ def player_ramp(t_hours: FloatArray, decision_hours: float, tau: FloatArray) -> 
 
 def half_width_80(implied_vol_annual: float, sessions: FloatArray) -> FloatArray:
     return 1.2816 * implied_vol_annual * PERCENT * np.sqrt(sessions / TRADING_DAYS)
+
+
+def grid_index(spec: ScenarioSpec, t_hours: float) -> int:
+    return max((g.i for g in spec.grid if g.t_hours <= t_hours), default=0)

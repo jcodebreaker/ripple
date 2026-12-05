@@ -6,7 +6,6 @@ from ripple_contracts.enums import ShockClass, Stage
 from ripple_contracts.models import (
     Bar,
     Claim,
-    DiffItem,
     Document,
     Edge,
     Entity,
@@ -25,8 +24,8 @@ from ripple_contracts.models import (
     Slot,
     Snapshot,
     Subgraph,
-    ValueProvenance,
 )
+from ripple_contracts.results import SimResult
 
 
 class KnowledgeBase(Protocol):
@@ -76,24 +75,7 @@ class Engine(Protocol):
 
     def build_spec(self, shock: Shock, kb: KnowledgeBase, run_id: str) -> ScenarioSpec: ...
     def coverage(self, spec: ScenarioSpec) -> list[Slot]: ...
-    def simulate(
-        self,
-        spec: ScenarioSpec,
-        stage: Stage,
-        version: int,
-        n_runs: int,
-        previous: Snapshot | None = None,
-    ) -> Snapshot: ...
-    def diff(
-        self,
-        previous_spec: ScenarioSpec,
-        previous: Snapshot,
-        current_spec: ScenarioSpec,
-        current: Snapshot,
-    ) -> list[DiffItem]: ...
-    def provenance(
-        self, spec: ScenarioSpec, snapshot: Snapshot, value_id: str, kb: KnowledgeBase
-    ) -> ValueProvenance: ...
+    def simulate(self, spec: ScenarioSpec, stage: Stage, n_runs: int) -> SimResult: ...
 
 
 class Orchestrator(Protocol):

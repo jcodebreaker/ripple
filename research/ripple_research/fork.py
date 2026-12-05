@@ -5,7 +5,7 @@ from ripple_contracts.models import Dist, RunDone, ScenarioSpec, ShockParsed, Sl
 from ripple_research.context import RunContext
 from ripple_research.ledger import ledger_entry
 from ripple_research.shock_builder import apply_overrides
-from ripple_research.simulate import Simulated, emit_diff, simulate
+from ripple_research.simulate import Shown, emit_diff, simulate
 from ripple_research.specs import next_version
 
 
@@ -30,13 +30,13 @@ def _spec_for(
     return None
 
 
-def parent_result(context: RunContext, run_id: str, latest: ScenarioSpec) -> Simulated | None:
+def parent_result(context: RunContext, run_id: str, latest: ScenarioSpec) -> Shown | None:
     try:
         snapshot = context.kb.load_snapshot(run_id)
     except NotFoundError:
         return None
     spec = _spec_for(context, run_id, latest, snapshot.spec_hash)
-    return Simulated(spec, snapshot) if spec is not None else None
+    return Shown(spec, snapshot) if spec is not None else None
 
 
 async def run_fork(context: RunContext, parent_run_id: str) -> None:
@@ -53,7 +53,7 @@ async def run_fork(context: RunContext, parent_run_id: str) -> None:
     previous = parent_result(context, parent_run_id, parent)
     if previous is not None:
         emit_diff(context, previous, final)
-    entry = context.kb.ledger_append(ledger_entry(context, final.snapshot))
+    entry = context.kb.ledger_append(ledger_entry(context, final))
     context.log.emit(
         RunDone(
             final_version=final.snapshot.version,

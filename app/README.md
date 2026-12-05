@@ -7,7 +7,8 @@
 - `ripple serve` starts uvicorn on `RIPPLE_HOST:RIPPLE_PORT` (default `127.0.0.1:8787`). It binds only to `127.0.0.1`, `localhost` or `::1`, accepts only `127.0.0.1`, `localhost` and `[::1]` in the `Host` header, and on Ctrl-C marks live runs interrupted and closes open streams before waiting at most 3 s. The same server on the synthetic fakes and the fixture orchestrator, with no database and no network, is `ripple-dev serve` from the development-only `testing` package.
 - `ripple research "<question>" [--offline] [--jsonl <file>]` runs one question through the real research orchestrator, knowledge base and engine, and prints one JSON event per line.
 - `ripple_app.main.create_app(settings=None, build=build_real_container, heartbeat_s=15.0) -> FastAPI` builds the app for tests or embedding; tests pass `ripple_testing.app.container.build_fake_container`.
-- `ripple_app.container.build_real_container(settings) -> Container` wires the knowledge base, engine, filing source and orchestrator.
+- `ripple_app.container.build_real_container(settings) -> Container` wires the knowledge base, filing source and orchestrator, handing research the engine and the app's `SnapshotViewer`.
+- `ripple_app.view` is the presentation layer the engine used to hold. `snapshot.compose(spec, result, version, previous, engine_version)` turns the engine's `SimResult` into the `Snapshot` contract: names, labels, the usual-range label, driver labels and shares, confidence, ranks, why and watch sentences (`texts`), timeline, chapters and meta (`story`), the player's histogram, moves and scenario labels (`players`). `diff.diff` decides which medians, ranges and ranks changed enough to report and words the cause, using the engine's `replay` and `attribute`. `provenance.provenance` resolves a value ID (`value_ids`) to its slots, parameters and evidence. `viewer.SnapshotViewer` implements research's `Viewer` port with these.
 
 ## Endpoints
 
@@ -48,7 +49,7 @@ cd app && npm ci && npm run lint && npm test
 2. Each `RunEvent` gets the next sequence number, is appended to SQLite (`run_event`), updates the run row (title, stage, run count, status) and goes to every live subscriber.
 3. `GET .../events` subscribes first, replays stored events after the resume point, then forwards live ones with de-duplication by sequence number.
 4. The browser opens one `EventSource` per run. Its handlers fill a single state object, and each `sim.snapshot` rebuilds the components while the playhead, selection and play state are kept. Every figure is computed from the snapshot by interpolation, multiplication by a market value, or a sum, and is rendered with its value ID in `data-vid`.
-5. Clicking a figure in a drawer calls the values endpoint, which asks the engine for that figure's provenance. The quote can be expanded through the evidence and excerpt endpoints.
+5. Clicking a figure in a drawer calls the values endpoint, which resolves that figure's provenance in `ripple_app.view.provenance`. The quote can be expanded through the evidence and excerpt endpoints.
 
 ## Front end
 

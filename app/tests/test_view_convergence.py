@@ -1,7 +1,8 @@
+from ripple_app.view.diff import MEDIAN_THRESHOLD, MEDIAN_WIDTH_SHARE, Finals, finals
 from ripple_contracts.enums import Stage
 from ripple_contracts.models import ScenarioSpec
-from ripple_engine import create_engine
-from ripple_engine.diffing import MEDIAN_THRESHOLD, MEDIAN_WIDTH_SHARE, simulated
+from ripple_engine.diffing import replay
+from ripple_testing import make_snapshot
 
 TOP = 5
 FLOOR = 0.25
@@ -13,12 +14,15 @@ def tolerance(width: float) -> float:
     return max(FLOOR, WIDTH_SHARE * width)
 
 
+def simulated(spec: ScenarioSpec, seed: int, n_runs: int) -> Finals:
+    return finals(replay(spec, seed, n_runs), spec.shock.target_id)
+
+
 def test_top_five_medians_converge(any_spec: ScenarioSpec) -> None:
-    engine = create_engine()
-    final = engine.simulate(any_spec, Stage.FINAL, 2, 10_000)
+    final = make_snapshot(any_spec, Stage.FINAL, 2, 10_000)
     for stage in (Stage.V0, Stage.V1):
         quick = {
-            n.entity_id: n.effect.p50[-1] for n in engine.simulate(any_spec, stage, 1, 2000).nodes
+            n.entity_id: n.effect.p50[-1] for n in make_snapshot(any_spec, stage, 1, 2000).nodes
         }
         for node in final.nodes[:TOP]:
             width = node.effect.p90[-1] - node.effect.p10[-1]

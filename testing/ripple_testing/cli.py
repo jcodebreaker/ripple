@@ -4,12 +4,13 @@ from typing import Annotated
 import typer
 
 from ripple_app.cli import run_question, run_server
+from ripple_app.view.viewer import SnapshotViewer
 from ripple_contracts.enums import ShockClass
 from ripple_contracts.protocols import Orchestrator
 from ripple_contracts.settings import Settings
 from ripple_engine import create_engine
 from ripple_research import create_orchestrator
-from ripple_testing import FakeEngine, FakeFilingSource, InMemoryKB, make_shock
+from ripple_testing import FakeFilingSource, InMemoryKB, make_shock
 from ripple_testing.app.container import build_fake_container
 from ripple_testing.app.fixture_log import write_fixture
 from ripple_testing.goldens.database import freeze_database
@@ -27,7 +28,7 @@ cli = typer.Typer(
 
 def fake_research_orchestrator(settings: Settings) -> Orchestrator:
     filings = FakeFilingSource(settings.docs_dir)
-    return create_orchestrator(InMemoryKB(), FakeEngine(), filings, settings)
+    return create_orchestrator(InMemoryKB(), create_engine(), SnapshotViewer(), filings, settings)
 
 
 @cli.command()

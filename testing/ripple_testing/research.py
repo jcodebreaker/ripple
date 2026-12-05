@@ -4,6 +4,7 @@ from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import Protocol
 
+from ripple_app.view.viewer import SnapshotViewer
 from ripple_contracts.enums import Calendar, RoleClass
 from ripple_contracts.models import (
     DiffItem,
@@ -16,9 +17,10 @@ from ripple_contracts.models import (
 )
 from ripple_contracts.protocols import KnowledgeBase
 from ripple_contracts.settings import Settings
+from ripple_engine import create_engine
 from ripple_research import create_orchestrator
 from ripple_research.fixtures import default_fixture_root
-from ripple_testing import FakeEngine, FakeFilingSource, InMemoryKB
+from ripple_testing import FakeFilingSource, InMemoryKB
 from ripple_testing.mini_kb import MiniKBData, load_mini_kb
 
 FIXTURES = default_fixture_root()
@@ -132,7 +134,7 @@ class FakeClock:
         await asyncio.sleep(0)
 
 
-class RecordingEngine(FakeEngine):
+class RecordingViewer(SnapshotViewer):
     def __init__(self) -> None:
         self.diffs: list[tuple[str, str]] = []
 
@@ -149,7 +151,7 @@ class RecordingEngine(FakeEngine):
 
 async def run_request(
     kb: KnowledgeBase,
-    engine: FakeEngine,
+    viewer: SnapshotViewer,
     settings: Settings,
     directory: Path,
     request: RunRequest,
@@ -157,7 +159,8 @@ async def run_request(
 ) -> list[RunEvent]:
     orchestrator = create_orchestrator(
         kb,
-        engine,
+        create_engine(),
+        viewer,
         FakeFilingSource(directory),
         settings,
         clock=clock or FakeClock(),
@@ -169,11 +172,11 @@ async def run_request(
 
 async def run_with(
     kb: KnowledgeBase,
-    engine: FakeEngine,
+    viewer: SnapshotViewer,
     settings: Settings,
     directory: Path,
     question: str,
     run_id: str,
 ) -> list[RunEvent]:
     request = RunRequest(run_id=run_id, question=question)
-    return await run_request(kb, engine, settings, directory, request)
+    return await run_request(kb, viewer, settings, directory, request)

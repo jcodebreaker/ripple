@@ -1,5 +1,8 @@
 from itertools import zip_longest
 
+from ripple_app.view.provenance import provenance as resolve
+from ripple_app.view.snapshot import compose
+from ripple_app.view.viewer import SnapshotViewer
 from ripple_contracts.enums import Stage
 from ripple_contracts.models import ScenarioSpec, Snapshot
 from ripple_engine import create_engine
@@ -34,9 +37,15 @@ def array(values: FloatArray) -> Json:
     return found
 
 
-def snapshots(spec: ScenarioSpec) -> dict[str, Snapshot]:
+def composed(
+    spec: ScenarioSpec, stage: Stage, version: int, n_runs: int, previous: Snapshot | None = None
+) -> Snapshot:
     engine = create_engine()
-    return {f"{s}@{n}": engine.simulate(spec, s, 1, n) for s, n in STAGE_RUNS}
+    return compose(spec, engine.simulate(spec, stage, n_runs), version, previous, engine.version)
+
+
+def snapshots(spec: ScenarioSpec) -> dict[str, Snapshot]:
+    return {f"{s}@{n}": composed(spec, s, 1, n) for s, n in STAGE_RUNS}
 
 
 def mean_mode(spec: ScenarioSpec) -> Json:
@@ -58,11 +67,10 @@ def mean_mode(spec: ScenarioSpec) -> Json:
 
 
 def fork(spec: ScenarioSpec) -> Json:
-    engine = create_engine()
     forked = set_slot(spec, PRICED_IN, point(FORK_PRICED_IN))
-    before = engine.simulate(spec, Stage.V0, 0, FORK_RUNS)
-    after = engine.simulate(forked, Stage.V1, 1, FORK_RUNS, previous=before)
-    items = engine.diff(spec, before, forked, after)
+    before = composed(spec, Stage.V0, 0, FORK_RUNS)
+    after = composed(forked, Stage.V1, 1, FORK_RUNS, before)
+    items = SnapshotViewer().diff(spec, before, forked, after)
     return {"input_hash": forked.input_hash, "diff": [dump(item) for item in items]}
 
 
@@ -93,11 +101,10 @@ def value_ids(spec: ScenarioSpec, snapshot: Snapshot) -> list[str]:
     return found[:PROVENANCE_IDS]
 
 
-def provenance(spec: ScenarioSpec, snapshot: Snapshot) -> Json:
-    engine, kb = create_engine(), InMemoryKB()
+def provenance(spec: ScenarioSpec, final: Snapshot) -> Json:
+    kb = InMemoryKB()
     return {
-        value_id: dump(engine.provenance(spec, snapshot, value_id, kb))
-        for value_id in value_ids(spec, snapshot)
+        value_id: dump(resolve(spec, final, value_id, kb)) for value_id in value_ids(spec, final)
     }
 
 
@@ -127,5 +134,5 @@ def variants(key: ScenarioSpec, cut: ScenarioSpec) -> dict[str, ScenarioSpec]:
 
 
 def variant_golden(spec: ScenarioSpec) -> Json:
-    snapshot = create_engine().simulate(spec, Stage.FINAL, 1, VARIANT_RUNS)
-    return {"input_hash": spec.input_hash, "snapshot": dump(snapshot), "mean_mode": mean_mode(spec)}
+    found = composed(spec, Stage.FINAL, 1, VARIANT_RUNS)
+    return {"input_hash": spec.input_hash, "snapshot": dump(found), "mean_mode": mean_mode(spec)}

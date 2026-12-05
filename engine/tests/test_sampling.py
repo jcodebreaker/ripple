@@ -6,8 +6,8 @@ from ripple_contracts.models import Dist, ScenarioSpec
 from ripple_engine.ids import ANALOGUES, MAGNITUDE, PRICED_IN, policy_slot
 from ripple_engine.model import compile_model
 from ripple_engine.sampling import Streams, draw, fix_slot, mean_draws, redraw, simulation_seed
+from ripple_testing.app.fixture_engine import simulation_seed as fake_seed
 from ripple_testing.engine import beta, few_events, point, set_slot
-from ripple_testing.fake_engine import simulation_seed as fake_seed
 
 
 def test_seed_follows_the_spec_formula(key_spec: ScenarioSpec) -> None:

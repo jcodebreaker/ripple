@@ -1,8 +1,9 @@
 import re
 
+from ripple_app.view.value_ids import slot_vid, token
 from ripple_contracts.enums import EdgeType, ExposureBasis, RoleClass, ShockClass
 from ripple_contracts.models import Edge, SpecNode, TextTemplate
-from ripple_engine.ids import MAGNITUDE, exposure_slot, slot_vid, token
+from ripple_engine.ids import MAGNITUDE, exposure_slot
 
 TOKEN = re.compile(r"\{\{([^{}]+)\}\}")
 WATCH = {

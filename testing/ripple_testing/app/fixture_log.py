@@ -4,7 +4,8 @@ from pathlib import Path
 
 from ripple_contracts.models import RunEvent, RunRequest
 from ripple_contracts.settings import Settings
-from ripple_testing import FakeEngine, InMemoryKB
+from ripple_testing import InMemoryKB
+from ripple_testing.app.fixture_engine import FixtureEngine
 from ripple_testing.app.fixture_orchestrator import FixtureOrchestrator
 
 FIXTURE_RUN_ID = "run_0000000000a1"
@@ -31,7 +32,7 @@ async def record_events(question: str, run_id: str) -> list[RunEvent]:
     settings = Settings(replay_speed=0.0, _env_file=None)
     kb = InMemoryKB()
     clock = SteppingClock(FIXTURE_START, timedelta(milliseconds=250))
-    orchestrator = FixtureOrchestrator(kb, FakeEngine(), settings, clock=clock, sleep=_no_wait)
+    orchestrator = FixtureOrchestrator(kb, FixtureEngine(), settings, clock=clock, sleep=_no_wait)
     request = RunRequest(run_id=run_id, question=question)
     return [event async for event in orchestrator.run(request)]
 

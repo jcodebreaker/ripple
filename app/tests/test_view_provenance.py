@@ -1,8 +1,8 @@
 import pytest
 
+from ripple_app.view.provenance import provenance
 from ripple_contracts.errors import NotFoundError, ValidationFailed
 from ripple_contracts.models import ScenarioSpec, Snapshot
-from ripple_engine.provenance import provenance
 from ripple_testing import InMemoryKB
 
 

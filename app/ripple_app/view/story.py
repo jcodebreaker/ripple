@@ -1,5 +1,7 @@
 import html
 
+from ripple_app.view.texts import literal, template
+from ripple_app.view.value_ids import FINAL, effect_vid, share_vid, slot_vid, token
 from ripple_contracts.enums import Calendar, ResearchMode, ShockClass, SlotStatus, TimelineKind
 from ripple_contracts.models import (
     ActionShare,
@@ -11,9 +13,8 @@ from ripple_contracts.models import (
     SnapshotMeta,
     TimelineEvent,
 )
-from ripple_engine.ids import FINAL, MAGNITUDE, effect_vid, share_vid, slot_vid, token
-from ripple_engine.texts import literal, template
-from ripple_engine.timing import FIRST_CLOSE_HOURS
+from ripple_engine.ids import MAGNITUDE
+from ripple_engine.timing import FIRST_CLOSE_HOURS, grid_index
 
 CLOCK_LABEL = "Monday's close"
 CHECK_HOURS = 17.0
@@ -32,10 +33,6 @@ NEWS = {
     ShockClass.KEY_PERSON_DEPARTURE: "{hub} announces its CEO is leaving",
     ShockClass.CUSTOMER_SPEND_CUT: "{hub} says it will cut data-centre spending by {cut}",
 }
-
-
-def grid_index(spec: ScenarioSpec, t_hours: float) -> int:
-    return max((g.i for g in spec.grid if g.t_hours <= t_hours), default=0)
 
 
 def _news(spec: ScenarioSpec, hub: str) -> str:

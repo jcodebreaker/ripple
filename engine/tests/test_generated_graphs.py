@@ -3,7 +3,8 @@ from hypothesis import given, settings
 from hypothesis import strategies as st
 
 from ripple_contracts.enums import EdgeType, RoleClass, ShockClass, Stage
-from ripple_contracts.models import ScenarioSpec, Snapshot
+from ripple_contracts.models import ScenarioSpec
+from ripple_contracts.results import SimResult
 from ripple_engine import create_engine
 from ripple_engine.ids import MAGNITUDE, PRICED_IN
 from ripple_testing.engine import (
@@ -54,9 +55,9 @@ def quiet(spec: ScenarioSpec) -> ScenarioSpec:
     return set_slot(spec, PRICED_IN, point(1.0))
 
 
-def check_snapshot(spec: ScenarioSpec, snapshot: Snapshot) -> None:
+def check_result(spec: ScenarioSpec, result: SimResult) -> None:
     onsets = {n.entity.entity_id: n.onset_hours for n in spec.nodes}
-    for node in snapshot.nodes:
+    for node in result.nodes:
         assert ordered([getattr(node.effect, q) for q in EFFECT_ORDER])
         assert ordered([getattr(node.total, q) for q in TOTAL_ORDER])
         assert ordered([node.total.p05, node.effect.p50, node.total.p95])
@@ -66,12 +67,12 @@ def check_snapshot(spec: ScenarioSpec, snapshot: Snapshot) -> None:
 
 @GENERATED
 @given(spec=graphs(), n_runs=st.integers(min_value=50, max_value=400))
-def test_snapshots_of_generated_graphs(spec: ScenarioSpec, n_runs: int) -> None:
-    snapshot = create_engine().simulate(spec, Stage.FINAL, 1, n_runs)
-    assert len(snapshot.nodes) == len(spec.nodes)
-    check_snapshot(spec, snapshot)
-    again = create_engine().simulate(spec, Stage.FINAL, 1, n_runs)
-    assert again.model_dump_json() == snapshot.model_dump_json()
+def test_results_of_generated_graphs(spec: ScenarioSpec, n_runs: int) -> None:
+    result = create_engine().simulate(spec, Stage.FINAL, n_runs)
+    assert len(result.nodes) == len(spec.nodes)
+    check_result(spec, result)
+    again = create_engine().simulate(spec, Stage.FINAL, n_runs)
+    assert again.model_dump_json() == result.model_dump_json()
 
 
 @GENERATED

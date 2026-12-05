@@ -3,22 +3,24 @@ from pathlib import Path
 import pytest
 from typer.testing import CliRunner
 
-from ripple_contracts.models import ScenarioSpec, Snapshot
+from ripple_contracts.models import ScenarioSpec
+from ripple_contracts.results import SimResult
 from ripple_engine.cli import app
 
 
-def test_simulate_writes_a_snapshot(tmp_path: Path, cut_spec: ScenarioSpec) -> None:
+def test_simulate_writes_a_result(tmp_path: Path, cut_spec: ScenarioSpec) -> None:
     spec_path = tmp_path / "spec.json"
     spec_path.write_text(cut_spec.model_dump_json(), encoding="utf-8")
-    out = tmp_path / "snapshot.json"
+    out = tmp_path / "result.json"
     simulated = CliRunner().invoke(
         app,
         ["simulate", "--spec", str(spec_path), "--stage", "v0", "--runs", "300", "--out", str(out)],
     )
     assert simulated.exit_code == 0, simulated.output
-    snapshot = Snapshot.model_validate_json(out.read_text(encoding="utf-8"))
-    assert snapshot.n_runs == 300
-    assert snapshot.stage == "v0"
+    result = SimResult.model_validate_json(out.read_text(encoding="utf-8"))
+    assert result.n_runs == 300
+    assert result.stage == "v0"
+    assert result.spec_hash == cut_spec.input_hash
 
 
 def test_simulate_defaults_to_settings_runs(
@@ -27,7 +29,7 @@ def test_simulate_defaults_to_settings_runs(
     monkeypatch.setenv("RIPPLE_FINAL_RUNS", "120")
     spec_path = tmp_path / "spec.json"
     spec_path.write_text(key_spec.model_dump_json(), encoding="utf-8")
-    out = tmp_path / "snapshot.json"
+    out = tmp_path / "result.json"
     result = CliRunner().invoke(app, ["simulate", "--spec", str(spec_path), "--out", str(out)])
     assert result.exit_code == 0, result.output
-    assert Snapshot.model_validate_json(out.read_text(encoding="utf-8")).n_runs == 120
+    assert SimResult.model_validate_json(out.read_text(encoding="utf-8")).n_runs == 120

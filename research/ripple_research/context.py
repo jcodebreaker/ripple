@@ -11,6 +11,7 @@ from ripple_research.documents import DocumentStore
 from ripple_research.events import EventLog
 from ripple_research.query_ledger import QueryLedger
 from ripple_research.roles import ROUND_DEADLINE_S
+from ripple_research.viewer import Viewer
 
 
 @dataclass
@@ -19,6 +20,7 @@ class RunContext:
     settings: Settings
     kb: KnowledgeBase
     engine: Engine
+    viewer: Viewer
     filings: FilingSource
     clock: Clock
     log: EventLog

@@ -1,6 +1,6 @@
+from ripple_app.view.texts import direction, node_watch, node_why, template
 from ripple_contracts.enums import ExposureBasis, ShockClass
 from ripple_contracts.models import ScenarioSpec
-from ripple_engine.texts import direction, node_watch, node_why, template
 
 
 def test_template_collects_refs_once() -> None:

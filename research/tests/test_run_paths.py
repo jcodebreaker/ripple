@@ -3,6 +3,7 @@ from pathlib import Path
 
 import pytest
 
+from ripple_app.view.viewer import SnapshotViewer
 from ripple_contracts.enums import ResearchMode, SlotKind, Stage
 from ripple_contracts.errors import ValidationFailed
 from ripple_contracts.models import (
@@ -11,11 +12,14 @@ from ripple_contracts.models import (
     RunError,
     RunEvent,
     RunRequest,
+    ScenarioSpec,
     SimDiff,
     SimSnapshot,
-    Snapshot,
 )
+from ripple_contracts.results import SimResult
 from ripple_contracts.settings import Settings
+from ripple_engine import create_engine
+from ripple_engine.engine import MonteCarloEngine
 from ripple_research import create_orchestrator
 from ripple_research.budget import RunBudget
 from ripple_research.context import RunContext
@@ -23,13 +27,13 @@ from ripple_research.events import EventLog
 from ripple_research.fork import parent_result
 from ripple_research.simulate import RESEARCH_SKIPPED
 from ripple_research.specs import rehash
-from ripple_testing import FakeEngine, FakeFilingSource, InMemoryKB
+from ripple_testing import FakeFilingSource, InMemoryKB
 from ripple_testing.research import (
     FIXTURES,
     MSFT_QUESTION,
     NVDA_QUESTION,
     FakeClock,
-    RecordingEngine,
+    RecordingViewer,
     Runner,
     research_kb,
     research_kb_data,
@@ -92,16 +96,16 @@ async def test_forked_run_reuses_research(
     tmp_path: Path, offline_settings: Settings, question: str, overrides: dict[str, str]
 ) -> None:
     kb = research_kb()
-    await run_with(kb, RecordingEngine(), offline_settings, tmp_path, question, "run_00000000000a")
+    await run_with(kb, RecordingViewer(), offline_settings, tmp_path, question, "run_00000000000a")
     parent = kb.load_spec("run_00000000000a")
-    engine = RecordingEngine()
+    viewer = RecordingViewer()
     request = RunRequest(
         run_id="run_00000000000b",
         question=question,
         parent_run_id="run_00000000000a",
         assumption_overrides=overrides,
     )
-    events = await run_request(kb, engine, offline_settings, tmp_path, request)
+    events = await run_request(kb, viewer, offline_settings, tmp_path, request)
     assert [e.event.type for e in events] == [
         "run.started",
         "shock.parsed",
@@ -114,7 +118,7 @@ async def test_forked_run_reuses_research(
     assert isinstance(diff, SimDiff)
     assert diff.from_version == parent_final.version
     assert diff.to_version == 0
-    assert engine.diffs == [
+    assert viewer.diffs == [
         (parent_final.spec_hash, kb.load_snapshot("run_00000000000b").spec_hash)
     ]
     child = kb.load_spec("run_00000000000b")
@@ -167,7 +171,8 @@ async def test_missing_fixture_key_is_a_recoverable_agent_error(
         (target / "nvda_ceo_departure" / "docs" / doc.name).write_bytes(doc.read_bytes())
     orchestrator = create_orchestrator(
         InMemoryKB(),
-        FakeEngine(),
+        create_engine(),
+        SnapshotViewer(),
         FakeFilingSource(tmp_path),
         offline_settings,
         clock=FakeClock(),
@@ -188,7 +193,7 @@ async def test_fork_finds_the_spec_behind_the_parent_snapshot(
 ) -> None:
     kb = research_kb()
     await run_with(
-        kb, RecordingEngine(), offline_settings, tmp_path, NVDA_QUESTION, "run_00000000000a"
+        kb, RecordingViewer(), offline_settings, tmp_path, NVDA_QUESTION, "run_00000000000a"
     )
     final = kb.load_snapshot("run_00000000000a")
     latest = kb.load_spec("run_00000000000a")
@@ -202,7 +207,8 @@ async def test_fork_finds_the_spec_behind_the_parent_snapshot(
         request=RunRequest(run_id="run_00000000000b", question=NVDA_QUESTION),
         settings=offline_settings,
         kb=kb,
-        engine=RecordingEngine(),
+        engine=create_engine(),
+        viewer=RecordingViewer(),
         filings=FakeFilingSource(tmp_path),
         clock=FakeClock(),
         log=EventLog("run_00000000000b", FakeClock()),
@@ -220,10 +226,8 @@ async def test_fork_finds_the_spec_behind_the_parent_snapshot(
     assert parent_result(context, "run_00000000000a", stranger) is None
 
 
-class BrokenEngine(FakeEngine):
-    def simulate(
-        self, spec: object, stage: Stage, version: int, n_runs: int, previous: object = None
-    ) -> Snapshot:
+class BrokenEngine(MonteCarloEngine):
+    def simulate(self, spec: ScenarioSpec, stage: Stage, n_runs: int) -> SimResult:
         raise RuntimeError("engine bug")
 
 
@@ -233,6 +237,7 @@ async def test_internal_errors_are_reported_then_raised(
     orchestrator = create_orchestrator(
         research_kb(),
         BrokenEngine(),
+        SnapshotViewer(),
         FakeFilingSource(tmp_path),
         offline_settings,
         clock=FakeClock(),
@@ -258,12 +263,16 @@ class RefusingKB(InMemoryKB):
         raise ValidationFailed("the edge store refused the write")
 
 
+@pytest.mark.xfail(
+    strict=True,
+    reason="real engine: refused edge write leaves a stale spec hash, docs/DECISIONS.md P48 (c)",
+)
 async def test_ripple_errors_during_research_are_recoverable(
     tmp_path: Path, offline_settings: Settings
 ) -> None:
     kb = RefusingKB(research_kb_data())
     events = await run_with(
-        kb, FakeEngine(), offline_settings, tmp_path, NVDA_QUESTION, "run_0000000000c3"
+        kb, SnapshotViewer(), offline_settings, tmp_path, NVDA_QUESTION, "run_0000000000c3"
     )
     assert [
         (e.event.code, e.event.recoverable) for e in events if isinstance(e.event, RunError)

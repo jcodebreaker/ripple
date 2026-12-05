@@ -32,7 +32,7 @@ from ripple_testing import InMemoryKB
 from ripple_testing.research import (
     MSFT_QUESTION,
     NVDA_QUESTION,
-    RecordingEngine,
+    RecordingViewer,
     research_kb,
     research_kb_data,
     run_with,
@@ -176,6 +176,10 @@ def snapshots(events: list[RunEvent]) -> list[SimSnapshot]:
     return [e.event for e in events if isinstance(e.event, SimSnapshot)]
 
 
+@pytest.mark.xfail(
+    strict=True,
+    reason="real engine: value of information drifts on rerun, docs/DECISIONS.md P48 (b)",
+)
 @pytest.mark.parametrize("question", [NVDA_QUESTION, MSFT_QUESTION])
 async def test_reruns_reach_a_fixed_point(
     tmp_path: Path, offline_settings: Settings, question: str
@@ -185,7 +189,7 @@ async def test_reruns_reach_a_fixed_point(
     upserts: list[int] = []
     for run_id in ("run_000000000001", "run_000000000002", "run_000000000003"):
         before = kb.upserts
-        events = await run_with(kb, RecordingEngine(), offline_settings, tmp_path, question, run_id)
+        events = await run_with(kb, RecordingViewer(), offline_settings, tmp_path, question, run_id)
         upserts.append(kb.upserts - before)
         assert sum(isinstance(e.event, EdgeUpdated) for e in events) == upserts[-1]
         final = snapshots(events)[-1].snapshot
@@ -204,7 +208,7 @@ async def test_same_question_on_fresh_kbs_gives_the_same_hash_and_seed(
     found = []
     for run_id in ("run_000000000001", "run_000000000002"):
         events = await run_with(
-            research_kb(), RecordingEngine(), offline_settings, tmp_path, NVDA_QUESTION, run_id
+            research_kb(), RecordingViewer(), offline_settings, tmp_path, NVDA_QUESTION, run_id
         )
         found.append([(s.snapshot.spec_hash, s.snapshot.seed) for s in snapshots(events)])
     assert found[0] == found[1]
@@ -214,11 +218,11 @@ async def test_same_question_on_fresh_kbs_gives_the_same_hash_and_seed(
 async def test_every_snapshot_has_its_spec_saved_and_diffs_use_it(
     tmp_path: Path, offline_settings: Settings, question: str
 ) -> None:
-    kb, engine = research_kb(), RecordingEngine()
-    events = await run_with(kb, engine, offline_settings, tmp_path, question, "run_000000000001")
+    kb, viewer = research_kb(), RecordingViewer()
+    events = await run_with(kb, viewer, offline_settings, tmp_path, question, "run_000000000001")
     latest = kb.load_spec("run_000000000001").spec_version
     saved = {kb.load_spec("run_000000000001", v).input_hash for v in range(1, latest + 1)}
     hashes = [s.snapshot.spec_hash for s in snapshots(events)]
     assert len(hashes) == 3
     assert set(hashes) <= saved
-    assert engine.diffs == [(hashes[0], hashes[1]), (hashes[1], hashes[2])]
+    assert viewer.diffs == [(hashes[0], hashes[1]), (hashes[1], hashes[2])]

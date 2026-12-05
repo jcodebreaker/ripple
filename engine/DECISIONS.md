@@ -38,13 +38,12 @@ The fitted parameters (`kappa_*`, `phi_theme:*`, `phi_theme_pooled`, `theme_vol_
 
 ## Sampling and determinism
 
-- **Seed.** `int(sha256(f"{input_hash}:{stage}:{n_runs}")[:15], 16)`, the same as `FakeEngine.simulation_seed`. Coverage uses the same function with stage `coverage` and its 500 runs.
+- **Seed.** `int(sha256(f"{input_hash}:{stage}:{n_runs}")[:15], 16)`, the same as `FixtureEngine`'s `simulation_seed` in `ripple_testing.app.fixture_engine`. Coverage uses the same function with stage `coverage` and its 500 runs.
 - **Named sub-streams instead of positional `spawn()`.** Each slot, parameter and noise series draws from `SeedSequence(seed, spawn_key=(sha256(name)[:16],))`. Section 8.9 asks for `spawn(...)` in a fixed order so that adding a draw does not reorder others; keying by name gives that guarantee without a global order, and gives common random numbers across specs: two specs simulated on the same seed and run count get identical draws for every slot and parameter they share unchanged. `coverage`, `diff` (its matched baseline and its revert passes, which redraw only the reverted slot) and the property tests rely on this.
 - **Latin hypercube uniforms and inverse CDFs** for every distribution, which cuts Monte Carlo noise at 2,000 runs. The beta inverse CDF is tabulated once per (mean, n_eff) on a 1,025-point grid with `scipy.special.betaincinv` and interpolated; degenerate means (0 or 1) return the mean.
 - **Kappas are truncated at 0** with a proper truncated normal, so pass-through never flips sign; direction comes only from the hub move and the rival sign slot.
 - **`delta_hop` is clipped to [0.1, 0.9]** so a tail draw cannot amplify or kill propagation.
-- **Snapshot `created_at` is taken from the spec's `created_at`**, so simulate never reads a clock and identical inputs give byte-identical JSON. `build_spec` sets the spec's `created_at` to midnight UTC of the shock's `as_of` date; the orchestrator may set either.
-- **`input_hash` is verified.** `simulate`, `coverage` and `diff` (both specs, before the equal-hash shortcut, so a tampered spec carrying an old hash never returns `[]`; one check when the two specs are identical) recompute `spec_input_hash(spec)` from `ripple_contracts.hashing` and raise `InvalidSpecError` on a mismatch. `provenance` does not re-hash; it only reads the spec. Shock IDs are taken as given (`shock_content_id` is the caller's).
+- **`input_hash` is verified.** `simulate` and `coverage` recompute `spec_input_hash(spec)` from `ripple_contracts.hashing` and raise `InvalidSpecError` on a mismatch. Shock IDs are taken as given (`shock_content_id` is the caller's). The app's diff checks both specs the same way before anything else.
 - **Summaries run in 4 threads**, one block of nodes each; every block draws from its own named streams, so the result does not depend on scheduling. `coverage` scores its slots in 4 threads for the same reason.
 
 ## Model
@@ -56,23 +55,14 @@ The fitted parameters (`kappa_*`, `phi_theme:*`, `phi_theme_pooled`, `theme_vol_
 - **Companies without a market state are dropped** from the spec (the hub is required: `NotFoundError`). `market_state` is retried per company when the batch call fails.
 - **Player members must be spec nodes.** `build_spec` picks members among the spec's companies, and `compile_model` rejects a player whose `member_ids` name a company outside the spec, with an `InvalidSpecError` that lists them. It also rejects an empty member list, a repeated member and the shocked company as a member: the player is the shocked company's counterparties, and a repeat would count one member's impulse twice. Members outside the spec have no edges in the spec, so their impulse could not be computed; silently dropping them would change the player without saying so.
 - **Policy fixed at its mean** (for VOI and drivers) uses the expected action weights per bucket rather than one sampled action.
-- **Revenue cross-check in the text.** For a spending cut, a first-hop supplier's "why" text names the cut size token next to its revenue share, so readers can see the fundamental demand link behind the number.
 
 ## Outputs
 
-- **`NodeSeries.total`** (DECISIONS P9) carries p05, p10, p50, p90 and p95 of effect plus everyday noise at every grid point, from the full Monte Carlo distribution. `provenance` resolves all five.
-- **Provenance** (DECISIONS P12) resolves `n:{id}:d:{k}` (driver share, with that driver only), `sc:{id}:hub` and `n:{id}:t:{q}:{i}` for all five total quantiles. A bad grid index, quantile, driver index, field or a slot without a number raises `ValidationFailed`; an unknown company, player share or scenario raises `NotFoundError`. Evidence IDs the knowledge base cannot resolve are skipped rather than failing the whole lookup.
+- **Totals** (DECISIONS P9): each `NodeResult.total` carries p05, p10, p50, p90 and p95 of effect plus everyday noise at every grid point, from the full Monte Carlo distribution.
 - **Coverage** (DECISIONS P13) scores shock slots by their share of the top-ten score variance (hub included) and edge and player slots, given the shock, by the largest share of a top-ten non-hub node's remaining variance. The reference pass fixes priced-in and magnitude at their means and each analogue window's `z` at its mean, or at minus its scale when the window uses the fallback. A slot opens when `voi >= 0.02` and `confidence < 0.8`, whatever its current status; the rest keep theirs.
-- **Diff** (DECISIONS P15–P17) is `diff(previous_spec, previous, current_spec, current)` and stateless. Equal hashes return `[]`. Otherwise the previous spec is re-simulated on the current seed and run count (final effects only), changes are detected on that matched pair with the P14 thresholds, and an item is kept only when the published values moved the same way; `before` and `after` are the published values.
-- **Diff cause: one deviation from section 8.7 step 5.** The quarter rule compares a slot's contribution with the change measured on the same 500-run passes (the current spec against the previous spec, both on the current seed at 500 runs), not with the matched change at the snapshot's run count. Mixing the two compared numbers from different run counts: with one changed slot (the player policy), small rank swaps came out unnamed because the 500-run contribution was below a quarter of the 2,000-run change. With like-for-like passes, a single changed slot with unchanged parameters always explains the whole change. A parameter change has no slot and reads "model inputs were updated".
-- **Diff and snapshot round the same way.** Both take final medians and the p10 and p90 from the same rounding, compute range width as `p90 - p10` with one function, and rank on rounded medians; re-simulating a spec on its snapshot's seed and run count gives exactly the published medians, widths and ranks (tested).
-- **Diff wording follows the measured direction.** For a range item the phrase is "better supported" or "confirmed by new evidence" only when the range narrowed, and "less certain" only when it widened; otherwise it is "revised" (the slot's mean, analogues or policy changed) or "updated". A narrowed range never reads "less certain".
-- **`meta.research_mode`** is set to `OFFLINE`. The field is required by `SnapshotMeta`, the spec carries no research mode and the `Engine` protocol has no parameter for it, so the engine cannot take it from its inputs; the orchestrator sets the real value with `model_copy`. See Requests to bootstrap.
-- **Chapter texts** emit only `<b>…</b>` around the opening phrase; company and player names inside them are HTML-escaped (`&`, `<`, `>`).
-- **Names never become value IDs.** Every company name, player name, action label and slot label put into a template has `{` and `}` replaced by `(` and `)`, so a name such as `X{{n:x:e:p50:final}}` reads as text and adds no reference.
-- **Provenance accepts canonical value IDs only**: lowercase, no whitespace, grid and driver indices without leading zeros, known quantiles and fields. Anything else raises `ValidationFailed`.
-- **Last chapter** window ends at 720.01 hours so the final grid point (720) falls inside it.
-- **Flags:** `few_analogues` (fewer than 3 analogues) on the snapshot; `priced_in_conflict` on the hub as section 8.7 defines it.
+- **Diff passes.** `attribute` runs the current spec, the previous spec and each changed slot put back, all on the current seed at 500 runs (`CAUSE_RUNS`), so the app's quarter rule compares like with like.
+- **Diff numbers round like the snapshot.** `replay` and `attribute` return final p10, p50 and p90 with the same 6-decimal rounding as `simulate`, so re-simulating a spec on its result's seed and run count gives exactly the published finals (tested in the app).
+- **Checks, not flags.** `SimResult.few_analogues` is true with fewer than 3 analogues; `NodeResult.priced_in_conflict` is true on the hub as section 8.7 defines it. The app names them as flags.
 
 ## Test helpers
 
@@ -83,7 +73,5 @@ The fitted parameters (`kappa_*`, `phi_theme:*`, `phi_theme_pooled`, `theme_vol_
 The edge-induced component `X` is computed with the shock family fixed as in the coverage reference pass (priced-in and magnitude at their means, analogue `z` at its mean or minus its scale). With the hub reaction sampled, its Student-t tails (df 2.5) dominate `r(X)` and 3,000 runs are not enough: on the key-person fixture 3 of 252 comparisons broke the 2% bound (worst 6.2%, edge `meta>avgo`, `n_eff` 2). With the shock fixed, 360 random comparisons (random seeds and factors over every edge of both fixtures) had a worst slack of 0.04%. This is also the setting the P18 validation script reports 0.3% for.
 
 ## Requests to bootstrap
-
-- `SnapshotMeta.research_mode` is required but nothing the engine receives carries it. Either make it optional in the contract (set by the orchestrator) or add it to `ScenarioSpec` (and decide whether it enters the hash).
 
 - BUILD_SPEC rule 8 (section 3) says the seed is defined in "section 7.9"; it is in section 8.9.

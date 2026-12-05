@@ -1,5 +1,6 @@
 from pathlib import Path
 
+from ripple_app.view.viewer import SnapshotViewer
 from ripple_contracts.models import RunEvent, RunRequest, SimDiff, SimSnapshot
 from ripple_contracts.settings import Settings
 from ripple_engine import create_engine
@@ -16,6 +17,7 @@ async def offline_run(question: str, kb: InMemoryKB, docs_dir: Path) -> list[Run
     orchestrator = create_orchestrator(
         kb,
         create_engine(),
+        SnapshotViewer(),
         FakeFilingSource(docs_dir),
         settings.model_copy(update={"docs_dir": docs_dir}),
         clock=FakeClock(),

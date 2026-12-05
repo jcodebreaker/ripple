@@ -1,12 +1,6 @@
+from ripple_app.view.story import CHAPTER_WINDOWS, chapters, meta, timeline
 from ripple_contracts.enums import Calendar, SlotStatus, TimelineKind
 from ripple_contracts.models import ScenarioSpec, Snapshot
-from ripple_engine.story import CHAPTER_WINDOWS, chapters, grid_index, meta, timeline
-
-
-def test_grid_index(key_spec: ScenarioSpec) -> None:
-    assert grid_index(key_spec, 0.25) == 1
-    assert grid_index(key_spec, 23.5) == 10
-    assert grid_index(key_spec, 2.6) == 3
 
 
 def test_timeline_and_chapters(key_snapshot: Snapshot, key_spec: ScenarioSpec) -> None:

@@ -1,6 +1,8 @@
 import re
 from typing import Literal
 
+from ripple_app.view.errors import MalformedValueIdError, UnknownValueError
+from ripple_app.view.value_ids import FINAL
 from ripple_contracts.enums import ShockClass
 from ripple_contracts.errors import NotFoundError
 from ripple_contracts.models import (
@@ -14,8 +16,7 @@ from ripple_contracts.models import (
 )
 from ripple_contracts.protocols import KnowledgeBase
 from ripple_engine import dists
-from ripple_engine.errors import MalformedValueIdError, UnknownValueError
-from ripple_engine.ids import FINAL, policy_slot
+from ripple_engine.ids import policy_slot
 from ripple_engine.priors import POOLED_PHI, THEME_VOL
 
 CANONICAL = re.compile(r"[a-z0-9_]+(?::[a-z0-9_.>-]+)+")

@@ -2,23 +2,18 @@ from pathlib import Path
 
 from ripple_contracts.enums import ShockClass, Stage
 from ripple_contracts.protocols import Engine, FilingSource, KnowledgeBase
-from ripple_testing import (
-    FakeEngine,
-    FakeFilingSource,
-    InMemoryKB,
-    make_shock,
-    make_snapshot,
-)
+from ripple_engine import create_engine
+from ripple_testing import FakeFilingSource, InMemoryKB, make_shock, make_snapshot
 
 
 def test_fakes_satisfy_their_protocols(tmp_path: Path) -> None:
     kb: KnowledgeBase = InMemoryKB()
-    engine: Engine = FakeEngine()
+    engine: Engine = create_engine()
     filings: FilingSource = FakeFilingSource(tmp_path)
     for shock_class in ShockClass:
         spec = engine.build_spec(make_shock(shock_class), kb, "run_000000000002")
-        snapshot = engine.simulate(spec, Stage.FINAL, 1, 100)
-        assert snapshot.hub_id == spec.shock.target_id
+        result = engine.simulate(spec, Stage.FINAL, 100)
+        assert result.spec_hash == spec.input_hash
     assert engine.version
     assert filings is not None
 

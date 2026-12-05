@@ -1,4 +1,4 @@
-from ripple_contracts.errors import NotFoundError, RippleError, ValidationFailed
+from ripple_contracts.errors import RippleError, ValidationFailed
 
 
 class EngineError(RippleError):
@@ -6,12 +6,4 @@ class EngineError(RippleError):
 
 
 class InvalidSpecError(EngineError, ValidationFailed):
-    pass
-
-
-class UnknownValueError(EngineError, NotFoundError):
-    pass
-
-
-class MalformedValueIdError(EngineError, ValidationFailed):
     pass

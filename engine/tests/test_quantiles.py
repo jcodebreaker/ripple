@@ -3,18 +3,16 @@ import math
 import numpy as np
 import pytest
 
-from ripple_contracts.enums import IvSource
-from ripple_contracts.models import ScenarioSpec
 from ripple_engine.quantiles import (
     band,
     band_quantiles,
-    baseline,
     effect_quantiles,
     prob_down,
     quantile_series,
     rounded,
     sigma_units,
 )
+from ripple_engine.timing import half_width_80
 
 
 def test_quantiles_and_series() -> None:
@@ -38,13 +36,9 @@ def test_rounding_removes_negative_zero() -> None:
     assert math.copysign(1.0, rounded(np.array([-1e-9]))[0]) == 1.0
 
 
-def test_baseline_and_units(key_spec: ScenarioSpec) -> None:
-    state = key_spec.nodes[0].state
-    base = baseline(state, np.array([0.0, 21.0]))
-    assert base.label == "Usual range (volatility proxy)"
-    assert base.half_width_80[1] == pytest.approx(1.2816 * 48 * math.sqrt(21 / 252), abs=1e-6)
-    options = baseline(state.model_copy(update={"iv_source": IvSource.OPTIONS}), np.array([1.0]))
-    assert options.label == "Options range"
+def test_usual_range_and_units() -> None:
+    width = rounded(half_width_80(0.48, np.array([0.0, 21.0])))
+    assert width[1] == pytest.approx(1.2816 * 48 * math.sqrt(21 / 252), abs=1e-6)
     assert sigma_units(-4.8, 0.48) == pytest.approx(-4.8 / (48 * math.sqrt(21 / 252)), abs=1e-6)
     assert sigma_units(1.0, 0.0) == 0.0
     assert prob_down(np.array([-1.0, 1.0, -2.0, 0.0])) == 0.5

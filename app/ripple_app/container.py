@@ -3,7 +3,7 @@ from pathlib import Path
 
 from ripple_app.errors import ContainerError
 from ripple_contracts.enums import ResearchMode
-from ripple_contracts.protocols import Engine, FilingSource, KnowledgeBase, Orchestrator
+from ripple_contracts.protocols import FilingSource, KnowledgeBase, Orchestrator
 from ripple_contracts.settings import Settings
 
 PACKAGE_DIR = Path(__file__).resolve().parent
@@ -19,7 +19,6 @@ EXAMPLE_QUESTIONS = (
 class Container:
     settings: Settings
     kb: KnowledgeBase
-    engine: Engine
     filings: FilingSource
     orchestrator: Orchestrator
     research_mode: ResearchMode
@@ -40,6 +39,7 @@ def resolve_mode(settings: Settings) -> ResearchMode:
 
 def build_real_container(settings: Settings) -> Container:
     try:
+        from ripple_app.view.viewer import SnapshotViewer
         from ripple_data import open_filing_source, open_kb
         from ripple_engine import create_engine
         from ripple_research import create_orchestrator
@@ -47,13 +47,12 @@ def build_real_container(settings: Settings) -> Container:
         raise ContainerError(f"A Ripple package is missing: {error.name or error}") from error
     kb = open_kb(settings)
     filings = open_filing_source(settings)
-    engine = create_engine()
+    orchestrator = create_orchestrator(kb, create_engine(), SnapshotViewer(), filings, settings)
     return Container(
         settings=settings,
         kb=kb,
-        engine=engine,
         filings=filings,
-        orchestrator=create_orchestrator(kb, engine, filings, settings),
+        orchestrator=orchestrator,
         research_mode=resolve_mode(settings),
         runs_db_path=settings.db_path,
         reports_dir=REPORTS_DIR,

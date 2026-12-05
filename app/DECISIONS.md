@@ -29,7 +29,7 @@ Each entry gives the decision, the options, the choice and the reason.
 **D10. Why the app has one.** Fakes mode must play a full run (spec 9.1 order) without the research package. `ripple_testing.app.fixture_orchestrator` and its helpers emit the real event types from the shared fakes. They live in the development-only `testing` package and are wired only by `build_fake_container`, which `ripple-dev serve` and the app tests use.
 
 **D11. Hand-set values in the fixture orchestrator.** These are synthetic and exist only to make the demo move:
-- `shock:priced_in` by assumption: key person sudden and insider 0.05, sudden and outsider 0.0, planned and insider 0.5, planned and outsider 0.35; spend cut sudden 0.05, guided ahead 0.4. `FakeEngine`'s hub move depends only on that slot, so this is how the assumption controls change the numbers.
+- `shock:priced_in` by assumption: key person sudden and insider 0.05, sudden and outsider 0.0, planned and insider 0.5, planned and outsider 0.35; spend cut sudden 0.05, guided ahead 0.4. `FixtureEngine`'s hub move depends only on that slot, so this is how the assumption controls change the numbers.
 - Spend-cut sizes offered: 10, 20 and 30%, plus the question's own value if different; default magnitude 0.20.
 - Research rounds: researched link confidence becomes `1 − (1 − c)(1 − 0.855)`, with `n_eff = 2 + 60c`; the first slot of the first researcher gets one rejected evidence copy and a revised edge (exposure × 1.25); policy blending uses λ = 0.5 against a fixed proposal; the gap round leaves slots with VOI ≥ 0.05 unfilled.
 - Ledger entries cover sessions 1, 5 and 21 with model IDs `offline-rules` and `app-fixture`, and use the band's p05 to p95 directly (P9).
@@ -100,3 +100,31 @@ The run endpoints report a run that is stored as `running` but has no task in th
 ## Requests to bootstrap
 
 None outstanding. P7, P8, P9, P12 and P20 were raised and resolved with the coordinator.
+
+## View (moved from the engine in steps 2 and 3, P48)
+
+`ripple_app.view` composes the engine's `SimResult` into the `Snapshot` contract. These rules moved with it from `engine/DECISIONS.md`.
+
+**V1. A result must belong to its spec.** `compose` (and so `SnapshotViewer.snapshot`) raises `InvalidSpecError` when the result's `spec_hash` is not the spec's `input_hash`, and matches nodes by entity ID, failing on any missing, extra or repeated node.
+
+**V2. `created_at` comes from the spec**, so composing reads no clock and identical inputs give byte-identical JSON. `build_spec` sets the spec's `created_at` to midnight UTC of the shock's `as_of` date; the orchestrator may set either.
+
+**V3. `meta.research_mode` is `OFFLINE` in the composed snapshot.** `SnapshotMeta` requires it, but neither the spec nor the result carries a research mode; the orchestrator sets the real value with `model_copy`. Open since bootstrap: make the field optional in the contract or add it to `ScenarioSpec` (and decide whether it enters the hash).
+
+**V4. Revenue cross-check in the text.** For a spending cut, a first-hop supplier's "why" text names the cut size token next to its revenue share, so readers can see the demand link behind the number.
+
+**V5. Chapters.** Chapter texts emit only `<b>…</b>` around the opening phrase; company and player names inside them are HTML-escaped (`&`, `<`, `>`). The last chapter window ends at 720.01 hours so the final grid point (720) falls inside it.
+
+**V6. Names never become value IDs.** Every company name, player name, action label and slot label put into a template has `{` and `}` replaced by `(` and `)`, so a name such as `X{{n:x:e:p50:final}}` reads as text and adds no reference.
+
+**V7. Flags.** `few_analogues` on the snapshot's meta and `priced_in_conflict` on the hub, named from the engine's two checks.
+
+**V8. Provenance** (DECISIONS P12) resolves every value-ID form, including `n:{id}:d:{k}` (driver share, with that driver only), `sc:{id}:hub` and `n:{id}:t:{q}:{i}` for all five total quantiles. It accepts canonical value IDs only: lowercase, no whitespace, grid and driver indices without leading zeros, known quantiles and fields. A bad grid index, quantile, driver index, field or a slot without a number raises `ValidationFailed`; an unknown company, player share or scenario raises `NotFoundError`. Evidence IDs the knowledge base cannot resolve are skipped. It does not re-hash the spec; it only reads it.
+
+**V9. Diff** (DECISIONS P15–P17) is `diff(previous_spec, previous, current_spec, current)` and stateless. Both specs' hashes are checked first, before the equal-hash shortcut, so a tampered spec carrying an old hash never returns `[]`. Equal hashes return `[]`. Otherwise the engine's `replay` re-simulates the previous spec on the current seed and run count (final effects only), changes are detected on that matched pair with the P14 thresholds, and an item is kept only when the published values moved the same way; `before` and `after` are the published values.
+
+**V10. Diff cause: one deviation from section 8.7 step 5.** The quarter rule compares a slot's contribution with the change measured on the engine's 500-run `attribute` passes (current spec against previous spec, both on the current seed), not with the matched change at the snapshot's run count. Mixing run counts left small rank swaps unnamed when a single slot changed. With like-for-like passes, a single changed slot with unchanged parameters always explains the whole change. A parameter change has no slot and reads "model inputs were updated".
+
+**V11. Diff and snapshot round the same way.** Both use the engine's rounded finals, compute range width as `p90 - p10` with one function and rank on rounded medians; re-simulating a spec on its snapshot's seed and run count gives exactly the published medians, widths and ranks (tested).
+
+**V12. Diff wording follows the measured direction.** For a range item the phrase is "better supported" or "confirmed by new evidence" only when the range narrowed, and "less certain" only when it widened; otherwise it is "revised" (the slot's mean, analogues or policy changed) or "updated". A narrowed range never reads "less certain".

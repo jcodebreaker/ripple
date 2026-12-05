@@ -3,10 +3,12 @@ from pathlib import Path
 
 import pytest
 
+from ripple_app.view.viewer import SnapshotViewer
 from ripple_contracts.enums import ResearchMode, ShockClass, SlotKind
 from ripple_contracts.errors import ValidationFailed
 from ripple_contracts.models import EventRecord, EvidenceAdded, RunError, RunRequest, Slot
 from ripple_contracts.settings import Settings
+from ripple_engine import create_engine
 from ripple_research.analogues import (
     BAD_LENGTH,
     NO_DATE,
@@ -27,7 +29,7 @@ from ripple_research.offline_parser import parse_question
 from ripple_research.schemas import FeatureTag, ProposedEvent
 from ripple_research.sessions import NEW_YORK
 from ripple_research.shock_builder import build_shock
-from ripple_testing import FakeEngine, FakeFilingSource, InMemoryKB
+from ripple_testing import FakeFilingSource, InMemoryKB
 from ripple_testing.research import MSFT_QUESTION, FakeClock, annual_meta, research_kb_data
 
 BASE = "https://www.sec.gov/Archives/edgar/data/1/"
@@ -84,7 +86,8 @@ def context_for(
         request=RunRequest(run_id="run_0000000000e1", question=MSFT_QUESTION),
         settings=Settings(),
         kb=store_kb,
-        engine=FakeEngine(),
+        engine=create_engine(),
+        viewer=SnapshotViewer(),
         filings=filings,
         clock=clock,
         log=EventLog("run_0000000000e1", clock),

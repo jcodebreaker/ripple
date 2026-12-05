@@ -8,18 +8,21 @@ from app_support import client_for
 from ripple_app.container import REPORTS_DIR, build_real_container, resolve_mode
 from ripple_app.errors import ContainerError
 from ripple_app.main import create_app
+from ripple_app.view.viewer import SnapshotViewer
 from ripple_contracts.enums import ResearchMode
 from ripple_contracts.models import RunRequest
 from ripple_contracts.protocols import Engine, FilingSource, KnowledgeBase
 from ripple_contracts.settings import Settings
-from ripple_testing import FakeEngine, FakeFilingSource, InMemoryKB
+from ripple_engine import create_engine
+from ripple_research import Viewer
+from ripple_testing import FakeFilingSource, InMemoryKB
 from ripple_testing.app.container import FAKE_FILINGS_DIR
 
 
 class Recorder:
     def __init__(self) -> None:
         self.kb = InMemoryKB()
-        self.engine = FakeEngine()
+        self.engine = create_engine()
         self.filings = FakeFilingSource(FAKE_FILINGS_DIR)
         self.calls: list[str] = []
         self.orchestrator_args: tuple[object, ...] = ()
@@ -37,10 +40,15 @@ class Recorder:
         return self.engine
 
     def create_orchestrator(
-        self, kb: KnowledgeBase, engine: Engine, filings: FilingSource, settings: Settings
+        self,
+        kb: KnowledgeBase,
+        engine: Engine,
+        viewer: Viewer,
+        filings: FilingSource,
+        settings: Settings,
     ) -> "Recorder":
         self.calls.append("create_orchestrator")
-        self.orchestrator_args = (kb, engine, filings, settings)
+        self.orchestrator_args = (kb, engine, viewer, filings, settings)
         return self
 
     def run(self, request: RunRequest) -> None:
@@ -80,7 +88,6 @@ def test_create_app_wires_the_four_factories(recorder: Recorder, tmp_path: Path)
     with client_for(app) as client:
         container = app.state.services.container
         assert container.kb is recorder.kb
-        assert container.engine is recorder.engine
         assert container.filings is recorder.filings
         assert container.orchestrator is recorder
         assert container.runs_db_path == tmp_path / "ripple.db"
@@ -91,7 +98,14 @@ def test_create_app_wires_the_four_factories(recorder: Recorder, tmp_path: Path)
         "create_engine",
         "create_orchestrator",
     ]
-    assert recorder.orchestrator_args == (recorder.kb, recorder.engine, recorder.filings, settings)
+    kb, engine, viewer, filings, given = recorder.orchestrator_args
+    assert (kb, engine, filings, given) == (
+        recorder.kb,
+        recorder.engine,
+        recorder.filings,
+        settings,
+    )
+    assert isinstance(viewer, SnapshotViewer)
 
 
 def test_explicit_mode_wins(recorder: Recorder) -> None:

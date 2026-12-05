@@ -1,5 +1,6 @@
 from datetime import date
 
+from ripple_app.view.snapshot import compose
 from ripple_contracts.enums import Onset, ShockClass, Stage, Successor
 from ripple_contracts.models import (
     Assumption,
@@ -9,7 +10,7 @@ from ripple_contracts.models import (
     Snapshot,
 )
 from ripple_contracts.protocols import KnowledgeBase
-from ripple_testing.fake_engine import FakeEngine
+from ripple_engine import create_engine
 from ripple_testing.in_memory_kb import InMemoryKB
 
 DEFAULT_RUN_ID = "run_000000000001"
@@ -94,7 +95,7 @@ def make_spec(
     run_id: str = DEFAULT_RUN_ID,
 ) -> ScenarioSpec:
     chosen_kb = kb if kb is not None else InMemoryKB()
-    return FakeEngine().build_spec(shock or make_shock(), chosen_kb, run_id)
+    return create_engine().build_spec(shock or make_shock(), chosen_kb, run_id)
 
 
 def make_snapshot(
@@ -104,4 +105,7 @@ def make_snapshot(
     n_runs: int = 2000,
     previous: Snapshot | None = None,
 ) -> Snapshot:
-    return FakeEngine().simulate(spec or make_spec(), stage, version, n_runs, previous)
+    chosen = spec or make_spec()
+    engine = create_engine()
+    result = engine.simulate(chosen, stage, n_runs)
+    return compose(chosen, result, version, previous, engine.version)

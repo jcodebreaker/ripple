@@ -7,6 +7,7 @@ import anthropic
 import httpx2
 import pytest
 
+from ripple_app.view.viewer import SnapshotViewer
 from ripple_contracts.enums import AgentState, SlotStatus, Stage
 from ripple_contracts.models import (
     AgentStatus,
@@ -18,10 +19,11 @@ from ripple_contracts.models import (
     SlotStatusChanged,
 )
 from ripple_contracts.settings import Settings
+from ripple_engine import create_engine
 from ripple_research import create_orchestrator
 from ripple_research import round as research_round_module
 from ripple_research.fixtures import load_manifest
-from ripple_testing import FakeEngine, FakeFilingSource
+from ripple_testing import FakeFilingSource
 from ripple_testing.research import (
     FIXTURES,
     NVDA_QUESTION,
@@ -100,7 +102,8 @@ class LiveRun:
     async def events(self) -> list[RunEvent]:
         orchestrator = create_orchestrator(
             self.kb,
-            FakeEngine(),
+            create_engine(),
+            SnapshotViewer(),
             FakeFilingSource(self.tmp_path),
             self.settings,
             clock=self.clock,
@@ -239,7 +242,8 @@ async def test_closing_the_stream_cancels_and_awaits_the_run(
 ) -> None:
     orchestrator = create_orchestrator(
         research_kb(),
-        FakeEngine(),
+        create_engine(),
+        SnapshotViewer(),
         FakeFilingSource(tmp_path),
         offline_settings,
         clock=FakeClock(),

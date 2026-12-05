@@ -2,10 +2,12 @@ import numpy as np
 import pytest
 
 from ripple_contracts.grid import scenario_grid
+from ripple_contracts.models import ScenarioSpec
 from ripple_engine.timing import (
     arrival,
     drift_ramp,
     elapsed_sessions,
+    grid_index,
     half_width_80,
     player_ramp,
     started,
@@ -42,3 +44,9 @@ def test_half_width() -> None:
     width = half_width_80(0.4, np.array([0.0, 21.0]))
     assert width[0] == 0.0
     assert width[1] == pytest.approx(1.2816 * 40 * np.sqrt(21 / 252))
+
+
+def test_grid_index(key_spec: ScenarioSpec) -> None:
+    assert grid_index(key_spec, 0.25) == 1
+    assert grid_index(key_spec, 23.5) == 10
+    assert grid_index(key_spec, 2.6) == 3

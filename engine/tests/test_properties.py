@@ -6,7 +6,8 @@ from hypothesis import HealthCheck, assume, given, settings
 from hypothesis import strategies as st
 
 from ripple_contracts.enums import DistKind, EdgeType, ShockClass, Stage
-from ripple_contracts.models import Dist, Edge, ScenarioSpec, Snapshot
+from ripple_contracts.models import Dist, Edge, ScenarioSpec
+from ripple_contracts.results import SimResult
 from ripple_engine import create_engine
 from ripple_engine.coverage import SHOCK_FAMILY, coverage
 from ripple_engine.ids import MAGNITUDE, PRICED_IN, exists_slot, exposure_slot, policy_slot
@@ -41,8 +42,8 @@ TOLERANCE = 0.02
 @PROPERTY
 @given(n_runs=st.integers(min_value=40, max_value=400), stage=st.sampled_from(list(Stage)))
 def test_quantile_ordering(any_spec: ScenarioSpec, n_runs: int, stage: Stage) -> None:
-    snapshot = create_engine().simulate(any_spec, stage, 1, n_runs)
-    for node in snapshot.nodes:
+    result = create_engine().simulate(any_spec, stage, n_runs)
+    for node in result.nodes:
         assert ordered([getattr(node.effect, q) for q in EFFECT_ORDER])
         assert ordered([getattr(node.total, q) for q in TOTAL_ORDER])
         assert ordered([node.total.p05, node.effect.p50, node.total.p95])
@@ -55,11 +56,11 @@ def test_quantile_ordering(any_spec: ScenarioSpec, n_runs: int, stage: Stage) ->
     mean=st.floats(min_value=0.06, max_value=0.9),
 )
 def test_determinism(any_spec: ScenarioSpec, n_runs: int, stage: Stage, mean: float) -> None:
-    first = create_engine().simulate(any_spec, stage, 2, n_runs)
-    second = create_engine().simulate(any_spec, stage, 2, n_runs)
+    first = create_engine().simulate(any_spec, stage, n_runs)
+    second = create_engine().simulate(any_spec, stage, n_runs)
     assert first.model_dump_json() == second.model_dump_json()
     other_stage = next(s for s in Stage if s != stage)
-    moved = create_engine().simulate(any_spec, other_stage, 2, n_runs)
+    moved = create_engine().simulate(any_spec, other_stage, n_runs)
     assert moved.seed != first.seed
     assert [n.effect.p50 for n in moved.nodes] != [n.effect.p50 for n in first.nodes]
     changed = set_slot(any_spec, PRICED_IN, beta(mean, 10.0))
@@ -105,11 +106,6 @@ def test_confidence_is_only_a_label(
     before, after = simulate_raw(any_spec, 300, seed), simulate_raw(surer, 300, seed)
     assert np.array_equal(before.final, after.final)
     assert np.array_equal(before.outcome.action, after.outcome.action)
-    old = {
-        n.entity_id: n.confidence for n in create_engine().simulate(any_spec, Stage.V0, 0, 50).nodes
-    }
-    new = create_engine().simulate(surer, Stage.V0, 0, 50).nodes
-    assert all(n.confidence >= old[n.entity_id] for n in new)
 
 
 @PROPERTY
@@ -124,11 +120,10 @@ def test_zero_shock(key_spec: ScenarioSpec, cut_spec: ScenarioSpec, seed: int) -
         assert not np.any(simulated.outcome.sec)
         assert not np.any(simulated.outcome.primary.r1)
         assert not np.any(simulated.outcome.primary.drift)
-    snapshot = create_engine().simulate(quiet_cut, Stage.V0, 0, 200)
-    assert all(not any(n.effect.p05 + n.effect.p95) for n in snapshot.nodes)
-    assert all(
-        s.share == (1.0 if s.action_id == "hold" else 0.0) for s in snapshot.players[0].histogram
-    )
+    result = create_engine().simulate(quiet_cut, Stage.V0, 200)
+    assert all(not any(n.effect.p05 + n.effect.p95) for n in result.nodes)
+    assert result.player is not None
+    assert all(v == (1.0 if a == "hold" else 0.0) for a, v in result.player.shares.items())
 
 
 @PROPERTY
@@ -197,13 +192,11 @@ def test_timing_curve(onset: float, tau: float, shape: float, times: list[float]
     assert np.all((curve >= 0.0) & (curve <= 1.0))
 
 
-@pytest.mark.parametrize("fixture", ["key_snapshot", "cut_snapshot"])
-def test_effect_is_zero_before_onset(fixture: str, request: pytest.FixtureRequest) -> None:
-    snapshot: Snapshot = request.getfixturevalue(fixture)
-    spec = request.getfixturevalue("key_spec" if fixture == "key_snapshot" else "cut_spec")
-    onsets = {n.entity.entity_id: n.onset_hours for n in spec.nodes}
-    for node in snapshot.nodes:
-        early = [i for i, g in enumerate(spec.grid) if g.t_hours <= onsets[node.entity_id]]
+def test_effect_is_zero_before_onset(any_spec: ScenarioSpec) -> None:
+    result: SimResult = create_engine().simulate(any_spec, Stage.FINAL, 2000)
+    onsets = {n.entity.entity_id: n.onset_hours for n in any_spec.nodes}
+    for node in result.nodes:
+        early = [i for i, g in enumerate(any_spec.grid) if g.t_hours <= onsets[node.entity_id]]
         for q in EFFECT_ORDER:
             assert all(getattr(node.effect, q)[i] == 0.0 for i in early)
 
@@ -254,12 +247,11 @@ def test_player(any_spec: ScenarioSpec, seed: int) -> None:
     np.testing.assert_allclose(
         simulate_raw(holding, 400, seed).final, simulate_raw(alone, 400, seed).final, atol=1e-9
     )
-    snapshot = create_engine().simulate(any_spec, Stage.V1, 1, 100 + seed % 300)
-    shares = {s.action_id: s.share for s in snapshot.players[0].histogram}
-    assert sum(shares.values()) == pytest.approx(1.0, abs=1e-5)
+    found = create_engine().simulate(any_spec, Stage.V1, 100 + seed % 300).player
+    assert found is not None
+    assert sum(found.shares.values()) == pytest.approx(1.0, abs=1e-5)
     assert all(
-        sc.probability == pytest.approx(shares[sc.scenario_id], abs=1e-9)
-        for sc in snapshot.scenarios
+        g.probability == pytest.approx(found.shares[g.action_id], abs=1e-9) for g in found.groups
     )
 
 

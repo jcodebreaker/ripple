@@ -4,12 +4,14 @@ from pathlib import Path
 import anthropic
 import httpx2
 
+from ripple_app.view.viewer import SnapshotViewer
 from ripple_contracts.enums import ResearchMode
 from ripple_contracts.models import RunRequest, RunStarted
 from ripple_contracts.settings import Settings
+from ripple_engine import create_engine
 from ripple_research import create_orchestrator
 from ripple_research.fixtures import load_manifest
-from ripple_testing import FakeEngine, FakeFilingSource, InMemoryKB
+from ripple_testing import FakeFilingSource, InMemoryKB
 from ripple_testing.research import FakeClock
 
 SHOCK = {
@@ -39,6 +41,16 @@ def reply(payload: object) -> httpx2.Response:
     )
 
 
+def live_settings(tmp_path: Path) -> Settings:
+    return Settings(
+        research_mode="live",
+        replay_speed=0.0,
+        record_fixture_dir=tmp_path / "recorded",
+        v0_runs=100,
+        final_runs=200,
+    )
+
+
 async def test_live_run_with_stub_transport_records_a_fixture(tmp_path: Path) -> None:
     replies = [SHOCK, PLAN]
     models: list[str] = []
@@ -53,18 +65,12 @@ async def test_live_run_with_stub_transport_records_a_fixture(tmp_path: Path) ->
             api_key="test-key", http_client=httpx2.AsyncClient(transport=transport), max_retries=0
         )
 
-    settings = Settings(
-        research_mode="live",
-        replay_speed=0.0,
-        record_fixture_dir=tmp_path / "recorded",
-        v0_runs=100,
-        final_runs=200,
-    )
     orchestrator = create_orchestrator(
         InMemoryKB(),
-        FakeEngine(),
+        create_engine(),
+        SnapshotViewer(),
         FakeFilingSource(tmp_path),
-        settings,
+        live_settings(tmp_path),
         clock=FakeClock(),
         credentials=lambda: True,
         client_factory=client,

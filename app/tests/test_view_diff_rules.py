@@ -1,23 +1,25 @@
 import pytest
 
-from ripple_contracts.enums import DiffField, DistKind, Stage
-from ripple_contracts.models import ScenarioSpec, Snapshot
-from ripple_engine import create_engine
-from ripple_engine.diffing import (
+from ripple_app.view.diff import (
     FALLBACK_REASON,
     Change,
     Finals,
+    diff,
+    finals,
     node_changes,
     published,
-    simulated,
 )
+from ripple_contracts.enums import DiffField, DistKind, Stage
+from ripple_contracts.models import ScenarioSpec, Snapshot
+from ripple_engine.diffing import replay
 from ripple_engine.errors import InvalidSpecError
 from ripple_engine.ids import PRICED_IN
 from ripple_engine.spec_builder import with_hash
+from ripple_testing import make_snapshot
 from ripple_testing.engine import beta, point, set_slot
 
 
-def finals(medians: dict[str, float], widths: dict[str, float]) -> Finals:
+def made(medians: dict[str, float], widths: dict[str, float]) -> Finals:
     order = sorted(medians, key=lambda k: -abs(medians[k]))
     return Finals(median=medians, width=widths, rank={k: i + 1 for i, k in enumerate(order)})
 
@@ -28,16 +30,16 @@ def changes(before: Finals, after: Finals) -> list[Change]:
 
 def test_near_tied_swap_gives_no_rank_item() -> None:
     widths = {"a": 1.0, "b": 1.0}
-    before = finals({"a": -1.0, "b": -0.98}, widths)
-    after = finals({"a": -0.98, "b": -1.0}, widths)
+    before = made({"a": -1.0, "b": -0.98}, widths)
+    after = made({"a": -0.98, "b": -1.0}, widths)
     assert before.rank["a"] != after.rank["a"]
     assert changes(before, after) == []
 
 
 def test_swap_across_a_real_gap_gives_a_rank_item() -> None:
     widths = {"a": 1.0, "b": 1.0}
-    before = finals({"a": -1.0, "b": -0.8}, widths)
-    after = finals({"a": -0.8, "b": -1.0}, widths)
+    before = made({"a": -1.0, "b": -0.8}, widths)
+    after = made({"a": -0.8, "b": -1.0}, widths)
     assert changes(before, after) == [Change("a", DiffField.RANK, "b")]
 
 
@@ -45,8 +47,8 @@ def test_swap_across_a_real_gap_gives_a_rank_item() -> None:
     ("ratio", "expected"), [(1.15, False), (1.25, True), (0.85, False), (0.75, True)]
 )
 def test_range_items_need_a_twenty_percent_change(ratio: float, expected: bool) -> None:
-    before = finals({"a": -1.0}, {"a": 4.0})
-    after = finals({"a": -1.0}, {"a": 4.0 * ratio})
+    before = made({"a": -1.0}, {"a": 4.0})
+    after = made({"a": -1.0}, {"a": 4.0 * ratio})
     found = [c.field for c in changes(before, after)]
     assert found == ([DiffField.RANGE] if expected else [])
 
@@ -63,10 +65,9 @@ def test_small_share_of_the_change_is_not_named(any_spec: ScenarioSpec) -> None:
     changed = with_hash(any_spec.model_copy(update={"params": params}))
     nudged = beta(slot.dist.params["mean"] + 0.01, slot.dist.params["n_eff"])
     changed = set_slot(changed, PRICED_IN, nudged)
-    engine = create_engine()
-    first = engine.simulate(any_spec, Stage.V0, 0, 2000)
-    second = engine.simulate(changed, Stage.V1, 1, 2000, previous=first)
-    items = engine.diff(any_spec, first, changed, second)
+    first = make_snapshot(any_spec, Stage.V0, 0, 2000)
+    second = make_snapshot(changed, Stage.V1, 1, 2000, first)
+    items = diff(any_spec, first, changed, second)
     assert items
     assert all(i.cause_slot_id is None for i in items)
     assert all(i.cause.text.endswith(f": {FALLBACK_REASON}.") for i in items)
@@ -88,23 +89,23 @@ def tampered_specs(spec: ScenarioSpec) -> list[ScenarioSpec]:
 def test_tampered_spec_with_its_old_hash_is_rejected(
     cut_spec: ScenarioSpec, cut_snapshot: Snapshot
 ) -> None:
-    engine = create_engine()
     changed = set_slot(cut_spec, PRICED_IN, beta(0.3, 10.0))
-    later = engine.simulate(changed, Stage.V1, 1, 200)
+    later = make_snapshot(changed, Stage.V1, 1, 200)
     for tampered in tampered_specs(cut_spec):
         with pytest.raises(InvalidSpecError, match="input hash"):
-            engine.diff(cut_spec, cut_snapshot, tampered, cut_snapshot)
+            diff(cut_spec, cut_snapshot, tampered, cut_snapshot)
         with pytest.raises(InvalidSpecError, match="input hash"):
-            engine.diff(tampered, cut_snapshot, cut_spec, cut_snapshot)
+            diff(tampered, cut_snapshot, cut_spec, cut_snapshot)
         with pytest.raises(InvalidSpecError, match="input hash"):
-            engine.diff(tampered, cut_snapshot, changed, later)
+            diff(tampered, cut_snapshot, changed, later)
     for tampered in tampered_specs(changed):
         with pytest.raises(InvalidSpecError, match="input hash"):
-            engine.diff(cut_spec, cut_snapshot, tampered, later)
+            diff(cut_spec, cut_snapshot, tampered, later)
 
 
 def test_snapshot_and_diff_round_the_same_way(
     any_spec: ScenarioSpec, cut_snapshot: Snapshot, key_snapshot: Snapshot
 ) -> None:
     snapshot = next(s for s in (cut_snapshot, key_snapshot) if s.spec_hash == any_spec.input_hash)
-    assert simulated(any_spec, snapshot.seed, snapshot.n_runs) == published(snapshot)
+    found = replay(any_spec, snapshot.seed, snapshot.n_runs)
+    assert finals(found, any_spec.shock.target_id) == published(snapshot)

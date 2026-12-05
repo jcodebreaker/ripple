@@ -7,8 +7,10 @@ import httpx2
 import pytest
 from anthropic.types.beta import BetaMessage
 
+from ripple_app.view.viewer import SnapshotViewer
 from ripple_contracts.models import RunDone, RunError, RunRequest
 from ripple_contracts.settings import Settings
+from ripple_engine import create_engine
 from ripple_research import create_orchestrator
 from ripple_research.backends.charging import Retry, reserved_call
 from ripple_research.budget import RunBudget
@@ -24,7 +26,7 @@ from ripple_research.pricing import (
     reachable_models,
 )
 from ripple_research.roles import EXTRACTION_CONCURRENCY, HAIKU, OPUS, SONNET
-from ripple_testing import FakeEngine, FakeFilingSource
+from ripple_testing import FakeFilingSource
 from ripple_testing.research import FIXTURES, NVDA_QUESTION, FakeClock, research_kb
 
 type Json = dict[str, object]
@@ -195,7 +197,8 @@ async def test_a_run_with_many_haiku_extractions_finishes_research_under_the_cap
 
     orchestrator = create_orchestrator(
         research_kb(),
-        FakeEngine(),
+        create_engine(),
+        SnapshotViewer(),
         FakeFilingSource(tmp_path, files),
         Settings(research_mode="live", replay_speed=0.0, v0_runs=100, final_runs=200),
         clock=FakeClock(),

@@ -19,9 +19,10 @@ from ripple_contracts.models import (
     SimSnapshot,
     Snapshot,
 )
-from ripple_contracts.protocols import Engine, KnowledgeBase
+from ripple_contracts.protocols import KnowledgeBase
 from ripple_contracts.settings import Settings
 from ripple_testing.app.fixture_agents import gap_round, research_round
+from ripple_testing.app.fixture_engine import FixtureEngine
 from ripple_testing.app.fixture_ledger import ledger_entry
 from ripple_testing.app.fixture_shock import apply_overrides, parse_question
 from ripple_testing.app.fixture_spec import restamp, with_assumptions
@@ -67,7 +68,7 @@ class FixtureOrchestrator:
     def __init__(
         self,
         kb: KnowledgeBase,
-        engine: Engine,
+        engine: FixtureEngine,
         settings: Settings,
         clock: Clock = utc_now,
         sleep: Sleep = asyncio.sleep,

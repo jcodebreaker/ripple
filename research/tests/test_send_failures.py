@@ -8,8 +8,10 @@ import httpx2
 import pytest
 from anthropic.types.beta import BetaMessage
 
+from ripple_app.view.viewer import SnapshotViewer
 from ripple_contracts.models import RunDone, RunError, RunRequest
 from ripple_contracts.settings import Settings
+from ripple_engine import create_engine
 from ripple_research import create_orchestrator
 from ripple_research.backends.charging import (
     MAX_RETRY_WAIT_S,
@@ -23,7 +25,7 @@ from ripple_research.budget import RunBudget
 from ripple_research.errors import AgentFailedError, CallOverBudgetError
 from ripple_research.fixtures import load_manifest
 from ripple_research.roles import HAIKU
-from ripple_testing import FakeEngine, FakeFilingSource
+from ripple_testing import FakeFilingSource
 from ripple_testing.research import FIXTURES, NVDA_QUESTION, FakeClock, research_kb
 
 type Handler = Callable[[httpx2.Request], Coroutine[None, None, httpx2.Response]]
@@ -226,7 +228,8 @@ async def test_run_done_reports_measured_cost_not_the_held_ceiling(tmp_path: Pat
 
     orchestrator = create_orchestrator(
         research_kb(),
-        FakeEngine(),
+        create_engine(),
+        SnapshotViewer(),
         FakeFilingSource(tmp_path),
         Settings(research_mode="live", replay_speed=0.0, v0_runs=100, final_runs=200),
         clock=FakeClock(),

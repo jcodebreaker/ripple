@@ -6,9 +6,11 @@ from pathlib import Path
 import pytest
 from pydantic import BaseModel
 
+from ripple_app.view.viewer import SnapshotViewer
 from ripple_contracts.enums import AgentRole, ResearchMode, SlotKind
 from ripple_contracts.models import Document, EvidenceAdded, RunRequest
 from ripple_contracts.settings import Settings
+from ripple_engine import create_engine
 from ripple_research.agents.runner import AgentTask
 from ripple_research.backends.base import CallRequest, CallResult, ProgressSink
 from ripple_research.budget import RunBudget
@@ -24,7 +26,7 @@ from ripple_research.round import RoundState, _analogue_checks, finalize_round
 from ripple_research.schemas import ProposedEvent
 from ripple_research.shock_builder import build_shock
 from ripple_research.windows import WINDOW_CHARS
-from ripple_testing import FakeEngine, FakeFilingSource, InMemoryKB
+from ripple_testing import FakeFilingSource, InMemoryKB
 from ripple_testing.research import MSFT_QUESTION, FakeClock, research_kb_data
 
 BASE = "https://www.sec.gov/Archives/edgar/data/1/"
@@ -77,7 +79,8 @@ def context_for(tmp_path: Path, backend: ScriptedBackend | None = None) -> RunCo
         request=RunRequest(run_id="run_0000000000f1", question=MSFT_QUESTION),
         settings=Settings(),
         kb=kb,
-        engine=FakeEngine(),
+        engine=create_engine(),
+        viewer=SnapshotViewer(),
         filings=filings,
         clock=clock,
         log=EventLog("run_0000000000f1", clock),

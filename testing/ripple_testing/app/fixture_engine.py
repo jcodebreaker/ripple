@@ -9,12 +9,10 @@ from ripple_contracts.models import (
     Shock,
     Slot,
     Snapshot,
-    ValueProvenance,
 )
 from ripple_contracts.protocols import KnowledgeBase
 from ripple_testing.fake_diff import diff_snapshots
 from ripple_testing.fake_numbers import NodeFinal, node_finals
-from ripple_testing.fake_provenance import resolve_value
 from ripple_testing.fake_series import node_series, ranks
 from ripple_testing.fake_spec import build_fake_spec
 from ripple_testing.fake_story import chapters, meta, players_and_scenarios, timeline
@@ -52,7 +50,7 @@ def _ranked_series(
     return sorted(nodes, key=lambda n: n.rank)
 
 
-class FakeEngine:
+class FixtureEngine:
     version: str = "0.0.0-fake"
 
     def build_spec(self, shock: Shock, kb: KnowledgeBase, run_id: str) -> ScenarioSpec:
@@ -104,8 +102,3 @@ class FakeEngine:
         current: Snapshot,
     ) -> list[DiffItem]:
         return diff_snapshots(previous_spec, previous, current_spec, current)
-
-    def provenance(
-        self, spec: ScenarioSpec, snapshot: Snapshot, value_id: str, kb: KnowledgeBase
-    ) -> ValueProvenance:
-        return resolve_value(spec, snapshot, value_id, kb)
