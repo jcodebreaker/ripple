@@ -3,8 +3,10 @@ from dataclasses import dataclass
 from datetime import datetime
 
 from ripple_contracts.enums import EdgeChange, EdgeType, ExposureBasis
-from ripple_contracts.models import PIPELINE_VERSION, Edge, EdgeUpdated, Evidence, Slot
+from ripple_contracts.errors import RippleError
+from ripple_contracts.models import PIPELINE_VERSION, Edge, EdgeUpdated, Evidence, RunError, Slot
 from ripple_research.context import RunContext
+from ripple_research.errors import error_code
 from ripple_research.merge import best_exposure
 from ripple_research.pools import current_edge
 from ripple_research.slotref import EdgeRef, edge_ref
@@ -84,10 +86,17 @@ def edge_fills(
     ]
 
 
+def _refuse(context: RunContext, fill: EdgeFill, error: RippleError) -> set[str]:
+    message = f"edge {fill.ref.edge_id} was not written: {error}"
+    context.log.emit(RunError(code=error_code(error), message=message, recoverable=True))
+    return {s.slot_id for s in (fill.exposure, fill.exists) if s is not None}
+
+
 def write_back(
     context: RunContext, filled: Mapping[str, Slot], pools: Mapping[str, Sequence[Evidence]]
-) -> list[Edge]:
+) -> tuple[list[Edge], set[str]]:
     edges: list[Edge] = []
+    refused: set[str] = set()
     for fill in edge_fills(filled, pools):
         edge = current_edge(context, fill.ref)
         if edge is None:
@@ -97,7 +106,11 @@ def write_back(
             edges.append(edge)
             continue
         change, previous = change_of(edge, candidate)
-        stored = context.kb.upsert_edge(candidate)
+        try:
+            stored = context.kb.upsert_edge(candidate)
+        except RippleError as error:
+            refused |= _refuse(context, fill, error)
+            continue
         context.log.emit(EdgeUpdated(edge=stored, change=change, previous_exposure_mean=previous))
         edges.append(stored)
-    return edges
+    return edges, refused

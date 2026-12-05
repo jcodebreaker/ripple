@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 
 from ripple_app.view.viewer import SnapshotViewer
-from ripple_contracts.enums import ResearchMode, SlotKind, Stage
+from ripple_contracts.enums import ResearchMode, SlotKind, SlotStatus, Stage
 from ripple_contracts.errors import ValidationFailed
 from ripple_contracts.models import (
     Edge,
@@ -263,10 +263,6 @@ class RefusingKB(InMemoryKB):
         raise ValidationFailed("the edge store refused the write")
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="real engine: refused edge write leaves a stale spec hash, docs/DECISIONS.md P48 (c)",
-)
 async def test_ripple_errors_during_research_are_recoverable(
     tmp_path: Path, offline_settings: Settings
 ) -> None:
@@ -274,7 +270,13 @@ async def test_ripple_errors_during_research_are_recoverable(
     events = await run_with(
         kb, SnapshotViewer(), offline_settings, tmp_path, NVDA_QUESTION, "run_0000000000c3"
     )
-    assert [
-        (e.event.code, e.event.recoverable) for e in events if isinstance(e.event, RunError)
-    ] == [("validation_failed", True)]
+    errors = [(e.event.code, e.event.recoverable) for e in events if isinstance(e.event, RunError)]
+    assert len(errors) > 1
+    assert set(errors) == {("validation_failed", True)}
     assert events[-1].event.type == "run.done"
+    final = [e.event.snapshot for e in events if isinstance(e.event, SimSnapshot)][-1]
+    assert final.stage == Stage.FINAL
+    saved = kb.load_spec("run_0000000000c3")
+    assert (saved.spec_id, saved.input_hash) == (final.spec_id, final.spec_hash)
+    assert rehash(saved).input_hash == saved.input_hash
+    assert all(s.status != SlotStatus.RESEARCHING for s in saved.slots)

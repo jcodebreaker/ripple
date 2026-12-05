@@ -48,6 +48,7 @@ class RoundState:
     checked: list[Checked] = field(default_factory=list)
     analogues: list[Outcome] = field(default_factory=list)
     complete: bool = False
+    start: dict[str, Slot] = field(default_factory=dict)
 
 
 def _job(context: RunContext, task: AgentTask, findings: RoundFindings) -> Job:
@@ -165,12 +166,22 @@ def ordered_events(
     return events, ordered
 
 
+def _pre_round(state: RoundState, slot: Slot) -> Slot:
+    unfilled = slot.model_copy(update={"status": SlotStatus.UNFILLED})
+    return state.start.get(slot.slot_id, unfilled)
+
+
+def _roll_back(settled: list[Slot], refused: set[str], state: RoundState) -> list[Slot]:
+    return [_pre_round(state, s) if s.slot_id in refused else s for s in settled]
+
+
 def finalize_round(context: RunContext, state: RoundState) -> None:
     claims, pools = _merge_claims(context, state)
     special, added = _special_merges(context, state)
     settled = _settle(state, {**claims, **special}, context.slots())
     filled = {s.slot_id: s for s in settled if s.status == SlotStatus.FILLED}
-    written = write_back(context, filled, pools)
+    written, refused = write_back(context, filled, pools)
+    settled = _roll_back(settled, refused, state)
     spec = context.working_spec()
     slots = replace_slots(spec, settled)
     slots = refresh_edge_slots(slots, written, spec.shock.as_of)
@@ -218,7 +229,7 @@ async def _round(context: RunContext, round_no: int) -> bool:
     if not tasks:
         return False
     slots = context.slots()
-    state = RoundState(tasks, {s: slots[s] for t in tasks for s in t.slot_ids})
+    state = RoundState(tasks, {s: slots[s] for t in tasks for s in t.slot_ids}, start=slots)
     mark_researching(context, tasks)
     remaining = context.round_remaining_s() or 0.0
     limit = (remaining + DEADLINE_GRACE_S) * max(1.0, context.settings.replay_speed)
