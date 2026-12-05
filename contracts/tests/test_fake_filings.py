@@ -1,9 +1,11 @@
 import hashlib
+from datetime import date
 from pathlib import Path
 
 import pytest
 
 from ripple_contracts.errors import NotFoundError
+from ripple_contracts.models import FilingMeta
 from ripple_contracts.testing import FakeFilingSource
 from ripple_contracts.testing.fake_filings import FAKE_BASE_URL
 
@@ -49,3 +51,18 @@ async def test_empty_file_gets_a_placeholder_title(tmp_path: Path) -> None:
     (tmp_path / "empty.txt").write_text("", "utf-8")
     document, _ = await FakeFilingSource(tmp_path).fetch(FAKE_BASE_URL + "empty.txt")
     assert document.title == "Untitled"
+
+
+async def test_filing_meta_returns_only_what_was_given(tmp_path: Path) -> None:
+    (tmp_path / "a.txt").write_text("Annual report", "utf-8")
+    meta = FilingMeta(
+        url=REAL_URL,
+        form_type="10-K",
+        document_type="10-K",
+        registrant_cik="0001045810",
+        registrant_name="NVIDIA CORP",
+        filed=date(2025, 2, 26),
+    )
+    source = FakeFilingSource(tmp_path, urls={REAL_URL: "a.txt"}, meta={REAL_URL: meta})
+    assert await source.filing_meta(REAL_URL) == meta
+    assert await source.filing_meta(FAKE_BASE_URL + "a.txt") is None

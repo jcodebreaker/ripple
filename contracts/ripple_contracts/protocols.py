@@ -13,6 +13,7 @@ from ripple_contracts.models import (
     EventRecord,
     Evidence,
     FilingHit,
+    FilingMeta,
     ImpliedVol,
     LedgerEntry,
     MarketState,
@@ -67,6 +68,7 @@ class FilingSource(Protocol):
         self, query: str, forms: list[str], ciks: list[str], limit: int
     ) -> list[FilingHit]: ...
     async def fetch(self, url: str) -> tuple[Document, str]: ...
+    async def filing_meta(self, url: str) -> FilingMeta | None: ...
 
 
 class Engine(Protocol):

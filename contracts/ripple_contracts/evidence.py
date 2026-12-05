@@ -1,4 +1,5 @@
 import math
+import re
 import unicodedata
 from collections.abc import Iterable, Iterator
 from dataclasses import dataclass
@@ -112,6 +113,15 @@ COMPANY_DOMAINS: dict[str, tuple[str, ...]] = {
     "crus": ("cirrus.com",),
 }
 DOMAIN_OWNERS: dict[str, str] = {d: e for e, domains in COMPANY_DOMAINS.items() for d in domains}
+COMPANY_HOST_PREFIXES = frozenset({"", "www", "investor", "investors", "ir", "newsroom", "news"})
+COMPANY_NEWSROOM_HOSTS = frozenset(
+    {"nvidianews.nvidia.com", "pr.tsmc.com", "press.aboutamazon.com"}
+)
+FORUM_SEGMENTS = ("answers", "ask", "community", "discussions", "forum", "forums", "groups", "t5")
+POST_SEGMENTS = ("blog", "blogs", "customer-reviews", "product-reviews", "profile", "questions")
+REVIEW_SEGMENTS = ("review", "reviews", "thread", "threads", "users")
+USER_CONTENT_SEGMENTS = frozenset({*FORUM_SEGMENTS, *POST_SEGMENTS, *REVIEW_SEGMENTS})
+HOST_PATTERN = re.compile(r"[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+")
 
 
 @dataclass(frozen=True)
@@ -177,21 +187,43 @@ def domain_owner(url: str) -> str | None:
     return DOMAIN_OWNERS.get(registrable_domain(url))
 
 
-def tier_from_url(url: str) -> SourceTier:
+def user_content_path(url: str) -> bool:
+    segments = urlsplit(url).path.lower().split("/")
+    return any(segment in USER_CONTENT_SEGMENTS for segment in segments)
+
+
+def company_host(url: str) -> bool:
     domain = registrable_domain(url)
-    if domain in FILING_DOMAINS:
+    if domain not in DOMAIN_OWNERS:
+        return False
+    host = host_of(url)
+    prefix = host[: -len(domain)].rstrip(".")
+    listed = prefix in COMPANY_HOST_PREFIXES or host in COMPANY_NEWSROOM_HOSTS
+    return listed and not user_content_path(url)
+
+
+def tier_from_url(url: str) -> SourceTier:
+    if registrable_domain(url) in FILING_DOMAINS:
         return SourceTier.FILING
-    if domain in DOMAIN_OWNERS:
+    if company_host(url):
         return SourceTier.COMPANY_IR
     return SourceTier.NEWS
 
 
-def fetch_allowed(url: str) -> bool:
-    parts = urlsplit(url)
-    if parts.scheme != "https" or parts.username or parts.password or parts.port not in (None, 443):
+def _clean(url: str) -> bool:
+    if any(char.isspace() or char == "\\" or not char.isprintable() for char in url):
         return False
-    domain = registrable_domain(url)
-    return domain in FILING_DOMAINS or domain in DOMAIN_OWNERS
+    parts = urlsplit(url)
+    host = parts.hostname or ""
+    if parts.scheme != "https" or parts.username or parts.password:
+        return False
+    return parts.port in (None, 443) and HOST_PATTERN.fullmatch(host) is not None
+
+
+def fetch_allowed(url: str) -> bool:
+    if not _clean(url):
+        return False
+    return registrable_domain(url) in FILING_DOMAINS or company_host(url)
 
 
 def origin_key(document: Document) -> str:

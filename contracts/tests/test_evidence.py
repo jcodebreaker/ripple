@@ -92,7 +92,8 @@ def test_registrable_domain(url: str, domain: str) -> None:
 
 def test_tiers_and_owners_follow_the_domain_lists() -> None:
     assert tier_from_url("https://efts.sec.gov/LATEST/search") == SourceTier.FILING
-    assert tier_from_url("https://nvidianews.nvidia.com/news/x") == SourceTier.COMPANY_IR
+    assert tier_from_url("https://investor.nvidia.com/news/x") == SourceTier.COMPANY_IR
+    assert tier_from_url("https://blogs.nvidia.com/x") == SourceTier.NEWS
     assert tier_from_url("https://www.reuters.com/x") == SourceTier.NEWS
     assert domain_owner("https://ir.aboutamazon.com/x") == "amzn"
     assert domain_owner("https://www.reuters.com/x") is None
@@ -110,10 +111,63 @@ def test_tiers_and_owners_follow_the_domain_lists() -> None:
         ("https://www.sec.gov:8443/x", False),
         ("https://www.reuters.com/x", False),
         ("file:///etc/passwd", False),
+        ("https://evil.com\\.sec.gov/x", False),
+        ("https://www.sec.gov%2eevil.com/", False),
+        ("https://www.sec.gov\t.evil.com/", False),
+        ("https:///www.sec.gov/x", False),
+        ("https://s\u0435c.gov/x", False),
     ],
 )
 def test_fetch_allow_list(url: str, allowed: bool) -> None:
     assert fetch_allowed(url) is allowed
+
+
+@pytest.mark.parametrize(
+    "url",
+    [
+        "https://nvidia.com/x",
+        "https://www.microsoft.com/en-us/investor",
+        "https://investor.nvidia.com/news",
+        "https://investors.broadcom.com/x",
+        "https://ir.aboutamazon.com/news-release/x",
+        "https://newsroom.intel.com/x",
+        "https://news.microsoft.com/x",
+        "https://nvidianews.nvidia.com/news/x",
+        "https://pr.tsmc.com/english/news/x",
+        "https://press.aboutamazon.com/news-releases/x",
+    ],
+)
+def test_company_investor_and_main_hosts_are_company_ir(url: str) -> None:
+    assert fetch_allowed(url)
+    assert tier_from_url(url) == SourceTier.COMPANY_IR
+
+
+@pytest.mark.parametrize(
+    "url",
+    [
+        "https://sites.google.com/view/anything",
+        "https://docs.google.com/document/d/x",
+        "https://techcommunity.microsoft.com/t5/x",
+        "https://answers.microsoft.com/x",
+        "https://discussions.apple.com/x",
+        "https://forums.developer.nvidia.com/x",
+        "https://community.intel.com/x",
+        "https://blogs.oracle.com/x",
+        "https://developer.nvidia.com/x",
+        "https://www.dell.com/community/x",
+        "https://www.dell.com/en-us/community/x",
+        "https://www.amazon.com/review/x",
+        "https://www.amazon.com/Some-Item/product-reviews/B000",
+        "https://www.amazon.com/gp/customer-reviews/x",
+        "https://www.apple.com/forums/x",
+        "https://nvidianews.nvidia.com/community/x",
+        "https://pr.tsmc.com.evil.com/x",
+        "https://xpr.tsmc.com/x",
+    ],
+)
+def test_user_content_hosts_and_paths_are_refused(url: str) -> None:
+    assert not fetch_allowed(url)
+    assert tier_from_url(url) == SourceTier.NEWS
 
 
 def test_origin_key_groups_news_by_domain_and_date() -> None:

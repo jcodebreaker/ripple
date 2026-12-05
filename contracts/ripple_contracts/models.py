@@ -669,6 +669,17 @@ class FilingHit(Model):
     snippet: str
 
 
+class FilingMeta(Model):
+    url: str
+    form_type: str
+    document_type: str
+    registrant_cik: str
+    registrant_name: str
+    filed: date
+    accepted_at: datetime | None = None
+    period_of_report: date | None = None
+
+
 class Subgraph(Model):
     entities: list[Entity]
     edges: list[Edge]

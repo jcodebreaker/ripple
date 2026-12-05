@@ -4,7 +4,7 @@ from pathlib import Path
 
 from ripple_contracts.enums import SourceTier
 from ripple_contracts.errors import NotFoundError
-from ripple_contracts.models import Document, FilingHit
+from ripple_contracts.models import Document, FilingHit, FilingMeta
 
 FAKE_BASE_URL = "https://filings.example.test/"
 FAKE_CIK = "0000000000"
@@ -14,12 +14,18 @@ SNIPPET_CHARS = 200
 
 
 class FakeFilingSource:
-    def __init__(self, directory: Path, urls: dict[str, str] | None = None) -> None:
+    def __init__(
+        self,
+        directory: Path,
+        urls: dict[str, str] | None = None,
+        meta: dict[str, FilingMeta] | None = None,
+    ) -> None:
         names = sorted(p.name for p in directory.glob("*.txt"))
         mapped = dict(urls or {})
         named = {FAKE_BASE_URL + n: n for n in names if n not in mapped.values()}
         self._directory = directory
         self._files = {**named, **mapped}
+        self._meta = dict(meta or {})
 
     async def search(
         self, query: str, forms: list[str], ciks: list[str], limit: int
@@ -59,6 +65,9 @@ class FakeFilingSource:
             storage_path=str(self._directory / self._files[url]),
         )
         return document, text
+
+    async def filing_meta(self, url: str) -> FilingMeta | None:
+        return self._meta.get(url)
 
     def _read(self, url: str) -> str:
         if url not in self._files:
