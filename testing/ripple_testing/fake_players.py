@@ -19,6 +19,7 @@ from ripple_contracts.models import (
     Shock,
     Slot,
 )
+from ripple_contracts.refs import PolicySlot
 
 PLAYER_ID = "peer_buyers"
 BUYER_ROLES = frozenset({RoleClass.CLOUD_BUYER, RoleClass.DEVICE_MAKER})
@@ -42,7 +43,7 @@ SPEND_CUT_ACTIONS: tuple[tuple[ActionId, str, str], ...] = (
 
 
 def policy_slot_id() -> str:
-    return f"player:{PLAYER_ID}:policy"
+    return str(PolicySlot(PLAYER_ID))
 
 
 def _members(shock: Shock, entities: list[Entity], edges: list[Edge]) -> list[Entity]:

@@ -87,7 +87,9 @@ def node_series(
         rank=rank[0],
         rank_prev=rank[1],
         drivers=explained.drivers,
-        why=node_why(node, via_edge(spec, node), names, spec.shock.shock_class, found.median_final),
+        why=node_why(
+            node, via_edge(spec, node), names, spec.shock.shock_class, found.effect.p50[-1]
+        ),
         watch=node_watch(node, spec.shock.shock_class),
         flags=[PRICED_IN_CONFLICT] if found.priced_in_conflict else [],
     )
@@ -120,7 +122,6 @@ def compose(
     result: SimResult,
     version: int,
     previous: Snapshot | None,
-    engine_version: str,
 ) -> Snapshot:
     nodes = all_nodes(spec, result, previous)
     players, groups = player_results(spec, result.player)
@@ -136,7 +137,7 @@ def compose(
         spec_id=spec.spec_id,
         spec_hash=spec.input_hash,
         pipeline_version=spec.pipeline_version,
-        engine_version=engine_version,
+        engine_version=result.engine_version,
         contract_version=CONTRACT_VERSION,
         hub_id=spec.shock.target_id,
         meta=story.meta(spec, [FEW_ANALOGUES] if result.few_analogues else []),

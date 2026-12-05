@@ -4,27 +4,20 @@ from functools import lru_cache
 import numpy as np
 from scipy import special
 
-from ripple_contracts.enums import DistKind
-from ripple_contracts.models import Dist
+from ripple_contracts.dists import (
+    Bernoulli,
+    Beta,
+    Dist,
+    LogNormal,
+    Normal,
+    Point,
+    StudentT,
+    StudentTParams,
+)
 from ripple_engine.arrays import FloatArray
-from ripple_engine.errors import InvalidSpecError
 
 Z_GRID: FloatArray = np.linspace(-8.5, 8.5, 1025)
 U_GRID: FloatArray = np.asarray(special.ndtr(Z_GRID), dtype=np.float64)
-REQUIRED = {
-    DistKind.POINT: ("value",),
-    DistKind.BETA: ("mean", "n_eff"),
-    DistKind.BERNOULLI: ("p",),
-    DistKind.NORMAL: ("mu", "sigma"),
-    DistKind.LOGNORMAL: ("median", "sigma"),
-    DistKind.STUDENT_T: ("mu", "sigma", "df"),
-}
-
-
-def check(dist: Dist) -> None:
-    missing = [k for k in REQUIRED[dist.kind] if k not in dist.params]
-    if missing:
-        raise InvalidSpecError(f"{dist.kind} distribution lacks {', '.join(missing)}")
 
 
 def beta_shape(mean: float, n_eff: float) -> tuple[float, float]:
@@ -45,45 +38,43 @@ def _beta_table(mean: float, n_eff: float) -> FloatArray:
     return table
 
 
-def _student(params: dict[str, float], u: FloatArray) -> FloatArray:
-    t = np.asarray(special.stdtrit(params["df"], u), dtype=np.float64)
-    return params["mu"] + params["sigma"] * t
+def _student(params: StudentTParams, u: FloatArray) -> FloatArray:
+    t = np.asarray(special.stdtrit(params.df, u), dtype=np.float64)
+    return params.mu + params.sigma * t
 
 
 def ppf(dist: Dist, u: FloatArray) -> FloatArray:
-    check(dist)
-    p = dist.params
-    match dist.kind:
-        case DistKind.POINT:
-            return np.full(u.shape, p["value"])
-        case DistKind.BETA:
+    match dist:
+        case Point(params=p):
+            return np.full(u.shape, p.value)
+        case Beta(params=p):
             z = np.asarray(special.ndtri(u), dtype=np.float64)
-            return beta_ppf(p["mean"], p["n_eff"], z)
-        case DistKind.BERNOULLI:
-            return (u < p["p"]).astype(np.float64)
-        case DistKind.NORMAL:
-            return p["mu"] + p["sigma"] * np.asarray(special.ndtri(u), dtype=np.float64)
-        case DistKind.LOGNORMAL:
+            return beta_ppf(p.mean, p.n_eff, z)
+        case Bernoulli(params=p):
+            return (u < p.p).astype(np.float64)
+        case Normal(params=p):
+            return p.mu + p.sigma * np.asarray(special.ndtri(u), dtype=np.float64)
+        case LogNormal(params=p):
             z = np.asarray(special.ndtri(u), dtype=np.float64)
-            return p["median"] * np.exp(p["sigma"] * z)
-        case DistKind.STUDENT_T:
+            return p.median * np.exp(p.sigma * z)
+        case StudentT(params=p):
             return _student(p, u)
 
 
 def mean(dist: Dist) -> float:
-    check(dist)
-    p = dist.params
-    match dist.kind:
-        case DistKind.POINT:
-            return p["value"]
-        case DistKind.BETA:
-            return p["mean"]
-        case DistKind.BERNOULLI:
-            return p["p"]
-        case DistKind.LOGNORMAL:
-            return p["median"] * math.exp(p["sigma"] ** 2 / 2.0)
-        case DistKind.NORMAL | DistKind.STUDENT_T:
-            return p["mu"]
+    match dist:
+        case Point(params=p):
+            return p.value
+        case Beta(params=p):
+            return p.mean
+        case Bernoulli(params=p):
+            return p.p
+        case LogNormal(params=p):
+            return p.median * math.exp(p.sigma**2 / 2.0)
+        case Normal(params=p):
+            return p.mu
+        case StudentT(params=p):
+            return p.mu
 
 
 def truncated_normal_ppf(mu: float, sigma: float, u: FloatArray) -> FloatArray:

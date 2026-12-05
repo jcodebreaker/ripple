@@ -2,10 +2,12 @@ import json
 import sqlite3
 from datetime import date
 
+from pydantic import TypeAdapter
+
+from ripple_contracts.dists import Dist
 from ripple_contracts.enums import (
     Calendar,
     ClaimUnit,
-    DistKind,
     EdgeType,
     EventSeries,
     EventWindow,
@@ -23,7 +25,6 @@ from ripple_contracts.enums import (
 )
 from ripple_contracts.models import (
     Claim,
-    Dist,
     Document,
     Edge,
     Entity,
@@ -33,6 +34,8 @@ from ripple_contracts.models import (
     ModelParam,
 )
 from ripple_data.timefmt import dt_parse, opt_date_parse, opt_dt_parse
+
+DIST: TypeAdapter[Dist] = TypeAdapter(Dist)
 
 type Row = sqlite3.Row
 
@@ -186,7 +189,9 @@ def param_from(row: Row) -> ModelParam:
     params = json.loads(row["params_json"])
     return ModelParam(
         name=row["name"],
-        dist=Dist(kind=DistKind(row["dist_kind"]), params={k: float(v) for k, v in params.items()}),
+        dist=DIST.validate_python(
+            {"kind": row["dist_kind"], "params": {k: float(v) for k, v in params.items()}}
+        ),
         source=ParamSource(row["source"]),
         n_obs=row["n_obs"],
         note=row["note"],

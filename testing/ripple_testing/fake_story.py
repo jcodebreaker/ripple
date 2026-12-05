@@ -13,6 +13,7 @@ from ripple_contracts.models import (
     TextTemplate,
     TimelineEvent,
 )
+from ripple_contracts.value_refs import ShareValue
 from ripple_testing.fake_numbers import NodeFinal
 from ripple_testing.fake_players import policy_slot_id
 from ripple_testing.fake_series import rounded
@@ -45,7 +46,7 @@ def _player_result(spec: ScenarioSpec, player: Player) -> PlayerResult:
         for a, p in zip(player.actions, row.probs, strict=True)
     ]
     top = max(histogram, key=lambda h: h.share)
-    vid = f"p:{player.player_id}:{top.action_id}"
+    vid = str(ShareValue(player.player_id, top.action_id))
     moves = [
         PlayerMove(t_hours=17.0, text=TextTemplate(text="Checking how exposed they are")),
         PlayerMove(

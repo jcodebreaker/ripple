@@ -16,6 +16,7 @@ from ripple_contracts.models import (
 from ripple_contracts.protocols import KnowledgeBase
 from ripple_engine import dists
 from ripple_engine.errors import InvalidSpecError
+from ripple_engine.parameters import resolve
 from ripple_engine.players import build_player, player_policy_slot
 from ripple_engine.priors import overlay, prior_params, theme_vol_param
 from ripple_engine.routes import MAX_HOPS, Route, find_routes, timing
@@ -80,14 +81,14 @@ def build_spec(shock: Shock, kb: KnowledgeBase, run_id: str) -> ScenarioSpec:
     entities, states, routes, edges = _graph(shock, kb)
     nodes = _nodes(entities, states, routes)
     params = build_params(kb)
-    by_name = {p.name: p for p in params}
+    resolved = resolve(params, shock)
     events = kb.events(shock.shock_class)
     names = {k: entities[k].short_name for k in routes}
     slots = [s for edge in edges for s in edge_slots(edge, names, shock.as_of)]
-    slots.extend(shock_slots(shock, events, dists.mean(by_name["m_ref"].dist)))
+    slots.extend(shock_slots(shock, events, dists.mean(resolved.kernels.reaction.m_ref.dist)))
     player = build_player(shock, [n.entity for n in nodes], edges)
     if player is not None:
-        slots.append(player_policy_slot(player, dists.mean(by_name["lambda_policy"].dist)))
+        slots.append(player_policy_slot(player, resolved.calibration.lambda_policy))
     spec = ScenarioSpec(
         spec_id=f"{run_id}:s1",
         spec_version=1,

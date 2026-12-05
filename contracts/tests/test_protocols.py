@@ -14,7 +14,6 @@ def test_fakes_satisfy_their_protocols(tmp_path: Path) -> None:
         spec = engine.build_spec(make_shock(shock_class), kb, "run_000000000002")
         result = engine.simulate(spec, Stage.FINAL, 100)
         assert result.spec_hash == spec.input_hash
-    assert engine.version
     assert filings is not None
 
 

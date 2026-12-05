@@ -3,17 +3,11 @@ import itertools
 import pytest
 
 from ripple_app.view.diff import FALLBACK_REASON, changed_slots, diff, phrase, published
+from ripple_contracts.dists import Bernoulli, BernoulliParams
 from ripple_contracts.enums import DiffField, DistKind, EdgeType, Stage
-from ripple_contracts.models import DiffItem, Dist, ScenarioSpec, Snapshot
+from ripple_contracts.models import DiffItem, Edge, ScenarioSpec, Snapshot
+from ripple_contracts.refs import MAGNITUDE, PRICED_IN, EdgeSlot, PolicySlot, SlotRef
 from ripple_engine.errors import InvalidSpecError
-from ripple_engine.ids import (
-    MAGNITUDE,
-    PRICED_IN,
-    exists_slot,
-    exposure_slot,
-    policy_slot,
-    sign_slot,
-)
 from ripple_engine.spec_builder import with_hash
 from ripple_testing import make_snapshot
 from ripple_testing.engine import beta, point, set_slot
@@ -27,10 +21,8 @@ def pair(before: ScenarioSpec, after: ScenarioSpec) -> tuple[Snapshot, Snapshot,
     return first, second, diff(before, first, after, second)
 
 
-def hub_edge(spec: ScenarioSpec, kind: EdgeType) -> str:
-    return next(
-        e.edge_id for e in spec.edges if e.src_id == spec.shock.target_id and e.type == kind
-    )
+def hub_edge(spec: ScenarioSpec, kind: EdgeType) -> Edge:
+    return next(e for e in spec.edges if e.src_id == spec.shock.target_id and e.type == kind)
 
 
 def downstream(spec: ScenarioSpec, start: str) -> set[str]:
@@ -45,11 +37,12 @@ def downstream(spec: ScenarioSpec, start: str) -> set[str]:
 
 
 def policy_change(spec: ScenarioSpec) -> ScenarioSpec:
-    slot = next(s for s in spec.slots if s.slot_id == policy_slot(spec.players[0].player_id))
+    ref = PolicySlot(spec.players[0].player_id)
+    slot = next(s for s in spec.slots if s.slot_id == str(ref))
     assert slot.policy is not None
     rows = [r.model_copy(update={"probs": [0.1, 0.8, 0.1]}) for r in slot.policy.rows]
     policy = slot.policy.model_copy(update={"rows": rows})
-    return set_slot(spec, slot.slot_id, None, policy=policy)
+    return set_slot(spec, ref, None, policy=policy)
 
 
 def assert_consistent(first: Snapshot, second: Snapshot, items: list[DiffItem]) -> None:
@@ -75,11 +68,10 @@ def test_same_spec_never_reports_noise(any_spec: ScenarioSpec) -> None:
 
 
 def test_no_items_for_nodes_the_change_cannot_reach(any_spec: ScenarioSpec) -> None:
-    edge_id = hub_edge(any_spec, EdgeType.SUPPLIER)
-    edge = next(e for e in any_spec.edges if e.edge_id == edge_id)
+    edge = hub_edge(any_spec, EdgeType.SUPPLIER)
     changed = set_slot(
         any_spec,
-        exposure_slot(edge_id),
+        EdgeSlot(edge.ref, "exposure"),
         beta(min(0.9, 2.5 * edge.exposure_mean), edge.exposure_n_eff),
     )
     first, second, items = pair(any_spec, changed)
@@ -90,14 +82,14 @@ def test_no_items_for_nodes_the_change_cannot_reach(any_spec: ScenarioSpec) -> N
 
 
 def test_narrower_range_names_the_slot(cut_spec: ScenarioSpec) -> None:
-    slot_id = exposure_slot("msft>anet:supplier")
     edge = next(e for e in cut_spec.edges if e.edge_id == "msft>anet:supplier")
-    loose = set_slot(cut_spec, slot_id, beta(edge.exposure_mean, 1.0), n_eff=1.0)
+    ref = EdgeSlot(edge.ref, "exposure")
+    loose = set_slot(cut_spec, ref, beta(edge.exposure_mean, 1.0), n_eff=1.0)
     first, second, items = pair(loose, cut_spec)
     found = [i for i in items if i.entity_id == "anet" and i.field == DiffField.RANGE]
     assert len(found) == 1
     assert found[0].after < found[0].before
-    assert found[0].cause_slot_id == slot_id
+    assert found[0].cause_slot_id == str(ref)
     assert (
         found[0].cause.text
         == "Arista range narrowed: share of Arista sales from Microsoft better supported."
@@ -109,18 +101,20 @@ def test_narrower_range_names_the_slot(cut_spec: ScenarioSpec) -> None:
 
 def family_changes(
     key: ScenarioSpec, cut: ScenarioSpec
-) -> list[tuple[ScenarioSpec, ScenarioSpec, str]]:
+) -> list[tuple[ScenarioSpec, ScenarioSpec, SlotRef]]:
     supplier = hub_edge(key, EdgeType.SUPPLIER)
     rival = hub_edge(key, EdgeType.RIVAL)
-    bernoulli = Dist(kind=DistKind.BERNOULLI, params={"p": 0.3})
-    flipped = Dist(kind=DistKind.BERNOULLI, params={"p": 0.05})
+    bernoulli = Bernoulli(kind=DistKind.BERNOULLI, params=BernoulliParams(p=0.3))
+    flipped = Bernoulli(kind=DistKind.BERNOULLI, params=BernoulliParams(p=0.05))
+    exposure, exists = EdgeSlot(supplier.ref, "exposure"), EdgeSlot(supplier.ref, "exists")
+    sign = EdgeSlot(rival.ref, "sign")
     return [
         (key, set_slot(key, PRICED_IN, beta(0.4, 10.0)), PRICED_IN),
         (cut, set_slot(cut, MAGNITUDE, point(0.4)), MAGNITUDE),
-        (key, set_slot(key, exposure_slot(supplier), beta(0.4, 30.0)), exposure_slot(supplier)),
-        (key, set_slot(key, exists_slot(supplier), bernoulli), exists_slot(supplier)),
-        (key, set_slot(key, sign_slot(rival), flipped), sign_slot(rival)),
-        (cut, policy_change(cut), policy_slot(cut.players[0].player_id)),
+        (key, set_slot(key, exposure, beta(0.4, 30.0)), exposure),
+        (key, set_slot(key, exists, bernoulli), exists),
+        (key, set_slot(key, sign, flipped), sign),
+        (cut, policy_change(cut), PolicySlot(cut.players[0].player_id)),
     ]
 
 
@@ -128,7 +122,8 @@ def family_changes(
 def test_every_slot_family_is_named(
     key_spec: ScenarioSpec, cut_spec: ScenarioSpec, case: int
 ) -> None:
-    before, after, slot_id = family_changes(key_spec, cut_spec)[case]
+    before, after, ref = family_changes(key_spec, cut_spec)[case]
+    slot_id = str(ref)
     assert list(changed_slots(before, after)) == [slot_id]
     first, second, items = pair(before, after)
     assert items
@@ -139,17 +134,17 @@ def test_every_slot_family_is_named(
 
 def test_two_changes_are_told_apart(key_spec: ScenarioSpec) -> None:
     changed = key_spec
-    slots = {}
+    slots: dict[str, SlotRef] = {}
     for dst in ("mu", "tsmc"):
         edge = next(e for e in key_spec.edges if e.edge_id == f"nvda>{dst}:supplier")
-        slots[dst] = exposure_slot(edge.edge_id)
+        slots[dst] = EdgeSlot(edge.ref, "exposure")
         changed = set_slot(
             changed, slots[dst], beta(min(0.9, 3.0 * edge.exposure_mean), edge.exposure_n_eff)
         )
     first, second, items = pair(key_spec, changed)
     own = [i for i in items if i.entity_id in slots and i.field != DiffField.RANK]
     assert {i.entity_id for i in own} == {"mu", "tsmc"}
-    assert all(i.cause_slot_id == slots[i.entity_id] for i in own)
+    assert all(i.cause_slot_id == str(slots[i.entity_id]) for i in own)
     assert_consistent(first, second, items)
 
 

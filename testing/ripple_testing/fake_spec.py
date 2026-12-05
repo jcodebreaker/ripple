@@ -1,6 +1,19 @@
 import math
 from datetime import UTC, date, datetime, time
 
+from ripple_contracts.dists import (
+    Bernoulli,
+    BernoulliParams,
+    Beta,
+    BetaParams,
+    Dist,
+    LogNormal,
+    LogNormalParams,
+    Normal,
+    NormalParams,
+    Point,
+    PointParams,
+)
 from ripple_contracts.enums import (
     Calendar,
     DistKind,
@@ -17,7 +30,6 @@ from ripple_contracts.hashing import spec_input_hash
 from ripple_contracts.models import (
     PIPELINE_VERSION,
     AnalogueSet,
-    Dist,
     Edge,
     Entity,
     MarketState,
@@ -29,14 +41,18 @@ from ripple_contracts.models import (
     Subgraph,
 )
 from ripple_contracts.protocols import KnowledgeBase
+from ripple_contracts.refs import ANALOGUES, MAGNITUDE, PRICED_IN, EdgeField, EdgeSlot
 from ripple_testing.fake_players import build_player, policy_slot
 
 FAST_ONSET = {Calendar.US: 0.05, Calendar.JP: 2.5, Calendar.KR: 2.5, Calendar.TW: 3.5}
 DRIFT_ONSET = {Calendar.US: 17.0, Calendar.JP: 26.5, Calendar.KR: 26.5, Calendar.TW: 27.5}
 PRIOR_PARAMS = (
-    ("exposure_alpha", DistKind.POINT, {"value": 0.5}),
-    ("delta_hop", DistKind.NORMAL, {"mu": 0.5, "sigma": 0.1}),
-    ("kappa_rev", DistKind.LOGNORMAL, {"median": 1.5, "sigma": 0.5}),
+    ("exposure_alpha", Point(kind=DistKind.POINT, params=PointParams(value=0.5))),
+    ("delta_hop", Normal(kind=DistKind.NORMAL, params=NormalParams(mu=0.5, sigma=0.1))),
+    (
+        "kappa_rev",
+        LogNormal(kind=DistKind.LOGNORMAL, params=LogNormalParams(median=1.5, sigma=0.5)),
+    ),
 )
 EXPOSURE_LABELS = {
     EdgeType.SUPPLIER: "Share of {dst} sales from {src}",
@@ -90,13 +106,14 @@ def _nodes(sub: Subgraph, states: list[MarketState]) -> list[SpecNode]:
 
 
 def _edge_slot(edge: Edge, kind: SlotKind, label: str, dist: Dist, as_of: date) -> Slot:
-    suffix = {
+    suffixes: dict[SlotKind, EdgeField] = {
         SlotKind.EDGE_EXPOSURE: "exposure",
         SlotKind.EDGE_EXISTS: "exists",
         SlotKind.EDGE_SIGN: "sign",
-    }[kind]
+    }
+    suffix = suffixes[kind]
     return Slot(
-        slot_id=f"edge:{edge.edge_id}:{suffix}",
+        slot_id=str(EdgeSlot(edge.ref, suffix)),
         kind=kind,
         subject_id=edge.dst_id,
         label=label,
@@ -111,10 +128,10 @@ def _edge_slot(edge: Edge, kind: SlotKind, label: str, dist: Dist, as_of: date) 
 
 def _edge_slots(edge: Edge, names: dict[str, str], as_of: date) -> list[Slot]:
     src, dst = names[edge.src_id], names[edge.dst_id]
-    exposure = Dist(
-        kind=DistKind.BETA, params={"mean": edge.exposure_mean, "n_eff": edge.exposure_n_eff}
+    exposure = Beta(
+        kind=DistKind.BETA, params=BetaParams(mean=edge.exposure_mean, n_eff=edge.exposure_n_eff)
     )
-    exists = Dist(kind=DistKind.BERNOULLI, params={"p": edge.p_exists})
+    exists = Bernoulli(kind=DistKind.BERNOULLI, params=BernoulliParams(p=edge.p_exists))
     label = EXPOSURE_LABELS[edge.type].format(src=src, dst=dst)
     slots = [
         _edge_slot(edge, SlotKind.EDGE_EXPOSURE, label, exposure, as_of),
@@ -123,7 +140,7 @@ def _edge_slots(edge: Edge, names: dict[str, str], as_of: date) -> list[Slot]:
         ),
     ]
     if edge.type == EdgeType.RIVAL:
-        sign = Dist(kind=DistKind.BERNOULLI, params={"p": edge.sign_prior})
+        sign = Bernoulli(kind=DistKind.BERNOULLI, params=BernoulliParams(p=edge.sign_prior))
         slots.append(
             _edge_slot(edge, SlotKind.EDGE_SIGN, f"Whether {dst} moves with {src}", sign, as_of)
         )
@@ -133,17 +150,19 @@ def _edge_slots(edge: Edge, names: dict[str, str], as_of: date) -> list[Slot]:
 def _shock_slots(shock: Shock, n_events: int) -> list[Slot]:
     slots = [
         Slot(
-            slot_id="shock:priced_in",
+            slot_id=str(PRICED_IN),
             kind=SlotKind.PRICED_IN,
             subject_id=shock.target_id,
             label="How much the market already expects",
-            dist=Dist(kind=DistKind.BETA, params={"mean": shock.priced_in_prior, "n_eff": 10.0}),
+            dist=Beta(
+                kind=DistKind.BETA, params=BetaParams(mean=shock.priced_in_prior, n_eff=10.0)
+            ),
             confidence=0.3,
             n_eff=10.0,
             status=SlotStatus.KB,
         ),
         Slot(
-            slot_id="shock:analogues",
+            slot_id=str(ANALOGUES),
             kind=SlotKind.ANALOGUE_SET,
             subject_id=shock.target_id,
             label="Past comparable events",
@@ -155,11 +174,11 @@ def _shock_slots(shock: Shock, n_events: int) -> list[Slot]:
     if shock.shock_class == ShockClass.CUSTOMER_SPEND_CUT and shock.magnitude is not None:
         slots.append(
             Slot(
-                slot_id="shock:magnitude",
+                slot_id=str(MAGNITUDE),
                 kind=SlotKind.SHOCK_MAGNITUDE,
                 subject_id=shock.target_id,
                 label="Size of the spending cut",
-                dist=Dist(kind=DistKind.POINT, params={"value": shock.magnitude}),
+                dist=Point(kind=DistKind.POINT, params=PointParams(value=shock.magnitude)),
                 confidence=1.0,
                 n_eff=1.0,
                 status=SlotStatus.KB,
@@ -172,12 +191,12 @@ def _params(kb: KnowledgeBase) -> list[ModelParam]:
     merged = {
         name: ModelParam(
             name=name,
-            dist=Dist(kind=kind, params=params),
+            dist=dist,
             source=ParamSource.PRIOR,
             note="Fake engine prior.",
             pipeline_version=PIPELINE_VERSION,
         )
-        for name, kind, params in PRIOR_PARAMS
+        for name, dist in PRIOR_PARAMS
     }
     merged.update({p.name: p for p in kb.model_params()})
     return [merged[k] for k in sorted(merged)]

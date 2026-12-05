@@ -1,18 +1,21 @@
 from collections.abc import Iterable, Sequence
 from datetime import date
 
+from ripple_contracts.dists import Bernoulli, BernoulliParams, Beta, BetaParams, Dist
 from ripple_contracts.enums import DistKind, SlotKind, SlotStatus
-from ripple_contracts.models import Dist, Edge, Slot
+from ripple_contracts.models import Edge, Slot
 from ripple_research.slotref import edge_ref
 
 
 def _dist(slot: Slot, edge: Edge) -> Dist:
     if slot.kind == SlotKind.EDGE_EXPOSURE:
-        params = {"mean": edge.exposure_mean, "n_eff": edge.exposure_n_eff}
-        return Dist(kind=DistKind.BETA, params=params)
+        return Beta(
+            kind=DistKind.BETA,
+            params=BetaParams(mean=edge.exposure_mean, n_eff=edge.exposure_n_eff),
+        )
     if slot.kind == SlotKind.EDGE_SIGN:
-        return Dist(kind=DistKind.BERNOULLI, params={"p": edge.sign_prior})
-    return Dist(kind=DistKind.BERNOULLI, params={"p": edge.p_exists})
+        return Bernoulli(kind=DistKind.BERNOULLI, params=BernoulliParams(p=edge.sign_prior))
+    return Bernoulli(kind=DistKind.BERNOULLI, params=BernoulliParams(p=edge.p_exists))
 
 
 def derived_slot(slot: Slot, edge: Edge, as_of: date) -> Slot:
@@ -38,6 +41,6 @@ def refresh_edge_slots(slots: Sequence[Slot], edges: Iterable[Edge], as_of: date
     refreshed: list[Slot] = []
     for slot in slots:
         ref = edge_ref(slot.slot_id)
-        edge = by_edge.get(ref.edge_id) if ref is not None else None
+        edge = by_edge.get(str(ref.edge)) if ref is not None else None
         refreshed.append(slot if edge is None else derived_slot(slot, edge, as_of))
     return refreshed

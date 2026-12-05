@@ -11,10 +11,11 @@ from ripple_app.view.snapshot import compose
 from ripple_app.view.viewer import SnapshotViewer
 from ripple_contracts.enums import Stage
 from ripple_contracts.models import CONTRACT_VERSION, ScenarioSpec, Snapshot, TextTemplate
+from ripple_contracts.refs import PRICED_IN
 from ripple_contracts.results import NodeResult, SimResult
 from ripple_engine import create_engine
 from ripple_engine.errors import InvalidSpecError
-from ripple_engine.ids import PRICED_IN
+from ripple_engine.model import slot_ref
 from ripple_engine.spec_builder import with_hash
 from ripple_testing import InMemoryKB, make_shock, make_snapshot
 from ripple_testing.engine import beta, point, set_slot
@@ -37,7 +38,7 @@ def test_snapshot_is_contract_valid(any_spec: ScenarioSpec) -> None:
     assert snapshot.snapshot_id == f"{any_spec.run_id}:v3"
     assert snapshot.contract_version == CONTRACT_VERSION
     assert snapshot.spec_hash == any_spec.input_hash
-    assert snapshot.engine_version == create_engine().version
+    assert snapshot.engine_version == "0.1.0"
     assert snapshot.n_runs == 1500
     assert not snapshot.preliminary
     assert snapshot.nodes[0].entity_id == any_spec.shock.target_id
@@ -82,9 +83,7 @@ def test_flags_are_named() -> None:
     assert make_snapshot(few, Stage.V0, 0, 100).meta.flags == ["few_analogues"]
     result = create_engine().simulate(spec, Stage.V0, 100)
     hub = result.nodes[0].model_copy(update={"priced_in_conflict": True})
-    shown = compose(
-        spec, result.model_copy(update={"nodes": [hub, *result.nodes[1:]]}), 0, None, ""
-    )
+    shown = compose(spec, result.model_copy(update={"nodes": [hub, *result.nodes[1:]]}), 0, None)
     assert [n.flags for n in shown.nodes[:2]] == [["priced_in_conflict"], []]
 
 
@@ -143,7 +142,9 @@ def test_confidence_follows_slot_confidence(
     any_spec: ScenarioSpec, data: st.DataObject, confidence: float
 ) -> None:
     slot = data.draw(st.sampled_from([s for s in any_spec.slots if s.dist is not None]))
-    surer = set_slot(any_spec, slot.slot_id, slot.dist, confidence=max(confidence, slot.confidence))
+    surer = set_slot(
+        any_spec, slot_ref(slot.slot_id), slot.dist, confidence=max(confidence, slot.confidence)
+    )
     old = {n.entity_id: n.confidence for n in make_snapshot(any_spec, Stage.V0, 0, 50).nodes}
     new = make_snapshot(surer, Stage.V0, 0, 50).nodes
     assert all(n.confidence >= old[n.entity_id] for n in new)
@@ -156,14 +157,14 @@ def test_a_result_must_belong_to_its_spec(key_spec: ScenarioSpec, cut_spec: Scen
     for spec in (other, cut_spec):
         result = engine.simulate(spec, Stage.V0, 50)
         with pytest.raises(InvalidSpecError, match="result is for spec"):
-            SnapshotViewer().snapshot(key_spec, result, 1, None, engine.version)
+            SnapshotViewer().snapshot(key_spec, result, 1, None)
     own = engine.simulate(key_spec, Stage.V0, 50)
     for nodes in (own.nodes[1:], [*own.nodes, own.nodes[0]], [*own.nodes[1:], stranger_node(own)]):
         broken = own.model_copy(update={"nodes": nodes})
         with pytest.raises(InvalidSpecError, match="nodes do not match"):
-            compose(key_spec, broken, 1, None, engine.version)
+            compose(key_spec, broken, 1, None)
     reordered = own.model_copy(update={"nodes": list(reversed(own.nodes))})
-    assert compose(key_spec, reordered, 1, None, "") == compose(key_spec, own, 1, None, "")
+    assert compose(key_spec, reordered, 1, None) == compose(key_spec, own, 1, None)
 
 
 def stranger_node(result: SimResult) -> NodeResult:

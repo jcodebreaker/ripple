@@ -1,6 +1,7 @@
 import json
 from datetime import date
 
+from ripple_contracts.dists import Point
 from ripple_contracts.errors import NotFoundError
 from ripple_contracts.models import PIPELINE_VERSION, Bar, MarketState, ModelParam
 from ripple_data.db import Database
@@ -91,7 +92,7 @@ class MarketStore:
                 param.name,
                 param.pipeline_version,
                 param.dist.kind.value,
-                json.dumps(param.dist.params, sort_keys=True),
+                json.dumps(param.dist.params.model_dump(), sort_keys=True),
                 param.source.value,
                 param.n_obs,
                 param.note,
@@ -113,6 +114,6 @@ class MarketStore:
 
     def theme_vol_daily(self) -> float:
         for param in self.model_params():
-            if param.name == THEME_VOL_PARAM and "value" in param.dist.params:
-                return param.dist.params["value"]
+            if param.name == THEME_VOL_PARAM and isinstance(param.dist, Point):
+                return param.dist.params.value
         raise NotFoundError("theme volatility has not been fitted; run ripple-data build")

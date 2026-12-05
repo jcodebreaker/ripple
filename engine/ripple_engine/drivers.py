@@ -3,7 +3,7 @@ from dataclasses import dataclass
 import numpy as np
 
 from ripple_contracts.enums import EdgeType, ShockClass
-from ripple_contracts.results import Contribution
+from ripple_contracts.results import AnalogueTerm, Contribution, LinkTerm, PlayerTerm, ThemeTerm
 from ripple_engine import graph
 from ripple_engine.arrays import FloatArray
 from ripple_engine.model import Model
@@ -42,7 +42,7 @@ def edge_contributions(
     hub_edges = [int(e) for e in np.flatnonzero(layout.from_hub())]
     weights = graph.edge_weights(layout, draws)[0]
     base = graph.revenue_base(draws)[0]
-    multiplier = float(draws.param(f"class_return_multiplier:{model.shock_class}")[0])
+    multiplier = float(draws.params.network.multiplier[0])
     spend_cut = model.shock_class == ShockClass.CUSTOMER_SPEND_CUT
     fast = np.zeros((len(hub_edges), layout.n_nodes))
     slow = np.zeros_like(fast)
@@ -52,7 +52,7 @@ def edge_contributions(
         fast[row, layout.dst[e]] = weights[e] * multiplier * float(shock.r1[0]) + demand
         slow[row, layout.dst[e]] = weights[e] * multiplier * float(shock.drift[0])
     tilde = np.tile(graph.masked(weights[None, :], graph.hub_free(layout)), (len(hub_edges), 1))
-    delta = np.full(len(hub_edges), float(draws.param("delta_hop")[0]))
+    delta = np.full(len(hub_edges), float(draws.params.network.delta_hop[0]))
     ends = end_factors(model, outcome)
     spread_fast = graph.spread(tilde, fast, delta, layout)
     spread_slow = graph.spread(tilde, slow, delta, layout)
@@ -62,7 +62,7 @@ def edge_contributions(
 def _hub_terms(model: Model, outcome: Outcome, ends: EndFactors) -> list[Contribution]:
     hub, shock = model.layout.hub, outcome.primary
     value = float(shock.r1[0] * ends.fade[hub] + shock.drift[0] * ends.ramp[hub])
-    return [Contribution(source="analogues", value=value)]
+    return [AnalogueTerm(source="analogues", value=value)]
 
 
 def _secondary_term(
@@ -70,13 +70,13 @@ def _secondary_term(
 ) -> list[Contribution]:
     if model.player is None:
         return []
-    return [Contribution(source="player", value=float(outcome.sec[0, node] * ends.late[node]))]
+    return [PlayerTerm(source="player", value=float(outcome.sec[0, node] * ends.late[node]))]
 
 
-def _link_term(model: Model, edge: int, value: float) -> Contribution:
+def _link_term(model: Model, edge: int, value: float) -> LinkTerm:
     layout = model.layout
     via = layout.node_ids[int(layout.dst[edge])]
-    return Contribution(source="link", value=value, edge_id=layout.edges[edge].edge_id, via_id=via)
+    return LinkTerm(source="link", value=value, edge=layout.edges[edge].ref, via_id=via)
 
 
 def node_terms(model: Model) -> list[list[Contribution]]:
@@ -92,7 +92,7 @@ def node_terms(model: Model) -> list[list[Contribution]]:
             out.append(_hub_terms(model, outcome, ends) + _secondary_term(model, outcome, ends, i))
             continue
         theme = float(betas[i] * (shock.f1[0] * ends.fade[i] + shock.fd[0] * ends.ramp[i]))
-        terms = [Contribution(source="theme", value=theme)]
+        terms: list[Contribution] = [ThemeTerm(source="theme", value=theme)]
         terms += [
             _link_term(model, e, float(contributions[row, i])) for row, e in enumerate(hub_edges)
         ]

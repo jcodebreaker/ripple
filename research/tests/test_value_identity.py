@@ -3,6 +3,7 @@ from datetime import UTC, date, datetime
 
 import pytest
 
+from ripple_contracts.dists import Beta, BetaParams
 from ripple_contracts.enums import (
     ClaimUnit,
     DistKind,
@@ -12,7 +13,7 @@ from ripple_contracts.enums import (
     VerifierResult,
 )
 from ripple_contracts.evidence import scored_evidence
-from ripple_contracts.models import Claim, Dist, Document, Evidence, Slot
+from ripple_contracts.models import Claim, Document, Evidence, Slot
 from ripple_research.claims import ClaimInput, check_claim
 from ripple_research.merge import best_exposure, evidence_pool, latest_period, merge_exposure
 from ripple_research.pools import stored_evidence
@@ -36,7 +37,7 @@ def exposure_slot() -> Slot:
         kind=SlotKind.EDGE_EXPOSURE,
         subject_id="anet",
         label="l",
-        dist=Dist(kind=DistKind.BETA, params={"mean": 0.05, "n_eff": 4}),
+        dist=Beta(kind=DistKind.BETA, params=BetaParams(mean=0.05, n_eff=4)),
         confidence=0.2,
         n_eff=4,
         status=SlotStatus.OPEN,
@@ -90,12 +91,12 @@ def test_one_quote_with_three_years_gives_three_claims_and_the_latest_wins() -> 
     assert (best.claim.value, best.claim.period) == (0.26, "FY2025")
     merged = merge_exposure(slot, pool, stored)
     assert merged is not None
-    assert merged.dist is not None
-    assert merged.dist.params["mean"] == pytest.approx(0.26)
+    assert isinstance(merged.dist, Beta)
+    assert merged.dist.params.mean == pytest.approx(0.26)
     ref = edge_ref(SLOT_ID)
     assert ref is not None
-    edge = next(e for e in kb.edges_between(["msft", "anet"]) if e.edge_id == ref.edge_id)
-    written = updated_edge(edge, EdgeFill(ref, merged, None, pool), NOW)
+    edge = next(e for e in kb.edges_between(["msft", "anet"]) if e.edge_id == str(ref.edge))
+    written = updated_edge(edge, EdgeFill(ref.edge, merged, None, pool), NOW)
     assert (written.exposure_mean, written.period) == (0.26, "FY2025")
 
 

@@ -1,8 +1,10 @@
 import pytest
 
+from ripple_contracts.dists import Point, PointParams
+from ripple_contracts.enums import DistKind
 from ripple_contracts.models import ScenarioSpec
+from ripple_contracts.refs import MAGNITUDE, PRICED_IN, PolicySlot
 from ripple_engine.errors import InvalidSpecError
-from ripple_engine.ids import MAGNITUDE, PRICED_IN, policy_slot
 from ripple_engine.model import compile_model
 from ripple_engine.priors import POOLED_PHI
 
@@ -11,21 +13,24 @@ def test_compile_reads_slots_and_params(key_spec: ScenarioSpec) -> None:
     model = compile_model(key_spec)
     assert len(model.exposure) == len(model.layout.edges)
     assert sum(s is not None for s in model.sign) == 3
-    assert model.phi_name == "phi_theme:nvda"
-    assert model.param_mean("m_ref") == 0.2
-    assert model.magnitude.params == {"value": 0.0}
+    assert model.params.reaction.phi.name == "phi_theme:nvda"
+    assert model.params.reaction.m_ref.dist == Point(
+        kind=DistKind.POINT, params=PointParams(value=0.2)
+    )
+    assert model.magnitude == Point(kind=DistKind.POINT, params=PointParams(value=0.0))
     assert model.player is not None
-    with pytest.raises(InvalidSpecError):
-        model.param("missing")
+    missing = [p for p in key_spec.params if p.name != "m_ref"]
+    with pytest.raises(InvalidSpecError, match="m_ref"):
+        compile_model(key_spec.model_copy(update={"params": missing}))
 
 
 def test_missing_magnitude_slot_uses_the_stated_size(cut_spec: ScenarioSpec) -> None:
     trimmed = cut_spec.model_copy(
-        update={"slots": [s for s in cut_spec.slots if s.slot_id != MAGNITUDE]}
+        update={"slots": [s for s in cut_spec.slots if s.slot_id != str(MAGNITUDE)]}
     )
     model = compile_model(trimmed)
-    assert model.magnitude.params == {"value": 0.2}
-    assert model.phi_name == "phi_theme:msft"
+    assert model.magnitude == Point(kind=DistKind.POINT, params=PointParams(value=0.2))
+    assert model.params.reaction.phi.name == "phi_theme:msft"
     no_magnitude = trimmed.model_copy(
         update={"shock": trimmed.shock.model_copy(update={"magnitude": None})}
     )
@@ -35,14 +40,14 @@ def test_missing_magnitude_slot_uses_the_stated_size(cut_spec: ScenarioSpec) -> 
 
 def test_missing_priced_in_slot_is_rejected(any_spec: ScenarioSpec) -> None:
     trimmed = any_spec.model_copy(
-        update={"slots": [s for s in any_spec.slots if s.slot_id != PRICED_IN]}
+        update={"slots": [s for s in any_spec.slots if s.slot_id != str(PRICED_IN)]}
     )
     with pytest.raises(InvalidSpecError, match="shock:priced_in"):
         compile_model(trimmed)
 
 
 def test_player_without_policy_slot_is_rejected(any_spec: ScenarioSpec) -> None:
-    slot_id = policy_slot(any_spec.players[0].player_id)
+    slot_id = str(PolicySlot(any_spec.players[0].player_id))
     without = any_spec.model_copy(
         update={"slots": [s for s in any_spec.slots if s.slot_id != slot_id]}
     )
@@ -74,7 +79,8 @@ def test_bad_player_members_are_rejected(
 
 def test_pooled_phi_when_hub_has_none(key_spec: ScenarioSpec) -> None:
     params = [p for p in key_spec.params if not p.name.startswith("phi_theme:")]
-    assert compile_model(key_spec.model_copy(update={"params": params})).phi_name == POOLED_PHI
+    model = compile_model(key_spec.model_copy(update={"params": params}))
+    assert model.params.reaction.phi.name == POOLED_PHI
 
 
 def test_invalid_specs_are_rejected(key_spec: ScenarioSpec) -> None:

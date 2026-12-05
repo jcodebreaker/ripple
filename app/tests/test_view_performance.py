@@ -4,9 +4,11 @@ from collections.abc import Callable
 import pytest
 
 from ripple_app.view.diff import diff
+from ripple_contracts.dists import Beta
 from ripple_contracts.enums import ShockClass, Stage
 from ripple_contracts.models import ScenarioSpec
-from ripple_engine.ids import PRICED_IN
+from ripple_contracts.refs import PRICED_IN
+from ripple_engine.model import slot_ref
 from ripple_testing import make_snapshot
 from ripple_testing.engine import beta, fresh_spec, set_slot, wide_kb
 
@@ -26,9 +28,9 @@ def revised_spec(wide_spec: ScenarioSpec) -> ScenarioSpec:
     spec = set_slot(wide_spec, PRICED_IN, beta(0.2, 10.0))
     exposures = [s for s in wide_spec.slots if s.slot_id.endswith(":exposure")]
     for slot in exposures[: CHANGED_SLOTS - 1]:
-        assert slot.dist is not None
-        mean = slot.dist.params["mean"]
-        spec = set_slot(spec, slot.slot_id, beta(min(0.9, 1.5 * mean), 4.0 * slot.n_eff))
+        assert isinstance(slot.dist, Beta)
+        mean = slot.dist.params.mean
+        spec = set_slot(spec, slot_ref(slot.slot_id), beta(min(0.9, 1.5 * mean), 4.0 * slot.n_eff))
     return spec
 
 

@@ -6,10 +6,18 @@ from pathlib import Path
 
 import pytest
 
-from ripple_contracts.enums import Calendar, ExposureBasis, LagClass, ShockClass, SlotKind
+from ripple_contracts.enums import (
+    Calendar,
+    EdgeType,
+    ExposureBasis,
+    LagClass,
+    ShockClass,
+    SlotKind,
+)
 from ripple_contracts.errors import ValidationFailed
 from ripple_contracts.evidence import find_span, normalise
 from ripple_contracts.models import Document
+from ripple_contracts.refs import EdgeId
 from ripple_data.build import SEED_DIR
 from ripple_data.documents import make_document
 from ripple_data.errors import SeedInvalidError
@@ -183,8 +191,9 @@ def test_numbers_and_normalisation() -> None:
 
 
 def test_claim_ids_and_lag_classes() -> None:
-    assert slot_id_for("a>b:supplier", SlotKind.EDGE_EXPOSURE) == "edge:a>b:supplier:exposure"
-    assert slot_id_for("a>b:rival", SlotKind.EDGE_SIGN) == "edge:a>b:rival:sign"
+    supplier, rival = EdgeId("a", "b", EdgeType.SUPPLIER), EdgeId("a", "b", EdgeType.RIVAL)
+    assert slot_id_for(supplier, SlotKind.EDGE_EXPOSURE) == "edge:a>b:supplier:exposure"
+    assert slot_id_for(rival, SlotKind.EDGE_SIGN) == "edge:a>b:rival:sign"
     assert lag_class_for(ExposureBasis.CLASS_PRIOR, Calendar.US) == LagClass.DRIFT
     assert lag_class_for(ExposureBasis.DISCLOSED, Calendar.US) == LagClass.IMMEDIATE
     assert lag_class_for(ExposureBasis.DISCLOSED, Calendar.TW) == LagClass.NEXT_SESSION

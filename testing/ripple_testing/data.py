@@ -3,6 +3,7 @@ from datetime import UTC, date, datetime
 import numpy as np
 import pandas as pd
 
+from ripple_contracts.dists import Point, PointParams
 from ripple_contracts.enums import (
     DistKind,
     EdgeType,
@@ -15,7 +16,6 @@ from ripple_contracts.enums import (
 )
 from ripple_contracts.models import (
     PIPELINE_VERSION,
-    Dist,
     Edge,
     LedgerEntry,
     LedgerNode,
@@ -48,7 +48,7 @@ def load_mini_into(kb: SqliteKB, data: MiniKBData) -> None:
     if not any(p.name == THEME_VOL_PARAM for p in data.model_params):
         theme = ModelParam(
             name=THEME_VOL_PARAM,
-            dist=Dist(kind=DistKind.POINT, params={"value": data.theme_vol_daily}),
+            dist=Point(kind=DistKind.POINT, params=PointParams(value=data.theme_vol_daily)),
             source=ParamSource.FITTED,
             n_obs=250,
             note="synthetic",

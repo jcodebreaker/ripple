@@ -3,10 +3,11 @@ from dataclasses import dataclass, replace
 
 import numpy as np
 
-from ripple_contracts.enums import DistKind, SlotStatus
+from ripple_contracts.dists import Point
+from ripple_contracts.enums import SlotStatus
 from ripple_contracts.models import ScenarioSpec, Slot
+from ripple_contracts.refs import MAGNITUDE, PRICED_IN, ShockSlot
 from ripple_engine.arrays import FloatArray, IntArray
-from ripple_engine.ids import MAGNITUDE, PRICED_IN
 from ripple_engine.model import Model, compile_model
 from ripple_engine.paths import WORKERS, final_effect
 from ripple_engine.quantiles import round_one
@@ -17,7 +18,6 @@ COVERAGE_RUNS = 500
 OPEN_VOI = 0.02
 OPEN_CONFIDENCE = 0.8
 TOP_NODES = 10
-SHOCK_FAMILY = "shock:"
 
 
 @dataclass(frozen=True)
@@ -87,11 +87,12 @@ def exposure_voi(model: Model, found: Passes, fixed: Draws) -> float:
 
 
 def voi(model: Model, found: Passes, slot: Slot) -> float:
-    if slot.dist is not None and slot.dist.kind == DistKind.POINT:
+    if isinstance(slot.dist, Point):
         return 0.0
-    shock = slot.slot_id.startswith(SHOCK_FAMILY)
+    ref = model.refs[slot.slot_id]
+    shock = isinstance(ref, ShockSlot)
     base = found.draws if shock else found.reference
-    fixed = fix_slot(base, model, slot.slot_id)
+    fixed = fix_slot(base, model, ref)
     if fixed is base:
         return 0.0
     value = shock_voi(model, found, fixed) if shock else exposure_voi(model, found, fixed)

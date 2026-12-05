@@ -4,9 +4,9 @@ import numpy as np
 
 from ripple_contracts.enums import EdgeType, ShockClass
 from ripple_contracts.models import Player, PolicyTable, ScenarioSpec, Slot
+from ripple_contracts.refs import PolicySlot
 from ripple_engine.arrays import BoolArray, FloatArray, IntArray
 from ripple_engine.errors import InvalidSpecError
-from ripple_engine.ids import policy_slot
 from ripple_engine.layout import Layout
 from ripple_engine.players import ACTION_IDS, policy_matrix
 
@@ -27,7 +27,7 @@ class PlayerConfig:
 
 
 def _table(slots: dict[str, Slot], player: Player) -> PolicyTable:
-    slot = slots.get(policy_slot(player.player_id))
+    slot = slots.get(str(PolicySlot(player.player_id)))
     if slot is None or slot.policy is None:
         raise InvalidSpecError(f"player {player.player_id} has no policy slot")
     return slot.policy

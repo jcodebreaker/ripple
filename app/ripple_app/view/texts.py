@@ -1,9 +1,10 @@
 import re
 
-from ripple_app.view.value_ids import slot_vid, token
+from ripple_app.view.value_ids import token
 from ripple_contracts.enums import EdgeType, ExposureBasis, RoleClass, ShockClass
 from ripple_contracts.models import Edge, SpecNode, TextTemplate
-from ripple_engine.ids import MAGNITUDE, exposure_slot
+from ripple_contracts.refs import MAGNITUDE, EdgeSlot
+from ripple_contracts.value_refs import SlotValue
 
 TOKEN = re.compile(r"\{\{([^{}]+)\}\}")
 WATCH = {
@@ -68,9 +69,11 @@ def _share_sentence(edge: Edge, src: str, spend_cut: bool) -> str:
             f"The link to {src} is documented but its size is not disclosed, "
             "so it is set from a cautious prior"
         )
-    sentence = SHARES[edge.type].format(vid=token(slot_vid(exposure_slot(edge.edge_id))), src=src)
+    sentence = SHARES[edge.type].format(
+        vid=token(SlotValue(EdgeSlot(edge.ref, "exposure"))), src=src
+    )
     if spend_cut and edge.type == EdgeType.SUPPLIER:
-        sentence += f", which plans to cut spending by {token(slot_vid(MAGNITUDE))}"
+        sentence += f", which plans to cut spending by {token(SlotValue(MAGNITUDE))}"
     return sentence
 
 

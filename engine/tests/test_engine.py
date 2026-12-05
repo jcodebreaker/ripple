@@ -1,18 +1,19 @@
 import pytest
 
-from ripple_contracts.enums import Stage
+from ripple_contracts.dists import Normal, NormalParams
+from ripple_contracts.enums import DistKind, Stage
 from ripple_contracts.models import ScenarioSpec
 from ripple_contracts.protocols import Engine
 from ripple_contracts.results import SimResult
-from ripple_engine import ENGINE_VERSION, MonteCarloEngine, create_engine, priors
+from ripple_engine import MonteCarloEngine, create_engine, priors
 from ripple_engine.errors import InvalidSpecError
 from ripple_engine.spec_builder import with_hash
+from ripple_engine.version import ENGINE_VERSION
 from ripple_testing import InMemoryKB, make_shock
 
 
 def test_create_engine_satisfies_the_protocol() -> None:
     engine: Engine = create_engine()
-    assert engine.version == ENGINE_VERSION == "0.1.0"
     assert isinstance(engine, MonteCarloEngine)
 
 
@@ -20,6 +21,7 @@ def test_result_is_contract_valid(any_spec: ScenarioSpec) -> None:
     result = create_engine().simulate(any_spec, Stage.FINAL, 1500)
     assert SimResult.model_validate_json(result.model_dump_json()) == result
     assert result.spec_hash == any_spec.input_hash
+    assert result.engine_version == ENGINE_VERSION == "0.1.0"
     assert (result.stage, result.n_runs) == (Stage.FINAL, 1500)
     assert [n.entity_id for n in result.nodes] == [n.entity.entity_id for n in any_spec.nodes]
     assert all(len(n.effect.p50) == len(any_spec.grid) for n in result.nodes)
@@ -86,9 +88,10 @@ def test_old_specs_replay_after_a_prior_change(
     key_spec: ScenarioSpec, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     before = create_engine().simulate(key_spec, Stage.FINAL, 500)
+    moved = Normal(kind=DistKind.NORMAL, params=NormalParams(mu=2.0, sigma=0.1))
     rows = tuple(
-        (name, kind, {"mu": 2.0, "sigma": 0.1} if name == "kappa_supplier" else params, note)
-        for name, kind, params, note in priors.PRIOR_ROWS
+        (name, moved if name == "kappa_supplier" else dist, note)
+        for name, dist, note in priors.PRIOR_ROWS
     )
     monkeypatch.setattr(priors, "PRIOR_ROWS", rows)
     after = create_engine().simulate(key_spec, Stage.FINAL, 500)
@@ -101,6 +104,13 @@ def test_missing_parameters_are_rejected(key_spec: ScenarioSpec) -> None:
     params = [p for p in key_spec.params if p.name != "kappa_rev"]
     spec = with_hash(key_spec.model_copy(update={"params": params}))
     with pytest.raises(InvalidSpecError, match="kappa_rev"):
+        create_engine().simulate(spec, Stage.V0, 10)
+
+
+def test_unreadable_slot_ids_are_rejected(key_spec: ScenarioSpec) -> None:
+    slots = [*key_spec.slots, key_spec.slots[0].model_copy(update={"slot_id": "shock:size"})]
+    spec = with_hash(key_spec.model_copy(update={"slots": slots}))
+    with pytest.raises(InvalidSpecError, match="shock:size"):
         create_engine().simulate(spec, Stage.V0, 10)
 
 

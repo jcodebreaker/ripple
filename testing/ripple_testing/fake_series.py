@@ -13,6 +13,8 @@ from ripple_contracts.models import (
     Slot,
     TextTemplate,
 )
+from ripple_contracts.refs import ANALOGUES, EdgeSlot
+from ripple_contracts.value_refs import SlotValue
 from ripple_testing.fake_numbers import NodeFinal
 
 Z80 = 1.2816
@@ -77,15 +79,14 @@ def _texts(
 ) -> tuple[list[Driver], TextTemplate, TextTemplate]:
     short = item.node.entity.short_name
     if item.via is None:
-        driver = Driver(slot_id="shock:analogues", label="Past comparable events", share=1.0)
+        driver = Driver(slot_id=ANALOGUES, label="Past comparable events", share=1.0)
         why = TextTemplate(text=f"The shock starts at {short}.")
         return [driver], why, TextTemplate(text="What the company says next.")
-    slot = slots[f"edge:{item.via.edge_id}:exposure"]
+    ref = EdgeSlot(item.via.ref, "exposure")
+    slot = slots[str(ref)]
     parent = names[item.via.src_id]
-    driver = Driver(
-        slot_id=slot.slot_id, label=slot.label, share=1.0, evidence_ids=list(slot.evidence_ids)
-    )
-    vid = f"s:{slot.slot_id}"
+    driver = Driver(slot_id=ref, label=slot.label, share=1.0, evidence_ids=list(slot.evidence_ids))
+    vid = str(SlotValue(ref))
     why = TextTemplate(text=f"Linked to {parent}: {{{{{vid}}}}}.", refs=[vid])
     return [driver], why, TextTemplate(text=f"News that links {short} and {parent}.")
 

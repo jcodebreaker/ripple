@@ -1,8 +1,9 @@
 from collections.abc import Iterable, Sequence
 
+from ripple_contracts.dists import Bernoulli, BernoulliParams, Beta, BetaParams, Point
 from ripple_contracts.enums import DistKind, PolicySource, SeverityBucket, SlotKind, VerifierResult
 from ripple_contracts.evidence import confidence, n_eff_for
-from ripple_contracts.models import Dist, Evidence, ModelParam, PolicyRow, PolicyTable, Slot
+from ripple_contracts.models import Evidence, ModelParam, PolicyRow, PolicyTable, Slot
 from ripple_research.numbers import claimed_year
 from ripple_research.schemas import PolicyProposal
 
@@ -84,8 +85,8 @@ def merge_exposure(slot: Slot, pool: Sequence[Evidence], new: Sequence[Evidence]
         n_eff /= 2.0
     return slot.model_copy(
         update={
-            "dist": Dist(
-                kind=DistKind.BETA, params={"mean": round(raw, MEAN_DIGITS), "n_eff": n_eff}
+            "dist": Beta(
+                kind=DistKind.BETA, params=BetaParams(mean=round(raw, MEAN_DIGITS), n_eff=n_eff)
             ),
             "confidence": level,
             "n_eff": n_eff,
@@ -98,10 +99,10 @@ def merge_exists(slot: Slot, pool: Sequence[Evidence], new: Sequence[Evidence]) 
     if not new:
         return None
     level = confidence(e for e in pool if e.claim.verifier_result in VERIFIED)
-    prior = slot.dist.params.get("p", 0.0) if slot.dist is not None else 0.0
+    prior = slot.dist.params.p if isinstance(slot.dist, Bernoulli) else 0.0
     return slot.model_copy(
         update={
-            "dist": Dist(kind=DistKind.BERNOULLI, params={"p": max(prior, level)}),
+            "dist": Bernoulli(kind=DistKind.BERNOULLI, params=BernoulliParams(p=max(prior, level))),
             "confidence": level,
             "evidence_ids": [e.evidence_id for e in pool],
         }
@@ -114,8 +115,8 @@ def merge_priced_in(slot: Slot, new: Sequence[Evidence]) -> Slot | None:
         return None
     return slot.model_copy(
         update={
-            "dist": Dist(
-                kind=DistKind.BETA, params={"mean": PRICED_IN_MEAN, "n_eff": PRICED_IN_N_EFF}
+            "dist": Beta(
+                kind=DistKind.BETA, params=BetaParams(mean=PRICED_IN_MEAN, n_eff=PRICED_IN_N_EFF)
             ),
             "confidence": confidence(texts),
             "n_eff": PRICED_IN_N_EFF,
@@ -170,8 +171,6 @@ def merge_policy(slot: Slot, proposal: PolicyProposal, weight: float) -> Slot | 
 
 def lambda_policy(params: Sequence[ModelParam]) -> float:
     for param in params:
-        if param.name == "lambda_policy":
-            value = param.dist.params.get("value")
-            if param.dist.kind == DistKind.POINT and value is not None:
-                return value
+        if param.name == "lambda_policy" and isinstance(param.dist, Point):
+            return param.dist.params.value
     return DEFAULT_LAMBDA

@@ -38,7 +38,7 @@ def test_spend_cut_demand_and_severity(cut_spec: ScenarioSpec) -> None:
     draws = mean_draws(model)
     outcome = run(model, draws)
     nvda = model.layout.index("nvda")
-    expected = -draws.param("kappa_rev")[0] * 0.16 * 0.98 * 0.2 * 100
+    expected = -draws.params.network.kappa_rev[0] * 0.16 * 0.98 * 0.2 * 100
     assert outcome.primary.demand[0, nvda] == pytest.approx(expected)
     assert severity(model, draws)[0] == abs(model.reaction.windows["theme1"].mu)
     assert is_active(outcome.primary)[0]

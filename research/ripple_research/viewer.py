@@ -11,7 +11,6 @@ class Viewer(Protocol):
         result: SimResult,
         version: int,
         previous: Snapshot | None,
-        engine_version: str,
     ) -> Snapshot: ...
 
     def diff(

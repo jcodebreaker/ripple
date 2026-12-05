@@ -8,6 +8,10 @@ The shared contracts every Ripple package builds on: Pydantic models, enums, pro
 |---|---|
 | `enums` | Every categorical value used across packages |
 | `models` | Immutable models (unknown fields rejected), `CONTRACT_VERSION`, `PIPELINE_VERSION` |
+| `dists` | The `Dist` union, discriminated on `kind`, with one typed parameter model per kind; the JSON is unchanged |
+| `refs` | `EdgeId` and `SlotRef`, the one definition of edge IDs and slot IDs: typed refs that check themselves when built, their text form and the parsers |
+| `value_refs` | `ValueRef`, the one definition of value IDs, on the same grammar |
+| `results` | `SimResult`, with `Contribution` as a union tagged by `source` |
 | `protocols` | `KnowledgeBase`, `MarketDataSource`, `FilingSource`, `Engine`, `Orchestrator` |
 | `settings` | `Settings`, read from `RIPPLE_*` environment variables and `.env`; empty values fall back to defaults |
 | `errors` | `RippleError` and its subclasses; each package derives its own errors from these |

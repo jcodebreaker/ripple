@@ -97,7 +97,7 @@ def _merge_claims(
     for slot_id in touched:
         slot, fresh = slots[slot_id], new.get(slot_id, [])
         ref = edge_ref(slot_id)
-        pool = pools.get(ref.edge_id, []) if ref is not None else []
+        pool = pools.get(str(ref.edge), []) if ref is not None else []
         if slot.kind == SlotKind.EDGE_EXPOSURE:
             merged[slot_id] = merge_exposure(slot, pool, fresh)
         elif slot.kind == SlotKind.EDGE_EXISTS:

@@ -2,6 +2,7 @@ from datetime import UTC, date, datetime
 
 import pytest
 
+from ripple_contracts.dists import Bernoulli, BernoulliParams, Beta, BetaParams, Dist
 from ripple_contracts.enums import (
     AgentRole,
     ClaimUnit,
@@ -13,7 +14,7 @@ from ripple_contracts.enums import (
     VerifierResult,
 )
 from ripple_contracts.evidence import scored_evidence
-from ripple_contracts.models import Claim, Dist, Document, Evidence, Slot
+from ripple_contracts.models import Claim, Document, Evidence, Slot
 from ripple_research.merge import (
     blend,
     lambda_policy,
@@ -91,7 +92,7 @@ def slot(kind: SlotKind, dist: Dist | None, confidence: float = 0.5) -> Slot:
 
 def test_conflict_halves_n_eff() -> None:
     exposure = slot(
-        SlotKind.EDGE_EXPOSURE, Dist(kind=DistKind.BETA, params={"mean": 0.1, "n_eff": 5})
+        SlotKind.EDGE_EXPOSURE, Beta(kind=DistKind.BETA, params=BetaParams(mean=0.1, n_eff=5))
     )
     agree = [evidence("a" * 16, 0.20), evidence("b" * 16, 0.22)]
     conflict = [evidence("a" * 16, 0.20), evidence("b" * 16, 0.30)]
@@ -100,34 +101,38 @@ def test_conflict_halves_n_eff() -> None:
     assert agreeing is not None
     assert conflicting is not None
     assert agreeing.dist is not None
-    assert conflicting.dist is not None
+    assert isinstance(conflicting.dist, Beta)
     assert conflicting.n_eff == pytest.approx(agreeing.n_eff / 2)
-    assert conflicting.dist.params["mean"] == pytest.approx(0.25)
+    assert conflicting.dist.params.mean == pytest.approx(0.25)
     partial = [evidence("c" * 16, None, VerifierResult.PARTIAL)]
     assert merge_exposure(exposure, partial, partial) is None
 
 
 def test_exists_and_priced_in_merges() -> None:
-    exists = slot(SlotKind.EDGE_EXISTS, Dist(kind=DistKind.BERNOULLI, params={"p": 0.9}), 0.5)
+    exists = slot(
+        SlotKind.EDGE_EXISTS, Bernoulli(kind=DistKind.BERNOULLI, params=BernoulliParams(p=0.9)), 0.5
+    )
     seen = [evidence("a" * 16, None, VerifierResult.PARTIAL)]
     merged = merge_exists(exists, seen, seen)
     assert merged is not None
-    assert merged.dist is not None
-    assert merged.dist.params["p"] == pytest.approx(0.9)
+    assert isinstance(merged.dist, Bernoulli)
+    assert merged.dist.params.p == pytest.approx(0.9)
     assert merged.confidence == pytest.approx(0.57)
     assert merge_exists(exists, seen, []) is None
     failed = [evidence("d" * 16, None, VerifierResult.FAILED)]
     unverified = merge_exists(exists, failed, failed)
     assert unverified is not None
     assert unverified.confidence == 0.0
-    priced = slot(SlotKind.PRICED_IN, Dist(kind=DistKind.BETA, params={"mean": 0.05, "n_eff": 10}))
+    priced = slot(
+        SlotKind.PRICED_IN, Beta(kind=DistKind.BETA, params=BetaParams(mean=0.05, n_eff=10))
+    )
     text = evidence(
         "b" * 16, None, VerifierResult.PARTIAL, kind=SlotKind.PRICED_IN, unit=ClaimUnit.TEXT
     )
     filled = merge_priced_in(priced, [text])
     assert filled is not None
-    assert filled.dist is not None
-    assert filled.dist.params["mean"] == pytest.approx(0.30)
+    assert isinstance(filled.dist, Beta)
+    assert filled.dist.params.mean == pytest.approx(0.30)
     assert merge_priced_in(priced, [evidence("c" * 16, 0.2)]) is None
 
 

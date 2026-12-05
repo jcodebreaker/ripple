@@ -13,18 +13,18 @@ from ripple_engine.units import PERCENT
 
 def theme_moves(
     shock_class: ShockClass,
-    phi_name: str,
     draws: Draws,
     hub_moves: tuple[FloatArray, FloatArray],
     scale: FloatArray,
 ) -> tuple[FloatArray, FloatArray]:
     r1, drift = hub_moves
     if shock_class == ShockClass.KEY_PERSON_DEPARTURE:
-        phi = draws.param(phi_name)
+        phi = draws.params.reaction.phi
         return phi * r1, phi * drift
-    if THEME_VOL not in draws.params:
+    theme_vol = draws.params.reaction.theme_vol
+    if theme_vol is None:
         raise InvalidSpecError(f"a spending cut needs the parameter {THEME_VOL}")
-    sigma = draws.param(THEME_VOL) * PERCENT * scale
+    sigma = theme_vol * PERCENT * scale
     first = draws.z["theme1"] * sigma
     return first, draws.z["theme20"] * sigma * math.sqrt(DRIFT_SESSIONS)
 

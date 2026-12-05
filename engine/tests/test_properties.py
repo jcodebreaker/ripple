@@ -5,12 +5,21 @@ import pytest
 from hypothesis import HealthCheck, assume, given, settings
 from hypothesis import strategies as st
 
+from ripple_contracts.dists import Bernoulli, BernoulliParams
 from ripple_contracts.enums import DistKind, EdgeType, ShockClass, Stage
-from ripple_contracts.models import Dist, Edge, ScenarioSpec
+from ripple_contracts.models import Edge, ScenarioSpec
+from ripple_contracts.refs import (
+    MAGNITUDE,
+    PRICED_IN,
+    EdgeSlot,
+    PolicySlot,
+    ShockSlot,
+    parse_slot_ref,
+)
 from ripple_contracts.results import SimResult
 from ripple_engine import create_engine
-from ripple_engine.coverage import SHOCK_FAMILY, coverage
-from ripple_engine.ids import MAGNITUDE, PRICED_IN, exists_slot, exposure_slot, policy_slot
+from ripple_engine.coverage import coverage
+from ripple_engine.model import slot_ref
 from ripple_engine.players import ACTION_IDS
 from ripple_engine.sampling import simulation_seed
 from ripple_engine.simulation import Outcome
@@ -70,10 +79,10 @@ def test_determinism(any_spec: ScenarioSpec, n_runs: int, stage: Stage, mean: fl
 
 def loosened(spec: ScenarioSpec, edge: Edge, factor: float, p_exists: float) -> list[ScenarioSpec]:
     exposure = beta(edge.exposure_mean, edge.exposure_n_eff * factor)
-    exists = Dist(kind=DistKind.BERNOULLI, params={"p": p_exists})
+    exists = Bernoulli(kind=DistKind.BERNOULLI, params=BernoulliParams(p=p_exists))
     return [
-        set_slot(spec, exposure_slot(edge.edge_id), exposure),
-        set_slot(spec, exists_slot(edge.edge_id), exists),
+        set_slot(spec, EdgeSlot(edge.ref, "exposure"), exposure),
+        set_slot(spec, EdgeSlot(edge.ref, "exists"), exists),
     ]
 
 
@@ -102,7 +111,9 @@ def test_confidence_is_only_a_label(
     any_spec: ScenarioSpec, seed: int, data: st.DataObject, confidence: float
 ) -> None:
     slot = data.draw(st.sampled_from([s for s in any_spec.slots if s.dist is not None]))
-    surer = set_slot(any_spec, slot.slot_id, slot.dist, confidence=max(confidence, slot.confidence))
+    surer = set_slot(
+        any_spec, slot_ref(slot.slot_id), slot.dist, confidence=max(confidence, slot.confidence)
+    )
     before, after = simulate_raw(any_spec, 300, seed), simulate_raw(surer, 300, seed)
     assert np.array_equal(before.final, after.final)
     assert np.array_equal(before.outcome.action, after.outcome.action)
@@ -123,7 +134,7 @@ def test_zero_shock(key_spec: ScenarioSpec, cut_spec: ScenarioSpec, seed: int) -
     result = create_engine().simulate(quiet_cut, Stage.V0, 200)
     assert all(not any(n.effect.p05 + n.effect.p95) for n in result.nodes)
     assert result.player is not None
-    assert all(v == (1.0 if a == "hold" else 0.0) for a, v in result.player.shares.items())
+    assert all(v == (1.0 if a == "hold" else 0.0) for a, v in result.player.shares)
 
 
 @PROPERTY
@@ -152,7 +163,7 @@ def test_monotone_exposure(any_spec: ScenarioSpec, seed: int, data: st.DataObjec
     )
     dst = column(any_spec, edge.dst_id)
     raised = data.draw(st.floats(min_value=edge.exposure_mean, max_value=0.95))
-    bigger = set_slot(any_spec, exposure_slot(edge.edge_id), beta(raised, edge.exposure_n_eff))
+    bigger = set_slot(any_spec, EdgeSlot(edge.ref, "exposure"), beta(raised, edge.exposure_n_eff))
     before = abs(float(np.median(simulate_raw(any_spec, 2000, seed).final[:, dst])))
     after = abs(float(np.median(simulate_raw(bigger, 2000, seed).final[:, dst])))
     assert after >= before - 0.02
@@ -223,7 +234,7 @@ def test_scaling(cut_spec: ScenarioSpec, seed: int, magnitude: float) -> None:
 @PROPERTY
 @given(seed=SEEDS)
 def test_player(any_spec: ScenarioSpec, seed: int) -> None:
-    slot_id = policy_slot(any_spec.players[0].player_id)
+    slot_id = str(PolicySlot(any_spec.players[0].player_id))
     slot = next(s for s in any_spec.slots if s.slot_id == slot_id)
     assert slot.policy is not None
     hold = [1.0 if a == "hold" else 0.0 for a in ACTION_IDS]
@@ -249,10 +260,9 @@ def test_player(any_spec: ScenarioSpec, seed: int) -> None:
     )
     found = create_engine().simulate(any_spec, Stage.V1, 100 + seed % 300).player
     assert found is not None
-    assert sum(found.shares.values()) == pytest.approx(1.0, abs=1e-5)
-    assert all(
-        g.probability == pytest.approx(found.shares[g.action_id], abs=1e-9) for g in found.groups
-    )
+    shares = dict(found.shares)
+    assert sum(shares.values()) == pytest.approx(1.0, abs=1e-5)
+    assert all(g.probability == pytest.approx(shares[g.action_id], abs=1e-9) for g in found.groups)
 
 
 @settings(
@@ -261,15 +271,16 @@ def test_player(any_spec: ScenarioSpec, seed: int) -> None:
 @given(data=st.data())
 def test_voi(any_spec: ScenarioSpec, data: st.DataObject) -> None:
     edge = data.draw(st.sampled_from(any_spec.edges))
-    pinned = set_slot(any_spec, exposure_slot(edge.edge_id), point(edge.exposure_mean))
+    pinned = set_slot(any_spec, EdgeSlot(edge.ref, "exposure"), point(edge.exposure_mean))
     pinned = set_slot(pinned, PRICED_IN, point(0.05))
     slots = coverage(pinned)
     assert all(s.voi is not None and 0.0 <= s.voi <= 1.0 for s in slots)
     voi = {s.slot_id: s.voi for s in slots}
-    assert voi[exposure_slot(edge.edge_id)] == 0.0
-    assert voi[PRICED_IN] == 0.0
-    shock = [v for k, v in voi.items() if k.startswith(SHOCK_FAMILY) and v]
-    exposed = [v for k, v in voi.items() if not k.startswith(SHOCK_FAMILY) and v]
+    assert voi[str(EdgeSlot(edge.ref, "exposure"))] == 0.0
+    assert voi[str(PRICED_IN)] == 0.0
+    family = {k: isinstance(parse_slot_ref(k), ShockSlot) for k in voi}
+    shock = [v for k, v in voi.items() if family[k] and v]
+    exposed = [v for k, v in voi.items() if not family[k] and v]
     assert shock
     assert exposed
 

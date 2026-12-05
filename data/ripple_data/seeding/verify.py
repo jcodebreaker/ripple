@@ -5,6 +5,7 @@ from datetime import UTC, datetime
 from ripple_contracts.enums import ExposureBasis, ShockClass, SlotKind
 from ripple_contracts.evidence import find_span
 from ripple_contracts.models import Entity
+from ripple_contracts.refs import EdgeId
 from ripple_data.documents import text_sha256
 from ripple_data.seeding.claim_rules import ClaimRules
 from ripple_data.seeding.files import SeedDocument, SeedFiles
@@ -124,7 +125,7 @@ class SeedVerifier:
             self.problem(f"{where}: recorded_at must carry a time zone and not be in the future")
         if edge.src_id not in self.entity_ids or edge.dst_id not in self.entity_ids:
             self.problem(f"{where}: endpoint outside the universe")
-        if edge.edge_id != f"{edge.src_id}>{edge.dst_id}:{edge.type.value}":
+        if edge.edge_id != str(EdgeId(edge.src_id, edge.dst_id, edge.type)):
             self.problem(f"{where}: edge_id does not match src, dst and type")
         if edge.exposure_basis == ExposureBasis.CLASS_PRIOR:
             self._class_prior(where, edge)

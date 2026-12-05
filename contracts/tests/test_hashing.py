@@ -3,6 +3,7 @@ import math
 
 import pytest
 
+from ripple_contracts.dists import Normal, NormalParams, Point, PointParams
 from ripple_contracts.enums import DistKind
 from ripple_contracts.hashing import (
     canonical_json,
@@ -11,17 +12,18 @@ from ripple_contracts.hashing import (
     shock_content_id,
     spec_input_hash,
 )
-from ripple_contracts.models import Dist, Driver
+from ripple_contracts.models import Driver
+from ripple_contracts.refs import PRICED_IN
 from ripple_testing.factories import make_shock, make_spec
 
 
 def test_canonical_json_sorts_keys_without_whitespace() -> None:
-    dist = Dist(kind=DistKind.NORMAL, params={"sigma": 0.1, "mu": 0.5})
+    dist = Normal(kind=DistKind.NORMAL, params=NormalParams(sigma=0.1, mu=0.5))
     assert canonical_json(dist) == '{"kind":"normal","params":{"mu":0.5,"sigma":0.1}}'
 
 
 def test_canonical_json_writes_floats_by_repr() -> None:
-    dist = Dist(kind=DistKind.POINT, params={"value": 0.1 + 0.2})
+    dist = Point(kind=DistKind.POINT, params=PointParams(value=0.1 + 0.2))
     assert repr(0.1 + 0.2) in canonical_json(dist)
 
 
@@ -32,12 +34,12 @@ def test_canonical_json_can_exclude_fields() -> None:
 
 def test_canonical_json_rejects_nan() -> None:
     with pytest.raises(ValueError, match="JSON compliant"):
-        canonical_json(Dist(kind=DistKind.POINT, params={"value": math.nan}))
+        canonical_json(Point(kind=DistKind.POINT, params=PointParams(value=math.nan)))
 
 
 def test_content_hash_is_sha256_of_canonical_json_without_excluded_fields() -> None:
-    a = Driver(slot_id="s", label="first", share=0.5)
-    b = Driver(slot_id="s", label="second", share=0.5)
+    a = Driver(slot_id=PRICED_IN, label="first", share=0.5)
+    b = Driver(slot_id=PRICED_IN, label="second", share=0.5)
     expected = hashlib.sha256(canonical_json(a, {"label"}).encode()).hexdigest()
     assert content_hash(a, {"label"}) == expected
     assert content_hash(a, {"label"}) == content_hash(b, {"label"})

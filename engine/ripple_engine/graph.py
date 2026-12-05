@@ -6,29 +6,23 @@ from ripple_engine.layout import Layout
 from ripple_engine.sampling import Draws
 from ripple_engine.units import PERCENT
 
-KAPPA_NAMES = {
-    EdgeType.SUPPLIER: "kappa_supplier",
-    EdgeType.CUSTOMER: "kappa_customer",
-    EdgeType.RIVAL: "kappa_rival",
-}
-
 
 def kappa_matrix(layout: Layout, draws: Draws) -> FloatArray:
     kappa = np.zeros((draws.n, len(layout.edges)))
-    for edge_type, name in KAPPA_NAMES.items():
+    for edge_type in EdgeType:
         mask = layout.of_type(edge_type)
-        kappa[:, mask] = draws.param(name)[:, None]
+        kappa[:, mask] = draws.params.network.kappa(edge_type)[:, None]
     return kappa
 
 
 def edge_weights(layout: Layout, draws: Draws) -> FloatArray:
-    alpha = draws.param("exposure_alpha")[:, None]
+    alpha = draws.params.network.alpha[:, None]
     strength = np.power(draws.exposure, alpha)
     return draws.sign * kappa_matrix(layout, draws) * strength * draws.exists
 
 
 def revenue_base(draws: Draws) -> FloatArray:
-    return draws.param("kappa_rev")[:, None] * draws.exposure * draws.exists * PERCENT
+    return draws.params.network.kappa_rev[:, None] * draws.exposure * draws.exists * PERCENT
 
 
 def masked(values: FloatArray, mask: BoolArray) -> FloatArray:

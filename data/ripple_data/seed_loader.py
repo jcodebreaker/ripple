@@ -14,6 +14,7 @@ from ripple_contracts.enums import (
 )
 from ripple_contracts.hashing import claim_id
 from ripple_contracts.models import PIPELINE_VERSION, Claim, Document, Edge, Entity
+from ripple_contracts.refs import EdgeField, EdgeId, EdgeSlot
 from ripple_data.errors import SeedInvalidError
 from ripple_data.kb.edge_versions import same_content
 from ripple_data.kb.sqlite_kb import SqliteKB
@@ -23,7 +24,7 @@ from ripple_data.seeding.numbers import value_span
 from ripple_data.seeding.verify import verify_seed
 
 EXTRACTOR = "seed_curation"
-SLOT_SUFFIX = {
+SLOT_SUFFIX: dict[SlotKind, EdgeField] = {
     SlotKind.EDGE_EXPOSURE: "exposure",
     SlotKind.EDGE_EXISTS: "exists",
     SlotKind.EDGE_SIGN: "sign",
@@ -38,8 +39,8 @@ EXPOSURE_KIND = {
 log = structlog.get_logger("ripple_data.seed")
 
 
-def slot_id_for(edge_id: str, slot_kind: SlotKind) -> str:
-    return f"edge:{edge_id}:{SLOT_SUFFIX[slot_kind]}"
+def slot_id_for(edge: EdgeId, slot_kind: SlotKind) -> str:
+    return str(EdgeSlot(edge, SLOT_SUFFIX[slot_kind]))
 
 
 def lag_class_for(basis: ExposureBasis, calendar: Calendar) -> LagClass:
@@ -102,7 +103,7 @@ class SeedLoader:
                 tied = value_span(text, seed.quote, seed.value, seed.table, seed.period)
             except ValueError as error:
                 raise SeedInvalidError(f"{edge_id}: {error}") from error
-        slot_id = slot_id_for(edge_id, seed.slot_kind)
+        slot_id = slot_id_for(EdgeId(edge.src_id, edge.dst_id, edge.type), seed.slot_kind)
         claim = Claim(
             claim_id=claim_id(document.doc_id, span, slot_id, seed.quote, value_span=tied),
             doc_id=document.doc_id,

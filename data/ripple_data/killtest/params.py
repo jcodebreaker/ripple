@@ -1,7 +1,8 @@
 import math
 
+from ripple_contracts.dists import Normal, NormalParams
 from ripple_contracts.enums import DistKind, ParamSource
-from ripple_contracts.models import PIPELINE_VERSION, Dist, ModelParam
+from ripple_contracts.models import PIPELINE_VERSION, ModelParam
 from ripple_data.killtest.models import EDGE_TYPES, Fit
 
 
@@ -10,7 +11,7 @@ def _normal(name: str, mu: float, sigma: float, n_obs: int, note: str) -> ModelP
         return None
     return ModelParam(
         name=name,
-        dist=Dist(kind=DistKind.NORMAL, params={"mu": mu, "sigma": sigma}),
+        dist=Normal(kind=DistKind.NORMAL, params=NormalParams(mu=mu, sigma=sigma)),
         source=ParamSource.FITTED,
         n_obs=n_obs,
         note=note,

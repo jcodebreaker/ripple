@@ -8,6 +8,7 @@ from ripple_contracts.models import (
     Slot,
 )
 from ripple_contracts.protocols import KnowledgeBase
+from ripple_contracts.refs import ANALOGUES
 from ripple_testing.app.fixture_links import link_agents, run_link_researcher
 from ripple_testing.app.fixture_steps import Agent, Round, slot_status
 
@@ -76,7 +77,7 @@ def run_analogue_researcher(round_: Round, kb: KnowledgeBase) -> None:
         agent_id="analogue_researcher:1:0",
         role=AgentRole.ANALOGUE_RESEARCHER,
         round=1,
-        slot_ids=["shock:analogues"],
+        slot_ids=[str(ANALOGUES)],
     )
     known = len(kb.events(shock.shock_class))
     round_.add(0.4, agent.status(AgentState.STARTED, "Looking for comparable past events"))

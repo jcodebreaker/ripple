@@ -5,6 +5,7 @@ from datetime import date, timedelta
 import numpy as np
 import pytest
 
+from ripple_contracts.dists import Normal
 from ripple_contracts.enums import EdgeType
 from ripple_contracts.models import Edge
 from ripple_data.killtest.evaluate import (
@@ -277,7 +278,9 @@ def test_clipped_kappa_is_written_as_its_unclipped_mean() -> None:
     assert clipped
     params = {p.name: p for p in fitted_params(fit, 36)}
     for kind in clipped:
-        mu = params[f"kappa_{kind}"].dist.params["mu"]
+        dist = params[f"kappa_{kind}"].dist
+        assert isinstance(dist, Normal)
+        mu = dist.params.mu
         assert mu == pytest.approx(fit.kappa_raw[kind])
         assert mu < 0
         assert "truncated at 0" in params[f"kappa_{kind}"].note

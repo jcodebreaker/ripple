@@ -1,8 +1,10 @@
 import math
 from dataclasses import dataclass
 
-from ripple_contracts.enums import DistKind, EdgeType, ShockClass
-from ripple_contracts.models import Dist, Edge, ScenarioSpec, Shock, Slot, SpecNode
+from ripple_contracts.enums import EdgeType, ShockClass
+from ripple_contracts.models import Edge, ScenarioSpec, Shock, Slot, SpecNode
+from ripple_contracts.refs import ANALOGUES, MAGNITUDE, PRICED_IN, EdgeSlot
+from ripple_engine.dists import mean
 
 KEY_PERSON_HUB_MOVE = -6.0
 SPEND_CUT_HUB_MOVE = -1.5
@@ -19,34 +21,19 @@ class NodeFinal:
     confidence: float
 
 
-def dist_mean(dist: Dist) -> float:
-    p = dist.params
-    match dist.kind:
-        case DistKind.POINT:
-            return p["value"]
-        case DistKind.BETA:
-            return p["mean"]
-        case DistKind.BERNOULLI:
-            return p["p"]
-        case DistKind.LOGNORMAL:
-            return p["median"] * math.exp(p["sigma"] ** 2 / 2.0)
-        case DistKind.NORMAL | DistKind.STUDENT_T:
-            return p["mu"]
-
-
 def slot_mean(slots: dict[str, Slot], slot_id: str, default: float) -> float:
     slot = slots.get(slot_id)
     if slot is None or slot.dist is None:
         return default
-    return dist_mean(slot.dist)
+    return mean(slot.dist)
 
 
 def _magnitude(shock: Shock, slots: dict[str, Slot]) -> float:
-    return slot_mean(slots, "shock:magnitude", shock.magnitude or 0.0)
+    return slot_mean(slots, str(MAGNITUDE), shock.magnitude or 0.0)
 
 
 def hub_terms(shock: Shock, slots: dict[str, Slot]) -> tuple[float, float]:
-    kept = 1.0 - slot_mean(slots, "shock:priced_in", shock.priced_in_prior)
+    kept = 1.0 - slot_mean(slots, str(PRICED_IN), shock.priced_in_prior)
     if shock.shock_class == ShockClass.KEY_PERSON_DEPARTURE:
         move = KEY_PERSON_HUB_MOVE * kept
         return move, move
@@ -56,12 +43,11 @@ def hub_terms(shock: Shock, slots: dict[str, Slot]) -> tuple[float, float]:
 
 
 def edge_weight(edge: Edge, slots: dict[str, Slot]) -> float:
-    prefix = f"edge:{edge.edge_id}"
-    exposure = slot_mean(slots, f"{prefix}:exposure", edge.exposure_mean)
-    exists = slot_mean(slots, f"{prefix}:exists", edge.p_exists)
+    exposure = slot_mean(slots, str(EdgeSlot(edge.ref, "exposure")), edge.exposure_mean)
+    exists = slot_mean(slots, str(EdgeSlot(edge.ref, "exists")), edge.p_exists)
     sign = 1.0
     if edge.type == EdgeType.RIVAL:
-        sign = 2.0 * slot_mean(slots, f"{prefix}:sign", edge.sign_prior) - 1.0
+        sign = 2.0 * slot_mean(slots, str(EdgeSlot(edge.ref, "sign")), edge.sign_prior) - 1.0
     return sign * exposure * exists
 
 
@@ -77,7 +63,7 @@ def _via_edge(spec: ScenarioSpec, node: SpecNode) -> Edge | None:
 def node_finals(spec: ScenarioSpec) -> list[NodeFinal]:
     slots = {s.slot_id: s for s in spec.slots}
     hub_move, impulse = hub_terms(spec.shock, slots)
-    analogue_confidence = slots["shock:analogues"].confidence
+    analogue_confidence = slots[str(ANALOGUES)].confidence
     finals: dict[str, float] = {}
     out = []
     for node in sorted(spec.nodes, key=lambda n: (n.hop, n.entity.entity_id)):
@@ -87,7 +73,7 @@ def node_finals(spec: ScenarioSpec) -> list[NodeFinal]:
         else:
             parent = impulse if node.hop == 1 else finals.get(via.src_id, 0.0) * HOP_DECAY
             final = parent * edge_weight(via, slots)
-            confidence = slots[f"edge:{via.edge_id}:exposure"].confidence
+            confidence = slots[str(EdgeSlot(via.ref, "exposure"))].confidence
         finals[node.entity.entity_id] = final
         out.append(NodeFinal(node=node, via=via, final=final, confidence=confidence))
     return out

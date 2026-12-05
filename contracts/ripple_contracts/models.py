@@ -1,15 +1,15 @@
 from datetime import date, datetime
 from typing import Annotated, Literal
 
-from pydantic import AwareDatetime, BaseModel, ConfigDict, Field
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, model_validator
 
+from ripple_contracts.dists import Dist
 from ripple_contracts.enums import (
     AgentRole,
     AgentState,
     Calendar,
     ClaimUnit,
     DiffField,
-    DistKind,
     EdgeChange,
     EdgeType,
     EventSeries,
@@ -36,6 +36,7 @@ from ripple_contracts.enums import (
     TimingConfidence,
     VerifierResult,
 )
+from ripple_contracts.refs import EdgeId, SlotRefText
 
 CONTRACT_VERSION = "1.0.0"
 PIPELINE_VERSION = "p1.0.0"
@@ -145,10 +146,15 @@ class Edge(Model):
     pipeline_version: str
     evidence_ids: list[str] = []
 
+    @property
+    def ref(self) -> EdgeId:
+        return EdgeId(self.src_id, self.dst_id, self.type)
 
-class Dist(Model):
-    kind: DistKind
-    params: dict[str, float]
+    @model_validator(mode="after")
+    def _id_matches_ends(self) -> "Edge":
+        if self.edge_id != str(self.ref):
+            raise ValueError(f"edge_id {self.edge_id} does not match {self.ref}")
+        return self
 
 
 class ModelParam(Model):
@@ -328,7 +334,7 @@ class Baseline(Model):
 
 
 class Driver(Model):
-    slot_id: str | None
+    slot_id: SlotRefText | None
     label: str
     share: Fraction
     evidence_ids: list[str] = []

@@ -23,7 +23,7 @@ def test_terms_name_their_channel(key_spec: ScenarioSpec) -> None:
     assert [t.source for t in terms[model.layout.hub]] == ["analogues", "player"]
     tsmc = terms[model.layout.index("tsmc")]
     assert tsmc[0].source == "theme"
-    links = {(t.edge_id, t.via_id) for t in tsmc if t.source == "link"}
+    links = {(str(t.edge), t.via_id) for t in tsmc if t.source == "link"}
     assert ("nvda>tsmc:supplier", "tsmc") in links
     asml = terms[model.layout.index("asml")]
     assert any(t.via_id == "tsmc" and t.value != 0.0 for t in asml if t.source == "link")

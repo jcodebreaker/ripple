@@ -3,11 +3,10 @@ from collections.abc import Iterable, Mapping, Sequence
 from ripple_contracts.errors import NotFoundError
 from ripple_contracts.models import Edge, Evidence, Slot
 from ripple_contracts.protocols import KnowledgeBase
+from ripple_contracts.refs import EDGE_FIELDS, EdgeId, EdgeSlot
 from ripple_research.context import RunContext
 from ripple_research.merge import evidence_pool
-from ripple_research.slotref import EdgeRef, edge_ref
-
-EDGE_SUFFIXES = ("exposure", "exists", "sign")
+from ripple_research.slotref import edge_ref
 
 
 def known_evidence(kb: KnowledgeBase, ids: Iterable[str]) -> list[Evidence]:
@@ -28,20 +27,18 @@ def stored_evidence(kb: KnowledgeBase, evidence: Evidence) -> Evidence:
         return evidence
 
 
-def current_edge(context: RunContext, ref: EdgeRef) -> Edge | None:
-    found = [
-        e for e in context.kb.edges_between([ref.src_id, ref.dst_id]) if e.edge_id == ref.edge_id
-    ]
+def current_edge(context: RunContext, ref: EdgeId) -> Edge | None:
+    found = [e for e in context.kb.edges_between([ref.src_id, ref.dst_id]) if e.ref == ref]
     if found:
         return found[0]
-    return next((e for e in context.working_spec().edges if e.edge_id == ref.edge_id), None)
+    return next((e for e in context.working_spec().edges if e.ref == ref), None)
 
 
-def _linked_ids(context: RunContext, ref: EdgeRef, slots: Mapping[str, Slot]) -> set[str]:
+def _linked_ids(context: RunContext, ref: EdgeId, slots: Mapping[str, Slot]) -> set[str]:
     edge = current_edge(context, ref)
     ids = set(edge.evidence_ids) if edge is not None else set()
-    for suffix in EDGE_SUFFIXES:
-        slot = slots.get(ref.slot_id(suffix))
+    for field in EDGE_FIELDS:
+        slot = slots.get(str(EdgeSlot(ref, field)))
         if slot is not None:
             ids.update(slot.evidence_ids)
     return ids
@@ -51,13 +48,13 @@ def edge_pools(
     context: RunContext, slot_ids: Iterable[str], new: Mapping[str, Sequence[Evidence]]
 ) -> dict[str, list[Evidence]]:
     slots = context.slots()
-    refs = {r.edge_id: r for s in slot_ids if (r := edge_ref(s)) is not None}
+    refs = {str(r.edge): r.edge for s in slot_ids if (r := edge_ref(s)) is not None}
     pools: dict[str, list[Evidence]] = {}
     for edge_id, ref in sorted(refs.items()):
         fresh = [
             e
             for slot_id, items in new.items()
-            if (r := edge_ref(slot_id)) is not None and r.edge_id == edge_id
+            if (r := edge_ref(slot_id)) is not None and str(r.edge) == edge_id
             for e in items
         ]
         old = known_evidence(context.kb, _linked_ids(context, ref, slots))

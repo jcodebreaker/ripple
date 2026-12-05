@@ -6,6 +6,7 @@ import pytest
 
 from ripple_contracts.enums import EventSeries, EventWindow, ShockClass
 from ripple_contracts.models import AnalogueSet, EventReaction, EventRecord, ScenarioSpec
+from ripple_contracts.refs import ANALOGUES
 from ripple_engine.base_reaction import (
     analogue_events,
     distance,
@@ -15,7 +16,6 @@ from ripple_engine.base_reaction import (
     reaction_stats,
     shock_features,
 )
-from ripple_engine.ids import ANALOGUES
 
 
 def event(event_id: str, features: dict[str, str], z: float) -> EventRecord:
@@ -78,14 +78,14 @@ def test_reaction_stats_and_analogue_subset(key_spec: ScenarioSpec) -> None:
     assert stats.windows["firm1"].mu < 0.0
     subset = AnalogueSet(event_ids=[key_spec.events[0].event_id])
     slots = [
-        s.model_copy(update={"analogues": subset}) if s.slot_id == ANALOGUES else s
+        s.model_copy(update={"analogues": subset}) if s.slot_id == str(ANALOGUES) else s
         for s in key_spec.slots
     ]
     narrowed = key_spec.model_copy(update={"slots": slots})
     assert len(analogue_events(narrowed)) == 1
     assert reaction_stats(narrowed, 1.0, 5.0).few
     unslotted = key_spec.model_copy(
-        update={"slots": [s for s in key_spec.slots if s.slot_id != ANALOGUES]}
+        update={"slots": [s for s in key_spec.slots if s.slot_id != str(ANALOGUES)]}
     )
     assert len(analogue_events(unslotted)) == 6
 

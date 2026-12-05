@@ -4,9 +4,10 @@ from pathlib import Path
 
 import structlog
 
+from ripple_contracts.dists import Point, PointParams
 from ripple_contracts.enums import DistKind, ParamSource
 from ripple_contracts.errors import NotFoundError
-from ripple_contracts.models import PIPELINE_VERSION, Dist, Entity, ModelParam
+from ripple_contracts.models import PIPELINE_VERSION, Entity, ModelParam
 from ripple_contracts.protocols import MarketDataSource
 from ripple_contracts.settings import Settings
 from ripple_data.errors import InsufficientHistoryError
@@ -64,7 +65,7 @@ def write_theme_vol(kb: SqliteKB, panel: PricePanel, summary: BuildSummary) -> N
         return
     param = ModelParam(
         name=THEME_VOL_PARAM,
-        dist=Dist(kind=DistKind.POINT, params={"value": value}),
+        dist=Point(kind=DistKind.POINT, params=PointParams(value=value)),
         source=ParamSource.FITTED,
         n_obs=int(panel.theme.notna().sum()),
         note="EWMA (lambda 0.94) daily standard deviation of the SOXX-vs-SPY abnormal return",

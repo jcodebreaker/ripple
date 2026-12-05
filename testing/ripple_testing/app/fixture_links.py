@@ -1,5 +1,6 @@
 from datetime import datetime
 
+from ripple_contracts.dists import Bernoulli, BernoulliParams, Beta, BetaParams, Dist
 from ripple_contracts.enums import (
     AgentRole,
     AgentState,
@@ -11,7 +12,6 @@ from ripple_contracts.enums import (
 )
 from ripple_contracts.hashing import claim_id as contract_claim_id
 from ripple_contracts.models import (
-    Dist,
     Edge,
     EdgeUpdated,
     Evidence,
@@ -19,6 +19,7 @@ from ripple_contracts.models import (
     Slot,
 )
 from ripple_contracts.protocols import KnowledgeBase
+from ripple_contracts.refs import EdgeField, EdgeSlot, parse_slot_ref
 from ripple_testing.app.fixture_steps import Agent, Round, slot_status
 
 FOUND_SCORE = 0.855
@@ -44,8 +45,10 @@ def rejected_copy(evidence: Evidence, slot_id: str) -> Evidence:
 
 
 def _edge_of(round_: Round, slot: Slot) -> Edge | None:
-    edge_id = slot.slot_id.removeprefix("edge:").removesuffix(":exposure")
-    return next((e for e in round_.spec.edges if e.edge_id == edge_id), None)
+    ref = parse_slot_ref(slot.slot_id)
+    if not isinstance(ref, EdgeSlot) or ref.field != "exposure":
+        return None
+    return next((e for e in round_.spec.edges if e.edge_id == str(ref.edge)), None)
 
 
 def _updated_edge(edge: Edge, revise: bool, now: datetime) -> tuple[Edge, EdgeChange]:
@@ -69,14 +72,14 @@ def _updated_edge(edge: Edge, revise: bool, now: datetime) -> tuple[Edge, EdgeCh
 
 
 def _filled_slots(round_: Round, edge: Edge) -> list[Slot]:
-    prefix = f"edge:{edge.edge_id}"
-    exposure = Dist(
-        kind=DistKind.BETA, params={"mean": edge.exposure_mean, "n_eff": edge.exposure_n_eff}
+    exposure = Beta(
+        kind=DistKind.BETA, params=BetaParams(mean=edge.exposure_mean, n_eff=edge.exposure_n_eff)
     )
-    exists = Dist(kind=DistKind.BERNOULLI, params={"p": edge.p_exists})
+    exists = Bernoulli(kind=DistKind.BERNOULLI, params=BernoulliParams(p=edge.p_exists))
     filled = []
-    for suffix, dist in (("exposure", exposure), ("exists", exists)):
-        slot = round_.slot(f"{prefix}:{suffix}")
+    pairs: tuple[tuple[EdgeField, Dist], ...] = (("exposure", exposure), ("exists", exists))
+    for suffix, dist in pairs:
+        slot = round_.slot(str(EdgeSlot(edge.ref, suffix)))
         if slot is not None:
             filled.append(
                 slot.model_copy(

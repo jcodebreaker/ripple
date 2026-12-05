@@ -12,9 +12,6 @@ from ripple_engine.sampling import Draws
 from ripple_engine.theme import theme_moves
 from ripple_engine.units import PERCENT, TRADING_DAYS
 
-TAU_NAMES = ("tau_immediate_h", "tau_next_session_h", "tau_drift_h")
-SHAPE_NAMES = ("k_immediate", "k_next_session", "k_drift")
-
 
 @dataclass(frozen=True)
 class Primary:
@@ -39,7 +36,7 @@ class Outcome:
 
 def hub_moves(model: Model, draws: Draws) -> tuple[FloatArray, FloatArray, FloatArray]:
     sigma = float(model.layout.implied_vol[model.layout.hub]) / math.sqrt(TRADING_DAYS) * PERCENT
-    scale = magnitude_scale(model.shock_class, draws.magnitude, draws.param("m_ref"))
+    scale = magnitude_scale(model.shock_class, draws.magnitude, draws.params.reaction.m_ref)
     kept = (1.0 - draws.priced_in) * scale
     r1, drift = hub_reaction(draws.z["firm1"], draws.z["firm20"], sigma, kept)
     return r1, drift, kept
@@ -48,8 +45,8 @@ def hub_moves(model: Model, draws: Draws) -> tuple[FloatArray, FloatArray, Float
 def primary(model: Model, draws: Draws, weights: FloatArray, base: FloatArray) -> Primary:
     layout = model.layout
     r1, drift, kept = hub_moves(model, draws)
-    f1, fd = theme_moves(model.shock_class, model.phi_name, draws, (r1, drift), kept)
-    multiplier = draws.param(f"class_return_multiplier:{model.shock_class}")
+    f1, fd = theme_moves(model.shock_class, draws, (r1, drift), kept)
+    multiplier = draws.params.network.multiplier
     shock_class = model.shock_class
     demand = (
         graph.demand(layout, base, draws.magnitude)
@@ -57,7 +54,7 @@ def primary(model: Model, draws: Draws, weights: FloatArray, base: FloatArray) -
         else np.zeros((draws.n, layout.n_nodes))
     )
     tilde = graph.masked(weights, graph.hub_free(layout))
-    delta = draws.param("delta_hop")
+    delta = draws.params.network.delta_hop
     first = graph.from_hub(layout, weights, multiplier * r1) + demand
     first_drift = graph.from_hub(layout, weights, multiplier * drift)
     return Primary(
@@ -100,11 +97,11 @@ def secondary(
     config = model.player
     if config is None:
         return np.zeros((draws.n, model.layout.n_nodes))
-    sizes = (draws.param("action_trim_cut"), draws.param("action_counter_raise"))
+    sizes = (draws.params.responses.trim_cut, draws.params.responses.counter_raise)
     trim, counter = actions.impulses(config, model.layout, base, draws.exposure, sizes)
     first = actions.first_impulse(choice, trim, counter)
     through = graph.masked(weights, config.propagate_edges)
-    return graph.spread(through, first, draws.param("delta_hop"), model.layout)
+    return graph.spread(through, first, draws.params.network.delta_hop, model.layout)
 
 
 def run(model: Model, draws: Draws) -> Outcome:
@@ -117,6 +114,6 @@ def run(model: Model, draws: Draws) -> Outcome:
         sec=secondary(model, draws, weights, base, choice),
         weights=choice,
         action=action,
-        tau=np.column_stack([draws.param(n) for n in TAU_NAMES]),
-        shape=np.column_stack([draws.param(n) for n in SHAPE_NAMES]),
+        tau=np.column_stack(draws.params.timing.tau),
+        shape=np.column_stack(draws.params.timing.shape),
     )

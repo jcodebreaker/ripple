@@ -44,5 +44,6 @@ def attribute(
     passes = {}
     for slot_id in slot_ids:
         other = compile_model(reverted(current_spec, old[slot_id]))
-        passes[slot_id] = summary(other, redraw(draws, other, streams, slot_id))
+        changed = redraw(draws, other, streams, other.refs[slot_id])
+        passes[slot_id] = summary(other, changed)
     return Attribution(base=base, whole=whole, passes=passes)

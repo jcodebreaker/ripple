@@ -11,9 +11,8 @@ class SnapshotViewer:
         result: SimResult,
         version: int,
         previous: Snapshot | None,
-        engine_version: str,
     ) -> Snapshot:
-        return compose(spec, result, version, previous, engine_version)
+        return compose(spec, result, version, previous)
 
     def diff(
         self,

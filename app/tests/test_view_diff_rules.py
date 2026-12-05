@@ -9,11 +9,12 @@ from ripple_app.view.diff import (
     node_changes,
     published,
 )
-from ripple_contracts.enums import DiffField, DistKind, Stage
+from ripple_contracts.dists import Beta
+from ripple_contracts.enums import DiffField, Stage
 from ripple_contracts.models import ScenarioSpec, Snapshot
+from ripple_contracts.refs import PRICED_IN
 from ripple_engine.diffing import replay
 from ripple_engine.errors import InvalidSpecError
-from ripple_engine.ids import PRICED_IN
 from ripple_engine.spec_builder import with_hash
 from ripple_testing import make_snapshot
 from ripple_testing.engine import beta, point, set_slot
@@ -54,16 +55,15 @@ def test_range_items_need_a_twenty_percent_change(ratio: float, expected: bool) 
 
 
 def test_small_share_of_the_change_is_not_named(any_spec: ScenarioSpec) -> None:
-    slot = next(s for s in any_spec.slots if s.slot_id == PRICED_IN)
-    assert slot.dist is not None
-    assert slot.dist.kind == DistKind.BETA
+    slot = next(s for s in any_spec.slots if s.slot_id == str(PRICED_IN))
+    assert isinstance(slot.dist, Beta)
     stronger = point(1.6)
     params = [
         p.model_copy(update={"dist": stronger}) if p.name == "kappa_supplier" else p
         for p in any_spec.params
     ]
     changed = with_hash(any_spec.model_copy(update={"params": params}))
-    nudged = beta(slot.dist.params["mean"] + 0.01, slot.dist.params["n_eff"])
+    nudged = beta(slot.dist.params.mean + 0.01, slot.dist.params.n_eff)
     changed = set_slot(changed, PRICED_IN, nudged)
     first = make_snapshot(any_spec, Stage.V0, 0, 2000)
     second = make_snapshot(changed, Stage.V1, 1, 2000, first)

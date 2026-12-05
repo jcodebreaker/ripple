@@ -11,6 +11,10 @@ class UnsupportedQuestionError(ValidationFailed):
     pass
 
 
+class InvalidSlotError(ValidationFailed):
+    pass
+
+
 class FixtureKeyMissingError(NotFoundError):
     pass
 

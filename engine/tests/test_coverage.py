@@ -3,10 +3,10 @@ import pytest
 
 from ripple_contracts.enums import SlotStatus
 from ripple_contracts.models import ScenarioSpec
+from ripple_contracts.refs import ANALOGUES, MAGNITUDE, ShockSlot, parse_slot_ref
 from ripple_engine.coverage import (
     OPEN_CONFIDENCE,
     OPEN_VOI,
-    SHOCK_FAMILY,
     coverage,
     coverage_seed,
     passes,
@@ -14,7 +14,6 @@ from ripple_engine.coverage import (
     slot_voi,
     with_voi,
 )
-from ripple_engine.ids import ANALOGUES, MAGNITUDE
 from ripple_engine.model import compile_model
 from ripple_testing.engine import few_events, point, set_slot
 
@@ -40,13 +39,17 @@ def test_edge_slots_can_open(any_spec: ScenarioSpec) -> None:
 
 
 def test_analogues_lead_the_shock_family(any_spec: ScenarioSpec) -> None:
-    shock = {s.slot_id: s.voi for s in coverage(any_spec) if s.slot_id.startswith(SHOCK_FAMILY)}
-    assert max(shock, key=lambda k: shock[k] or 0.0) == ANALOGUES
+    shock = {
+        s.slot_id: s.voi
+        for s in coverage(any_spec)
+        if isinstance(parse_slot_ref(s.slot_id), ShockSlot)
+    }
+    assert max(shock, key=lambda k: shock[k] or 0.0) == str(ANALOGUES)
 
 
 def test_point_slots_and_deterministic_runs(cut_spec: ScenarioSpec) -> None:
     values = slot_voi(compile_model(cut_spec))
-    assert values[MAGNITUDE] == 0.0
+    assert values[str(MAGNITUDE)] == 0.0
     assert values == slot_voi(compile_model(cut_spec))
     assert coverage_seed(cut_spec) != coverage_seed(cut_spec.model_copy(update={"input_hash": "x"}))
 

@@ -4,16 +4,18 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
-from ripple_contracts.enums import ResearchMode, Stage
+from ripple_contracts.enums import EdgeType, ExposureBasis, ResearchMode, Stage
 from ripple_contracts.models import (
     CONTRACT_VERSION,
     Budget,
     Driver,
+    Edge,
     RunEvent,
     RunStarted,
     SimSnapshot,
     Snapshot,
 )
+from ripple_testing.engine import edge
 
 EXAMPLE = Path(__file__).parent / "fixtures" / "snapshot_example.json"
 
@@ -43,6 +45,14 @@ def test_models_are_frozen(example: Snapshot) -> None:
 def test_models_reject_unknown_fields() -> None:
     with pytest.raises(ValidationError):
         Driver.model_validate({"slot_id": None, "label": "x", "share": 0.5, "extra": 1})
+
+
+def test_edge_id_must_name_its_ends() -> None:
+    found = edge("nvda", "tsmc", EdgeType.SUPPLIER, 0.2, ExposureBasis.DISCLOSED)
+    assert str(found.ref) == found.edge_id == "nvda>tsmc:supplier"
+    wrong = {**found.model_dump(), "edge_id": "nvda>tsmc:customer"}
+    with pytest.raises(ValidationError, match="does not match"):
+        Edge.model_validate(wrong)
 
 
 def test_fractions_are_bounded() -> None:

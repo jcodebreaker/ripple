@@ -21,7 +21,7 @@ def test_summary_shapes_and_final_consistency(key_spec: ScenarioSpec) -> None:
     streams = Streams(11)
     draws = draw(model, streams, 400)
     outcome = run(model, draws)
-    summary = summarise(model, outcome, streams, draws.param("recalibration"))
+    summary = summarise(model, outcome, streams, draws.params.recalibration)
     n, g = model.layout.n_nodes, len(key_spec.grid)
     assert summary.effect.shape == (7, n, g)
     assert summary.total.shape == (5, n, g)

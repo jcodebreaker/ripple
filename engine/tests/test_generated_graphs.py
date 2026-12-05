@@ -4,9 +4,9 @@ from hypothesis import strategies as st
 
 from ripple_contracts.enums import EdgeType, RoleClass, ShockClass, Stage
 from ripple_contracts.models import ScenarioSpec
+from ripple_contracts.refs import MAGNITUDE, PRICED_IN
 from ripple_contracts.results import SimResult
 from ripple_engine import create_engine
-from ripple_engine.ids import MAGNITUDE, PRICED_IN
 from ripple_testing.engine import (
     Link,
     column,

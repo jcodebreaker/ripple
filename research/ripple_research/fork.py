@@ -1,7 +1,8 @@
+from ripple_contracts.dists import Point, PointParams
 from ripple_contracts.enums import DistKind, SlotKind, Stage
 from ripple_contracts.errors import NotFoundError
 from ripple_contracts.hashing import shock_content_id
-from ripple_contracts.models import Dist, RunDone, ScenarioSpec, ShockParsed, Slot
+from ripple_contracts.models import RunDone, ScenarioSpec, ShockParsed, Slot
 from ripple_research.context import RunContext
 from ripple_research.ledger import ledger_entry
 from ripple_research.shock_builder import apply_overrides
@@ -12,7 +13,9 @@ from ripple_research.specs import next_version
 def _magnitude_slot(slot: Slot, magnitude: float | None) -> Slot:
     if slot.kind != SlotKind.SHOCK_MAGNITUDE or magnitude is None:
         return slot
-    return slot.model_copy(update={"dist": Dist(kind=DistKind.POINT, params={"value": magnitude})})
+    return slot.model_copy(
+        update={"dist": Point(kind=DistKind.POINT, params=PointParams(value=magnitude))}
+    )
 
 
 def _spec_for(

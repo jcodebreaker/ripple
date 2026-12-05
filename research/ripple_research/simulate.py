@@ -49,7 +49,7 @@ def simulate(
     runs = context.settings.final_runs if stage == Stage.FINAL else context.settings.v0_runs
     before = previous.snapshot if previous is not None else None
     result = context.engine.simulate(spec, stage, runs)
-    raw = context.viewer.snapshot(spec, result, version, before, context.engine.version)
+    raw = context.viewer.snapshot(spec, result, version, before)
     snapshot = patch_meta(context, raw, flags)
     context.kb.save_snapshot(snapshot)
     context.log.emit(SimSnapshot(snapshot=snapshot))

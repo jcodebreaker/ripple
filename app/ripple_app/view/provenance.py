@@ -1,8 +1,6 @@
-import re
 from typing import Literal
 
 from ripple_app.view.errors import MalformedValueIdError, UnknownValueError
-from ripple_app.view.value_ids import FINAL
 from ripple_contracts.enums import ShockClass
 from ripple_contracts.errors import NotFoundError
 from ripple_contracts.models import (
@@ -15,15 +13,28 @@ from ripple_contracts.models import (
     ValueProvenance,
 )
 from ripple_contracts.protocols import KnowledgeBase
+from ripple_contracts.refs import PolicySlot, SlotRef
+from ripple_contracts.value_refs import (
+    FINAL,
+    BaselineValue,
+    DriverValue,
+    EffectValue,
+    GridIndex,
+    McapValue,
+    NodeValue,
+    ScenarioField,
+    ScenarioValue,
+    ShareValue,
+    SlotValue,
+    TotalValue,
+    ValueRef,
+    parse_value_ref,
+)
 from ripple_engine import dists
-from ripple_engine.ids import policy_slot
 from ripple_engine.priors import POOLED_PHI, THEME_VOL
 
-CANONICAL = re.compile(r"[a-z0-9_]+(?::[a-z0-9_.>-]+)+")
-INDEX = re.compile(r"0|[1-9][0-9]*")
-
 type Unit = Literal["pct", "fraction", "usd"]
-type Resolved = tuple[float, Unit, str, list[Driver], list[str]]
+type Resolved = tuple[float, Unit, str, list[Driver]]
 
 CHANNEL_PARAMS = {
     ShockClass.KEY_PERSON_DEPARTURE: ("kernel_gamma", "shrink_kappa0", POOLED_PHI),
@@ -44,12 +55,12 @@ def _node(snapshot: Snapshot, entity_id: str) -> NodeSeries:
     raise UnknownValueError(f"no company {entity_id} in {snapshot.snapshot_id}")
 
 
-def _at(series: list[float], index: str) -> float:
+def _at(series: list[float], index: GridIndex) -> float:
     if index == FINAL:
         return series[-1]
-    if not INDEX.fullmatch(index) or int(index) >= len(series):
+    if index >= len(series):
         raise MalformedValueIdError(f"bad grid index {index}")
-    return series[int(index)]
+    return series[index]
 
 
 def _columns(node: NodeSeries) -> tuple[dict[str, list[float]], dict[str, list[float]]]:
@@ -60,84 +71,75 @@ def _columns(node: NodeSeries) -> tuple[dict[str, list[float]], dict[str, list[f
     return effect, total
 
 
-def _series(node: NodeSeries, parts: list[str]) -> tuple[list[float], str]:
+def _series(node: NodeSeries, ref: EffectValue | TotalValue | BaselineValue) -> Resolved:
     effect, total = _columns(node)
-    match parts:
-        case ["e", q, _] if q in effect:
-            return effect[q], f"Shock effect on {node.short_name}, {q} of runs"
-        case ["t", q, _] if q in total:
-            return total[q], f"Total move of {node.short_name} with everyday noise, {q} of runs"
-        case ["b", _]:
-            return node.baseline.half_width_80, f"Usual range of {node.short_name}"
-    raise MalformedValueIdError(f"cannot resolve {':'.join(parts)} for {node.entity_id}")
+    match ref:
+        case EffectValue(quantile=q):
+            series = effect[q]
+            text = f"Shock effect on {node.short_name}, {q} of runs"
+        case TotalValue(quantile=q):
+            series = total[q]
+            text = f"Total move of {node.short_name} with everyday noise, {q} of runs"
+        case BaselineValue():
+            series = node.baseline.half_width_80
+            text = f"Usual range of {node.short_name}"
+    return _at(series, ref.index), "pct", text, list(node.drivers)
 
 
-def _driver_value(node: NodeSeries, index: str) -> Resolved:
-    if not INDEX.fullmatch(index) or int(index) >= len(node.drivers):
-        raise MalformedValueIdError(f"no driver {index} for {node.entity_id}")
-    driver = node.drivers[int(index)]
-    text = f"Share of the move in {node.short_name} explained by: {driver.label}"
-    return driver.share, "fraction", text, [driver], ["d"]
-
-
-def _node_value(node: NodeSeries, parts: list[str]) -> Resolved:
-    match parts:
-        case ["mcap"]:
+def _node_value(node: NodeSeries, ref: NodeValue) -> Resolved:
+    match ref:
+        case McapValue():
             if node.mcap_usd is None:
                 raise MalformedValueIdError(f"no market value for {node.entity_id}")
-            text = f"Market value of {node.short_name}"
-            return node.mcap_usd, "usd", text, [], ["mcap"]
-        case ["d", index]:
-            return _driver_value(node, index)
-    series, text = _series(node, parts)
-    return _at(series, parts[-1]), "pct", text, list(node.drivers), parts
+            return node.mcap_usd, "usd", f"Market value of {node.short_name}", []
+        case DriverValue(index=index):
+            if index >= len(node.drivers):
+                raise MalformedValueIdError(f"no driver {index} for {node.entity_id}")
+            driver = node.drivers[index]
+            text = f"Share of the move in {node.short_name} explained by: {driver.label}"
+            return driver.share, "fraction", text, [driver]
+    return _series(node, ref)
 
 
-def _slot_value(spec: ScenarioSpec, slot_id: str) -> Resolved:
+def _slot_value(spec: ScenarioSpec, ref: SlotRef) -> Resolved:
+    slot_id = str(ref)
     slot = next((s for s in spec.slots if s.slot_id == slot_id), None)
     if slot is None or slot.dist is None:
         raise MalformedValueIdError(f"slot {slot_id} has no number")
-    driver = Driver(
-        slot_id=slot_id, label=slot.label, share=1.0, evidence_ids=list(slot.evidence_ids)
-    )
-    return dists.mean(slot.dist), "fraction", slot.label, [driver], []
+    driver = Driver(slot_id=ref, label=slot.label, share=1.0, evidence_ids=list(slot.evidence_ids))
+    return dists.mean(slot.dist), "fraction", slot.label, [driver]
 
 
-def _share(snapshot: Snapshot, player_id: str, action_id: str) -> Resolved:
+def _share(snapshot: Snapshot, ref: ShareValue) -> Resolved:
     for result in snapshot.players:
         for share in result.histogram:
-            if result.player.player_id == player_id and share.action_id == action_id:
+            if result.player.player_id == ref.player_id and share.action_id == ref.action_id:
                 text = f"Share of runs in which {result.player.name.lower()} chose: {share.label}"
-                driver = Driver(slot_id=policy_slot(player_id), label=text, share=1.0)
-                return share.share, "fraction", text, [driver], []
-    raise UnknownValueError(f"no share for {player_id}:{action_id}")
+                driver = Driver(slot_id=PolicySlot(ref.player_id), label=text, share=1.0)
+                return share.share, "fraction", text, [driver]
+    raise UnknownValueError(f"no share for {ref.player_id}:{ref.action_id}")
 
 
-def _scenario(snapshot: Snapshot, scenario_id: str, field: str) -> Resolved:
+def _scenario(snapshot: Snapshot, scenario_id: str, field: ScenarioField) -> Resolved:
     for scenario in snapshot.scenarios:
         if scenario.scenario_id != scenario_id:
             continue
         if field == "hub":
             text = f"Final move of the shocked company in the scenario: {scenario.label}"
-            return scenario.hub_p50_final, "pct", text, [], []
-        return scenario.probability, "fraction", scenario.label, [], []
+            return scenario.hub_p50_final, "pct", text, []
+        return scenario.probability, "fraction", scenario.label, []
     raise UnknownValueError(f"no scenario {scenario_id}")
 
 
-def _resolve(spec: ScenarioSpec, snapshot: Snapshot, value_id: str) -> Resolved:
-    if not CANONICAL.fullmatch(value_id):
-        raise MalformedValueIdError(f"value id {value_id!r} is not canonical")
-    head, _, rest = value_id.partition(":")
-    match head, rest.split(":"):
-        case "n", [entity_id, *parts] if parts:
-            return _node_value(_node(snapshot, entity_id), parts)
-        case "s", _ if rest:
-            return _slot_value(spec, rest)
-        case "p", [player_id, action_id]:
-            return _share(snapshot, player_id, action_id)
-        case "sc", [scenario_id, ("p" | "hub") as field]:
+def _resolve(spec: ScenarioSpec, snapshot: Snapshot, ref: ValueRef) -> Resolved:
+    match ref:
+        case SlotValue(slot=slot):
+            return _slot_value(spec, slot)
+        case ShareValue():
+            return _share(snapshot, ref)
+        case ScenarioValue(scenario_id=scenario_id, field=field):
             return _scenario(snapshot, scenario_id, field)
-    raise MalformedValueIdError(f"unknown value id {value_id}")
+    return _node_value(_node(snapshot, ref.entity_id), ref)
 
 
 def _refs(kb: KnowledgeBase, drivers: list[Driver]) -> list[EvidenceRef]:
@@ -161,16 +163,14 @@ def _refs(kb: KnowledgeBase, drivers: list[Driver]) -> list[EvidenceRef]:
     return refs
 
 
-def _params(
-    spec: ScenarioSpec, snapshot: Snapshot, value_id: str, parts: list[str]
-) -> list[ModelParam]:
-    if not parts or parts[0] not in {"e", "t"}:
+def _params(spec: ScenarioSpec, snapshot: Snapshot, ref: ValueRef) -> list[ModelParam]:
+    if not isinstance(ref, EffectValue | TotalValue):
         return []
     table = {p.name: p for p in spec.params}
-    node = _node(snapshot, value_id.split(":")[1])
+    node = _node(snapshot, ref.entity_id)
     names = [*CHANNEL_PARAMS[spec.shock.shock_class], *GRAPH_PARAMS, *LAG_PARAMS[node.lag_class]]
     names.extend(["kappa_rev", "action_trim_cut", "action_counter_raise", "lambda_policy"])
-    if parts[0] == "t":
+    if isinstance(ref, TotalValue):
         names.append("recalibration")
     hub_phi = f"phi_theme:{spec.shock.target_id}"
     if hub_phi in table:
@@ -181,7 +181,10 @@ def _params(
 def provenance(
     spec: ScenarioSpec, snapshot: Snapshot, value_id: str, kb: KnowledgeBase
 ) -> ValueProvenance:
-    value, unit, description, drivers, parts = _resolve(spec, snapshot, value_id)
+    ref = parse_value_ref(value_id)
+    if ref is None:
+        raise MalformedValueIdError(f"value id {value_id!r} is not canonical")
+    value, unit, description, drivers = _resolve(spec, snapshot, ref)
     return ValueProvenance(
         value_id=value_id,
         value=value,
@@ -189,5 +192,5 @@ def provenance(
         description=description,
         drivers=drivers,
         evidence=_refs(kb, drivers),
-        params=_params(spec, snapshot, value_id, parts),
+        params=_params(spec, snapshot, ref),
     )

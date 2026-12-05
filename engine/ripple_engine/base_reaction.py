@@ -5,8 +5,8 @@ import numpy as np
 
 from ripple_contracts.enums import EventSeries, EventWindow, ShockClass
 from ripple_contracts.models import EventRecord, ScenarioSpec, Shock
+from ripple_contracts.refs import ANALOGUES
 from ripple_engine.arrays import FloatArray
-from ripple_engine.ids import ANALOGUES
 
 MIN_EVENTS = 3
 MIN_SCALE = 0.5
@@ -54,7 +54,7 @@ def distance(features: dict[str, str], other: dict[str, str]) -> int:
 
 
 def analogue_events(spec: ScenarioSpec) -> list[EventRecord]:
-    slot = next((s for s in spec.slots if s.slot_id == ANALOGUES), None)
+    slot = next((s for s in spec.slots if s.slot_id == str(ANALOGUES)), None)
     if slot is None or slot.analogues is None:
         return list(spec.events)
     wanted = set(slot.analogues.event_ids)

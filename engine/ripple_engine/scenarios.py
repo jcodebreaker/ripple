@@ -7,9 +7,9 @@ from ripple_engine.players import ACTION_IDS
 from ripple_engine.quantiles import round_one
 
 
-def shares(action: IntArray) -> dict[str, float]:
+def shares(action: IntArray) -> tuple[tuple[str, float], ...]:
     counts = np.bincount(action, minlength=len(ACTION_IDS))
-    return {a: round_one(counts[i] / action.size) for i, a in enumerate(ACTION_IDS)}
+    return tuple((a, round_one(counts[i] / action.size)) for i, a in enumerate(ACTION_IDS))
 
 
 def groups(action: IntArray, final: FloatArray, node_ids: tuple[str, ...]) -> list[ActionGroup]:
@@ -23,9 +23,9 @@ def groups(action: IntArray, final: FloatArray, node_ids: tuple[str, ...]) -> li
             ActionGroup(
                 action_id=action_id,
                 probability=round_one(float(chosen.mean())),
-                node_p50_final={
-                    k: round_one(float(v)) for k, v in zip(node_ids, medians, strict=True)
-                },
+                node_p50_final=tuple(
+                    (k, round_one(float(v))) for k, v in zip(node_ids, medians, strict=True)
+                ),
             )
         )
     return out

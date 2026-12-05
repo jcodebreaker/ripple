@@ -3,6 +3,7 @@ from pathlib import Path
 
 import pytest
 
+from ripple_contracts.dists import Bernoulli, BernoulliParams, Beta, BetaParams
 from ripple_contracts.enums import (
     ClaimUnit,
     DistKind,
@@ -15,7 +16,6 @@ from ripple_contracts.enums import (
 from ripple_contracts.evidence import scored_evidence
 from ripple_contracts.models import (
     Claim,
-    Dist,
     Document,
     Edge,
     EdgeUpdated,
@@ -25,6 +25,7 @@ from ripple_contracts.models import (
     Slot,
 )
 from ripple_contracts.settings import Settings
+from ripple_research.errors import InvalidSlotError
 from ripple_research.merge import best_exposure, evidence_pool, merge_exposure
 from ripple_research.slotref import edge_ref
 from ripple_research.writeback import EdgeFill, same_version, updated_edge
@@ -80,7 +81,7 @@ def exposure_slot() -> Slot:
         kind=SlotKind.EDGE_EXPOSURE,
         subject_id="anet",
         label="l",
-        dist=Dist(kind=DistKind.BETA, params={"mean": 0.2, "n_eff": 40}),
+        dist=Beta(kind=DistKind.BETA, params=BetaParams(mean=0.2, n_eff=40)),
         confidence=0.6,
         n_eff=40,
         status=SlotStatus.OPEN,
@@ -100,8 +101,8 @@ def test_exposure_uses_the_latest_period_only() -> None:
     new = evidence("b" * 64, 0.26, date(2026, 2, 17), "FY2025")
     merged = merge_exposure(exposure_slot(), evidence_pool([old], [new]), [new])
     assert merged is not None
-    assert merged.dist is not None
-    assert merged.dist.params["mean"] == pytest.approx(0.26)
+    assert isinstance(merged.dist, Beta)
+    assert merged.dist.params.mean == pytest.approx(0.26)
     assert merged.evidence_ids == sorted([old.evidence_id, new.evidence_id])
     assert best_exposure([old, new]) == new
 
@@ -111,7 +112,7 @@ def test_write_back_discloses_the_best_latest_value() -> None:
     merged = merge_exposure(exposure_slot(), [new], [new])
     ref = edge_ref(EXPOSURE)
     assert ref is not None
-    written = updated_edge(prior_edge(), EdgeFill(ref, merged, None, [new]), NOW)
+    written = updated_edge(prior_edge(), EdgeFill(ref.edge, merged, None, [new]), NOW)
     assert written.exposure_mean == pytest.approx(0.26)
     assert written.exposure_basis == ExposureBasis.DISCLOSED
     assert not written.inferred
@@ -127,14 +128,33 @@ def test_a_new_latest_period_takes_its_own_confidence() -> None:
     assert merged is not None
     assert ref is not None
     confident = prior_edge().model_copy(update={"confidence": 0.99, "period": "FY2024"})
-    written = updated_edge(confident, EdgeFill(ref, merged, None, [new]), NOW)
+    written = updated_edge(confident, EdgeFill(ref.edge, merged, None, [new]), NOW)
     assert written.confidence == pytest.approx(merged.confidence)
     assert written.confidence < 0.99
-    again = updated_edge(written, EdgeFill(ref, merged, None, [new]), NOW)
+    again = updated_edge(written, EdgeFill(ref.edge, merged, None, [new]), NOW)
     assert again.confidence == written.confidence
     same = confident.model_copy(update={"period": "FY2025"})
-    kept = updated_edge(same, EdgeFill(ref, merged, None, [new]), NOW)
+    kept = updated_edge(same, EdgeFill(ref.edge, merged, None, [new]), NOW)
     assert kept.confidence == 0.99
+
+
+def test_write_back_rejects_a_slot_with_the_wrong_distribution() -> None:
+    new = evidence("b" * 64, 0.26, date(2026, 2, 17), "FY2025")
+    wrong = exposure_slot().model_copy(
+        update={"dist": Bernoulli(kind=DistKind.BERNOULLI, params=BernoulliParams(p=0.5))}
+    )
+    ref = edge_ref(EXPOSURE)
+    assert ref is not None
+    with pytest.raises(InvalidSlotError, match="bernoulli"):
+        updated_edge(prior_edge(), EdgeFill(ref.edge, wrong, None, [new]), NOW)
+    with pytest.raises(InvalidSlotError, match="beta"):
+        updated_edge(prior_edge(), EdgeFill(ref.edge, None, exposure_slot(), [new]), NOW)
+
+
+def test_edge_ref_rejects_an_unreadable_slot_id() -> None:
+    assert edge_ref("shock:priced_in") is None
+    with pytest.raises(InvalidSlotError):
+        edge_ref("edge:msft>anet")
 
 
 def test_existence_only_evidence_keeps_the_basis() -> None:
@@ -144,7 +164,7 @@ def test_existence_only_evidence_keeps_the_basis() -> None:
         kind=SlotKind.EDGE_EXISTS,
         subject_id="anet",
         label="l",
-        dist=Dist(kind=DistKind.BERNOULLI, params={"p": 0.95}),
+        dist=Bernoulli(kind=DistKind.BERNOULLI, params=BernoulliParams(p=0.95)),
         confidence=0.7,
         n_eff=2,
         status=SlotStatus.FILLED,
@@ -152,13 +172,13 @@ def test_existence_only_evidence_keeps_the_basis() -> None:
     ref = edge_ref(EXISTS)
     assert ref is not None
     edge = prior_edge()
-    written = updated_edge(edge, EdgeFill(ref, None, exists, [seen]), NOW)
+    written = updated_edge(edge, EdgeFill(ref.edge, None, exists, [seen]), NOW)
     assert written.exposure_basis == ExposureBasis.CLASS_PRIOR
     assert written.inferred
     assert written.tier == SourceTier.INFERENCE
     assert written.p_exists == pytest.approx(0.95)
     assert written.confidence == pytest.approx(max(edge.confidence, 0.7))
-    again = updated_edge(written, EdgeFill(ref, None, exists, [seen]), NOW.replace(day=5))
+    again = updated_edge(written, EdgeFill(ref.edge, None, exists, [seen]), NOW.replace(day=5))
     assert same_version(written, again)
 
 

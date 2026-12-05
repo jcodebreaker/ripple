@@ -1,8 +1,10 @@
 from datetime import datetime
 
+from ripple_contracts.dists import Beta, Point, PointParams
 from ripple_contracts.enums import DistKind, Onset, ShockClass, Successor
 from ripple_contracts.hashing import spec_input_hash
-from ripple_contracts.models import Dist, ScenarioSpec, Shock, Slot
+from ripple_contracts.models import ScenarioSpec, Shock, Slot
+from ripple_contracts.refs import MAGNITUDE, PRICED_IN
 
 KEY_PERSON_PRICED_IN = {
     (Onset.SUDDEN, Successor.INSIDER): 0.05,
@@ -22,11 +24,11 @@ def priced_in_for(shock: Shock) -> float:
 
 
 def _hooked(slot: Slot, shock: Shock) -> Slot:
-    if slot.slot_id == "shock:priced_in" and slot.dist is not None:
-        params = {**slot.dist.params, "mean": priced_in_for(shock)}
-        return slot.model_copy(update={"dist": Dist(kind=DistKind.BETA, params=params)})
-    if slot.slot_id == "shock:magnitude" and shock.magnitude is not None:
-        dist = Dist(kind=DistKind.POINT, params={"value": shock.magnitude})
+    if slot.slot_id == str(PRICED_IN) and isinstance(slot.dist, Beta):
+        params = slot.dist.params.model_copy(update={"mean": priced_in_for(shock)})
+        return slot.model_copy(update={"dist": Beta(kind=DistKind.BETA, params=params)})
+    if slot.slot_id == str(MAGNITUDE) and shock.magnitude is not None:
+        dist = Point(kind=DistKind.POINT, params=PointParams(value=shock.magnitude))
         return slot.model_copy(update={"dist": dist})
     return slot
 

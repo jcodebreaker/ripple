@@ -9,6 +9,7 @@ from ripple_app.view.drivers import (
     term,
 )
 from ripple_contracts.models import ScenarioSpec
+from ripple_contracts.refs import MAGNITUDE, PRICED_IN
 from ripple_engine.drivers import node_terms
 from ripple_engine.model import compile_model
 
@@ -16,12 +17,14 @@ from ripple_engine.model import compile_model
 def test_tsmc_drivers_name_its_exposure(key_spec: ScenarioSpec) -> None:
     model = compile_model(key_spec)
     found = node_drivers(key_spec, "tsmc", node_terms(model)[model.layout.index("tsmc")])
-    slots = [d.slot_id for d in found.drivers]
+    slots = [str(d.slot_id) for d in found.drivers]
     assert "edge:nvda>tsmc:supplier:exposure" in slots
     assert any(d.label == THEME_LABEL and d.slot_id is None for d in found.drivers)
     assert len(found.drivers) <= 4
     assert sum(d.share for d in found.drivers) <= 1.0 + 1e-6
-    exposure = next(d for d in found.drivers if d.slot_id == "edge:nvda>tsmc:supplier:exposure")
+    exposure = next(
+        d for d in found.drivers if str(d.slot_id) == "edge:nvda>tsmc:supplier:exposure"
+    )
     assert exposure.evidence_ids == ["clm_f1eb577fb7c4eaf6"]
 
 
@@ -35,8 +38,8 @@ def test_indirect_terms_say_through_whom(key_spec: ScenarioSpec) -> None:
 def test_summarise_weights_confidence_and_handles_zero() -> None:
     terms = [
         Term(None, "a", -3.0, 0.6, ()),
-        Term("s", "b", 1.0, 1.0, ("e",)),
-        Term("z", "c", 0.0, 0.1, ()),
+        Term(PRICED_IN, "b", 1.0, 1.0, ("e",)),
+        Term(MAGNITUDE, "c", 0.0, 0.1, ()),
     ]
     found = summarise(terms, 0.2)
     assert [d.share for d in found.drivers] == [0.75, 0.25]

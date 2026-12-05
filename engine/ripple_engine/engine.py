@@ -8,12 +8,8 @@ from ripple_engine.model import compile_model
 from ripple_engine.result import build_result, run_simulation
 from ripple_engine.spec_builder import verify_hash
 
-ENGINE_VERSION = "0.1.0"
-
 
 class MonteCarloEngine:
-    version: str = ENGINE_VERSION
-
     def build_spec(self, shock: Shock, kb: KnowledgeBase, run_id: str) -> ScenarioSpec:
         return spec_builder.build_spec(shock, kb, run_id)
 

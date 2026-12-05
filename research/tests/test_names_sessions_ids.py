@@ -3,6 +3,7 @@ from datetime import UTC, date, datetime
 
 import pytest
 
+from ripple_contracts.dists import Beta, BetaParams
 from ripple_contracts.enums import (
     ClaimUnit,
     DistKind,
@@ -12,7 +13,7 @@ from ripple_contracts.enums import (
     SourceTier,
     VerifierResult,
 )
-from ripple_contracts.models import Dist, Document, FilingMeta, Slot
+from ripple_contracts.models import Document, FilingMeta, Slot
 from ripple_research.claims import ClaimInput, check_claim
 from ripple_research.entities import is_mentioned, resolve_name
 from ripple_research.event_rules import event_session
@@ -137,7 +138,7 @@ def _slot() -> Slot:
         kind=SlotKind.EDGE_EXPOSURE,
         subject_id="anet",
         label="l",
-        dist=Dist(kind=DistKind.BETA, params={"mean": 0.05, "n_eff": 4}),
+        dist=Beta(kind=DistKind.BETA, params=BetaParams(mean=0.05, n_eff=4)),
         confidence=0.2,
         n_eff=4,
         status=SlotStatus.OPEN,

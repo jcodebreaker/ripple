@@ -2,6 +2,7 @@ from datetime import UTC, date, datetime
 
 import pytest
 
+from ripple_contracts.dists import Beta, BetaParams
 from ripple_contracts.enums import (
     ClaimUnit,
     DistKind,
@@ -12,7 +13,7 @@ from ripple_contracts.enums import (
     VerifierResult,
 )
 from ripple_contracts.evidence import scored_evidence
-from ripple_contracts.models import Claim, Dist, Document, FilingMeta, Slot
+from ripple_contracts.models import Claim, Document, FilingMeta, Slot
 from ripple_research.claims import BAD_EXPOSURE, Checked, ClaimInput, check_claim
 from ripple_research.schemas import ExtractedClaim
 from ripple_research.slotref import edge_ref
@@ -137,7 +138,7 @@ def test_write_back_ignores_values_on_non_supplier_edges() -> None:
         kind=SlotKind.EDGE_EXPOSURE,
         subject_id="anet",
         label="l",
-        dist=Dist(kind=DistKind.BETA, params={"mean": 0.26, "n_eff": 40}),
+        dist=Beta(kind=DistKind.BETA, params=BetaParams(mean=0.26, n_eff=40)),
         confidence=0.6,
         n_eff=40,
         status=SlotStatus.OPEN,
@@ -145,6 +146,6 @@ def test_write_back_ignores_values_on_non_supplier_edges() -> None:
     for kind, moved in (("customer", False), ("rival", False), ("supplier", True)):
         ref = edge_ref(f"edge:msft>anet:{kind}:exposure")
         assert ref is not None
-        written = updated_edge(edge, EdgeFill(ref, slot, None, pool), NOW)
+        written = updated_edge(edge, EdgeFill(ref.edge, slot, None, pool), NOW)
         assert (written.exposure_basis == ExposureBasis.DISCLOSED) is moved
         assert (written.exposure_mean == pytest.approx(0.26)) is moved

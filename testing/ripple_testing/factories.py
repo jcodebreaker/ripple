@@ -108,4 +108,4 @@ def make_snapshot(
     chosen = spec or make_spec()
     engine = create_engine()
     result = engine.simulate(chosen, stage, n_runs)
-    return compose(chosen, result, version, previous, engine.version)
+    return compose(chosen, result, version, previous)

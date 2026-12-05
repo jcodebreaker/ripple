@@ -2,14 +2,16 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from datetime import datetime
 
+from ripple_contracts.dists import Bernoulli, Beta
 from ripple_contracts.enums import EdgeChange, EdgeType, ExposureBasis
 from ripple_contracts.errors import RippleError
 from ripple_contracts.models import PIPELINE_VERSION, Edge, EdgeUpdated, Evidence, RunError, Slot
+from ripple_contracts.refs import EdgeId, EdgeSlot
 from ripple_research.context import RunContext
-from ripple_research.errors import error_code
+from ripple_research.errors import InvalidSlotError, error_code
 from ripple_research.merge import best_exposure
 from ripple_research.pools import current_edge
-from ripple_research.slotref import EdgeRef, edge_ref
+from ripple_research.slotref import edge_ref
 
 MOVE_EPSILON = 1e-9
 COMPARED_EXCLUDED = frozenset({"recorded_at"})
@@ -17,22 +19,31 @@ COMPARED_EXCLUDED = frozenset({"recorded_at"})
 
 @dataclass(frozen=True)
 class EdgeFill:
-    ref: EdgeRef
+    edge: EdgeId
     exposure: Slot | None
     exists: Slot | None
     pool: Sequence[Evidence]
 
 
+def _filled[T: (Beta, Bernoulli)](slot: Slot | None, kind: type[T]) -> T | None:
+    if slot is None or slot.dist is None:
+        return None
+    if not isinstance(slot.dist, kind):
+        raise InvalidSlotError(f"{slot.slot_id} holds a {slot.dist.kind} distribution")
+    return slot.dist
+
+
 def _exposure_update(fill: EdgeFill) -> dict[str, object]:
     best = best_exposure(fill.pool)
-    if fill.ref.type is not EdgeType.SUPPLIER or best is None:
+    if fill.edge.type is not EdgeType.SUPPLIER or best is None:
         return {}
-    if fill.exposure is None or fill.exposure.dist is None:
+    exposure = _filled(fill.exposure, Beta)
+    if exposure is None:
         return {}
     claim, document = best.claim, best.document
     return {
         "exposure_mean": claim.value,
-        "exposure_n_eff": fill.exposure.dist.params["n_eff"],
+        "exposure_n_eff": exposure.params.n_eff,
         "exposure_basis": ExposureBasis.DISCLOSED,
         "inferred": False,
         "period": claim.period or str(document.published_at or claim.created_at.date()),
@@ -49,8 +60,9 @@ def updated_edge(edge: Edge, fill: EdgeFill, now: datetime) -> Edge:
     exposure = _exposure_update(fill)
     moved = exposure.get("period") not in (None, edge.period)
     update["confidence"] = max(levels) if moved else max([edge.confidence, *levels])
-    if fill.exists is not None and fill.exists.dist is not None:
-        update["p_exists"] = fill.exists.dist.params["p"]
+    exists = _filled(fill.exists, Bernoulli)
+    if exists is not None:
+        update["p_exists"] = exists.params.p
     update.update(exposure)
     return Edge.model_validate({**edge.model_dump(), **update})
 
@@ -70,16 +82,16 @@ def change_of(current: Edge, candidate: Edge) -> tuple[EdgeChange, float | None]
 def edge_fills(
     filled: Mapping[str, Slot], pools: Mapping[str, Sequence[Evidence]]
 ) -> list[EdgeFill]:
-    refs: dict[str, EdgeRef] = {}
+    refs: dict[str, EdgeId] = {}
     for slot_id in filled:
         ref = edge_ref(slot_id)
-        if ref is not None and ref.suffix in ("exposure", "exists"):
-            refs.setdefault(ref.edge_id, ref)
+        if ref is not None and ref.field in ("exposure", "exists"):
+            refs.setdefault(str(ref.edge), ref.edge)
     return [
         EdgeFill(
-            ref=refs[edge_id],
-            exposure=filled.get(refs[edge_id].slot_id("exposure")),
-            exists=filled.get(refs[edge_id].slot_id("exists")),
+            edge=refs[edge_id],
+            exposure=filled.get(str(EdgeSlot(refs[edge_id], "exposure"))),
+            exists=filled.get(str(EdgeSlot(refs[edge_id], "exists"))),
             pool=pools.get(edge_id, ()),
         )
         for edge_id in sorted(refs)
@@ -87,7 +99,7 @@ def edge_fills(
 
 
 def _refuse(context: RunContext, fill: EdgeFill, error: RippleError) -> set[str]:
-    message = f"edge {fill.ref.edge_id} was not written: {error}"
+    message = f"edge {fill.edge} was not written: {error}"
     context.log.emit(RunError(code=error_code(error), message=message, recoverable=True))
     return {s.slot_id for s in (fill.exposure, fill.exists) if s is not None}
 
@@ -98,7 +110,7 @@ def write_back(
     edges: list[Edge] = []
     refused: set[str] = set()
     for fill in edge_fills(filled, pools):
-        edge = current_edge(context, fill.ref)
+        edge = current_edge(context, fill.edge)
         if edge is None:
             continue
         candidate = updated_edge(edge, fill, context.clock.now())

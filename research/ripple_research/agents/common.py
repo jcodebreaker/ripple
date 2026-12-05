@@ -22,7 +22,7 @@ def evidence_quotes(context: RunContext, slot: Slot) -> list[str]:
 def slot_value(slot: Slot) -> str:
     if slot.dist is None:
         return "none"
-    params = ", ".join(f"{k}={v:.3f}" for k, v in sorted(slot.dist.params.items()))
+    params = ", ".join(f"{k}={v:.3f}" for k, v in sorted(slot.dist.params.model_dump().items()))
     return f"{slot.dist.kind}({params})"
 
 

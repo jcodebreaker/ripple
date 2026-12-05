@@ -5,9 +5,10 @@ from pathlib import Path
 import pytest
 
 from ripple_app.view.viewer import SnapshotViewer
+from ripple_contracts.dists import Bernoulli, BernoulliParams
 from ripple_contracts.enums import DistKind, ResearchMode, SlotStatus
 from ripple_contracts.errors import ValidationFailed
-from ripple_contracts.models import Dist, Edge, EdgeUpdated, Evidence, RunError, RunRequest, Slot
+from ripple_contracts.models import Edge, EdgeUpdated, Evidence, RunError, RunRequest, Slot
 from ripple_contracts.settings import Settings
 from ripple_engine import create_engine
 from ripple_research import round as research_round
@@ -98,7 +99,7 @@ def context_for(tmp_path: Path, kb: InMemoryKB) -> RunContext:
 
 
 def filled(context: RunContext, slot_id: str, p: float) -> Slot:
-    dist = Dist(kind=DistKind.BERNOULLI, params={"p": p})
+    dist = Bernoulli(kind=DistKind.BERNOULLI, params=BernoulliParams(p=p))
     return context.slots()[slot_id].model_copy(update={"status": SlotStatus.FILLED, "dist": dist})
 
 

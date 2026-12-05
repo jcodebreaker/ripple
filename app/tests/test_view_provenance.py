@@ -99,6 +99,7 @@ NON_CANONICAL = [
         ("n:tsmc:d:x", ValidationFailed),
         ("sc:hold:x", ValidationFailed),
         ("q:what", ValidationFailed),
+        ("n:nope:e:p50:03", ValidationFailed),
     ],
 )
 def test_bad_value_ids(

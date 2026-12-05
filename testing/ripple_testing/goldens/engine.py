@@ -5,10 +5,10 @@ from ripple_app.view.snapshot import compose
 from ripple_app.view.viewer import SnapshotViewer
 from ripple_contracts.enums import Stage
 from ripple_contracts.models import ScenarioSpec, Snapshot
+from ripple_contracts.refs import MAGNITUDE, PRICED_IN
 from ripple_engine import create_engine
 from ripple_engine.arrays import FloatArray
 from ripple_engine.drivers import node_terms
-from ripple_engine.ids import MAGNITUDE, PRICED_IN
 from ripple_engine.model import compile_model
 from ripple_engine.paths import final_effect
 from ripple_engine.sampling import mean_draws
@@ -41,7 +41,7 @@ def composed(
     spec: ScenarioSpec, stage: Stage, version: int, n_runs: int, previous: Snapshot | None = None
 ) -> Snapshot:
     engine = create_engine()
-    return compose(spec, engine.simulate(spec, stage, n_runs), version, previous, engine.version)
+    return compose(spec, engine.simulate(spec, stage, n_runs), version, previous)
 
 
 def snapshots(spec: ScenarioSpec) -> dict[str, Snapshot]:

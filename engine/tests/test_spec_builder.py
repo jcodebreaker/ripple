@@ -1,10 +1,19 @@
 import pytest
 
+from ripple_contracts.dists import (
+    Bernoulli,
+    BernoulliParams,
+    Beta,
+    BetaParams,
+    Normal,
+    Point,
+    PointParams,
+)
 from ripple_contracts.enums import DistKind, ParamSource, ShockClass, SlotKind, SlotStatus
 from ripple_contracts.errors import NotFoundError
 from ripple_contracts.hashing import spec_input_hash
 from ripple_contracts.models import MarketState, ScenarioSpec
-from ripple_engine.ids import ANALOGUES, MAGNITUDE, PRICED_IN, policy_slot
+from ripple_contracts.refs import ANALOGUES, MAGNITUDE, PRICED_IN, PolicySlot
 from ripple_engine.spec_builder import build_spec, market_states
 from ripple_testing import InMemoryKB, make_shock
 from ripple_testing.mini_kb import load_mini_kb
@@ -36,24 +45,26 @@ def test_slots_follow_the_edges() -> None:
     for edge in spec.edges:
         exposure = slots[f"edge:{edge.edge_id}:exposure"]
         assert exposure.dist is not None
-        assert exposure.dist.params == {"mean": edge.exposure_mean, "n_eff": edge.exposure_n_eff}
+        assert exposure.dist == Beta(
+            kind=DistKind.BETA,
+            params=BetaParams(mean=edge.exposure_mean, n_eff=edge.exposure_n_eff),
+        )
         assert exposure.evidence_ids == edge.evidence_ids
         assert exposure.confidence == edge.confidence
-        assert slots[f"edge:{edge.edge_id}:exists"].dist == exposure.dist.model_copy(
-            update={"kind": DistKind.BERNOULLI, "params": {"p": edge.p_exists}}
-        )
+        exists = Bernoulli(kind=DistKind.BERNOULLI, params=BernoulliParams(p=edge.p_exists))
+        assert slots[f"edge:{edge.edge_id}:exists"].dist == exists
         assert (f"edge:{edge.edge_id}:sign" in slots) == (edge.type == "rival")
     assert all(s.status == SlotStatus.KB for s in spec.slots)
-    priced_in = slots[PRICED_IN].dist
+    priced_in = slots[str(PRICED_IN)].dist
     assert priced_in is not None
-    assert priced_in.params == {"mean": 0.05, "n_eff": 10.0}
-    assert slots[PRICED_IN].confidence == 0.3
-    assert MAGNITUDE not in slots
-    analogues = slots[ANALOGUES]
+    assert priced_in == Beta(kind=DistKind.BETA, params=BetaParams(mean=0.05, n_eff=10.0))
+    assert slots[str(PRICED_IN)].confidence == 0.3
+    assert str(MAGNITUDE) not in slots
+    analogues = slots[str(ANALOGUES)]
     assert analogues.analogues is not None
     assert len(analogues.analogues.event_ids) == 6
     assert analogues.confidence == pytest.approx(6 / 30)
-    policy = slots[policy_slot("peer_buyers")]
+    policy = slots[str(PolicySlot("peer_buyers"))]
     assert policy.policy is not None
     assert policy.policy.source == "base_rate"
     assert policy.confidence == 0.3
@@ -62,19 +73,21 @@ def test_slots_follow_the_edges() -> None:
 def test_spend_cut_spec_has_magnitude_and_other_buyers() -> None:
     spec = build_spec(make_shock(ShockClass.CUSTOMER_SPEND_CUT), InMemoryKB(), RUN_ID)
     slots = {s.slot_id: s for s in spec.slots}
-    magnitude = slots[MAGNITUDE].dist
+    magnitude = slots[str(MAGNITUDE)].dist
     assert magnitude is not None
-    assert magnitude.params == {"value": 0.2}
-    assert slots[MAGNITUDE].confidence == 1.0
+    assert magnitude == Point(kind=DistKind.POINT, params=PointParams(value=0.2))
+    assert slots[str(MAGNITUDE)].confidence == 1.0
     assert spec.players[0].member_ids == ["meta"]
     assert spec.players[0].name == "Other cloud buyers"
 
 
 def test_missing_magnitude_falls_back_to_reference_cut() -> None:
     shock = make_shock(ShockClass.CUSTOMER_SPEND_CUT).model_copy(update={"magnitude": None})
-    slot = next(s for s in build_spec(shock, InMemoryKB(), RUN_ID).slots if s.slot_id == MAGNITUDE)
+    slot = next(
+        s for s in build_spec(shock, InMemoryKB(), RUN_ID).slots if s.slot_id == str(MAGNITUDE)
+    )
     assert slot.dist is not None
-    assert slot.dist.params == {"value": 0.2}
+    assert slot.dist == Point(kind=DistKind.POINT, params=PointParams(value=0.2))
     assert slot.confidence == 0.3
 
 
@@ -82,10 +95,12 @@ def test_params_overlay_and_theme_vol() -> None:
     spec = build_spec(make_shock(), InMemoryKB(), RUN_ID)
     params = {p.name: p for p in spec.params}
     assert params["kappa_supplier"].source == ParamSource.FITTED
-    assert params["kappa_supplier"].dist.params["mu"] == pytest.approx(
-        (0.7 / 0.09 + 0.8 / 0.25) / (1 / 0.09 + 1 / 0.25)
+    kappa = params["kappa_supplier"].dist
+    assert isinstance(kappa, Normal)
+    assert kappa.params.mu == pytest.approx((0.7 / 0.09 + 0.8 / 0.25) / (1 / 0.09 + 1 / 0.25))
+    assert params["theme_vol_daily"].dist == Point(
+        kind=DistKind.POINT, params=PointParams(value=0.019)
     )
-    assert params["theme_vol_daily"].dist.params == {"value": 0.019}
     assert params["exposure_alpha"].source == ParamSource.PRIOR
     assert [p.name for p in spec.params] == sorted(params)
 

@@ -1,17 +1,31 @@
 import numpy as np
 import pytest
+from pydantic import TypeAdapter, ValidationError
 from scipy import stats
 
+from ripple_contracts.dists import (
+    Bernoulli,
+    BernoulliParams,
+    Beta,
+    BetaParams,
+    Dist,
+    LogNormal,
+    LogNormalParams,
+    Normal,
+    NormalParams,
+    Point,
+    PointParams,
+    StudentT,
+    StudentTParams,
+)
 from ripple_contracts.enums import DistKind
-from ripple_contracts.models import Dist
 from ripple_engine import dists
-from ripple_engine.errors import InvalidSpecError
 
 U = np.linspace(0.001, 0.999, 401)
 
 
 def test_beta_ppf_matches_scipy() -> None:
-    got = dists.ppf(Dist(kind=DistKind.BETA, params={"mean": 0.12, "n_eff": 53.3}), U)
+    got = dists.ppf(Beta(kind=DistKind.BETA, params=BetaParams(mean=0.12, n_eff=53.3)), U)
     expected = stats.beta.ppf(U, 0.12 * 53.3, 0.88 * 53.3)
     assert np.max(np.abs(got - expected)) < 1e-4
 
@@ -25,13 +39,16 @@ def test_beta_ppf_handles_degenerate_means() -> None:
 @pytest.mark.parametrize(
     ("dist", "reference"),
     [
-        (Dist(kind=DistKind.NORMAL, params={"mu": 1.0, "sigma": 2.0}), stats.norm(1.0, 2.0)),
         (
-            Dist(kind=DistKind.LOGNORMAL, params={"median": 1.5, "sigma": 0.5}),
+            Normal(kind=DistKind.NORMAL, params=NormalParams(mu=1.0, sigma=2.0)),
+            stats.norm(1.0, 2.0),
+        ),
+        (
+            LogNormal(kind=DistKind.LOGNORMAL, params=LogNormalParams(median=1.5, sigma=0.5)),
             stats.lognorm(0.5, scale=1.5),
         ),
         (
-            Dist(kind=DistKind.STUDENT_T, params={"mu": -1.0, "sigma": 0.5, "df": 3.0}),
+            StudentT(kind=DistKind.STUDENT_T, params=StudentTParams(mu=-1.0, sigma=0.5, df=3.0)),
             stats.t(3.0, -1.0, 0.5),
         ),
     ],
@@ -42,17 +59,17 @@ def test_continuous_ppf_and_mean(dist: Dist, reference: stats.rv_continuous) -> 
 
 
 def test_point_and_bernoulli() -> None:
-    assert np.all(dists.ppf(Dist(kind=DistKind.POINT, params={"value": 0.2}), U) == 0.2)
-    flips = dists.ppf(Dist(kind=DistKind.BERNOULLI, params={"p": 0.3}), U)
+    assert np.all(dists.ppf(Point(kind=DistKind.POINT, params=PointParams(value=0.2)), U) == 0.2)
+    flips = dists.ppf(Bernoulli(kind=DistKind.BERNOULLI, params=BernoulliParams(p=0.3)), U)
     assert set(np.unique(flips)) <= {0.0, 1.0}
     assert flips.mean() == pytest.approx(0.3, abs=0.01)
-    assert dists.mean(Dist(kind=DistKind.BETA, params={"mean": 0.4, "n_eff": 2.0})) == 0.4
-    assert dists.mean(Dist(kind=DistKind.BERNOULLI, params={"p": 0.3})) == 0.3
+    assert dists.mean(Beta(kind=DistKind.BETA, params=BetaParams(mean=0.4, n_eff=2.0))) == 0.4
+    assert dists.mean(Bernoulli(kind=DistKind.BERNOULLI, params=BernoulliParams(p=0.3))) == 0.3
 
 
 def test_missing_parameters_are_rejected() -> None:
-    with pytest.raises(InvalidSpecError):
-        dists.ppf(Dist(kind=DistKind.BETA, params={"mean": 0.4}), U)
+    with pytest.raises(ValidationError):
+        TypeAdapter(Dist).validate_python({"kind": "beta", "params": {"mean": 0.4}})
 
 
 def test_truncated_normal() -> None:

@@ -32,7 +32,8 @@ def changed_slot_ids(previous_spec: ScenarioSpec, current_spec: ScenarioSpec) ->
 
 
 def _cause_slot(node: NodeSeries, changed: list[str]) -> str | None:
-    driven = [d.slot_id for d in node.drivers if d.slot_id in changed]
+    ids = [str(d.slot_id) for d in node.drivers if d.slot_id is not None]
+    driven = [slot_id for slot_id in ids if slot_id in changed]
     return next(iter([*driven, *changed]), None)
 
 

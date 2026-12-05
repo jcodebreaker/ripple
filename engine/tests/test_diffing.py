@@ -1,6 +1,6 @@
 from ripple_contracts.models import ScenarioSpec
+from ripple_contracts.refs import PRICED_IN
 from ripple_engine.diffing import CAUSE_RUNS, attribute, replay
-from ripple_engine.ids import PRICED_IN
 from ripple_testing.engine import beta, set_slot
 
 SEED = 12345
@@ -16,9 +16,9 @@ def test_replay_is_deterministic(key_spec: ScenarioSpec) -> None:
 
 def test_attribution_reverts_one_slot_at_a_time(key_spec: ScenarioSpec) -> None:
     changed = set_slot(key_spec, PRICED_IN, beta(0.3, 10.0))
-    found = attribute(key_spec, changed, SEED, [PRICED_IN])
+    found = attribute(key_spec, changed, SEED, [str(PRICED_IN)])
     assert found.base == replay(changed, SEED, CAUSE_RUNS)
     assert found.whole == replay(key_spec, SEED, CAUSE_RUNS)
-    assert list(found.passes) == [PRICED_IN]
-    assert found.passes[PRICED_IN] != found.base
+    assert list(found.passes) == [str(PRICED_IN)]
+    assert found.passes[str(PRICED_IN)] != found.base
     assert attribute(key_spec, key_spec, SEED, []).base == found.whole

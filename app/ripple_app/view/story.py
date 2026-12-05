@@ -1,7 +1,7 @@
 import html
 
 from ripple_app.view.texts import literal, template
-from ripple_app.view.value_ids import FINAL, effect_vid, share_vid, slot_vid, token
+from ripple_app.view.value_ids import token
 from ripple_contracts.enums import Calendar, ResearchMode, ShockClass, SlotStatus, TimelineKind
 from ripple_contracts.models import (
     ActionShare,
@@ -13,7 +13,8 @@ from ripple_contracts.models import (
     SnapshotMeta,
     TimelineEvent,
 )
-from ripple_engine.ids import MAGNITUDE
+from ripple_contracts.refs import MAGNITUDE
+from ripple_contracts.value_refs import FINAL, EffectValue, ShareValue, SlotValue
 from ripple_engine.timing import FIRST_CLOSE_HOURS, grid_index
 
 CLOCK_LABEL = "Monday's close"
@@ -36,7 +37,7 @@ NEWS = {
 
 
 def _news(spec: ScenarioSpec, hub: str) -> str:
-    return NEWS[spec.shock.shock_class].format(hub=hub, cut=token(slot_vid(MAGNITUDE)))
+    return NEWS[spec.shock.shock_class].format(hub=hub, cut=token(SlotValue(MAGNITUDE)))
 
 
 def top_action(histogram: list[ActionShare]) -> ActionShare:
@@ -45,7 +46,7 @@ def top_action(histogram: list[ActionShare]) -> ActionShare:
 
 def moves(player: Player, histogram: list[ActionShare]) -> list[PlayerMove]:
     top = top_action(histogram)
-    vid = token(share_vid(player.player_id, top.action_id))
+    vid = token(ShareValue(player.player_id, top.action_id))
     return [
         PlayerMove(t_hours=CHECK_HOURS, text=template("Checking how exposed they are")),
         PlayerMove(
@@ -56,9 +57,9 @@ def moves(player: Player, histogram: list[ActionShare]) -> list[PlayerMove]:
 
 def _hub_events(spec: ScenarioSpec, hub: NodeSeries) -> list[TimelineEvent]:
     name, eid = literal(hub.short_name), hub.entity_id
-    late = token(effect_vid(eid, "p50", grid_index(spec, 0.25)))
-    close = token(effect_vid(eid, "p50", grid_index(spec, FIRST_CLOSE_HOURS)))
-    end = token(effect_vid(eid, "p50", FINAL))
+    late = token(EffectValue(eid, "p50", grid_index(spec, 0.25)))
+    close = token(EffectValue(eid, "p50", grid_index(spec, FIRST_CLOSE_HOURS)))
+    end = token(EffectValue(eid, "p50", FINAL))
     rows = (
         (0.0, TimelineKind.SHOCK, f"{_news(spec, name)}, just after the market closes."),
         (0.25, TimelineKind.MARKET, f"{name} trades at {late} after hours."),
@@ -94,7 +95,7 @@ def _reaction_events(nodes: list[NodeSeries]) -> list[TimelineEvent]:
 
 def _player_events(player: Player, histogram: list[ActionShare]) -> list[TimelineEvent]:
     top = top_action(histogram)
-    vid = token(share_vid(player.player_id, top.action_id))
+    vid = token(ShareValue(player.player_id, top.action_id))
     label = literal(f"{top.label[:1].lower()}{top.label[1:]}")
     name = literal(player.name)
     rows = (
@@ -132,9 +133,9 @@ def _chapter_texts(spec: ScenarioSpec, hub: NodeSeries, player: Player | None) -
     asian = sorted(
         safe(n.entity.short_name) for n in spec.nodes if n.hop == 1 and n.entity.calendar in ASIA
     )
-    after = token(effect_vid(eid, "p50", grid_index(spec, 2.5)))
-    close = token(effect_vid(eid, "p50", grid_index(spec, FIRST_CLOSE_HOURS)))
-    end = token(effect_vid(eid, "p50", FINAL))
+    after = token(EffectValue(eid, "p50", grid_index(spec, 2.5)))
+    close = token(EffectValue(eid, "p50", grid_index(spec, FIRST_CLOSE_HOURS)))
+    end = token(EffectValue(eid, "p50", FINAL))
     asia = (
         f"<b>Asian suppliers trade first.</b> {', '.join(asian)} {_verb(asian)} at home."
         if asian

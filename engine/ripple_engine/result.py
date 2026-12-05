@@ -11,6 +11,7 @@ from ripple_engine.sampling import Streams, draw, simulation_seed
 from ripple_engine.scenarios import player_outcome
 from ripple_engine.simulation import Outcome, run
 from ripple_engine.timing import FIRST_CLOSE_HOURS, grid_index, half_width_80
+from ripple_engine.version import ENGINE_VERSION
 
 PRICED_IN_LIMIT = 0.5
 CONFLICT_RATIO = 2.0
@@ -29,7 +30,7 @@ def run_simulation(model: Model, stage: Stage, n_runs: int) -> Simulation:
     streams = Streams(seed)
     draws = draw(model, streams, n_runs)
     outcome = run(model, draws)
-    summary = summarise(model, outcome, streams, draws.param("recalibration"))
+    summary = summarise(model, outcome, streams, draws.params.recalibration)
     return Simulation(model=model, outcome=outcome, summary=summary, seed=seed)
 
 
@@ -57,7 +58,6 @@ def node_result(simulation: Simulation, index: int, terms: list[Contribution]) -
         entity_id=model.layout.node_ids[index],
         effect=quantile_series(summary.effect[:, index, :]),
         total=band(summary.total[:, index, :]),
-        median_final=median,
         usual_range_80=width,
         sigma_units_final=sigma_units(median, state.implied_vol_annual),
         prob_down=prob_down(summary.final[:, index]),
@@ -72,6 +72,7 @@ def build_result(simulation: Simulation, stage: Stage) -> SimResult:
     config = model.player
     return SimResult(
         spec_hash=model.spec.input_hash,
+        engine_version=ENGINE_VERSION,
         stage=stage,
         n_runs=int(simulation.outcome.action.size),
         seed=simulation.seed,

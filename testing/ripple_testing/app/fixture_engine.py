@@ -1,6 +1,7 @@
 import hashlib
 
-from ripple_contracts.enums import DistKind, SlotStatus, Stage
+from ripple_contracts.dists import Point
+from ripple_contracts.enums import SlotStatus, Stage
 from ripple_contracts.models import (
     CONTRACT_VERSION,
     DiffItem,
@@ -20,6 +21,8 @@ from ripple_testing.fake_story import chapters, meta, players_and_scenarios, tim
 OPEN_VOI = 0.02
 OPEN_CONFIDENCE = 0.8
 
+FIXTURE_ENGINE_VERSION = "0.0.0-fake"
+
 
 def simulation_seed(spec: ScenarioSpec, stage: Stage, n_runs: int) -> int:
     digest = hashlib.sha256(f"{spec.input_hash}:{stage}:{n_runs}".encode()).hexdigest()
@@ -27,11 +30,7 @@ def simulation_seed(spec: ScenarioSpec, stage: Stage, n_runs: int) -> int:
 
 
 def _with_voi(slot: Slot) -> Slot:
-    voi = (
-        0.0
-        if slot.dist is not None and slot.dist.kind == DistKind.POINT
-        else 0.5 * (1.0 - slot.confidence)
-    )
+    voi = 0.0 if isinstance(slot.dist, Point) else 0.5 * (1.0 - slot.confidence)
     status = slot.status
     if voi >= OPEN_VOI and slot.confidence < OPEN_CONFIDENCE:
         status = SlotStatus.OPEN
@@ -51,8 +50,6 @@ def _ranked_series(
 
 
 class FixtureEngine:
-    version: str = "0.0.0-fake"
-
     def build_spec(self, shock: Shock, kb: KnowledgeBase, run_id: str) -> ScenarioSpec:
         return build_fake_spec(shock, kb, run_id)
 
@@ -82,7 +79,7 @@ class FixtureEngine:
             spec_id=spec.spec_id,
             spec_hash=spec.input_hash,
             pipeline_version=spec.pipeline_version,
-            engine_version=self.version,
+            engine_version=FIXTURE_ENGINE_VERSION,
             contract_version=CONTRACT_VERSION,
             hub_id=spec.shock.target_id,
             meta=meta(spec),

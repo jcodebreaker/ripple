@@ -21,11 +21,12 @@ from ripple_contracts.models import (
     Shock,
     Slot,
 )
+from ripple_contracts.refs import PolicySlot
 from ripple_engine.arrays import FloatArray
-from ripple_engine.ids import PLAYER_ID, policy_slot
 
 type ActionId = Literal["hold", "trim", "counter"]
 
+PLAYER_ID = "peer_buyers"
 ACTION_IDS: tuple[ActionId, ...] = ("hold", "trim", "counter")
 BUCKETS = (SeverityBucket.MILD, SeverityBucket.MODERATE, SeverityBucket.SEVERE)
 BUYER_ROLES = frozenset({RoleClass.CLOUD_BUYER, RoleClass.DEVICE_MAKER})
@@ -110,7 +111,7 @@ def base_rate_policy(blend_lambda: float) -> PolicyTable:
 
 def player_policy_slot(player: Player, blend_lambda: float) -> Slot:
     return Slot(
-        slot_id=policy_slot(player.player_id),
+        slot_id=str(PolicySlot(player.player_id)),
         kind=SlotKind.PLAYER_POLICY,
         subject_id=player.player_id,
         label=f"How {player.name.lower()} respond",

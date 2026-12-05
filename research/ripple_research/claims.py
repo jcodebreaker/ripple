@@ -5,6 +5,7 @@ from ripple_contracts.enums import ClaimUnit, SlotKind, VerifierResult
 from ripple_contracts.evidence import scored_evidence
 from ripple_contracts.hashing import claim_id
 from ripple_contracts.models import Claim, Document, Entity, Evidence, FilingMeta, Slot
+from ripple_contracts.refs import EdgeSlot
 from ripple_research.entities import document_filers, resolve_name
 from ripple_research.filing import registrants
 from ripple_research.schemas import ExtractedClaim
@@ -26,10 +27,10 @@ class Checked:
 
 def target_slot(claim: ExtractedClaim, slots: dict[str, Slot]) -> Slot | None:
     slot = slots.get(claim.slot_id)
-    ref = edge_ref(claim.slot_id)
-    if slot is not None and slot.kind == SlotKind.EDGE_EXPOSURE and claim.value is None and ref:
-        return slots.get(ref.slot_id("exists"), slot)
-    return slot
+    if slot is None or slot.kind != SlotKind.EDGE_EXPOSURE or claim.value is not None:
+        return slot
+    ref = edge_ref(slot.slot_id)
+    return slot if ref is None else slots.get(str(EdgeSlot(ref.edge, "exists")), slot)
 
 
 def _resolved(claim: ExtractedClaim, universe: list[Entity]) -> frozenset[str]:
@@ -72,7 +73,7 @@ def _verify(item: ClaimInput, entities: tuple[Entity, ...]) -> Verification:
         universe=item.universe,
         tier=item.document.tier,
         meta=item.meta,
-        edge_type=ref.type if (ref := edge_ref(item.slot.slot_id)) else None,
+        edge_type=ref.edge.type if (ref := edge_ref(item.slot.slot_id)) else None,
     )
     verification = verify_claim(item.text, check, claim_filers(item, entities))
     failed = verification.result == VerifierResult.FAILED

@@ -52,7 +52,7 @@ def ledger_entry(context: RunContext, final: Simulated) -> LedgerEntry:
         snapshot_id=final.snapshot.snapshot_id,
         question=context.request.question,
         pipeline_version=PIPELINE_VERSION,
-        engine_version=context.engine.version,
+        engine_version=result.engine_version,
         model_ids=model_ids(),
         model_cutoffs=model_cutoffs(),
         research_mode=context.mode,

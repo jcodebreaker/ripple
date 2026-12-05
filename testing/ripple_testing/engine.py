@@ -3,6 +3,7 @@ from datetime import UTC, date, datetime
 
 import numpy as np
 
+from ripple_contracts.dists import Beta, BetaParams, Dist, Point, PointParams
 from ripple_contracts.enums import (
     Calendar,
     DistKind,
@@ -15,7 +16,8 @@ from ripple_contracts.enums import (
     ShockClass,
     SourceTier,
 )
-from ripple_contracts.models import Dist, Edge, Entity, MarketState, ScenarioSpec, Slot
+from ripple_contracts.models import Edge, Entity, MarketState, ScenarioSpec, Slot
+from ripple_contracts.refs import EdgeSlot, SlotRef, parse_slot_ref
 from ripple_engine.arrays import FloatArray
 from ripple_engine.coverage import shock_fixed
 from ripple_engine.model import Model, compile_model
@@ -163,8 +165,9 @@ def graph_kb(hub_id: str, roles: list[RoleClass], links: list[Link]) -> InMemory
     return InMemoryKB(replace_graph(entities, states, edges, hub_id))
 
 
-def set_slot(spec: ScenarioSpec, slot_id: str, dist: Dist | None, **extra: object) -> ScenarioSpec:
+def set_slot(spec: ScenarioSpec, ref: SlotRef, dist: Dist | None, **extra: object) -> ScenarioSpec:
     changes = {**extra} if dist is None else {"dist": dist, **extra}
+    slot_id = str(ref)
 
     def update(slot: Slot) -> Slot:
         return slot.model_copy(update=changes) if slot.slot_id == slot_id else slot
@@ -173,11 +176,11 @@ def set_slot(spec: ScenarioSpec, slot_id: str, dist: Dist | None, **extra: objec
 
 
 def beta(mean: float, n_eff: float) -> Dist:
-    return Dist(kind=DistKind.BETA, params={"mean": mean, "n_eff": n_eff})
+    return Beta(kind=DistKind.BETA, params=BetaParams(mean=mean, n_eff=n_eff))
 
 
 def point(value: float) -> Dist:
-    return Dist(kind=DistKind.POINT, params={"value": value})
+    return Point(kind=DistKind.POINT, params=PointParams(value=value))
 
 
 def fresh_spec(shock_class: ShockClass, kb: InMemoryKB | None = None) -> ScenarioSpec:
@@ -231,15 +234,14 @@ def ordered(rows: list[list[float]]) -> bool:
     return bool(np.all(np.diff(stacked, axis=0) >= 0.0))
 
 
-def edge_of(slot_id: str) -> str:
-    return slot_id.removeprefix("edge:").rsplit(":", 1)[0]
-
-
 def without_rivals(spec: ScenarioSpec, kappa: float) -> ScenarioSpec:
     edges = [e for e in spec.edges if e.type != EdgeType.RIVAL]
     kept = {e.edge_id for e in edges}
+    refs = {s.slot_id: parse_slot_ref(s.slot_id) for s in spec.slots}
     slots = [
-        s for s in spec.slots if edge_of(s.slot_id) in kept or not s.slot_id.startswith("edge:")
+        s
+        for s in spec.slots
+        if not isinstance(ref := refs[s.slot_id], EdgeSlot) or str(ref.edge) in kept
     ]
     fixed = point(kappa)
     params = [p.model_copy(update={"dist": fixed}) if p.name in KAPPAS else p for p in spec.params]

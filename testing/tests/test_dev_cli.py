@@ -7,7 +7,9 @@ from typer.testing import CliRunner
 
 from ripple_app.server import RippleServer
 from ripple_contracts.models import ScenarioSpec
+from ripple_engine import cli as engine_cli
 from ripple_testing import cli as dev_cli
+from ripple_testing import make_spec
 from ripple_testing.app.fixture_log import read_fixture
 
 
@@ -37,6 +39,20 @@ def test_serve_runs_the_app_on_the_fakes(tmp_path: Path, monkeypatch: pytest.Mon
     result = CliRunner().invoke(dev_cli.cli, ["serve"])
     assert result.exit_code == 0, result.output
     assert isinstance(started[0].config.app, FastAPI)
+
+
+def test_a_finished_cli_run_does_not_break_later_logging(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(RippleServer, "run", lambda self, sockets=None: None)
+    assert CliRunner().invoke(dev_cli.cli, ["serve"]).exit_code == 0
+    spec_path, out = tmp_path / "spec.json", tmp_path / "result.json"
+    spec_path.write_text(make_spec().model_dump_json(), encoding="utf-8")
+    args = ["simulate", "--spec", str(spec_path), "--stage", "v0", "--runs", "50"]
+    simulated = CliRunner().invoke(engine_cli.app, [*args, "--out", str(out)])
+    assert simulated.exit_code == 0, simulated.output
+    assert out.is_file()
 
 
 def test_research_runs_offline_on_the_fakes(
