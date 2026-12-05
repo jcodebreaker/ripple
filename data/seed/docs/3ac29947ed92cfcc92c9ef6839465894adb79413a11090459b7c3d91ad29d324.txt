@@ -1,0 +1,45 @@
+ernational quality management standards and equipped with necessary industry specific certifications.
+
+We deploy Lean initiatives to help drive manufacturing efficiencies, excess inventory elimination throughout the supply chain, cycle times velocities and improved product quality, and use Six Sigma extensively in an effort to reduce process variation and to drive root cause problem-solving. Lean and Six Sigma methods are also used in non-production areas to streamline our processes and eliminate waste. We apply the knowledge we gain in our after-market services to help improve the quality and reliability of next-generation products. We believe that success in these areas helps our customers to lower their costs, positioning them more competitively in their respective markets.
+
+Geographies
+
+In 2025, approximately 75% of our revenue was produced in Asia (each of 2024 and 2023 — approximately 70%). In each of 2025, 2024 and 2023, approximately 20% of our revenue was produced in North America. A listing of our principal locations is included in Item 2, "Properties." Certain geographic information for countries with 10% or more of our external revenue and PP&E and operating lease ROU assets is set forth in note 21 to the 2025 AFS included herein.
+
+Marketing and Customer Experience
+
+We structure our business development teams by end market, with a focus on offering market insight and expertise, and complete product lifecycle solutions to our customers. We have customer-focused teams, each headed by a group general manager who oversees the global relationship with our key customers. These teams work with our subject matter experts to meet the requirements of each customer's product or supply chain. Our global network is comprised of such customer-focused teams, as well as operational and project managers, supply chain management teams, and senior executives.
+
+Customer Concentration and Relationship Management
+
+We target industry-leading customers in each of our segments. Our CCS segment customers include Amazon Fulfillment Services, Inc., Meta Platforms, Inc., Google Inc., Ciena Corporation, Dell Technologies, Hewlett-Packard Enterprise, and IBM Corporation, Inc. Our ATS segment customers include Applied Materials, Inc., LAM Research and Honeywell Inc. We are focused on strengthening our relationships with strategic customers through the delivery of new and expanding end-to-end solutions.
+
+We depend on a small number of customers for a substantial portion of our revenue. In the aggregate, our top 10 customers represented 79% of total revenue for 2025, 73% for 2024 and 64% for 2023. In 2025, three customers (all in our CCS segment) individually represented 10% or more of total revenue (32%, 14% and 12%). In 2024, two customers (each in our CCS segment) individually represented 10% or more of total revenue (28% and 11%). In 2023, one customer (in our CCS segment) individually represented 10% or more of total revenue (22%). Significant reductions in, or the loss of, revenue from these or any of our major customers may have a material adverse effect on us. See Item 1A, Risk Factors — "We are dependent on a limited number of customers and end markets and are sensitive to their investment cycles and operating conditions. Revenue decline or loss of any major customer could have a material adverse effect on our operating results, financial position and cash flows."
+
+We generally enter into master supply agreements with our customers that provide the framework for our overall relationship, although such agreements do not typically guarantee a particular level of business or fixed pricing. Instead, we bid on a program-by-program basis and typically receive customer purchase orders for specific quantities and timing of products. We believe that our manufacturing sites are flexible and can be reconfigured as needed to support customer-specific product requirements and fluctuations in production volumes, although we do incur increased production costs from time to time, in connection with unexpected demand changes. A majority of these supply agreements also require the customer to purchase unused inventory that we have purchased to fulfill that customer's forecasted manufacturing demand. Some of these agreements require us to
+
+[...]
+
+th our customers, suppliers, employees and other parties, and upon our internal security systems, confidentiality procedures and employee confidentiality agreements to maintain the trade secrecy of our designs and manufacturing processes. Although we take steps to protect our trade secrets and other IP, we cannot assure that misappropriation will not occur. See Item 1A, Risk Factors, "We may not adequately protect our IP or the IP of others."
+
+Our increased R&D activities have resulted in the growth of our dependence on our patent portfolio. We have hardware and software patents that are integral to our HPS business. We anticipate that such growth (and importance) will continue as we expand this business. In addition, we currently have a number of patent applications pending to protect our IP. Other factors significant to our proprietary rights include the knowledge and experience of management and personnel, and our ability to develop, enhance and market electronics manufacturing services.
+
+Each of our customers typically provides us with a license to its technology for use in providing electronics manufacturing services to such customer. Generally, the agreements governing such technology grant us non-exclusive, worldwide licenses with respect to the subject technologies, are typically provided without charge, and terminate upon a material breach by us of the terms of such agreements, or termination of the program to which such licenses relate.
+
+We also license certain technology from third parties that we use in providing electronics manufacturing services to our customers. Generally, the agreements governing such technology grant us non-exclusive, worldwide licenses with respect to the subject technologies and terminate upon expiration, or a material breach by us of the terms, of such agreements.
+
+12
+
+Competition
+
+The contract design and manufacturing industry is highly competitive with multiple global EMS and ODM providers competing for customers and programs. Our competitors in the EMS industry include Benchmark Electronics, Inc., Flex Ltd., Hon Hai Precision Industry Co., Ltd., Jabil Inc., Plexus Corp., and Sanmina Corporation, as well as smaller EMS companies that often have a regional, product, service or industry-specific focus. Our ODM competitors provide product design capabilities and manufacturing services and include Quanta Computer Inc., Wiwynn Corporation, and Accton Technology Corp. In some markets, particularly in data center switching, we also face competition from OEMs (including Arista Networks, Inc., Cisco Systems, Inc. and others), where customers may decide between the use of customized (ODM) and off-the-shelf (OEM) solutions, which may include considerations of cost, software, after-market services, and the degree of customization necessary, among others.
+
+We also face indirect competition from current and prospective customers who evaluate our capabilities and commercial models against the merits of manufacturing products internally, and from distribution and logistics providers expanding their services across the supply chain, including assembly, fulfillment, logistics and in some cases, engineering services. There may be instances where our HPS offerings compete with a customer's hardware offerings. We compete with different companies depending on the type of service or geographic area.
+
+Some of our competitors have greater scale and provide a broader range of services than we provide. We believe our competitive advantage is our track record in advanced manufacturing capabilities, design and engineering, quality, delivery, managing complexity and responsiveness enabling cost-effective solutions and speed-to-market, as well as value-added services, including engineering and supply chain services.
+
+The landscape in our CCS segment remains very competitive. The IT hardware industry we serve has been characterized by rapid demand growth in recent years, with spending increasingly concentrated amongst large data center customers, primarily cloud-based and AI service providers, including hyperscalers, resulting in aggressive bidding from EMS providers and increased competition from ODMs as they attempt to gain greater share in this market.
+
+To remain competitive, we believe we must continue to provide advanced manufacturing services and solutions, lead design capabilities in the technologies we support in our HPS business, maintain high quality levels, deliver finished products and services on time and compete favorably on price.
+
+See Item 1A, Risk Factors, "We operate in an indus

@@ -1,0 +1,45 @@
+ and ultrafast lasers are used by manufacturers for precision machining tasks like drilling in printed circuit boards, wafer singulation, glass cutting, and solar cell scribing. Our 3D sensing products are primarily laser light sources, including higher-performance vertical-cavity surface-emitting lasers (VCSELs) and VCSEL arrays.
+
+Strategy
+
+In optical networking, we focus on technology leadership through innovation in close partnership with our customers, cost leadership and functional and vertical integration. We align the latest technologies with industry-leading, scalable manufacturing and operations to make us a valuable partner for cloud data center and network operators, AI/ML infrastructure providers, and NEMs. We aim to drive the next phase of data center infrastructure and communication data network scaling with technologies and products that are faster, more energy-efficient, more agile and more reliable.
+
+5
+
+Table of Contents
+
+Our commitment to innovation, particularly in photonic integration, drives the development of optical products that meet the evolving demands of data centers. Each product generation offers enhanced functionality, reduced size, lower power consumption, and improved cost-effectiveness. By providing a wide range of innovative optical solutions, from components to integrated modules to complete systems, we enable our customers to build the high-performance data center and communication networks of today and engineer those of the future.
+
+In industrial lasers, we leverage our long-term relationships with OEM customers and our broad product and manufacturing technology portfolio to create innovative and valuable solutions that enable our customers to win in their markets.
+
+Customers
+
+During fiscal years 2026, 2025, and 2024, net revenue from a single end customer which represented 10% or more of our total net revenue of the applicable fiscal year is summarized in the table below:
+
+Years Ended
+
+June 27, 2026 June 28, 2025 June 29, 2024
+
+Customer A 26.6 % 15.4 % 18.9 %
+
+Customer B 15.0 % 16.0 % 11.4 %
+
+International Operations
+
+During fiscal years 2026, 2025 and 2024, net revenue from customers outside the United States based on the geographic region and country where our product is initially shipped to represented 79.2%, 81.0% and 73.8% of net revenue, respectively. Frequently, customers request shipment of our products to their factories, contract manufacturer factories, or other locations in countries that differ from their headquarter location (which in many cases is in the U.S.). Our net revenue is primarily denominated in U.S. dollars, including our net revenue from customers outside the United States based on customer shipment locations as described above. Refer to “Note 17. Operating Segments and Geographic Information” to the consolidated financial statements. For information regarding risks associated with our international operations, refer to Item 1A “Risk Factors” of this Annual Report.
+
+Backlog
+
+Due to possible changes in product delivery schedules and cancellation of product orders, and because our sales often reflect orders shipped in the same quarter in which they are received, our backlog at any particular date is not necessarily indicative of actual revenue or the level of orders for any succeeding period.
+
+Competition
+
+We compete against various public and private companies providing photonic components, modules, and systems. Some of these competitors are also our customers for certain of our products.
+
+Seasonality
+
+Our revenue may be influenced on a quarter-to-quarter basis by customer demand patterns and new product introductions. Some of our products may be incorporated into consumer electronic products, which are subject to seasonality and fluctuations in demand.
+
+Mergers and Acquisitions
+
+We evaluate strategic opportunities regularly and, where appropriate, have acquired and expect to acquire in the future, additional businesses, products, or technologies that are complementary to, or broaden the markets for our products. We believe we h

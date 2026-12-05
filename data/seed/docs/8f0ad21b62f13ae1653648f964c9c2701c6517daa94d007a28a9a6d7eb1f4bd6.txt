@@ -1,0 +1,47 @@
+ications, including AI, and optimize their solutions by combining the best technologies from Intel and the ecosystem. We believe this combination of systems technology, systems expertise, ecosystem partnerships, and robust supply chain helps fuel the growth of our customers, creates more robust global supply chains, and ultimately transforms the foundry industry. Our customers and strategic partners include traditional fabless companies, cloud service providers, automotive, and military, aerospace, and defense firms. We also offer IMS mask-making equipment for advanced lithography used by most of the world's leading-edge foundries.
+
+Key Business Developments
+
+■
+
+In 2023, we were granted four design wins on Intel 18A, including a design win with a significant high performance computing customer on Intel 18A and a large prepayment. We have seen accelerated interest in our advanced packaging business, especially for AI related designs, and have secured five new design wins.
+
+■
+
+Our IFS Accelerator Ecosystem Alliance program doubled in size to over 40 strategic agreements across EDA, silicon IP, design services, cloud, and USMAG alliances since launching in Q1 2022. We announced a multigenerational agreement with ARM and a definitive agreement with Synopsys. The ARM agreement is expected to enable chip designers to build optimized compute SoCs on the Intel 18A process. The Synopsys agreement expands the development of a portfolio of IP on Intel 3 and Intel 18A. These agreements and the IFS accelerator program are expected to enable customers to design using a robust suite of EDA and IP across IFS nodes, similar to the way they would design with their existing foundry supplier.
+
+■
+
+We expanded partnerships under the Rapid Assured Microelectronics Prototypes-Commercial (RAMP-C) program created by the US Department of Defense in 2021 to assure domestic access to leading-edge technology and the US-based foundry ecosystem. The combination of expanded partnerships and RAMP-C enables customers to develop and fabricate chips on Intel 18A, including customers such as Nvidia, IBM, Microsoft, Boeing, and Northrop Grumman.
+
+■
+
+We announced a commercial agreement with Tower, pursuant to which we are expected to provide foundry services and manufacturing capacity through our New Mexico advanced manufacturing facility for 300mm advanced analog processing.
+
+MD&A
+
+34
+
+Table of Contents
+
+Market and Business Overview
+
+Market Trends and Strategy
+
+The chip industry is undergoing a structural transformation driven by:
+
+▪Five superpowers: ubiquitous compute, pervasive connectivity, cloud-to-edge infrastructure, AI, and sensing;
+
+▪A generational shift in computer architectures: the move from system on chip to system of chips (chiplets), increased tailoring of chips to workloads, especially AI, and the vertical integration into chipmaking by OEMs and CSPs;
+
+▪Increasing costs of R&D and capacity for advanced node technologies; and
+
+▪Supply chain risk highlighted by geo-political issues and the growing need for a resilient, secure, and sustainable global supply chain.
+
+These transformational trends are driving significant semiconductor market growth in leading-edge silicon and packaging technologies, especially in systems of chips for AI applications. Customers have to make complex design choices at every level of the system, from packaging technologies, process nodes, interconnects, physical IP, and compute elements to software. The abundance of technology choices and optimizations is adding complexity in design, technology, integration, and manufacturing.
+
+Our IDM 2.0 strategy includes our pursuit of these complex manufacturing and market growth opportunities by making significant capital investments in leading-edge semiconductor technologies in order to create foundry capacity and establish IFS as a major provider of foundry services that provides semiconductor manufacturing solutions for others and for ourselves. We have made and expect to continue to make significant capital investments in furtherance of this strategy.
+
+Products and Competition
+
+We seek to address this tectonic shift in the c

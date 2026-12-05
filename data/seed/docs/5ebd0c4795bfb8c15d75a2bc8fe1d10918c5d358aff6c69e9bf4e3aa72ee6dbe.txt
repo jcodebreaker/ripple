@@ -1,0 +1,51 @@
+conductor industry. As part of SCIP, Intel signed a definitive agreement with Brookfield Asset Management, one of the largest global alternative asset managers, under which the companies will jointly invest up to $30 billion in Intel’s manufacturing expansion at its Ocotillo campus in Chandler, Arizona. The company also made progress toward creating a geographically balanced, secure and resilient semiconductor supply chain as it broke ground on two of the world’s most advanced chipmaking facilities in Ohio. This site is intended to power a new generation of innovative products from Intel and serve the needs of foundry customers as part of the company’s IDM 2.0 strategy.
+
+Intel/Page 3
+
+As Intel embarks on its next phase of IDM 2.0, it is embracing a foundry mindset and model for its IFS customers and Intel product lines. To drive this, Intel created the IDM 2.0 Acceleration Office (IAO) led by Stuart Pann, chief business transformation officer. The IAO will be responsible for fully operationalizing Intel’s IDM 2.0 model and for developing and implementing the systems and processes to support the company’s internal requirements and external foundry customer commitments. This is intended to allow Intel to identify and address structural inefficiencies that exist in its current model, achieve more transparency on its financial execution, better measure itself against other foundries and drive to best-in-class foundry performance.
+
+Business Outlook
+
+Intel's guidance for the fourth quarter and full year includes both GAAP and non-GAAP estimates. Reconciliations between GAAP and non-GAAP financial measures are included below.
+
+Q4 2022 GAAP Non-GAAP
+
+Approximately Approximately
+
+Revenue $14-15 billion $14-15 billion^
+
+Gross Margin 41.4% 45.0%
+
+Tax rate 40% 14%
+
+Earnings (loss) per share $(0.10) $0.20
+
+Full-Year 2022 GAAP Non-GAAP
+
+Approximately Approximately
+
+Revenue $63-64 billion $63-64 billion^
+
+Gross Margin 43.1% 47.5%
+
+Tax rate (5)% 2%
+
+Earnings per share $2.00 $1.95
+
+Full-year net capital spending $25 billion $21 billion
+
+Adjusted free cash flow N/A ($2-4 billion)
+
+Actual results may differ materially from Intel’s Business Outlook as a result of, among other things, the factors described under “Forward-Looking Statements” below.
+
+Earnings Webcast
+
+Intel will hold a public webcast at 2 p.m. PDT today to discuss the results for its third quarter of 2022. The live public webcast can be accessed on Intel's Investor Relations website at www.intc.com. The Q3'22 earnings presentation and webcast replay will also be available on the site.
+
+^ No adjustment on a non-GAAP basis.
+
+Intel/Page 4
+
+Forward-Looking Statements
+
+Intel’s Business Outlook and other statements in this release that refer to future plans and expectations are forward-looking statements that involve a number of risks and uncertainties. Words such as "accelerate," "achieve," "adjust," "allow," "anticipates," "believes," "committed," "continues," "could," "deliver," "drive," "estimates," "expand," "expects," "focus," "forecast," "future," "goals," "grow," "guidance," "improve," "increasing," "manage," "may," "on-track," "opportunity," "outlook," "plan," "positioned," "potential," "progress," "ramp," "refocus," "regain," "sharpen," "should," "support," "will," "would," and variations of such words and similar expressions are intended to identify such forward-looking statements. Statements that refer to or are based on estimates, forecasts, projections, uncertain events or assumptions, including statements relating to Intel's strategy and its anticipated benefits, including our February 2022 Investor Day financial model, Smart Capital strategy, the Semiconductor Co-Investment Program, our partnership with Brookfield Asset Management (Brookfield), the transition to an internal foundry model, and updates to our reporting structure; manufacturing expansion, financing, and investment plans, including the impacts of plans such as our announced investments in the U.S. and abroad; plans, customers, and goals related to Intel’s foundry

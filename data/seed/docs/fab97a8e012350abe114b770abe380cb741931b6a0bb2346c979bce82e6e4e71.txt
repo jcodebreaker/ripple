@@ -1,0 +1,151 @@
+o rely on a limited number of customers for a significant part of our revenue. In fiscal 2026, sales to our top 10 customers accounted for approximately 90% of our total revenue. Furthermore, we had two customers that accounted for 10% or more of our total fiscal 2026.
+
+Sales and Marketing
+
+We employ a two-pronged sales strategy targeting both the end users of our products, as well as the suppliers of our end users. By engaging directly with the end user, we are able to better understand the needs of our customers and cater our solutions to their most pressing connectivity requirements.
+
+This strategy has enabled us to become the preferred vendor to a number of our customers across the world who, in turn, require their suppliers, OEMs, ODMs, CMs and optical module manufacturers to utilize our solutions.
+
+We sell our solutions worldwide through our direct sales force. We have a sales presence in North America, Asia and Europe. Our direct sales force is supported by marketing, business development and application engineer teams across our regions. These teams are organized to align with our product verticals.
+
+Manufacturing and Suppliers
+
+We utilize a fabless business model, working with a network of third parties to manufacture, assemble and test our connectivity products. This approach allows us to focus our engineering and design resources on our core competencies and to control and reduce our fixed costs and capital expenditures.
+
+We subject our third-party manufacturing contractors to qualification requirements to meet the high quality and reliability standards required of our products. We qualify our contractors and their processes before applying technology to our products. Our engineers work closely with our third-party foundry vendor and other contractors to increase yield, lower manufacturing costs and improve product quality.
+
+•Wafer Fabrication: We currently utilize a wide range of semiconductor process generations to develop and manufacture our products. In fiscal year 2026, we exclusively used Taiwan Semiconductor Manufacturing Company Limited (TSMC) for semiconductor wafer production.
+
+•Package, Assembly and Testing: Upon the completion of processing at the foundry, we use third-party contractors for packaging, assembly and testing, including Amkor Technology Inc. (Amkor) and Advanced Semiconductor Engineering, Inc. (ASE) for packaging our IC products, King Yuan Electronics Company (KYEC) and Sigurd Microelectronics Corp. (Sigurd) for testing our IC products and BizLink Technology, Inc. (BizLink) for manufacturing our AEC products.
+
+13
+
+Research and Development
+
+We view our technology as a competitive advantage and devote substantial resources to the research and development of new products and the improvement of existing products. We have committed, and plan to continue to commit, significant resources to technology and product innovation and development. We have assembled a team of highly skilled engineers with deep signal processing expertise who are located in San Jose, California, Pittsburgh, Pennsylvania, Canada, mainland China, Hong Kong and Taiwan. As of May 2, 2026, we employed 616 engineers. Research and development expenses for fiscal 2026 and 2025 were $279.4 million and $146.9 million, respectively.
+
+Intellectual Property
+
+Our commercial success depends in part on our ability to obtain and maintain intellectual property protection for our brand and technology, defend and enforce our intellectual property rights, preserve the confidentiality of our trade secrets, operate our business without infringing, misappropriating or otherwise violating the intellectual property or proprietary rights of third parties and prevent third parties from infringing, misappropriating or otherwise violating our intellectual property rights. We rely on a combination of intellectual property rights, including patents, trade secrets, copyrights and trademarks and contractual protections, to protect our core technology.
+
+As of May 2, 2026, we owned 86 issued patents and 39 pending patent applications in the United States, and 52 issued patents and 41 pending patent applications in mainland China. Our subsidiary Hyperlume, Inc. owns 16 of these pending patent applications in the United States and 13 of these pending applications in mainl
+
+[...]
+
+cts their demand for our products. Our failure to accurately forecast demand can lead to product shortages that can impede production by our customers and harm our customer relationships. Conversely, our failure to forecast declining demand or shifts in product mix can result in excess or obsolete inventory. The risk of obsolescence and/or excess inventory is heightened for semiconductor solutions due to the rapidly changing market for these types of products. Excess or obsolete inventory levels could result in unexpected expenses or increases in our reserves that could adversely affect our business, financial
+
+20
+
+condition and results of operations. In contrast, if we were to underestimate customer demand or if sufficient manufacturing capacity were unavailable, we could forego revenue opportunities, potentially lose market share and damage our customer relationships. In addition, any significant future cancellations or deferrals of product orders or the return of previously sold products due to manufacturing defects could materially and adversely impact our profit margins, increase our write-offs due to product obsolescence and restrict our ability to fund our operations.
+
+We face intense competition and expect competition to increase in the future.
+
+The global semiconductor market in general, and the data infrastructure market in particular, are highly competitive. We expect competition to increase and intensify as more and larger competitor companies enter our markets. Increased competition could result in price pressure, reduced profitability and loss of market share, any of which could materially and adversely affect our business, financial condition and results of operations. In addition, our future growth will depend in part on our ability to successfully enter and compete in new markets.
+
+Currently, our competitors range from large, international companies offering a wide range of semiconductor products to smaller companies specializing in narrow markets. Our principal competitors with respect to our products include Broadcom Ltd., Marvell Technology, Inc. (Marvell) and Astera Labs, Inc. (Astera), as well as various cable and optical transceiver suppliers. We expect competition will increase as our market grows, connectivity technology advances and existing competitors improve or expand their product offerings. In addition, new companies could enter our market, creating additional competition in the future. Some of our competitors may be better situated to meet changing customer needs and secure design wins. Increasing competition in the markets in which we operate may negatively impact our revenue and gross margins. For example, competitors with greater financial resources may be able to offer lower prices than us, or they may offer additional products, services or other incentives that we may not be able to match.
+
+Our ability to compete successfully depends, in part, on factors that are outside of our control, including industry and general economic trends. Many of our competitors are substantially larger, have greater financial, technical, marketing, distribution, customer support, government support, and other resources; are more established than we are; and have significantly better brand recognition and broader product offerings. This may enable them to better withstand downturns in the timing market in which we compete, as well as adverse economic or market conditions. Our ability to compete successfully will depend on a number of factors, including:
+
+•our ability to define, design and regularly introduce new products and solutions that anticipate the functionality and integration needs of our customers’ next-generation products and applications;
+
+•our ability to build strong and long-lasting relationships with our customers and other industry participants;
+
+•our ability to capitalize on, and prevent losses due to, vertical integration by significant customers;
+
+•our products’ performance, power efficiency and cost-effectiveness relative to those of competing products;
+
+•our ability to achieve design wins;
+
+•
+
+[...]
+
+ single product design win with a large customer. As a result, the loss of any key design win or any significant delay in the ramp of volume production of the customer’s products for which our product is designed could adversely affect our business, financial condition and results of operations. We may not be able to maintain sales to our key customers or continue to secure key design wins for a variety of reasons, and our customers can stop incorporating our products into their data infrastructure or product offerings with limited notice to us and suffer little or no penalty.
+
+If we fail to anticipate or respond to technological shifts or market demands, or to timely develop new or enhanced products or technologies in response to the same, it could result in decreased revenue and the loss of design wins to our competitors. Due to the interdependence of various components in the systems within which our products and the products of our competitors operate, customers are unlikely to change to another design, once adopted, until the next generation of a technology. As a result, if we fail to introduce new or enhanced products that meet the needs of our customers or penetrate new markets in a timely fashion, and our designs do not gain acceptance, we will lose market share and our competitive position would be harmed.
+
+We rely on a limited number of third parties to manufacture, assemble and test our products, and the failure to successfully manage our relationships with such third-party contractors could adversely affect our revenue and operating results.
+
+We operate an outsourced manufacturing business model. As a result, we rely on third-party foundry wafer fabrication and assembly and test capacity. We currently outsource all of our IC manufacturing to
+
+23
+
+TSMC, with the assembly and testing processes outsourced to other subcontractors primarily in Asia. We also use third-party contract manufacturers for a significant majority of our assembly and test operations, including Amkor, ASE, KYEC and Sigurd for our IC products, and BizLink for our AEC products. The failure to manage our relationships with our third-party contractors successfully could adversely affect our ability to market and sell our products and our reputation. Our revenue and operating results would suffer if these third parties fail to deliver products or components in a timely manner and at reasonable cost or if manufacturing capacity is reduced or eliminated, as we may be unable to obtain alternative manufacturing capacity.
+
+Relying on third-party manufacturing, assembly and testing presents significant risks to us, including the following:
+
+• failure by us, our customers or their end customers to qualify a selected supplier;
+
+• capacity shortages during periods of high demand;
+
+• reduced control over delivery schedules and quality;
+
+• shortages of materials;
+
+• third parties infringing, misappropriating or otherwise violating our intellectual property rights;
+
+• impairment of the operation or security of our products if errors or other defects occur in the third-party technologies we use, and difficulties correcting such errors or defects because the development and maintenance of those technologies is not within our control;
+
+• limited warranties on wafers or products supplied to us; and
+
+• potential increases in prices or reduced yields.
+
+The ability and willingness of our third-party contractors to perform is largely outside our control. If one or more of our contract manufacturers or other outsourcers fails to perform its obligations in a timely manner or at satisfactory quality levels, our ability to bring products to market and our reputation could suffer. For example, if that manufacturing capacity is reduced or eliminated at one or more facilities, including as a response to a general decline in the semiconductor or electrical cable industry, or any of those facilities are unable or unwilling to keep pace with the growth of our business, we could have difficulties fulfilling our customer orders and our re
+
+[...]
+
+s. These variations are expected to continue in the foreseeable future.
+
+The following table summarizes the significant customers’ accounts receivable and revenue as a percentage of total accounts receivable and total revenue, respectively:
+
+Accounts Receivable May 2, 2026 May 3, 2025
+
+Customer A 53 % 86 %
+
+Customer B 20 % *
+
+Customer C 19 % *
+
+Year Ended
+
+Revenue May 2, 2026 May 3, 2025 April 27, 2024
+
+Customer A 49 % 67 % 39 %
+
+Customer B 32 % * *
+
+Customer C * * 15 %
+
+* Less than 10% of total accounts receivable or total revenue.
+
+The Company believes that the concentration of credit risk in its trade receivables is substantially mitigated by the high level of credit worthiness of its customers and the relatively short collection terms. The Company performs ongoing credit evaluations of its customers’ financial conditions and limits the amount of credit extended when deemed necessary based upon payment history and the customer’s current credit worthiness, but generally require no collateral.
+
+The Company currently outsources all of its integrated circuit manufacturing to Taiwan Semiconductor Manufacturing Company Limited with the remaining assembly and testing processes
+
+86
+
+Credo Technology Group Holding Ltd
+
+Notes to Consolidated Financial Statements
+
+outsourced to other subcontractors primarily in Asia. Any disruption of or interference with the Company’s access to the goods or services from these subcontractors would impact the Company’s operations.
+
+4. Revenue Recognition
+
+Remaining Performance Obligations
+
+Revenue allocated to remaining performance obligations represents the transaction price allocated to the performance obligations that are unsatisfied, or partially unsatisfied, which includes unearned revenue and amounts that will be invoiced and recognized as revenue in future periods. The contracted but unsatisfied performance obligation was approximately $31.9 million which the Company expects to recognize over the next fiscal year.
+
+Customer Warrant
+
+During fiscal year 2022, the Company issued a warrant to Amazon.com NV Investment Holdings LLC (Holder) to purchase an aggregate of up to 4.1 million of our ordinary shares at an exercise price of $10.74 per share (the Customer Warrant). The exercise period of the Customer Warrant is through the seventh anniversary of the issue date. The shares issuable vest in tranches over the contract term based on the amount of global payments by Holder and its affiliates to the Company, up to $201.0 million in aggregate payments. A total of 4.1 million Customer Warrant shares were vested as of May 3, 2025. As of May 2, 2026, the Holder has exercised all Customer Warrant shares, resulting in a net issuance of 3.8 million shares after 0.3 million shares withheld for exercise price.
+
+During the fiscal years ended May 3, 2025 and April 27, 2024, the Company recognized $13.2 million and $3.9 million, respectively, as contra revenue within the product sales revenue on the consolidated statements of operations. The contra revenue impact associated with the Customer Warrant has been fully amortized as of May 3, 2025.
+
+5. Business Combination
+
+Hyperlume
+
+On September 29, 2025, the Company acquired 100% of the equity interest of Hyperlume, Inc. (Hyperlume), a developer of miniature light-emitting diode (microLED)-based optical interconnect technology for chip-to-chip communication, for a total purchase consideration of $92.0 million. Total purchase consideration is attributable to cash consideration of $88.7 million and cash settlement of vested share-based payment awards of $3.3 million by Hyperlume. This acquisition was primarily intended to expand the Company’s comprehensive portfolio of end-to-end system-level connectivity solutions with Hyperlume’s cutting-edge microLED technology to address the future of artificial intelligence-driven data infrastructure deployments.
+
+The factors contributing to the recognition of goodwill were based upon the Company’s conclusion that there are strategic and synergistic benefits that are expected to be realized from the acquisition. Goodwill recorded for the Hyperlume acquisition is not expected to be deductible for 

@@ -1,0 +1,43 @@
+{
+ "cik": "0001045810",
+ "name": "NVIDIA CORP",
+ "filings": {
+  "recent": {
+   "accessionNumber": [
+    "0001045810-26-000095",
+    "0001197647-26-000015",
+    "0001197649-26-000015"
+   ],
+   "filingDate": [
+    "2026-12-04",
+    "2026-12-04",
+    "2026-12-02"
+   ],
+   "reportDate": [
+    "2026-12-04",
+    "2026-12-02",
+    "2026-11-22"
+   ],
+   "form": [
+    "NT 10-Q",
+    "4",
+    "3"
+   ],
+   "primaryDocument": [
+    "q3fy27nt10-q.htm",
+    "xslF345X06/wk-form4_1796419973.xml",
+    "xslF345X06/wk-form3_1796262602.xml"
+   ],
+   "items": [
+    "",
+    "",
+    ""
+   ],
+   "primaryDocDescription": [
+    "NT 10-Q",
+    "FORM 4",
+    "FORM 3"
+   ]
+  }
+ }
+}

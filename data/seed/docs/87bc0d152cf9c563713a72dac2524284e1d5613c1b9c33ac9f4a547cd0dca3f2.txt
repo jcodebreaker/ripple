@@ -1,0 +1,59 @@
+ Commerce Howard Lutnick. “In partnership with the Department of Commerce, Micron is announcing
+a $200 billion semiconductor manufacturing and R&D investment to bring the full spectrum of memory chip production back to the United
+States. Micron’s planned investment will ensure the U.S. advances its lead across critical industries like AI, automotive, and aerospace &
+defense.”
+
+Micron anticipates that all of its U.S. investments will be eligible
+for the Advanced Manufacturing Investment Credit (AMIC), and the company has already secured support at the local, state and federal level.
+This includes up to $6.4 billion in CHIPS Act direct funding to support the construction of two Idaho fabs and two New York fabs, as well
+as the expansion and modernization of its Virginia fab. Micron applauds Rep. Tenney (R-NY) for introducing the Building Advanced Semiconductors
+Investment Credit Act, which would increase AMIC to 35% and extend it by four years. Strengthening AMIC will help ensure investment in
+U.S. semiconductor manufacturing over the next four years and support long-term growth, reestablishing America’s leadership in this
+critical industry.
+
+Satya Nadella, Chairman and CEO, Microsoft
+
+“Strengthening semiconductor manufacturing in the U.S. will drive
+new innovation, create high-skilled jobs, and further American competitiveness. We applaud Micron Technology and the Trump Administration
+on this critical initiative to advance the country’s leadership in this vital industry.”
+
+Jensen Huang, Founder and CEO, NVIDIA
+
+"Micron’s investment in advanced memory manufacturing and
+HBM capabilities in the U.S., with support from Trump Administration, is an important step forward for the AI ecosystem. Micron’s
+leadership in high-performance memory is invaluable to enabling the next generation of AI breakthroughs that NVIDIA is driving. We’re
+excited to collaborate with Micron as we push the boundaries of what’s possible in AI and high-performance computing."
+
+Tim Cook, CEO, Apple
+
+“At Apple, we’re proud to work with suppliers in all 50
+states — including Micron, whose technology helps power the products our users rely on every day. This new commitment is another
+great example of American manufacturing leadership, and we look forward to building on our work together.”
+
+Michael Dell, Chairman and CEO, Dell Technologies
+
+"Micron’s commitment to expanding U.S. memory production
+marks a pivotal moment for the technology industry. As a long-time strategic partner, we collaborate with Micron to develop infrastructure
+solutions that power AI and general-purpose computing. This investment strengthens the availability of secure, scalable and sustainable
+memory solutions critical to driving innovation and progress across industries."
+
+Matt Garman, CEO, AWS
+
+“Micron’s investment in expanding memory manufacturing
+and advanced packaging in the U.S. is a significant milestone for the semiconductor industry. At AWS, we are building the infrastructure
+that is powering the next generation of generative AI and high-performance computing, and memory is a critical enabler of that mission.
+Micron’s expansion further strengthens the domestic supply chain for key semiconductor technologies as we continue to deliver products
+with the performance, scale, security, sustainability, and quality that our customers demand.”
+
+Dr. Lisa Su, Chair and CEO, AMD
+
+“Micron’s investment to expand its U.S. presence is both
+timely and strategically important. Strengthening the domestic semiconductor supply chain is critical as we accelerate innovation in AI
+and high-performance computing. At AMD, we value our long-standing partnership with Micron and their continued leadership in memory technology,
+which plays a vital role in enabling our high-performance, energy-efficient computing solutions.”
+
+Cristiano Amon, President and CEO, Qualcomm Incorporated
+
+“Micron’s investment in U.S.-based memory manufacturing
+is a significant milestone for the semiconductor industry. As a key technology player and longstanding partner, we value Micron’s
+commitment to strengthening the domestic semiconductor supply chain, which is crucial for our supply

@@ -1,0 +1,71 @@
+ent and innovation of our Total AI/IT Solutions portfolio with better price-performance and architectural advantages over both prior generations of our solutions and competitors’ offerings. Through our strategy, we seek to maintain or improve our relative competitive position in many product areas and pursue markets that provide us with additional long-term growth opportunities. Key elements of our strategy include executing upon the following:
+
+Strong Internal Research and Development and Internal Manufacturing Capability
+
+We are continually investing in our engineering organization. As of June 30, 2026, we had over 3,500 employees in our research and development organization. These resources, along with our understanding of complex computing and storage requirements, enable us to deliver product innovation featuring advanced functionality and capabilities required by our customers. Also, our worldwide manufacturing facilities enable us to reduce the time to delivery in every geography around the world. Our engineers work directly with our manufacturing personnel to plan together and identify and address any issues together.
+
+Introducing Innovative Products Faster
+
+We seek to sustain advantages in both time-to-market and breadth of products by incorporating the latest technological innovations, such as new processors (central processing units (“CPUs”), and GPUs), liquid cooling enhancements, advancements in memory and storage, and evolving input/output ("I/O") technologies. We seek these advantages by leveraging our in-house design capabilities and our Building Block Solutions® architecture. This allows us to offer customers a broad range of products tailored to their specific application requirements and to focus on delivering products with better time-to-market.
+
+In particular, during the fiscal year ended June 30, 2026 (“fiscal year 2026”):
+
+•We delivered a comprehensive portfolio of AI-focused solutions specifically designed to support the latest AI workloads, including products compatible with NVIDIA's Blackwell and Blackwell Ultra generation platforms, such as the NVIDIA GB300 NVL72, GB200 NVL72, and HGX B300 and B200 systems, in air-cooled and liquid-cooled configurations;
+
+SMCI | 2026 Form 10-K | 2
+
+Table of Contents
+
+•We continued to scale our DCBBS, which simplify the deployment of liquid-cooled AI factories by integrating all critical infrastructure components—servers, storage, networking, racks, liquid cooling infrastructure, power distribution, software, services, and support. In approximately one year, our DCBBS product lines grew to more than ten key subsystems, including coolant distribution units, liquid-to-air heat exchangers, chilled doors, power shelves, battery backup units, water towers, dry towers, high-speed switching, and data center management software;
+
+•We continued to deploy our next-generation Direct Liquid Cooling solution, DLC-2, engineered to significantly reduce power and water consumption, noise, and spatial requirements in data centers. DLC-2 provides nearly full liquid-cooling heat capture coverage of up to 98% per server rack, can reduce data center power consumption by up to 40% compared to air-cooled installations, and can decrease total cost of ownership (“TCO”) by up to 20%;
+
+•We announced support for, and expanded rack-scale manufacturing and liquid-cooling capacity for, the upcoming NVIDIA Vera Rubin platform, including the NVIDIA Vera Rubin NVL72 and NVIDIA HGX Rubin NVL8 systems, and introduced DCBBS Blueprints for these platforms designed to scale AI data centers from a 5 megawatt (“MW”) to a 1 gigawatt ("GW") power envelope;
+
+•We introduced new products supporting Intel Xeon 6 and Intel Xeon 6+ processors, AMD EPYC processors, and AMD Instinct™ MI350 series GPUs (MI350X and MI355X), and expanded our portfolio with Arm®-based platforms and additional Open Compute Project (“OCP”) ORv3-compliant systems;
+
+•We announced support for AMD’s next–generation Helios platform. Helios is a 72-GPU double-width rack-scale system powered by AMD Instinct MI455X GPUs, 6th Gen AMD EPYC™ CPUs, and AMD Pensando™ networking technologies all unified by the open AMD R
+
+[...]
+
+ shipping them to our facilities in the United States, Europe, and Asia. We also have a series of agreements with Compuware, including multiple product development, production and service agreements, as well as product manufacturing agreements and lease agreements for office space. Compuware also serves as a non-exclusive authorized distributor of our products and, from time to time, as our sales representative. See Note 11, “Related Party Transactions” in the notes to the consolidated financial statements in this Annual Report and Part III, Item 13, “Certain Relationships and Related Transactions and Director Independence.”
+
+We continuously monitor our inventory to meet customer delivery requirements and minimize the risk of inventory obsolescence. Due to our building-block designs, our inventory can generally be used with multiple products, lowering working capital requirements and reducing the risk of inventory write-downs. During fiscal year 2026, the computer server industry experienced supply constraints for certain components, including memory and storage, as well as GPU and CPU availability, which affected the timing of certain of our product deliveries, as well as the pricing of these items. See "Risk Factors—Risks Related to our Global Operating Business and Industry—We rely on a limited number of suppliers for certain components used to manufacture our products" for additional information.
+
+Competition
+
+The market for our products is highly competitive, rapidly evolving and subject to new technological developments, changing customer needs and new product introductions. In addition, we also face competition from smaller vendors that specialize in the sale of server components and systems. In recent years, we have experienced increased competition from original design manufacturers (“ODMs”) that benefit from their scale and very low-cost manufacturing and are increasingly offering their own branded products. We believe our principal competitors include:
+
+•global technology vendors, such as Cisco, Dell, Hewlett-Packard Enterprise, and Lenovo; and
+
+•ODMs, such as Foxconn, Quanta Computer, and Wiwynn Corporation.
+
+The principal competitive factors in our market include the following:
+
+•rack Scale Total IT Solutions to reduce TCO for our customers;
+
+•first to market with new emerging technologies, offered at a competitive price;
+
+•broad product portfolio providing customers more options to optimize for their workload and environment;
+
+•high product performance, efficiency and reliability;
+
+•early identification of emerging opportunities;
+
+•cost-effective design and manufacturing;
+
+•sufficient manufacturing capacity necessary to support market demand;
+
+•energy efficient (Green Computing) product designs that reduce environmental impact, overall power consumption, and costs; and
+
+•localized and responsive customer support on a worldwide basis.
+
+We believe that we compete favorably with respect to most of these factors. However, most of our competitors have longer operating histories, significantly greater resources, greater name recognition, or deeper market penetration. They may be able to allocate more resources to the development, promotion, and sale of their products, which could allow them to respond more quickly to new technologies and changes in customer needs. In addition, it is possible that new competitors could emerge and gain significant market share. See "Risk Factors—Risks Related to our Global Operating Business and Industry—Changing technology and intense competition require us to continuously innovate while controlling product costs, and our failure to do so may result in decreased revenues and profitability" for additional information.
+
+SMCI | 2026 Form 10-K | 7
+
+Table of Contents
+
+Government Regulation
+
+Compliance with laws, rules, and regulations has not otherwise had a material effect upon our capital expenditures, results of operations, or competitive position and we do not currently anticipate material capital expenditures for environmental control facilities. Compliance with existing

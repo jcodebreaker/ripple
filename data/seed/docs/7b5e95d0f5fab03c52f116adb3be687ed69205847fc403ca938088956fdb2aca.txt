@@ -1,0 +1,28 @@
+EX-99.1
+2
+exhibit991-pressreleaseq12.htm
+EX-99.1
+
+Document
+
+Exhibit 99.1
+
+Micron Announces Further Actions to
+
+Address Market Conditions
+
+BOISE, Idaho, Nov. 16, 2022 – Micron Technology, Inc. (Nasdaq: MU), today announced that in response to market conditions, the company is reducing DRAM and NAND wafer starts by approximately 20% versus fiscal fourth quarter 2022. These reductions will be made across all technology nodes where Micron has meaningful output. Micron is also working toward additional capex cuts. In calendar 2023, Micron now expects its year-on-year bit supply growth to be negative for DRAM, and in the single-digit percentage range for NAND.
+
+Recently, the market outlook for calendar 2023 has weakened. In order to significantly improve total inventory in the supply chain, Micron believes that in calendar 2023, year-on-year DRAM bit supply will need to shrink and NAND bit supply growth will need to be significantly lower than previous estimates.
+
+“Micron is taking bold and aggressive steps to reduce bit supply growth to limit the size of our inventory. We will continue to monitor industry conditions and make further adjustments as needed,” said Micron President and CEO Sanjay Mehrotra. “Despite the near-term cyclical challenges, we remain confident in the secular demand drivers for our markets, and in the long term, expect memory and storage revenue growth to outpace that of the rest of the semiconductor industry.”
+
+For more information, please visit investors.micron.com.
+
+About Micron Technology, Inc.
+
+We are an industry leader in innovative memory and storage solutions transforming how the world uses information to enrich life for all. With a relentless focus on our customers, technology leadership, and manufacturing and operational excellence, Micron delivers a rich portfolio of high-performance DRAM, NAND and NOR memory and storage products through our Micron® and Crucial® brands. Every day, the innovations that our people create fuel the data economy, enabling advances in artificial intelligence and 5G applications that unleash opportunities — from the data center to the intelligent edge and across the client and mobile user experience. To learn more about Micron Technology, Inc. (Nasdaq: MU), visit micron.com.
+
+Forward-Looking Statements
+
+This press release contains forward-looking statements regarding our industry, our markets, and our future actions, including expected wafer starts and capital expenditures. These forward-looking statements are subjec

@@ -1,0 +1,72 @@
+sdictional profit mix.
+
+(4) Segment margin is segment income as a percentage of segment revenue. Segment income is defined as a segment’s revenue less its cost of sales and its allocatable portion of selling, general and administrative expenses (SG&A) and research and development expenses. Segment income excludes Miscellaneous Expense (Income), FCC Transitional ADJ, employee SBC expense, TRS FVAs, amortization of intangible assets (excluding computer software), restructuring and other charges, net of recoveries (each defined in Schedule 1 below) and finance costs.
+
+Summary of Selected Full Year 2025 Results
+
+2025 Actual
+
+2025 Outlook
+
+(previously published on October 27, 2025)
+
+Revenue (in billions) (1)
+$12.4
+$12.2
+
+GAAP earnings from operations as a % of revenue
+8.4% N/A
+
+GAAP EPS (2)
+$7.16 N/A
+
+GAAP cash provided by operations (in millions)
+$659.5 N/A
+
+Adjusted operating margin (non-GAAP)*
+7.5% 7.4% at the mid-point of our
+
+revenue and adjusted
+
+EPS (non-GAAP) guidance ranges
+
+Adjusted EPS (non-GAAP)*
+$6.05 $5.90
+
+Free cash flow (non-GAAP)* (in millions)
+$458.3 $425
+
+(1) In 2025, three customers individually represented 10% or more of total revenue (32%, 14% and 12%).
+
+(2) GAAP EPS for 2025 included $2.18 per share (pre-tax) positive impact attributable to our total return swap agreement (2024 — $0.77 per share (pre-tax) positive impact).
+
+* See Use of Non-GAAP Measures and Schedule 1.
+
+Business Updates
+
+We are pleased to announce the following developments with respect to investments in our business and new program wins:
+
+Celestica’s investments to support Google’s US production of TPU systems
+
+Celestica is pleased to announce it is expanding its manufacturing capacity in the United States, to support the growing demand for next-generation AI infrastructure. This expansion, scheduled for completion in 2027, is designed to enhance Celestica's ability to support the production of complex data center hardware, including Google Tensor Processing Unit (TPU) systems.
+
+As a preferred manufacturing partner for Google’s data center hardware and systems, Celestica remains strategically aligned with Google to provide the advanced technical capabilities required for the continued evolution of the TPU platform.
+
+Celestica will also continue to invest in the growth of its manufacturing capacity in South East Asia, to support Google’s TPU platform and leading-edge networking technologies.
+
+By strategically expanding its global network, Celestica is reinforcing its commitment to support its customers with high-reliability manufacturing capacity, industry-leading design engineering and supply chain services.
+
+iii
+more...
+
+These investments empower Celestica to serve as a vital partner in deploying the next generation of data center infrastructure to enable the future of AI applications.
+
+Expanded capital investment plans enabling capacity to support multi-year demand outlook
+
+We are increasing our capital investment plans for 2026 and 2027 in order to align our global design and manufacturing footprint with our data center customers’ multi-year capacity plans.
+
+We now anticipate our 2026 capital expenditures will be approximately $1 billion, or approximately 6% of our latest annual revenue outlook. The additional capacity is expected to become available throughout 2026 and 2027, and is intended to enable our network with the necessary scale and capabilities to support anticipated growth in demand, particularly in our CCS segment.
+
+Our multi-year view on capacity requirements has been developed through close collaboration in planning with several of our key customers, and is supported by accelerating growth in the scale of our existing engagements, and improved long-term demand visibility.
+
+The investments will include a combination of capacity additions, upgrades to manufacturing capabilities, including investments in power, and new customer driven investments in the United States. Some highlights of the planned investments include the expansion of our manufacturing footprint in the Dallas-Fort Worth, Texas metro area, the construction of multiple new buildings at our Thai

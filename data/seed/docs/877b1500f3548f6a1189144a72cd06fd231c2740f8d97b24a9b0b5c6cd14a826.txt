@@ -1,0 +1,53 @@
+results included $800 million in inventory and related charges due to the U.S. Government's export control on AMD Instinct™ MI308 data center GPU products
+
+Segment Summary
+
+•Data Center segment revenue was $6.7 billion, up 107% year-over-year, driven by strong demand for AMD EPYC™ processors and AMD Instinct™ GPUs.
+
+•Client and Gaming segment revenue was $3.8 billion, up 6% year-over-year. Client business revenue was $3.1 billion, up 23% year-over-year, primarily driven by strong demand for AMD Ryzen™ processors. Gaming business revenue was $779 million, down 31% year-over-year, due to lower semi-custom revenue.
+
+•Embedded segment revenue was $977 million, up 19% year-over-year, as demand strengthened across multiple end markets.
+
+Recent Highlights
+
+•AMD announced a broad portfolio of high-performance and AI computing solutions and strategic partnerships to accelerate AI deployments at scale:
+
+◦Launched the AMD Helios™ rackscale solution, the world’s most powerful AI server rack. AMD Helios delivers leadership inference tokens per dollar and is being deployed by leading AI labs and cloud providers including Anthropic, Cirrascale, HUMAIN, Meta, Microsoft, OpenAI, Oracle, Tensorwave, Vultr and others.
+
+◦Launched the AMD Instinct MI400 Series GPU family, including MI455X, bringing leadership compute, memory capacity and bandwidth for large-scale AI training and
+
+2
+
+inference, and MI430X, the most advanced accelerator for HPC and sovereign AI workloads.
+
+◦Introduced 6th Gen AMD EPYC server CPUs, built to deliver leadership performance across the full range of agentic AI, general-purpose and enterprise workloads.
+
+◦Released ROCm.ai, an AI-native developer experience designed to help developers build, deploy and optimize faster across AMD platforms.
+
+◦Announced a strategic partnership with Anthropic to deploy up to 2 gigawatts of MI450 Series GPUs in AMD Helios racks and a multiyear collaboration to optimize AMD Instinct GPUs and ROCm software development using Claude.
+
+◦Expanded collaboration with Microsoft to deploy AMD Helios racks at scale on Azure to power frontier model inference. Azure will also add two new AMD EPYC CPU-powered VM series and broaden its deployment of Pensando™ DPUs to support Azure networking services.
+
+◦Announced a collaboration with Cerebras to bring together AMD Helios and Cerebras Wafer-Scale Engine to improve efficiency, scalability and economics for ultra-low-latency inference serving.
+
+◦Launched the AMD Instinct MI350P GPU, designed to bring seamless AI acceleration to existing infrastructure with leadership token economics.
+
+◦Acquired MEXT, adding AI-powered predictive memory technology designed to optimize memory use and expand usable capacity for AI workloads.
+
+•AMD extended its PC offerings for enterprises, developers and gamers:
+
+◦Released Ryzen AI Halo systems, purpose-built for developers to build, test and run agentic AI workflows locally with leadership performance optimized by AMD ROCm™ open software support.
+
+◦Expanded the AMD Ryzen PRO 9000 Series processor lineup, bringing AMD 3D V-Cache™ technology to enterprise workstations for the first time.
+
+◦Launched AMD Ryzen 7700X3D processors and extended support for Socket AM5 platforms through 2029, giving gamers more performance and longevity.
+
+◦Cisco and AMD are collaborating to bring together AMD Ryzen AI Halo systems with Cisco networking, observability and security capabilities, so enterprises can deploy, govern and manage hybrid and local agentic AI at scale.
+
+◦Expanded global availability of AMD Radeon RX 9070 GRE graphics cards, extending performance and advanced ray tracing capabilities to more gamers.
+
+•AMD expanded its adaptive and embedded AI portfolio:
+
+◦Introduced AMD Ryzen™ AI Embedded X100 Series processors, a new family of embedded x86 processors integrating CPU, GPU and AI acceleration to power robotics, industrial automation and intelligent embedded systems.
+
+◦Announced AMD Kria™ AI solutions, including AMD Kria AI system-on-modules and the AMD Kria AI Robotics Developer Platform to accelerate the development of next-generation physical AI s

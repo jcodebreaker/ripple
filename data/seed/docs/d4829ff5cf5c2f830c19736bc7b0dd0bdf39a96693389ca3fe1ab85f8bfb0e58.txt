@@ -1,0 +1,47 @@
+e anticipated time frame or at all. Each of these risks could have a material adverse effect on our business, financial condition, and results of operations.
+
+The loss of a large customer or disruption of our strategic alliance or other commercial arrangements with semiconductor foundries and providers of other complementary semiconductor manufacturing services may result in a decline in our revenues and profitability.
+
+Although we have a large customer base, we have derived, and expect to continue to derive, a large portion of our revenues from a small group of customers during any particular period due in part to the concentration of market share in the semiconductor and electronics industries. The demand for our services from a customer is directly dependent upon that customer’s level of business activity, which could vary significantly from year to year. Our key customers typically operate in the cyclical semiconductor and electronic business and order levels have significantly varied from period to period in the past and may vary in the future. Some of these companies are relatively small, have limited operating histories and financial resources, and are highly exposed to the cyclicality of the industry. We cannot ensure that these customers or any other customers will continue to place orders with us in the future at the same levels as in past periods. The loss of one or more of our significant customers, or reduced orders by any one of them, and our inability to replace these customers or make up for such orders, could adversely affect our revenues and profitability. In addition, we have in the past reduced, and may in the future be requested to reduce, our prices to limit the level of order cancellations. Any price reduction would likely reduce our margins and profitability.
+
+Since 1997, we have maintained a strategic alliance with Taiwan Semiconductor Manufacturing Company Limited, or TSMC, one of the largest dedicated semiconductor foundries in the world. TSMC designates us as its non-exclusive preferred provider of packaging and testing services for semiconductors manufactured by TSMC. Such strategic alliances, as well as our other commercial arrangements with providers of other complementary semiconductor manufacturing services, enable us to offer total semiconductor manufacturing solutions to our customers. These strategic alliances and other commercial arrangements may not achieve their anticipated commercial benefits and may be terminated at any time. Any failure in successfully maintaining such alliances, any termination of such alliances or our failure to enter substantially similar strategic alliances or commercial arrangements may adversely affect our competitiveness, revenues, and profitability.
+
+We rely on a limited number of key customers in certain products for our revenues, and our results of operations may be adversely affected by a reduction of our key customers’ business.
+
+Our results of operations also depend on the performance and business of our key customers. Accordingly, risks that could seriously harm our key customers—including their loss of market share, a recession in their respective end-markets, failure of their products to achieve widespread commercial acceptance, or our key customers’ inability to manage their operations efficiently and effectively—could harm us as well.
+
+11
+
+Table of Contents
+
+The launch and market acceptance of our individual key customers’ products could significantly impact our product and customer mix, resulting in significant volatility in the demand for the solutions we offer and our results of operations. It is also possible that a key customer’s market share with respect to its product may decline as its competitors introduce new products, which could adversely affect our results of operations, particularly if we are unable to sell our solutions to such competitors. Furthermore, sales of our key customers’ products are subject to seasonal fluctuation.
+
+Our revenues and profitability may decline if we are unable to obtain adequate supplies of raw materials and energy in a timely manner and at 
+
+[...]
+
+ assessment system and an evaluation mechanism, continued to maintain close working relationships with our suppliers, and jointly created a stable and sustainable supply chain. In addition, we adjusted the procurement strategy in line with industry trends as well as the nature of raw materials, and decentralized the sources of raw materials to lower our supply concentration risk. However, we cannot ensure that we will not experience any shortages or price increases in the future. See “Item 3. Key Information—Risk Factors—Risks Relating to Our Business—Our revenues and profitability may decline if we are unable to obtain adequate supplies of raw materials and energy in a timely manner and at a reasonable price.”
+
+43
+
+Table of Contents
+
+Equipment
+
+Packaging
+
+The wire bonding process is important for routing the signal out of die to the system for the IC wire-bonding solutions. Thus, wire bonder is the key equipment used for such process. As products become finer and finer pitch, the bumping process will replace the wire bonding process for the signal routing purpose. Thus, sputter and plater will be the crucial equipment for this type of process.
+
+Wire bonders connect the input/output terminals on the silicon die using extremely fine gold or copper wire to leads on leadframes or substrates. Typically, a wire bonder may be used, with minor modifications, for the packaging of different products. As of January 31, 2026, we operated an aggregate of 25,001 wire bonders. For the packaging of certain types of substrate-based packages, die bonders are used in place of wire bonders. The number of bonders at a given facility is commonly used as a measure of the packaging capacity of the facility. In addition to bonders, we maintain a variety of other types of packaging equipment, such as wafer grinds, wafer mounts, wafer saws, heat sink placement, automated molding machines, laser markers, solder plates, pad printers, dejunkers, trimmers, formers, substrate saws, and scanners. We purchase our packaging equipment from major international manufacturers, including All Ring Tech Co., Ltd., Marketech lnternational Corp., Grand Process Technology Corporation, Tokyo Electron Limited, and Lam Research Corporation.
+
+Testing
+
+Testing equipment is the most capital-intensive component of the testing process. We generally seek to purchase testers from different suppliers with similar functionality and acquire the ability to test a variety of different semiconductors. We purchase testers from major international manufacturers, primarily Teradyne, Inc., Tokyo Electron Limited, and Advantest Corporation. Upon acquisition of new testers, we install, configure, calibrate, perform burn-in diagnostic tests on, and establish parameters for the testers based on the anticipated requirements of existing and potential customers and considerations relating to market trends. As of January 31, 2026, we operated an aggregate of 7,456 testers. In addition to testers, we maintain a variety of other types of testing equipment, such as automated handlers and probers (special handlers for wafer probing), scanners, reformers, and computer workstations for use in software development. Each tester may be attached to a handler or prober. Handlers attach to testers and transport individual packaged semiconductors to the tester interface. Probers similarly attach to the tester and align each individual die on a wafer with the interface to the tester.
+
+For the majority of our testing equipment, we typically base our purchases on prior discussions with our customers about their forecast requirements. The balance consists of testing equipment on consignment from customers, which is dedicated exclusively to the testing of these customers’ specific products.
+
+Test programs, which consist of the software that drives the testing of specific semiconductors, are written for a specific testing platform. We sometimes perform test program conversions that enable us to test semiconductors on multiple test platforms. This portability between testers enables us to allocate semiconductors tested across our available test capabilities and thereby improve capacity utilization rates. In cases where a customer requires the testing of a semiconductor product that is not yet fully developed, the customer may provide computer workstations to us to test specific functions. In cases where a customer has specified testing equipment that was not widely applicable to other products that we test, we have required the customer to furnish the equipment on a consignment basis.
+
+EMS
+
+The SMT assembly line is the key faci

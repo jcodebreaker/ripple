@@ -1,0 +1,77 @@
+services to manage our
+
+overall capacity. Based on market demand, we have continued to add capacity to meet market needs for our products and
+
+services, including in Taiwan, in Arizona, U.S., in Kumamoto, Japan and in Dresden, Germany.
+
+Implementing these capacity expansion plans will increase our costs, and the increases may be substantial. For
+
+example, we would need to build new facilities, purchase additional equipment and hire and train personnel to operate the
+
+new equipment. If the market demand does not materialize, and/or we do not increase our net revenue accordingly, our
+
+financial performance may be adversely affected by these increased costs. See “Item 4. Information on The Company –
+
+Capacity Management and Technology Upgrade Plans” for a further discussion.
+
+In addition, market conditions are dynamic, and our market demand forecasts may change significantly at any time.
+
+During periods of decreased demand, certain manufacturing lines or tools in some of our manufacturing facilities may be
+
+suspended or shut down temporarily. However, if demand subsequently increases rapidly over a short period of time, we
+
+may not be able to restore the capacity in a timely manner to take advantage of the upturn. In such circumstances, our
+
+financial performance and competitiveness may be adversely affected.
+
+Having one or more large customers that account for a significant percentage of our revenue may render us vulnerable
+
+to the loss of or significant curtailment of purchases by such customers that could in turn adversely affect our results of
+
+operations. Similarly, the increasing consolidation of our customers may further increase our revenue concentration.
+
+Over the years, our customer profile and the nature of our customers’ business have changed dramatically. While we
+
+generate revenue from hundreds of customers worldwide, our ten largest customers in 2023, 2024 and 2025 accounted for
+
+approximately, 70%, 76% and 78% of our net revenue in the respective year. Our largest customer in 2023, 2024 and 2025
+
+accounted for 25%, 22% and 19% of our net revenue in the respective year. Our second largest customer in 2023, 2024 and
+
+2025 accounted for 11%, 12%, and 17% of our net revenue in the respective year. A more concentrated customer base may
+
+subject our revenue to seasonal demand fluctuations from our large customers and cause different seasonal patterns in our
+
+business. This customer concentration results in part from the changing dynamics of the electronics industry with the
+
+structural shift to HPC and smartphone applications and software that provide the content for such devices.
+
+There are only a limited number of customers who are successfully exploiting this new business model paradigm.
+
+Also, we have seen changes in the nature of our customers’ business models in response to this new business model
+
+paradigm. For example, there is a growing trend among system companies designing their own semiconductors and
+
+working directly with the semiconductor foundries, which makes their products and services more marketable in a
+
+changing consumer market. These shifting business models could lead to significant variations in our sales if the growth of
+
+their products and services, particularly in the AI sector, is volatile or not sustainable.
+
+Also, since the global semiconductor industry has become increasingly competitive, some of our customers have
+
+engaged in industry consolidations in order to remain competitive. Such consolidations have taken the form of mergers and
+
+acquisitions. If more of our major customers consolidate, this will further decrease the overall number of our customer
+
+pool. In addition, regulatory restrictions, such as export controls directed at our major customers, could impact our ability
+
+to supply products to those customers or reduce those customers’ demand for our products and services and thus impact
+
+their business operations.
+
+The loss of, or significant curtailment of purchases by, one or more of our top customers including curtailments due
+
+to increased competitive pressures, industry consolidation, changes in applicable regulatory restrictions, product designs,
+
+manufacturing sourcing or outsourcing policies or practices of these

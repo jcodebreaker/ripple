@@ -1,0 +1,45 @@
+s of businesses and developers, joining AWS, Oracle Cloud Infrastructure and SpaceXSI.
+
+•Expanded Anthropic’s access to NVIDIA Grace Blackwell and Vera Rubin capacity through cloud providers, and continued to collaborate on design and engineering to optimize future NVIDIA architectures for Anthropic’s workloads.
+
+•Announced the NVIDIA Vera CPU rack-scale platform for high-performance computing — combining NVIDIA’s first fully custom data center CPU with the gold standard for HPC networking to drive extreme efficiency and throughput for scientific modeling, simulation and agentic science.
+
+•Introduced NVIDIA Rubin HPC, a new GPU in the Vera Rubin platform designed to accelerate simulation and data processing for science, engineering and analytics workflows.
+
+•Expanded collaboration with Meta on AI agent Muse and its family of models, with Meta planning expanded deployment of Vera Rubin, Vera CPUs, NVIDIA Spectrum-X™ networking and BlueField®-4 to scale training, inference and agents.
+
+•Introduced DSX POD, a reference design for complete Vera Rubin AI factories built by partners inside modular containers, integrated and validated before delivery to accelerate infrastructure deployment.
+
+•Announced European ecosystem adoption of NVIDIA DSX™ to reduce AI factory power requirements and enable near-zero facility cooling water consumption.
+
+•Announced that NVIDIA swept every MLPerf Training and Endpoints benchmark, and Vera Rubin NVL72 demonstrated leading inference performance in its MLPerf Inference preview debut.
+
+•Launched NVIDIA Open Agent Safety Platform and introduced the NVIDIA OpenShell Reference Architecture, combining open source OpenShell software, Vera Rubin for model inference, Vera CPUs for agent execution and BlueField®-4 DPUs running NVIDIA Sentry to independently monitor agent behavior and enforce security policies in silicon.
+
+•Announced an agreement to acquire Hugging Face to scale its platform and make intelligence more open, capable and accessible.
+
+•Announced plans with global supply chain partners, including Amkor Technology, IBIDEN, King Yuan Electronics, Samsung Electro-Mechanics, Siliconware Precision Industries and Unimicron Technology Corporation, to scale critical manufacturing capabilities to meet demand for NVIDIA infrastructure.
+
+•Deepened partnership with MediaTek across cloud infrastructure, local computing and automotive, extending NVIDIA’s rack-scale platform to custom XPUs through NVIDIA NVLink Fusion™.
+
+•Announced plans with Cisco for USFP, a new optical-module form factor designed to increase bandwidth density and power efficiency for next-generation AI factory networks.
+
+•Announced collaboration with Australia’s data center ecosystem on infrastructure supporting a planned buildout of up to 2 gigawatts by 2027 for NVIDIA DSX AI factories.
+
+•Introduced NVIDIA Nemotron for Science to help researchers build specialized agents for scientific discovery, and collaborated with global healthcare and life sciences organizations to advance protein design, accelerate drug discovery and expand precision patient care.
+
+•Partnered with Palantir to bring sovereign AI intelligence and NVIDIA Nemotron™ open models to critical supply chains.
+
+•Partnered with Firebird to scale the company’s total potential AI infrastructure capacity.
+
+•Expanded the open source NVIDIA CUDA-Q™ platform with CUDA-Q Logical for fault-tolerant quantum computing development, and ran a record simulation of a fault-tolerant quantum processor on JUPITER at the Jülich Supercomputing Centre.
+
+Edge Computing
+
+•Third-quarter Edge Computing revenue was $8.2 billion, up 14% from the previous quarter and up 42% from a year ago.
+
+•Reinvented Windows PCs with NVIDIA RTX Spark™ laptops, now shipping from ASUS, Dell, HP, Lenovo, Microsoft Surface and MSI.
+
+•Launched NVIDIA DLSS 5 in NBA 2K27 and Hogwarts Legacy, bringing AI-powered, photorealistic lighting and materials to GeForce RTX 50 Series GPUs, GeForce NOW and RTX Spark, and coming soon to Where Winds Meet.
+
+•Expanded the NVIDIA local AI lineup with a new NVIDIA DGX Spark 64GB model, bringing near-frontier AI capabilities to desktops at a more accessible price point, and accelerated leading AI m

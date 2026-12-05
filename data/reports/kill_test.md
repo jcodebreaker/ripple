@@ -120,71 +120,71 @@ Days scored: 40 of 40 candidates; dropped for fewer than 25 names: 0; Asian name
 |---|---|---|---|
 | B1 sector beta | 0.009 | 0.374 | 52% |
 | B2 direct revenue share | 0.064 | 0.399 | 36% |
-| M Ripple propagation | 0.013 | 0.370 | 56% |
+| M Ripple propagation | 0.014 | 0.371 | 57% |
 | B1* realised sector move (yardstick) | 0.157 | 0.435 | 73% |
 | M, rivals of the hub only | | | 62% |
 
 | Comparison | Verdict | Gain | P(better) | 95% interval | NDCG model | NDCG B1 | Placebo mean | Placebo p95 | p placebo |
 |---|---|---|---|---|---|---|---|---|---|
 | B2 against B1 (primary) | PASS | 0.055 | 0.94 | -0.014 to 0.126 | 0.399 | 0.374 | 0.005 | 0.051 | 0.036 |
-| M against B1 (secondary) | FAIL | 0.004 | 0.59 | -0.032 to 0.041 | 0.370 | 0.374 | 0.004 | 0.040 | 0.479 |
+| M against B1 (secondary) | FAIL | 0.005 | 0.60 | -0.032 to 0.042 | 0.371 | 0.374 | 0.004 | 0.040 | 0.476 |
 
 | Variant (no verdict) | Days | Spearman B1 | Spearman B2 | Spearman M | Gain M | P(M better) | NDCG M |
 |---|---|---|---|---|---|---|---|
-| M with first hop only | 40 | 0.009 | 0.064 | 0.030 | 0.021 | 0.90 | 0.378 |
-| M with supplier links only | 40 | 0.009 | 0.064 | 0.028 | 0.018 | 0.87 | 0.388 |
+| M with first hop only | 40 | 0.009 | 0.064 | 0.030 | 0.021 | 0.90 | 0.376 |
+| M with supplier links only | 40 | 0.009 | 0.064 | 0.028 | 0.019 | 0.87 | 0.388 |
 | M with customer links only | 40 | 0.009 | 0.064 | -0.009 | -0.018 | 0.07 | 0.371 |
 | M with rival links only | 40 | 0.009 | 0.064 | 0.011 | 0.002 | 0.64 | 0.372 |
-| M without the theme term | 40 | 0.009 | 0.064 | -0.006 | -0.015 | 0.36 | 0.331 |
-| Other hubs removed from the scored set on every day | 40 | -0.048 | 0.057 | -0.031 | 0.017 | 0.80 | 0.395 |
-| Asian names excluded | 40 | 0.042 | 0.100 | 0.079 | 0.037 | 0.95 | 0.501 |
-| Exposure exponent alpha = 1.0 | 40 | 0.009 | 0.064 | 0.011 | 0.002 | 0.54 | 0.381 |
-| Excluding the hub's earnings days | 10 | 0.081 | 0.074 | 0.076 | n/a | n/a | 0.405 |
+| M without the theme term | 40 | 0.009 | 0.064 | -0.007 | -0.016 | 0.35 | 0.327 |
+| Other hubs removed from the scored set on every day | 40 | -0.048 | 0.057 | -0.030 | 0.018 | 0.80 | 0.396 |
+| Asian names excluded | 40 | 0.042 | 0.100 | 0.079 | 0.037 | 0.95 | 0.504 |
+| Exposure exponent alpha = 1.0 | 40 | 0.009 | 0.064 | 0.011 | 0.002 | 0.56 | 0.380 |
+| Excluding the hub's earnings days | 10 | 0.081 | 0.074 | 0.076 | n/a | n/a | 0.402 |
 
 | Date | Hub | Score | Names | rho B1 | rho B2 | rho M | rho B1* | NDCG B1 | NDCG B2 | NDCG M |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 2022-01-03 | tsmc | 4.82 | 35 | 0.13 | -0.27 | 0.13 | 0.14 | 0.30 | 0.25 | 0.28 |
 | 2022-02-02 | googl | 6.80 | 32 | 0.05 | 0.10 | -0.04 | 0.11 | 0.32 | 0.37 | 0.33 |
 | 2022-02-04 | amzn | 6.43 | 35 | 0.08 | 0.07 | 0.06 | -0.10 | 0.49 | 0.56 | 0.46 |
-| 2022-07-01 | tsmc | 5.93 | 40 | 0.74 | 0.42 | 0.57 | 0.74 | 0.79 | 0.69 | 0.76 |
-| 2022-09-01 | nvda | 4.90 | 40 | 0.37 | 0.21 | 0.19 | 0.36 | 0.58 | 0.57 | 0.46 |
+| 2022-07-01 | tsmc | 5.93 | 40 | 0.74 | 0.42 | 0.57 | 0.74 | 0.79 | 0.69 | 0.73 |
+| 2022-09-01 | nvda | 4.90 | 40 | 0.37 | 0.21 | 0.20 | 0.36 | 0.58 | 0.57 | 0.47 |
 | 2022-10-26 | msft | 9.33 | 38 | -0.03 | 0.33 | 0.18 | -0.13 | 0.37 | 0.35 | 0.38 |
 | 2022-10-27 | meta | 10.99 | 38 | 0.07 | -0.07 | 0.06 | -0.06 | 0.24 | 0.38 | 0.34 |
-| 2022-10-28 | amzn | 6.33 | 39 | -0.01 | -0.04 | -0.11 | -0.05 | 0.12 | 0.34 | 0.26 |
+| 2022-10-28 | amzn | 6.33 | 39 | -0.01 | -0.04 | -0.11 | -0.05 | 0.12 | 0.34 | 0.27 |
 | 2023-01-04 | msft | 7.00 | 40 | 0.33 | 0.08 | 0.11 | 0.32 | 0.21 | 0.47 | 0.42 |
-| 2023-02-02 | meta | 9.08 | 37 | -0.01 | 0.03 | -0.11 | 0.09 | 0.39 | 0.26 | 0.21 |
-| 2023-02-23 | nvda | 4.73 | 37 | 0.32 | 0.14 | 0.30 | 0.32 | 0.30 | 0.30 | 0.35 |
-| 2023-04-26 | msft | 6.57 | 39 | 0.08 | 0.28 | 0.25 | -0.04 | 0.24 | 0.39 | 0.27 |
+| 2023-02-02 | meta | 9.08 | 37 | -0.01 | 0.03 | -0.12 | 0.09 | 0.39 | 0.26 | 0.21 |
+| 2023-02-23 | nvda | 4.73 | 37 | 0.32 | 0.14 | 0.29 | 0.32 | 0.30 | 0.30 | 0.35 |
+| 2023-04-26 | msft | 6.57 | 39 | 0.08 | 0.28 | 0.25 | -0.04 | 0.24 | 0.39 | 0.30 |
 | 2023-05-25 | nvda | 12.11 | 41 | 0.23 | 0.07 | 0.17 | 0.21 | 0.50 | 0.54 | 0.52 |
-| 2023-08-04 | aapl | 7.44 | 40 | 0.11 | -0.14 | -0.03 | 0.07 | 0.32 | 0.35 | 0.29 |
-| 2023-10-19 | tsmc | 4.93 | 41 | -0.18 | -0.03 | 0.02 | -0.02 | 0.57 | 0.47 | 0.48 |
-| 2023-10-25 | googl | 9.47 | 39 | -0.10 | 0.08 | -0.10 | -0.12 | 0.32 | 0.49 | 0.46 |
-| 2023-10-27 | amzn | 5.31 | 41 | -0.08 | 0.07 | -0.18 | 0.09 | 0.29 | 0.44 | 0.44 |
-| 2024-01-18 | tsmc | 7.91 | 41 | 0.07 | 0.28 | 0.00 | 0.07 | 0.29 | 0.41 | 0.22 |
-| 2024-02-02 | meta | 16.62 | 39 | -0.06 | 0.17 | 0.00 | -0.10 | 0.37 | 0.40 | 0.40 |
+| 2023-08-04 | aapl | 7.44 | 40 | 0.11 | -0.14 | -0.04 | 0.07 | 0.32 | 0.35 | 0.29 |
+| 2023-10-19 | tsmc | 4.93 | 41 | -0.18 | -0.03 | 0.03 | -0.02 | 0.57 | 0.47 | 0.48 |
+| 2023-10-25 | googl | 9.47 | 39 | -0.10 | 0.08 | -0.11 | -0.12 | 0.32 | 0.49 | 0.46 |
+| 2023-10-27 | amzn | 5.31 | 41 | -0.08 | 0.07 | -0.17 | 0.09 | 0.29 | 0.44 | 0.44 |
+| 2024-01-18 | tsmc | 7.91 | 41 | 0.07 | 0.28 | -0.01 | 0.07 | 0.29 | 0.41 | 0.20 |
+| 2024-02-02 | meta | 16.62 | 39 | -0.06 | 0.17 | 0.01 | -0.10 | 0.37 | 0.40 | 0.40 |
 | 2024-04-25 | meta | 6.58 | 39 | -0.49 | -0.04 | -0.50 | 0.35 | 0.72 | 0.51 | 0.71 |
 | 2024-04-26 | googl | 7.07 | 40 | -0.02 | 0.08 | -0.07 | 0.37 | 0.34 | 0.29 | 0.26 |
 | 2024-05-23 | nvda | 4.92 | 41 | -0.03 | 0.22 | -0.02 | 0.10 | 0.22 | 0.49 | 0.36 |
-| 2024-06-11 | aapl | 5.79 | 41 | 0.25 | 0.07 | 0.27 | 0.29 | 0.37 | 0.28 | 0.33 |
+| 2024-06-11 | aapl | 5.79 | 41 | 0.25 | 0.07 | 0.26 | 0.29 | 0.37 | 0.28 | 0.33 |
 | 2024-10-17 | tsmc | 5.17 | 41 | -0.03 | 0.02 | 0.07 | 0.08 | 0.58 | 0.59 | 0.44 |
-| 2024-11-01 | amzn | 5.29 | 40 | -0.23 | 0.18 | 0.01 | 0.16 | 0.33 | 0.38 | 0.31 |
+| 2024-11-01 | amzn | 5.29 | 40 | -0.23 | 0.18 | 0.02 | 0.16 | 0.33 | 0.38 | 0.31 |
 | 2025-01-22 | msft | 4.96 | 41 | -0.16 | 0.24 | 0.05 | 0.19 | 0.21 | 0.32 | 0.29 |
 | 2025-01-27 | nvda | 7.07 | 34 | 0.24 | 0.25 | 0.40 | 0.28 | 0.31 | 0.45 | 0.35 |
 | 2025-01-30 | msft | 6.82 | 32 | 0.13 | 0.03 | 0.18 | 0.07 | 0.35 | 0.43 | 0.41 |
-| 2025-02-05 | googl | 5.73 | 41 | -0.06 | -0.27 | -0.17 | 0.11 | 0.29 | 0.42 | 0.41 |
+| 2025-02-05 | googl | 5.73 | 41 | -0.06 | -0.27 | -0.18 | 0.11 | 0.29 | 0.42 | 0.41 |
 | 2025-05-01 | msft | 5.74 | 31 | 0.03 | 0.03 | 0.12 | 0.04 | 0.26 | 0.47 | 0.39 |
 | 2025-05-07 | googl | 6.71 | 41 | -0.15 | -0.03 | -0.13 | 0.34 | 0.38 | 0.43 | 0.39 |
 | 2025-07-31 | meta | 10.20 | 33 | -0.16 | 0.25 | -0.02 | 0.12 | 0.30 | 0.26 | 0.25 |
 | 2025-09-03 | googl | 7.58 | 41 | -0.31 | -0.08 | -0.34 | 0.35 | 0.52 | 0.44 | 0.44 |
 | 2025-10-30 | meta | 10.10 | 37 | 0.05 | 0.10 | 0.16 | 0.38 | 0.21 | 0.30 | 0.19 |
-| 2025-10-31 | amzn | 7.26 | 40 | 0.17 | 0.11 | 0.14 | 0.05 | 0.48 | 0.35 | 0.33 |
-| 2026-01-29 | msft | 7.23 | 39 | 0.14 | -0.11 | 0.01 | -0.00 | 0.44 | 0.18 | 0.29 |
+| 2025-10-31 | amzn | 7.26 | 40 | 0.17 | 0.11 | 0.15 | 0.05 | 0.48 | 0.35 | 0.33 |
+| 2026-01-29 | msft | 7.23 | 39 | 0.14 | -0.11 | 0.03 | -0.00 | 0.44 | 0.18 | 0.30 |
 | 2026-04-30 | googl | 7.45 | 37 | 0.00 | 0.16 | -0.04 | 0.14 | 0.37 | 0.42 | 0.41 |
-| 2026-06-25 | aapl | 4.95 | 41 | -0.64 | -0.16 | -0.50 | 0.65 | 0.65 | 0.38 | 0.34 |
+| 2026-06-25 | aapl | 4.95 | 41 | -0.64 | -0.16 | -0.49 | 0.65 | 0.65 | 0.38 | 0.34 |
 | 2026-07-31 | amzn | 8.56 | 40 | -0.45 | -0.38 | -0.56 | 0.62 | 0.28 | 0.25 | 0.26 |
 | 2026-10-29 | googl | 10.44 | 39 | -0.03 | 0.06 | 0.01 | -0.27 | 0.31 | 0.34 | 0.34 |
 
-## Forward (running)
+## Forward (running; version 2.1, never re-scored)
 
 Days scored: 0 of 0 candidates; dropped for fewer than 25 names: 0; Asian name-days whose next local session came more than 5 days later: 0.
 
@@ -203,33 +203,42 @@ Days scored: 0 of 0 candidates; dropped for fewer than 25 names: 0; Asian name-d
 
 | Variant (no verdict) | Days | Spearman B1 | Spearman B2 | Spearman M | Gain M | P(M better) | NDCG M |
 |---|---|---|---|---|---|---|---|
-| M with first hop only | 0 | n/a | n/a | n/a | n/a | n/a | n/a |
-| M with supplier links only | 0 | n/a | n/a | n/a | n/a | n/a | n/a |
-| M with customer links only | 0 | n/a | n/a | n/a | n/a | n/a | n/a |
-| M with rival links only | 0 | n/a | n/a | n/a | n/a | n/a | n/a |
-| M without the theme term | 0 | n/a | n/a | n/a | n/a | n/a | n/a |
-| Other hubs removed from the scored set on every day | 0 | n/a | n/a | n/a | n/a | n/a | n/a |
-| Asian names excluded | 0 | n/a | n/a | n/a | n/a | n/a | n/a |
-| Exposure exponent alpha = 1.0 | 0 | n/a | n/a | n/a | n/a | n/a | n/a |
-| Excluding the hub's earnings days | 0 | n/a | n/a | n/a | n/a | n/a | n/a |
 
 | Date | Hub | Score | Names | rho B1 | rho B2 | rho M | rho B1* | NDCG B1 | NDCG B2 | NDCG M |
 |---|---|---|---|---|---|---|---|---|---|---|
+
+Numbers before a checkpoint are running figures, not a verdict. On the forward set PASS and MARGINAL also need p matched at most 0.05.
+
+| Comparison | Verdict | p placebo | p matched | Matched mean gain | Matched p95 gain | Placebo mean Spearman | Matched mean Spearman |
+|---|---|---|---|---|---|---|---|
+| B2 against B1 (primary) | INCONCLUSIVE | n/a | n/a | n/a | n/a | n/a | n/a |
+| M against B1 (secondary) | INCONCLUSIVE | n/a | n/a | n/a | n/a | n/a | n/a |
+
+Range test for direct suppliers: **INCONCLUSIVE** on 0 name-days (at least 100 needed); 80% coverage n/a (needs 0.70 to 0.90); mean interval score n/a against n/a for the sector-only range, better in n/a of 10,000 day resamples (needs 0.90).
+
+Parameters refitted once on 116 past days and frozen through forward day 40: kappa_customer 0.378, kappa_rival 0.064, kappa_supplier 0.364; phi pooled 0.035. Range percentiles from 741 past supplier name-days: {'model': [-1.525612247799069, 1.407390060771705], 'baseline': [-1.5924926081456106, 1.5110087553419533]}.
+
+Matched-placebo bands by beta_theme as of 2026-12-04; cut points 0.5093, 1.0520.
+- Band 1: anet, avgo, crus, dell, delta, honhai, orcl, qcom, quanta, swks, wistron, wiwynn
+- Band 2: advantest, ase, asml, cls, hpe, ibiden, mpwr, samsung, skhynix, smci, tel, vrt
+- Band 3: amat, amd, amkr, cohr, crdo, intc, klac, lite, lrcx, mrvl, mu
+
+Candidate days not scored yet: 0.
 
 ## Fitted parameters (development set, written to model_param)
 
 | Parameter | Mean | Day-clustered SE | Observations |
 |---|---|---|---|
-| kappa_supplier | 0.434 | 0.165 | 248 |
+| kappa_supplier | 0.442 | 0.167 | 248 |
 | kappa_customer | 0.517 | 0.176 | 73 |
-| kappa_rival | 0.000 | 0.482 | 65 |
-| phi_theme:aapl | -0.070 | 0.165 | 3 |
-| phi_theme:amzn | 0.008 | 0.044 | 6 |
-| phi_theme:googl | 0.026 | 0.045 | 8 |
-| phi_theme:meta | 0.007 | 0.039 | 6 |
-| phi_theme:msft | -0.017 | 0.051 | 7 |
-| phi_theme:nvda | 0.146 | 0.039 | 5 |
-| phi_theme:tsmc | 0.146 | 0.126 | 5 |
+| kappa_rival | -0.015 | 0.481 | 65 |
+| phi_theme:aapl | -0.070 | 0.067 | 3 |
+| phi_theme:amzn | 0.008 | 0.033 | 6 |
+| phi_theme:googl | 0.026 | 0.035 | 8 |
+| phi_theme:meta | 0.007 | 0.032 | 6 |
+| phi_theme:msft | -0.017 | 0.037 | 7 |
+| phi_theme:nvda | 0.146 | 0.031 | 5 |
+| phi_theme:tsmc | 0.146 | 0.067 | 5 |
 | phi_theme_pooled | 0.045 | 0.028 | 40 |
 
 ## Version 1

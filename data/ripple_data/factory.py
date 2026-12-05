@@ -1,0 +1,24 @@
+from ripple_contracts.protocols import FilingSource, KnowledgeBase
+from ripple_contracts.settings import Settings
+from ripple_data.kb.sqlite_kb import SqliteKB
+from ripple_data.prices import StoredReactions
+from ripple_data.sources.edgar import EdgarClient
+
+
+def open_sqlite_kb(settings: Settings) -> SqliteKB:
+    kb = SqliteKB(settings.db_path, settings.docs_dir)
+    kb.event_store.reactions = StoredReactions(kb.market)
+    return kb
+
+
+def open_kb(settings: Settings) -> KnowledgeBase:
+    return open_sqlite_kb(settings)
+
+
+def open_edgar(settings: Settings) -> EdgarClient:
+    kb = SqliteKB(settings.db_path, settings.docs_dir)
+    return EdgarClient(settings, kb.documents, on_close=kb.close)
+
+
+def open_filing_source(settings: Settings) -> FilingSource:
+    return open_edgar(settings)

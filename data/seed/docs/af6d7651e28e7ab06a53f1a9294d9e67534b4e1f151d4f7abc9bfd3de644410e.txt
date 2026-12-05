@@ -1,0 +1,27 @@
+irements.
+
+•Our business is affected by U.S. government regulations restricting outbound investments in China.
+
+•Risks related to our intellectual property, including, but not limited to, the following:
+
+•We may face claims of intellectual property infringement, misappropriation or other violations, which could be time-consuming or costly to defend or settle, result in the loss of significant rights or harm our relationships with our customers or reputation in the industry.
+
+•We face risks related to the protection of our intellectual property, particularly outside the United States.
+
+PART I
+
+Item 1. Business
+
+Company Overview
+
+At Credo, our mission is to redefine high-speed connectivity by delivering breakthrough solutions that enable the next generation of AI-driven applications. We are committed to enabling faster, more reliable, more energy-efficient, and scalable solutions that support the ever-expanding demands of AI, cloud computing and hyperscale networks.
+
+Our connectivity solutions are optimized for optical and electrical Ethernet and PCIe applications, including the 100G (or Gigabits per second), 200G, 400G, 800G and emerging 1.6T (or Terabits per second) ethernet markets and the 32G PCIe5 and upcoming 64G PCIe6 markets. Our products are based on our Serializer/Deserializer (SerDes) and Digital Signal Processor (DSP) technologies. Our product families include integrated circuits (ICs), Active Electrical Cables (AECs) and SerDes Chiplets. Our intellectual property (IP) solutions consist primarily of SerDes IP licensing.
+
+Data generation has increased dramatically over the past ten years, creating new and complicated challenges in both circuit and system design. Our proprietary SerDes and DSP technologies enable us to achieve similar performance to leading competitors’ products but at a lower cost and more highly available legacy node (n-1 advantage). Beyond power and performance, Credo continues to innovate to address customers’ system level requirements. We partner with Microsoft on our HiWire Switch AEC and open-source implementation that helps realize Microsoft’s vision for a highly reliable network-managed dual-Top-of-Rack (ToR) architecture (a network architecture design in which computing equipment located within the same or an adjacent rack are, for redundancy, connected to two in-rack network switches, which are, in turn, connected to aggregation switches via fiber optic cables), overcome complex and slow legacy enterprise approaches, simplify deployment and improve connection reliability in the data center.
+
+The multibillion-dollar data infrastructure market that we serve is driven largely by hyperscale data centers (hyperscalers), as well as general compute, AI/ML infrastructure, multi-service operators (MSOs) and mobile network operators (MNOs). The demands for increased bandwidth, improved power and cost efficiency and heightened security have simultaneously and dramatically expanded as work, education and entertainment have rapidly digitized across myriad endpoint users.
+
+We design, market and sell both product, software and IP solutions. We help define industry conventions and standards within the markets we target by collaborating with technology leaders and standards bodies. We contract with a variety of manufacturing partners to build our products based on our proprietary SerDes and DSP technologies. We develop standard solutions we can sell broadly to our end markets and also develop tailored solutions designed to address specific customer needs. Once developed, these tailored solutions can generally be broadly leveraged across our portfolio and we are able to sell the part or license the IP to the broader market.
+
+We have global sales, marketing and business development teams responsible for identifying and building our customer relationships. We sell our products to hyperscalers and cloud infrastructure providers, as well as MNO, MSO, 5G wireless, enterprise networking and high performance computing (HPC) customers. We are engaged with all of the

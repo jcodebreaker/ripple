@@ -1,0 +1,21 @@
+ere founded in 1987 as a joint venture among the R.O.C. government and other private investors and were incorporated in the R.O.C. as a company limited by shares on February 21, 1987. Since our establishment, we have built a strong position in manufacturing capacity as a dedicated foundry. Our common shares have been listed on the Taiwan Stock Exchange since September 5, 1994, and our ADSs have been listed on the New York Stock Exchange (“NYSE”) since October 8, 1997.
+
+Our Principal Office
+
+Our principal executive office is located at No. 8, Li-Hsin Road 6, Hsinchu Science Park, Hsinchu, Taiwan, Republic of China. Our telephone number at that office is [redacted]. Our website is www.tsmc.com. Information contained on our website is not incorporated herein by reference and does not constitute part of this annual report.
+
+13
+
+Table of Contents
+
+Business Overview of the Company
+
+As a foundry, we manufacture semiconductors using our manufacturing processes for our customers based on proprietary integrated circuit designs provided by them. We offer a comprehensive range of wafer fabrication processes, including processes to manufacture complementary metal-oxide-semiconductor (“CMOS”) logic, mixed-signal, radio frequency (“RF”), embedded memory, bipolar complementary metal-oxide-semiconductor (“BiCMOS”, which uses CMOS transistors in conjunction with bipolar junction transistor) mixed-signal and others. We also offer design, mask making, TSMC 3DFabric® advanced silicon stacking and packaging technologies, and testing services. We produced 34% of the “Foundry 2.0” industry, which we define as all logic wafer manufacturing, packaging, testing, mask-making and others, an increase from 28% in 2023.
+
+We believe that our scale and capacity, particularly for advanced technologies, is a major competitive advantage. Please see “– Semiconductor Manufacturing Capacity and Technology” and “– Capacity Management and Technology Upgrade Plans” for a further discussion of our capacity.
+
+We count among our customers many of the world’s leading semiconductor companies, ranging from fabless semiconductor companies, system companies to integrated device manufacturers, including, but not limited to, Advanced Micro Devices, Inc., Amazon Web Services, Inc., Broadcom Inc., Intel Corporation, MediaTek Inc., NVIDIA Corporation, NXP Semiconductors N.V., Qualcomm Inc., Renesas Electronics Corporation and Sony Semiconductor Solutions Corporation.
+
+Our Semiconductor Facilities
+
+We currently operate one 150mm wafer fab, six 200mm wafer fabs, nine 300mm wafer fabs, and five advanced backend fabs. Our corporate headquarters and nine of our fabs are located in the Hsinchu Science Park, two fabs are located in the Central Taiwan Science Park, five fabs are located in the Southern Taiwan Science Park, two fabs are located in the United States, one fab is located in Shanghai, one fab is located in Nanjing, and one fab is located in Japan. Our corporate headquarters and our nine fabs in Hsinchu Science Park occupy parcels of land of a total of approximately 1,440,012 square meters, of which, approximately 1,296,797 square meters of land is leased by us from the Hsinchu Science Park Administration for our eight fabs in Hsinchu Science Park under agreements that will be up for renewal between December 2026 and December 2044, and approximately 143,215 square meters of land is owned by us, where Advanced Backend Fab 6 and related offices are located. We have leased from the Central Taiwan Science Park Administration a parcel of land of approximately 590,457 square meters for our Taichung fabs under agreements that will be up for renewal between September 2029 and June 2041. We have leased from the Southern Taiwan Science Park Administration approximately 2,321,466 square meters of land for our fabs in the Southern Taiwan Science Park under agreements that will be up for renewal between November 2029 and March 2045. We have leased from the Kaohsiung City Government approximately 400,177 square meters of land in the Kaohsiung Nanzih Technology Industrial Park, where Fab 22 will be located, under agreements that will be up for renewal by December 2026. TSMC Washington, LLC (“TSMC Washington”) owns a parcel of land of approximately 1,052,186 square meters in the State of Washington in the United S

@@ -1,0 +1,83 @@
+event reported)
+
+ADVANCED MICRO DEVICES, INC.
+
+(Exact name of registrant as specified in its charter)
+
+Delaware
+
+001-07882
+
+94-1692300
+
+(State or Other Jurisdiction of
+
+Incorporation)
+
+(Commission
+
+File Number)
+
+(IRS Employer
+
+Identification Number)
+
+2485 Augustine Drive
+
+Santa Clara, California 95054
+
+(Address of principal executive offices) (Zip Code)
+
+[redacted]
+
+(Registrant’s telephone number, including area code)
+
+N/A
+
+(Former Name or Former Address, if Changed Since Last Report)
+
+Check the appropriate box below if the Form 8-K filing is intended to simultaneously satisfy the filing obligation of the registrant under any of the following provisions:
+
+☐
+
+Written communications pursuant to Rule 425 under the Securities Act (17 CFR 230.425)
+
+☐
+
+Soliciting material pursuant to Rule 14a-12 under the Exchange Act (17 CFR 240.14a-12)
+
+☐
+
+Pre-commencement communications pursuant to Rule 14d-2(b) under the Exchange Act (17 CFR 240.14d-2(b))
+
+☐
+
+Pre-commencement communications pursuant to Rule 13e-4(c) under the Exchange Act (17 CFR 240.13e-4(c))
+
+Securities registered pursuant to Section 12(b) of the Act:
+
+Title of each class
+
+Trading Symbol(s)
+
+Name of each exchange on which registered
+
+Common Stock, $0.01 par value
+
+AMD
+
+The Nasdaq Global Select Market
+
+Indicate by check mark whether the registrant is an emerging growth company as defined in Rule 405 of the Securities Act of 1933 (§230.405 of this chapter) or Rule 12b-2 of the Securities Exchange Act of 1934 (§240.12b-2 of this chapter). Emerging growth company ☐
+
+If an emerging growth company, indicate by check mark if the registrant has elected not to use the extended transition period for complying with any new or revised financial accounting standards provided pursuant to Section 13(a) of the Exchange Act. ☐
+
+Item 1.01 Entry into a Material Definitive Agreement.
+
+Warrant
+
+On February 23, 2026, in connection with a strategic arrangement between Advanced Micro Devices, Inc. (“AMD”) and Meta Platforms, Inc. (“Meta") governing the purchase of AMD Instinct™ GPU products by Meta, AMD issued to Meta a performance-based warrant (the “Warrant”) to purchase up to an aggregate of 160 million shares of common stock of AMD (the “Warrant Shares”) at an exercise price of $0.01 per share.
+
+Under the arrangement, the parties entered into an amendment to that certain Master Purchase Agreement dated May 23, 2023 (the “Agreement”) and concurrent with the Warrant issuance, Meta agreed to a binding commitment under the Agreement to purchase (directly or through its affiliates, or indirectly through authorized third parties (“Authorized Purchasers”)) the initial one (1) gigawatt equivalent of certain AMD Instinct GPU products. The Warrant Shares vest in tranches based on milestones tied to purchases of certain AMD Instinct GPU products by Meta or its affiliates, or through Authorized Purchasers for the sole benefit of Meta or its affiliates, with the first tranche of Warrant Shares vesting upon shipment of the initial one (1) gigawatt equivalent of certain AMD Instinct GPU products, and full vesting for the 160 million Warrant Shares contingent upon Meta, its affiliates or Authorized Purchasers purchasing six (6) gigawatt equivalent of certain AMD Instinct GPU products. Vesting of Warrant Shares are further subject to achievement of specified AMD stock price thresholds that escalate to $600 per share for the final tranche. Additionally, each tranche of vested Warrant Shares is subject to the fulfillment of certain other technical and commercial conditions by Meta prior to exercise.
+
+Subject to the terms and conditions therein, the Warrant is exercisable in whole or in part after the date of issuance until 5:00 p.m. Eastern time on February 23, 2031, at Meta’s election, by cash payment or cashless exercise. The Warrant may not be transferred other than to controlled affiliates without AMD’s consent. The Warrant Shares are freely tradeable, subject to securities laws and specified limitations. Meta has certain customary registration rights, including demand 

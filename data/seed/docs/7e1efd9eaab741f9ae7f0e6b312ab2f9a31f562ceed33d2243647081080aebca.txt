@@ -1,0 +1,152 @@
+, engineering capabilities, and manufacturing operations while expanding our ability to provide integrated, system-level solutions across mobile and a broad range of diversified markets, including physical AI and connected edge, defense and aerospace, data center and networking, and automotive.
+
+Because the combination was completed after the end of fiscal 2026, our consolidated financial results and other historical operating information for fiscal 2026 presented in this Annual Report on Form 10-K generally do not include Qorvo unless otherwise indicated. References to the combined company’s capabilities, markets, employees, customers, intellectual property, or manufacturing footprint reflect the Company following completion of the transaction and are identified as post-combination information where applicable.
+
+Over the past two decades, Skyworks has invested in technologies spanning cellular, advanced Wi-Fi®, enhanced GPS, Bluetooth®, precision timing, power management, acoustic filtering, and other RF and mixed-signal capabilities. Through organic growth and strategic acquisitions, including the Qorvo combination, we are seeking to expand our technology platform, addressable markets, revenue base, and customer set.
+
+Our combined capabilities position us to address opportunities in mobile and in diversified markets, including physical AI and connected edge applications, defense and aerospace, data center and networking, and automotive. Our technology portfolio spans RF solutions, acoustic filtering, power management, precision timing, wired and wireless connectivity, sensing, advanced packaging, and system-level integration.
+
+We serve a broad global customer base that includes leading smartphone and consumer-device manufacturers, automotive suppliers, defense and aerospace companies, communications-equipment providers, data center and networking companies, industrial manufacturers, and distributors. Our competitors vary by product line and end market and include Analog Devices, Broadcom, Cirrus Logic, Infineon Technologies, MACOM Technology Solutions, Monolithic Power Systems, Murata Manufacturing, NXP Semiconductors, Qualcomm, Renesas Electronics, SiTime, Texas Instruments, and other diversified and specialized semiconductor suppliers.
+
+We operate worldwide with engineering, manufacturing, sales, and service facilities throughout Asia, Europe, and North America. Our Internet address is www.skyworks.com. We make available free of charge on our website our Annual Report on Form 10-K, quarterly reports on Form 10-Q, current reports on Form 8-K, and amendments to those reports as soon as reasonably practicable after we electronically file such material with, or furnish it to, the SEC. The information contained on our website is not incorporated by reference in this Annual Report on Form 10-K and the inclusion of our website address in this report is an inactive textual reference only. Our SEC filings are also available to the public at www.sec.gov.
+
+Industry Background
+
+Demand for higher-performance RF, power management, timing, connectivity, and mixed-signal solutions is expanding across a broad range of applications. In mobile, the continued evolution of 5G, 5G-Advanced, Wi-Fi, and emerging standards is increasing RF complexity and the need for greater integration. In our diversified markets, growth is being driven by physical AI and connected edge applications, defense modernization and space systems, expanding data center and networking infrastructure, and increasing semiconductor content in vehicles.
+
+The speed and ultra-low latency characteristics inherent in 5G technology are dramatically altering wireless connectivity, creating a market for diverse and transformative applications, and changing how individuals live, work, play, and learn. Most of the world’s largest economies have implemented commercial 5G networks, and the world’s leading smartphone manufacturers have launched multiple generations of 5G-enabled devices.
+
+In mobile, increasing numbers of frequency bands transmit and receive paths, and connectivity standards require higher levels of filtering, tuning, power amplificat
+
+[...]
+
+l, as it believes that doing so best depicts how the nature, amount, timing, and uncertainty of revenue and cash flows are affected by economic factors. Individually insignificant OEMs are presented based upon the location of the Company’s direct customer, which is typically a distributor.
+
+72
+
+Table of Contents
+
+Net revenue by geographic area is as follows (in millions):
+
+Fiscal Years Ended
+
+October 2, 2026 October 3, 2025 September 27, 2024
+
+United States $ 3,023.2 $ 3,157.1 $ 3,202.2
+
+Taiwan 292.9 259.1 317.5
+
+China 254.4 254.2 303.4
+
+Europe, Middle East, and Africa 178.9 185.8 114.5
+
+South Korea 170.8 190.1 203.9
+
+Other Asia-Pacific 39.4 40.6 36.5
+
+Total net revenue $ 3,959.6 $ 4,086.9 $ 4,178.0
+
+Net revenue by sales channel is as follows (in millions):
+
+Fiscal Years Ended
+
+October 2, 2026 October 3, 2025 September 27, 2024
+
+Distributors $ 3,394.0 $ 3,525.6 $ 3,622.6
+
+Direct customers 565.6 561.3 555.4
+
+Total net revenue $ 3,959.6 $ 4,086.9 $ 4,178.0
+
+The Company’s revenue from external customers is generated principally from the sale of semiconductor products. Accordingly, the Company considers its product offerings to be similar in nature and therefore not segregated for reporting purposes.
+
+Property, plant, and equipment, net based on the physical locations within the indicated geographic areas are as follows (in millions):
+
+As of
+
+October 2, 2026 October 3, 2025
+
+Japan $ 459.6 $ 461.0
+
+Mexico 327.7 264.0
+
+Singapore 223.1 215.0
+
+United States 160.2 226.8
+
+Rest of world 27.0 27.8
+
+Total property, plant, and equipment, net $ 1,197.6 $ 1,194.6
+
+Concentrations
+
+Financial instruments that potentially subject the Company to concentration of credit risk consist principally of trade accounts receivable. Trade accounts receivable are primarily derived from sales to manufacturers of communications and consumer products and electronic component distributors. The Company performs ongoing credit evaluations of customers.
+
+During fiscal 2026, fiscal 2025, and fiscal 2024, Apple, through sales to multiple distributors and contract manufacturers for multiple applications including smartphones, tablets, desktop and notebook computers, watches, and other devices, in the aggregate accounted for 61%, 67%, and 69% of the Company’s net revenue, respectively.
+
+The Company’s three largest accounts receivable balances comprised 75% and 82% of aggregate gross accounts receivable as of October 2, 2026 and October 3, 2025, respectively.
+
+73
+
+Table of Contents
+
+15. SUPPLEMENTAL FINANCIAL INFORMATION
+
+Other current assets consist of the following (in millions):
+
+As of
+
+October 2, 2026 October 3, 2025
+
+Prepaid expenses $ 228.0 $ 201.0
+
+Assets held for sale 12.5 —
+
+Other 273.1 149.0
+
+Total other current assets $ 513.6 $ 350.0
+
+During the fourth quarter of fiscal 2026, the Company committed to a plan to sell certain property, plant and equipment associated with its Woburn, Massachusetts facility. As of October 2, 2026, the assets met the criteria to be classified as held for sale and were measured at the lower of their carrying amount or fair value less costs to sell. In connection with the classification, the Company recorded an impairment charge of approximately $25.7 million within restructuring, impairment, and other charges. The remaining carrying value of approximately $12.5 million was classified as assets held for sale in the Consolidated Balance Sheet. The Company expects to complete the sale within one year.
+
+Other current liabilities consist of the following (in millions):
+
+As of
+
+October 2, 2026 October 3, 2025
+
+Accrued customer liabilities $ 241.9 $ 202.8
+
+Accrued taxes 71.6 71.3
+
+Short-term operating lease liabilities 37.0 36.8
+
+Other 82.3 96.2
+
+Total other current liabilities $ 432.8 $ 407.1
+
+16. DEBT
+
+Debt consists of the following (in millions, except percentages):
+
+Effective Interest Rate As of
+
+October 2, 2026 October 3, 2025
+
+1.80% Senior Notes due 2026 — % $ — $ 500.0
+
+5.00% Senior Notes due 2028 5.39 % 800.0 —
+
+3.00% Senior Notes due 2031 3.13 % 500.0 500.0
+
+5.75% Senior Notes due 2032 5.92 % 600.0 —
+
+6.25% Senior Notes due 2036 6.47 % 600.0 —
+
+Unamortized debt discount and issuance costs (27.2) (4.2)
+
+Total debt 2,472.8 995.8
+
+Less: current portion of long-term debt — (499.4)
+
+Total long-term debt
+$ 2,472.8

@@ -1,0 +1,53 @@
+sults.
+
+“The first quarter was a step in the right direction, but there are no quick fixes as we work to get back on a path to gaining market share and driving sustainable growth,” said Lip-Bu Tan, Intel CEO. “I am taking swift actions to drive better execution and operational efficiency while empowering our engineers to create great products. We are going back to basics by listening to our customers and making the changes needed to build the new Intel.”
+
+“It was a solid start to the year as we executed well on our priorities,” said David Zinsner, Intel CFO. “The current macro environment is creating elevated uncertainty across the industry, which is reflected in our outlook. We are taking a disciplined and prudent approach to support continued investment in our core products and foundry businesses while maximizing operational cost savings and capital efficiency.”
+
+Driving Greater Execution and Efficiency
+
+Intel is taking actions to drive better, more efficient execution across the business. The plan includes streamlining the organization, eliminating management layers and enabling faster decision-making. In taking these actions, Intel will focus on empowering engineering talent to create great products and driving greater accountability across the company while making it easier for customers to do business with Intel.
+
+In line with these actions, Intel is reducing its non-GAAP operating expense target to approximately $17 billion in 2025, down from its previously stated goal of $17.5 billion, and is now targeting $16 billion in 2026. Operating expenses include research and development (R&D), and marketing, general and administrative (MG&A). Intel expects to have restructuring charges associated with these actions, some of which may be included in its non-GAAP results. Since the company has not yet estimated these charges, they are not included in its guidance.
+
+Additionally, further operational efficiencies and better utilization of construction-in-progress assets allow Intel to reduce its gross capital expenditures1 target to $18 billion for 2025, down from the company's previous target of $20 billion, while still expecting net capital expenditures2 of approximately $8 billion to $11 billion. Intel will continue to focus investment in its core business as it drives operational efficiency.
+
+1 Gross capital expenditures refers to GAAP additions to property, plant and equipment.
+
+2 Net capital expenditures, a non-GAAP financial measure, is defined as additions to property, plant and equipment, net of proceeds from capital-related government incentives and partner contributions. See below for more information on and reconciliations of Intel's non-GAAP financial measures.
+
+Intel/Page 2
+
+Q1 2025 Financial Results
+
+GAAP Non-GAAP
+
+Q1 2025 Q1 2024 vs. Q1 2024 Q1 2025 Q1 2024 vs. Q1 2024
+
+Revenue ($B) $12.7 $12.7 flat
+
+Gross margin 36.9% 41.0% down 4.1 ppts 39.2% 45.1% down 5.9 ppts
+
+R&D and MG&A ($B) $4.8 $5.9 down 19% $4.3 $5.0 down 15%
+
+Operating margin (loss) (2.4)% (8.4)% up 6 ppts 5.4% 5.7% down 0.3 ppts
+
+Tax rate (51.4)% 39.2% down 90.6 ppts 12.0% 13.0% down 1 ppt
+
+Net income (loss) attributable to Intel ($B) $(0.8) $(0.4) down 115% $0.6 $0.8 down 24%
+
+Earnings (loss) per share attributable to Intel—diluted $(0.19) $(0.09) down 111% $0.13 $0.18 down 28%
+
+In the first quarter, the company generated $0.8 billion in cash from operations.
+
+Full reconciliations between GAAP and non-GAAP measures are provided below.
+
+Business Unit Summary
+
+In the first quarter of 2025, the company made an organizational change to integrate the Network and Edge Group (NEX) into CCG and DCAI and modified Intel's segment reporting to align to this and certain other business reorganizations. All prior-period segment data has been retrospectively adjusted to reflect the way Intel's chief operating decision maker internally receives information and manages and monitors the company's operating segment performance starting in fiscal year 2025. There are no changes to Intel's consolidated financial statements for any prior periods.
+
+Business Unit Revenue and Trends
+Q1 20253
+vs. Q1 2024
+
+Intel Pro

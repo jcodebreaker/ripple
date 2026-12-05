@@ -1,0 +1,43 @@
+entity_id,name,short_name,ticker,yf_symbol,alt_yf_symbol,country,calendar,currency,role,role_class,is_hub,founder_led,cik,aliases
+nvda,NVIDIA Corporation,Nvidia,NVDA,NVDA,,US,US,USD,Designs AI chips,chip_designer,1,1,0001045810,NVIDIA|NVIDIA Corp
+amd,"Advanced Micro Devices, Inc.",AMD,AMD,AMD,,US,US,USD,Designs processors and AI chips,chip_designer,0,0,0000002488,Advanced Micro Devices
+avgo,Broadcom Inc.,Broadcom,AVGO,AVGO,,US,US,USD,Designs custom and networking chips,chip_designer,0,0,0001730168,Broadcom Inc
+mrvl,"Marvell Technology, Inc.",Marvell,MRVL,MRVL,,US,US,USD,Designs data-centre chips,chip_designer,0,0,0001835632,Marvell Technology
+intc,Intel Corporation,Intel,INTC,INTC,,US,US,USD,Designs and makes processors,chip_designer,0,0,0000050863,Intel Corp
+qcom,QUALCOMM Incorporated,Qualcomm,QCOM,QCOM,,US,US,USD,Designs phone chips,chip_designer,0,0,0000804328,QUALCOMM
+msft,Microsoft Corporation,Microsoft,MSFT,MSFT,,US,US,USD,Buys AI chips for its cloud,cloud_buyer,1,0,0000789019,Microsoft Corp|Microsoft Azure|Azure
+googl,Alphabet Inc.,Alphabet,GOOGL,GOOGL,,US,US,USD,Buys AI chips for its cloud,cloud_buyer,1,0,0001652044,Google|Google Cloud|Alphabet Inc
+amzn,"Amazon.com, Inc.",Amazon,AMZN,AMZN,,US,US,USD,Buys AI chips for its cloud,cloud_buyer,1,0,0001018724,Amazon.com|Amazon Web Services|AWS
+meta,"Meta Platforms, Inc.",Meta,META,META,,US,US,USD,Buys AI chips for its data centres,cloud_buyer,1,1,0001326801,Meta Platforms|Facebook
+orcl,Oracle Corporation,Oracle,ORCL,ORCL,,US,US,USD,Buys AI chips for its cloud,cloud_buyer,0,0,0001341439,Oracle Corp|Oracle Cloud Infrastructure
+aapl,Apple Inc.,Apple,AAPL,AAPL,,US,US,USD,Makes phones and computers,device_maker,1,0,0000320193,Apple Inc
+tsmc,Taiwan Semiconductor Manufacturing Company Limited,TSMC,TSM,TSM,2330.TW,TW,US,USD,Makes chips for chip designers,foundry,1,0,0001046179,Taiwan Semiconductor Manufacturing Company|Taiwan Semiconductor|TSMC
+samsung,"Samsung Electronics Co., Ltd.",Samsung Electronics,005930,005930.KS,,KR,KR,KRW,Makes memory and contract chips,memory,0,0,,Samsung Electronics|Samsung
+skhynix,SK hynix Inc.,SK Hynix,000660,000660.KS,,KR,KR,KRW,Makes AI memory,memory,0,0,,SK hynix|SK Hynix Inc|Hynix
+mu,"Micron Technology, Inc.",Micron,MU,MU,,US,US,USD,Makes memory chips,memory,0,0,0000723125,Micron Technology|Micron
+asml,ASML Holding N.V.,ASML,ASML,ASML,,NL,US,USD,Makes chip lithography machines,equipment,0,0,0000937966,ASML Holding
+amat,"Applied Materials, Inc.",Applied Materials,AMAT,AMAT,,US,US,USD,Makes chipmaking equipment,equipment,0,0,0000006951,Applied Materials
+lrcx,Lam Research Corporation,Lam Research,LRCX,LRCX,,US,US,USD,Makes chipmaking equipment,equipment,0,0,0000707549,Lam Research|LAM Research
+klac,KLA Corporation,KLA,KLAC,KLAC,,US,US,USD,Makes chip inspection equipment,equipment,0,0,0000319201,KLA Corp|KLA-Tencor
+tel,Tokyo Electron Limited,Tokyo Electron,8035,8035.T,,JP,JP,JPY,Makes chipmaking equipment,equipment,0,0,,Tokyo Electron|TEL
+advantest,Advantest Corporation,Advantest,6857,6857.T,,JP,JP,JPY,Makes chip test equipment,equipment,0,0,,Advantest|Advantest America
+ase,ASE Technology Holding Co.,ASE,ASX,ASX,3711.TW,TW,US,USD,Packages and tests chips,packaging,0,0,0001122411,ASE Technology|Advanced Semiconductor Engineering|Siliconware Precision Industries|SPIL
+amkr,"Amkor Technology, Inc.",Amkor,AMKR,AMKR,,US,US,USD,Packages and tests chips,packaging,0,0,0001047127,Amkor Technology|Amkor
+smci,"Super Micro Computer, Inc.",Supermicro,SMCI,SMCI,,US,US,USD,Builds AI servers,server_maker,0,1,0001375365,Super Micro Computer|Super Micro|Supermicro
+dell,Dell Technologies Inc.,Dell,DELL,DELL,,US,US,USD,Builds servers and PCs,server_maker,0,1,0001571996,Dell Technologies|Dell/EMC
+hpe,Hewlett Packard Enterprise Company,HPE,HPE,HPE,,US,US,USD,Builds servers and networks,server_maker,0,0,0001645590,Hewlett Packard Enterprise|Hewlett-Packard Enterprise
+honhai,Hon Hai Precision Industry Co. Ltd.,Foxconn,2317,2317.TW,,TW,TW,TWD,Assembles servers and devices,server_maker,0,0,,Hon Hai|Hon Hai Precision Industry|Foxconn|Foxconn Hon Hai
+quanta,Quanta Computer Inc.,Quanta,2382,2382.TW,,TW,TW,TWD,Builds cloud servers,server_maker,0,0,,Quanta Computer
+wistron,Wistron Corporation,Wistron,3231,3231.TW,,TW,TW,TWD,Builds AI servers,server_maker,0,0,,Wistron Corp
+wiwynn,Wiwynn Corporation,Wiwynn,6669,6669.TW,,TW,TW,TWD,Builds cloud servers,server_maker,0,0,,Wiwynn Corp
+anet,"Arista Networks, Inc.",Arista,ANET,ANET,,US,US,USD,Makes data-centre network switches,networking,0,0,0001596532,Arista Networks
+cls,Celestica Inc.,Celestica,CLS,CLS,,CA,US,USD,Builds network and server hardware,networking,0,0,0001030894,Celestica Inc
+cohr,Coherent Corp.,Coherent,COHR,COHR,,US,US,USD,Makes optical parts for networks,networking,0,0,0000820318,Coherent Corp|II-VI
+lite,Lumentum Holdings Inc.,Lumentum,LITE,LITE,,US,US,USD,Makes optical parts for networks,networking,0,0,0001633978,Lumentum Holdings
+crdo,Credo Technology Group Holding Ltd,Credo,CRDO,CRDO,,US,US,USD,Makes high-speed connectivity chips,networking,0,0,0001807794,Credo Technology
+vrt,Vertiv Holdings Co,Vertiv,VRT,VRT,,US,US,USD,Makes data-centre power and cooling,power_cooling,0,0,0001674101,Vertiv Holdings
+delta,"Delta Electronics, Inc.",Delta Electronics,2308,2308.TW,,TW,TW,TWD,Makes power supplies and cooling,power_cooling,0,0,,Delta Electronics
+mpwr,"Monolithic Power Systems, Inc.",Monolithic Power,MPWR,MPWR,,US,US,USD,Makes power-management chips,components,0,1,0001280452,Monolithic Power Systems
+ibiden,"IBIDEN Co., Ltd.",Ibiden,4062,4062.T,,JP,JP,JPY,Makes chip package substrates,components,0,0,,IBIDEN|Ibiden Co
+swks,"Skyworks Solutions, Inc.",Skyworks,SWKS,SWKS,,US,US,USD,Makes phone radio chips,components,0,0,0000004127,Skyworks Solutions
+crus,"Cirrus Logic, Inc.",Cirrus Logic,CRUS,CRUS,,US,US,USD,Makes audio and mixed-signal chips,components,0,0,0000772406,Cirrus Logic

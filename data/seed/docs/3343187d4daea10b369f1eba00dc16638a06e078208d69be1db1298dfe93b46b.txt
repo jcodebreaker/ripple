@@ -1,0 +1,443 @@
+velop new products and technologies continue to
+
+rise – a trend we expect to persist. Developing new technologies
+
+demands substantial R&D investments from both ASML and our
+
+suppliers. Suppliers may be unable or unwilling to commit the
+
+necessary resources for continued (co-)development, which has
+
+led and can continue to lead to ASML funding these R&D efforts
+
+or limiting our own investment capacity.
+
+If our R&D initiatives fail to deliver the desired technologies on
+
+time or at all, we may struggle to launch new products, services,
+
+or innovations – and risk not recovering our R&D expenditures.
+
+Additionally, during periods of high customer demand, we may
+
+need to prioritize production over R&D activities which may hinder
+
+the advancement or success of new product introductions.
+
+The semiconductor equipment industry is highly competitive.
+
+Our competitiveness depends on our ability to develop new and
+
+enhanced products and services that bring value to our customers
+
+and are competitively priced and introduced on a timely basis – as
+
+well as our ability to protect and defend our intellectual property,
+
+trade secrets or other proprietary information.
+
+We compete primarily with Canon and Nikon in respect of DUV
+
+systems. Both have substantial financial resources and broad
+
+patent portfolios. Each continues to offer products that compete
+
+directly with our DUV systems, which may impact our sales or
+
+business. In addition, adverse market conditions, long-term
+
+overcapacity or a decrease in the value of the Japanese yen in
+
+relation to the euro have increased and could continue to increase
+
+price-based competition, resulting in lower prices and lower
+
+sales and margins.
+
+We also face competition from new competitors with substantial
+
+financial resources, as well as from those driven by the ambition
+
+of self-sufficiency in the geopolitical context. Furthermore, we
+
+may face competition from alternative technological solutions
+
+or semiconductor manufacturing processes.
+
+We also compete with providers of applications that support or
+
+enhance complex patterning solutions, such as Applied Materials
+
+Inc. and KLA-Tencor Corporation. These applications compete
+
+with our offerings, which is a significant part of our business.
+
+STRATEGIC REPORT
+
+CORPORATE GOVERNANCE
+
+SUSTAINABILITY
+
+FINANCIALS
+
+ASML Annual Report 2025
+
+67
+
+At a glance
+
+Q&A with the CEO
+
+Our business
+
+Financial performance
+
+Risk and security
+
+Risk factors (continued)
+
+Strategic (continued)
+
+The semiconductor industry can be cyclical, and we may be adversely affected by any downturn
+
+We derive most of our revenues from the sale of a
+
+relatively small number of products
+
+Failure to adequately protect intellectual property
+
+could harm our business
+
+The semiconductor industry has historically been cyclical. As
+
+a supplier to the global semiconductor industry, we are subject
+
+to its business cycles. The timing, duration and volatility are difficult
+
+to predict and can have a significant impact on semiconductor
+
+equipment manufacturers including ASML. Newer entrants to the
+
+industry, including Chinese semiconductor manufacturers, could
+
+increase the risk of cyclicality in the future. Certain key end-market
+
+customers – Logic and Memory – exhibit different levels of
+
+cyclicality and different business cycles. Cyclicality may be
+
+worsened by the geopolitical situation – for example, if countries
+
+increase semiconductor capacity for higher levels of self-
+
+sufficiency, thereby creating global overcapacity.
+
+Sales of our lithography systems, services and other holistic
+
+lithography products depend in large part on the level of capital
+
+expenditures by semiconductor manufacturers. These in turn
+
+are influenced by industry cycles, the drive for technological
+
+sovereignty and a range of competitive and other factors, including
+
+semiconductor industry conditions and prospects. The timing and
+
+magnitude of capital expenditures of our customers also impact
+
+the available production capacity of the industry to produce chips,
+
+which can lead to imbalances in the supply and demand.
+
+Reductions or delays in capital expendi
+
+[...]
+
+r of our customers and suppliers are located
+
+outside of the US. Rise in tariffs increase our costs for importing
+
+materials, parts and components and can negatively impact our
+
+margins and reduce our competitiveness. Tariffs also increase the
+
+cost for customers of importing our products, which could harm
+
+customer demand for our products.
+
+ASML is also subject to export control regulations in jurisdictions
+
+outside the EU and US. Developments in multilateral and bilateral
+
+treaties, national regulations, and trade, security, and investment
+
+policies have already impacted – and may continue to impact – our
+
+operations, as well as those of our suppliers and customers.
+
+These developments, as well as a global push for technological
+
+sovereignty, may lead to long-term shifts in global trade dynamics,
+
+competition, and technology supply chains, which could potentially
+
+affect our business and growth prospects. Customers in China
+
+represented 29.1% of our 2025 total net sales and 36.1% of our
+
+2024 net sales. Countries affected by export control restrictions
+
+may also introduce countermeasures, which could result in
+
+conflicting regulations and legal liabilities.
+
+The semiconductor industry relies on raw materials that are controlled
+
+by specific countries. In the current geopolitical climate, the risk of these
+
+materials becoming restricted or unavailable is increasing, which could
+
+affect our suppliers, customers, and ASML directly. For example, China
+
+has imposed or issued directives to impose various export controls on
+
+its products including certain minerals.
+
+Geopolitical instability and potential nationalization of assets also
+
+poses risks to our business. For instance, several of our facilities,
+
+supply chain partners, and customers are located in Taiwan, which
+
+has a unique international political status. Changes in cross-strait
+
+relations, Taiwanese government policies, or broader political,
+
+economic, or social developments could affect our ability to serve
+
+customers in Taiwan – who represented 25.5% of our 2025 total
+
+net sales and 15.4% of our 2024 total net sales.
+
+Similarly, we have operations and customers in South Korea.
+
+A deterioration in relations with North Korea or the outbreak of
+
+conflict could disrupt our ability to serve such customers. Customers
+
+in South Korea represented 25.0% of our 2025 total net sales
+
+and 22.7% of our 2024 total net sales.
+
+A limited portion of our suppliers, customers, and support teams
+
+are based in Israel. Regional tensions have had limited impact but
+
+could further impact our business operations.
+
+We also plan to initiate sales and support operations in countries
+
+where ASML does not currently have such operations, such as
+
+India. As we expand into new markets, risks related to matters
+
+such as regulatory compliance, intellectual property protection,
+
+political and infrastructure challenges, talent acquisition and
+
+cultural and social differences may be further amplified.
+
+From time to time, we may acquire or make investments in
+
+businesses, business lines or technologies to complement,
+
+enhance, or expand our existing operations and product portfolio,
+
+or to pursue strategic growth opportunities. However, these
+
+transactions may not always deliver the expected financial or
+
+strategic benefits and could disrupt our operations or hinder
+
+our performance.
+
+Even when transactions are finalized, integrating the acquired
+
+business or technology can present significant risks – including
+
+difficulties in aligning operations, retaining key talent, and merging
+
+systems, processes, and cultures.
+
+Acquisitions and investments may also place additional strain on
+
+our management and operational resources, potentially diverting
+
+attention from core business activities. Furthermore, acquired
+
+entities may have compliance gaps or liabilities that are not
+
+immediately apparent, and their existing controls may not meet
+
+our standards.
+
+In connection with acquisitions, antitrust and national security
+
+regulators have imposed and may in the future impose conditions,
+
+including requirements to divest assets or other conditions that
+
+could make it difficult for us to integrate the businesses that we
+
+acquire. Furthermore, we may have difficulty in obtaining, or be
+
+unable to obtain, antitrust and national security clearances,
+
+which could inhibit future desired acquisitions.
+
+Additionally, acquisitions and investments often result in the
+
+recognition of goodwill and intangible assets. These must be
+
+reviewed periodically for impairment under accounting standards.
+
+If impairment indicators arise, we may be required to adjust asset
+
+valuations and record impairment charges, which could negatively
+
+impact our financial results.
+
+STRATEGIC REPORT
+
+CORPORATE GOVERNANCE
+
+SUSTAINABILITY
+
+FINANCIALS
+
+ASML Annual Report 2025
+
+69
+
+At a glance
+
+Q&A with the CEO
+
+Our business
+
+Financial performance
+
+Risk and security
+
+Risk factors (continued)
+
+Strategic (continued)
+
+Operations
+
+A high percentage of net sales is derived from a
+
+few customers
+
+We may not be able to achieve our ESG objectives or adapt and respond in a timely manner to emerging
+
+ESG expectations and regulations
+
+We depend on our ability to manage the growth of our
+
+organization and attract and retain a sufficient number
+
+of adequately educated and skilled employees
+
+We sell our lithography systems to a relatively small number
+
+of customers, making our business vulnerable to customer
+
+concentration risk. The loss of any major customer, or a
+
+significant reduction or delay in their orders, could materially impact
+
+our financial performance. This risk is heightened by ongoing
+
+consolidation within the semiconductor manufacturing industry.
+
+Although our metrology and inspection systems and computational
+
+lithography are contributing an increasing share of revenue, many
+
+of these customers overlap with those purchasing our lithography
+
+systems. As a result, while the ranking of our largest customers
+
+may shift year to year, our sales remain concentrated among a
+
+limited group.
+
+Total net sales to our largest customer amounted to
+
+€7,796.7 million, or 23.9% of total net sales in 2025, compared
+
+with €4,682.4 million, or 16.6% of total net sales in 2024. In 2025,
+
+38.0% of total net sales were made to our two largest customers.
+
+The loss of any key customer, or a substantial change in their
+
+purchasing behavior, could have a material adverse effect on
+
+our business, financial condition, and operating results.
+
+Companies are under growing scrutiny regarding their ESG
+
+policies and practices. A wide range of stakeholders – including,
+
+but not limited to, investors, capital providers, shareholder
+
+advocacy groups, market participants, customers, suppliers,
+
+regulators and local communities – are increasingly focused on
+
+ESG-related issues. In certain jurisdictions where we operate, there is
+
+heightened attention on making positive contributions to society and
+
+minimizing negative environmental and social impacts throughout
+
+the entire product lifecycle.
+
+Not all stakeholders may agree or align with our ESG goals
+
+and initiatives, and stakeholder expectations may shift over
+
+time. Regulatory bodies and governments across the different
+
+jurisdictions in which we operate may also hold conflicting views
+
+on ESG practices and standards. Failing to meet our ESG
+
+objectives or to respond effectively to evolving or conflicting
+
+stakeholder expectations, regulations, practices and disclosure
+
+requirements could harm our brand and reputation, hinder our
+
+ability to attract and retain talent, increase costs, cause lower
+
+sales, and negatively impact our operations and growth ambitions.
+
+Our ESG sustainability strategy may not achieve the intended
+
+results, and our estimates concerning the feasibility, timing and
+
+cost of meeting stated goals are subject to risks and uncertainties.
+
+We use offsets to help us meet some of our emissions targets.
+
+Our ability to meet our ESG goals could be hindered by for instance
+
+the availability of offsets at commercially reasonable terms.
+
+The complexity of our technology and products may also limit our
+
+ability to achieve ce

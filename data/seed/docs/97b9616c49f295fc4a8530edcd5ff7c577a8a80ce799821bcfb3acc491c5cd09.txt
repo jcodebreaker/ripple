@@ -1,0 +1,153 @@
+e position. Accordingly, we devote a significant portion of our human and financial resources to R&D programs and seek to maintain close relationships with customers to remain responsive to their needs.
+
+Our key R&D activities during the fiscal year ended June 30, 2026 involved the development of process control and process-enabling solutions for front end semiconductors and advanced packaging. Our primary R&D centers are located in the U.S., United Kingdom (“U.K.”), India, China, Singapore and Israel. For information regarding our R&D expenses during the last three fiscal years, see Item 7 “Management’s Discussion and Analysis of Financial Condition and Results of Operations” in this Annual Report on Form 10-K.
+
+The strength of our competitive positions in many of our existing markets is primarily due to our leading technology, which is the result of our continuing significant investments in product R&D. Even during down cycles in the semiconductor industry, we have remained committed to significant engineering efforts toward both product improvement and new product development to enhance our competitive position.
+
+Customers
+
+We count among our largest customers the leading semiconductor, semiconductor-related and electronic device manufacturers in Asia, the U.S. and Europe. Our future performance depends, in part, on our ability to continue to compete successfully in Asia, one of the largest markets for our equipment. Our business depends on capital expenditures from these manufacturers which, in turn, depend on many factors including general economic conditions, anticipated market demand, evolving government regulations and capacity constraints. Our ability to compete in this region depends on the continuation of favorable trading relationships between countries in the region and the U.S., and our continuing ability to maintain satisfactory relationships with leading semiconductor companies in the region.
+
+For the fiscal years ended June 30, 2026, 2025 and 2024, the following customers each accounted for more than 10% of total revenues, primarily in the Semiconductor Process Control segment:
+
+Year Ended June 30,
+
+2026 2025 2024
+
+Taiwan Semiconductor Manufacturing Company Limited Taiwan Semiconductor Manufacturing Company Limited Taiwan Semiconductor Manufacturing Company Limited
+
+2
+
+Table of Contents
+
+Sales, Service and Marketing
+
+Our sales, service and marketing efforts aim to build deep long-term relationships with our customers. We focus on providing comprehensive resources for the full breadth of process control, process-enabling and yield management solutions for manufacturing and testing wafers and reticles, a wide variety of ICs, PCBs, IC substrates and packaging as well as general materials research. Our revenues are derived primarily from product sales and related service contracts, mostly through our direct sales force.
+
+We believe that the size and location of our field sales, service engineering, applications engineering, and marketing organizations represent a competitive advantage in our served markets. We have direct sales forces in Asia, the U.S. and Europe. We maintain an export compliance program designed to meet the requirements of Commerce, and the U.S. Department of State and the trade regulations of the international jurisdictions in which we operate.
+
+In addition to sales and service offices in the U.S., we conduct sales, marketing and services out of subsidiaries or branches in major semiconductor manufacturing regions around the world to support our global customer base. We believe sales outside the U.S. will continue to be a significant percentage of our total revenues. International revenues accounted for approximately 87% of our total revenues in the fiscal year ended June 30, 2026 and 89% of our total revenues in both of the fiscal years ended June 30, 2025 and 2024. Additional information regarding our revenues from foreign operations for our last three fiscal years can be found in Note 17 “Segment Reporting and Geographic Information” to our Consolidated Financial Statements.
+
+Products and Services
+
+KLA develops industry-leading process control and yield management solutions and services that enable innovatio
+
+[...]
+
+als are available from multiple suppliers, this is not always possible. Certain parts and raw materials included in our systems may be obtained only from a single supplier or a limited group of suppliers. Through our business interruption planning, we endeavor to minimize the risk of production interruption by, among other things, monitoring the financial condition of suppliers of key parts and raw materials, providing financial support and incentives to encourage vendors to increase capacity when required, identifying (but not necessarily qualifying) possible alternative suppliers of such parts and materials, and ensuring adequate inventories of key parts and raw materials are available to maintain manufacturing schedules.
+
+5
+
+Table of Contents
+
+Although we seek to reduce our dependence on sole and limited source suppliers, in some cases the partial or complete loss of certain of these sources, or disruptions within our suppliers’ often complex supply chains, could disrupt scheduled deliveries to customers, damage customer relationships and have a material adverse effect on our results of operations.
+
+Competition
+
+The worldwide market for technologically advanced process control, process-enabling and yield management solutions used by semiconductor and electronics manufacturers is highly competitive, with important competitive factors including system performance, ease of use, reliability, technical service and support, and overall cost of ownership. However, we believe that, while these competitive factors are important, our customers’ overriding requirement is for systems that effectively incorporate automated capabilities into their existing development and manufacturing processes to enhance productivity, improve yields and reduce waste. To remain competitive, we use significant financial resources to offer a broad range of products, maintain customer service and support centers worldwide, and invest significantly in product R&D. In each of our product markets, we have many competitors, including companies such as Applied Materials, Inc., ASML Holding N.V., Hitachi High-Tech Corporation, Lasertec, Inc. and Onto Innovation, Inc., some of which may have greater financial, research, engineering, manufacturing and marketing resources than we have. We expect our competitors to continue to improve the design and performance of their current products and to introduce new products with improved pricing and performance characteristics. We may also face future competition from new market entrants overseas or domestically. We seek to maintain our market position by building long-term customer relationships, meeting customers’ evolving needs, anticipating future market demands and enabling customers to accelerate adoption and production of new technologies, as discussed further in the “Industry” section of this Item 1. However, any loss of competitive position could negatively impact our prices, customer orders, revenue, gross margin and market share. Should this occur, it could negatively impact our operating results and financial condition.
+
+Patents and Other Proprietary Rights
+
+We protect our proprietary technology through reliance on a variety of IP laws, including patent, copyright and trade secret. We have filed and obtained a number of patents in the U.S. and abroad and intend to continue pursuing the legal protection of our technology through IP laws. As of June 30, 2026, we owned over 9,100 active patents in the U.S. and other countries and had over 3,600 U.S. and foreign patent applications pending. Our patents have various terms expiring through 2045. In addition, from time to time, we acquire license rights under U.S. and foreign patents and other proprietary rights of third parties, and we attempt to protect our trade secrets and other proprietary information through confidentiality and other agreements with our customers, suppliers, employees and consultants, and through other security measures.
+
+Although we consider patents and other IP significant to our business, no single patent, copyright or trade secret is essential to us as a whole or to any of our busin
+
+[...]
+
+d sales and service facilities in major semiconductor manufacturing regions around the world to support our global customer base. For geographical revenue reporting, revenues are attributed to the geographic location in which the customer is located. Long-lived assets consist of land, property and equipment, net, and are attributed to the geographic region in which they are located.
+
+The following is a summary of revenues by geographic region, based on ship-to location, for the indicated periods:
+
+(Dollar amounts in thousands) Year Ended June 30,
+
+2026 2025 2024
+
+Revenues:
+
+China $ 4,048,358 29.8 % $ 4,042,567 33.3 % $ 4,196,727 42.8 %
+
+Taiwan 3,643,742 26.8 % 3,205,392 26.4 % 1,738,065 17.7 %
+
+Korea 1,833,836 13.5 % 1,452,826 11.9 % 906,924 9.2 %
+
+North America 1,757,337 13.0 % 1,362,311 11.2 % 1,070,791 10.9 %
+
+Japan 915,111 6.7 % 1,133,002 9.3 % 963,203 9.8 %
+
+Europe and Israel 726,693 5.4 % 574,197 4.7 % 540,263 5.6 %
+
+Rest of Asia 654,399 4.8 % 385,867 3.2 % 396,274 4.0 %
+
+Total $ 13,579,476 100.0 % $ 12,156,162 100.0 % $ 9,812,247 100.0 %
+
+The following is a summary of revenues by major product categories for the indicated periods:
+
+(Dollar amounts in thousands) Year Ended June 30,
+
+2026 2025 2024
+
+Revenues:
+
+Wafer Inspection $ 6,630,813 49 % $ 6,198,815 51 % $ 4,333,296 44 %
+
+Patterning 2,706,763 20 % 2,196,347 18 % 2,054,442 21 %
+
+Specialty Semiconductor Process 502,519 4 % 517,201 4 % 470,565 5 %
+
+PCB and Component Inspection 460,320 3 % 355,891 3 % 291,161 3 %
+
+Services 3,125,939 23 % 2,683,308 22 % 2,329,568 24 %
+
+Other 153,122 1 % 204,600 2 % 333,215 3 %
+
+Total $ 13,579,476 100 % $ 12,156,162 100 % $ 9,812,247 100 %
+
+Wafer Inspection and Patterning products are offered in the Semiconductor Process Control segment. Services are offered in multiple segments. Other includes primarily refurbished systems, remanufactured legacy systems, and enhancements and upgrades for previous-generation products that are part of the Semiconductor Process Control segment.
+
+In each of the fiscal years ended June 30, 2026 and 2025, one customer accounted for approximately 19% of total revenues. In the fiscal year ended June 30, 2024, one customer accounted for approximately 13% of total revenues.
+
+91
+
+Table of Contents
+
+Land, property and equipment, net by geographic region as of the dates indicated below were as follows:
+
+As of June 30,
+
+(In thousands) 2026 2025
+
+Land, property and equipment, net:
+
+U.S. $ 771,331 $ 728,162
+
+Europe 289,614 253,848
+
+Singapore 191,534 153,052
+
+Rest of Asia 73,110 49,109
+
+Israel 54,961 68,604
+
+Total $ 1,380,550 $ 1,252,775
+
+NOTE 18 — RESTRUCTURING CHARGES
+
+From time to time, management approves restructuring plans including workforce reductions in an effort to streamline operations.
+
+Restructuring charges were $1.2 million, $7.7 million and $21.6 million for fiscal years ended June 30, 2026, June 30, 2025 and June 30, 2024, respectively, primarily due to severance and related charges for the restructuring of the former PCB and Display operating segment, as described further in Note 6 “Goodwill and Purchased Intangible Assets.” Restructuring charges for fiscal years 2025 and 2024 also included write-downs of certain ROU assets and fixed assets that were abandoned. The amounts of restructuring charges accrued were $5.3 million and $5.9 million as of June 30, 2026 and 2025, respectively.
+
+NOTE 19— SUBSEQUENT EVENTS
+
+On August 6, 2026, we announced that our Board of Directors had declared a quarterly cash dividend of $0.230 per share to be paid on September 1, 2026 to stockholders of record as of the close of business on August 17, 2026.
+
+92
+
+Table of Contents
+
+Report of Independent Registered Public Accounting Firm
+
+To the Board of Directors and Stockholders of KLA Corporation
+
+Opinions on the Financial Statements and Internal Control over Financial Reporting
+
+We have audited the accompanying consolidated balance sheets of KLA Corporation and its subsidiaries (the “Company”) as of June 30, 2026 and 2025, and the related consolidated statements of operations, comprehensive income, stockholders’ equity and cash flows for each of 

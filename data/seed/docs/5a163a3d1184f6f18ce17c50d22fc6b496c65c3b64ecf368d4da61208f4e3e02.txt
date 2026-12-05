@@ -1,0 +1,102 @@
+EX-99.1
+2
+a2022q4ex991-pressrelease.htm
+EX-99.1 2022 Q4 EXHIBIT 99.1 EARNINGS RELEASE
+
+Document
+
+Exhibit 99.1
+
+FOR IMMEDIATE RELEASE
+
+Contacts: [redacted]
+
+[redacted]
+
+[redacted]
+
+[redacted]
+
+MICRON TECHNOLOGY, INC. REPORTS RESULTS FOR THE
+
+FOURTH QUARTER AND FULL YEAR OF FISCAL 2022
+
+Record revenue year in mobile, auto, industrial, and networking markets
+
+BOISE, Idaho, September 29, 2022 – Micron Technology, Inc. (Nasdaq: MU) today announced results for its fourth quarter and full year of fiscal 2022, which ended September 1, 2022.
+
+Fiscal Q4 2022 highlights
+
+•Revenue of $6.64 billion versus $8.64 billion for the prior quarter and $8.27 billion for the same period last year
+
+•GAAP net income of $1.49 billion, or $1.35 per diluted share
+
+•Non-GAAP net income of $1.62 billion, or $1.45 per diluted share
+
+•Operating cash flow of $3.78 billion versus $3.84 billion for the prior quarter and $3.88 billion for the same period last year
+
+Fiscal 2022 highlights
+
+•Revenue of $30.76 billion versus $27.71 billion for the prior year
+
+•GAAP net income of $8.69 billion, or $7.75 per diluted share
+
+•Non-GAAP net income of $9.48 billion, or $8.35 per diluted share
+
+•Operating cash flow of $15.18 billion versus $12.47 billion for the prior year
+
+“In fiscal 2022, Micron generated record revenue of $30.8 billion and delivered our sixth consecutive year of positive free cash flow, allowing us to return a record $2.9 billion to our shareholders,” said Micron Technology President and CEO Sanjay Mehrotra. “Our technology and manufacturing leadership in both DRAM and NAND, deep customer relationships, diverse product portfolio, and strong balance sheet put Micron on solid footing to navigate the weakened near-term supply-demand environment. We are taking decisive steps to reduce our supply growth including a nearly 50% wafer fab equipment capex cut versus last year, and we expect to emerge from this downcycle well positioned to capitalize on the long-term demand for memory and storage.”
+
+Quarterly Financial Results
+
+(in millions, except per share amounts)
+GAAP(1)
+
+Non-GAAP(2)
+
+FQ4-22 FQ3-22 FQ4-21 FQ4-22 FQ3-22 FQ4-21
+
+Revenue $ 6,643 $ 8,642 $ 8,274 $ 6,643 $ 8,642 $ 8,274
+
+Gross margin 2,622 4,035 3,912 2,676 4,097 3,964
+
+percent of revenue 39.5 % 46.7 % 47.3 % 40.3 % 47.4 % 47.9 %
+
+Operating expenses 1,101 1,031 957 1,014 953 891
+
+Operating income 1,521 3,004 2,955 1,662 3,144 3,073
+
+percent of revenue 22.9 % 34.8 % 35.7 % 25.0 % 36.4 % 37.1 %
+
+Net income 1,492 2,626 2,720 1,621 2,939 2,778
+
+Diluted earnings per share 1.35 2.34 2.39 1.45 2.59 2.42
+
+1
+
+Annual Financial Results
+
+(in millions, except per share amounts)
+GAAP(1)
+
+Non-GAAP(2)
+
+FY 22 FY 21 FY 22 FY 21
+
+Revenue $ 30,758 $ 27,705 $ 30,758 $ 27,705
+
+Gross margin 13,898 10,423 14,113 10,987
+
+percent of revenue 45.2 % 37.6 % 45.9 % 39.7 %
+
+Operating expenses 4,196 4,140 3,832 3,320
+
+Operating income 9,702 6,283 10,281 7,667
+
+percent of revenue 31.5 % 22.7 % 33.4 % 27.7 %
+
+Net income 8,687 5,861 9,475 6,976
+
+Diluted earnings per share 7.75 5.14 8.35 6.06
+
+Investments in capital expenditures, net(2) were $3.58 billion for the fourth quarter of 2022 and $11.98 billion for the full year of 2022, which resulted in adjusted free cash flows(2) of $196 million for the fourth quarter of 2022 and $3.21 billion for the full year of 2022. Micron repurchased approximately 13.2 million shares of its common stock for $784 million during the fourth quarter of 2022 and 35.4 million shares of its common stock for $2.43 billion during the full year of 2022 and ended the year with cash, marketable investments, and restricted cash of $11.06 billion, for a net cash(2) position of $4.15 billion. On September 29, 2022, Micron’s Board of Directors declared a quarterly dividend of $0.115 per share, payable in cash on October 26, 2022, to shareholders of record as of the close of business on Oc

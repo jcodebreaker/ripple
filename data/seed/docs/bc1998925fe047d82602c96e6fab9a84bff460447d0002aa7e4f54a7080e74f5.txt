@@ -1,0 +1,31 @@
+s to penalties and other adverse consequences.
+
+Risks Related to Ownership of Our Common Stock
+
+•the trading price of our common stock has been and may continue to be volatile and the value of your investment could decline;
+
+•any future decisions to reduce or discontinue repurchasing our common stock pursuant to our stock repurchase program could cause the market price of our common stock to decline;
+
+•sales of substantial amounts of our common stock could reduce the market price of our common stock;
+
+•insiders have substantial control over us;
+
+•our charter documents and Delaware law could discourage takeover attempts and lead to management entrenchment.
+
+General Risks
+
+•inability to hire, retain, train and motivate qualified personnel and senior management could cause our business to suffer;
+
+•earthquakes, fire, power outages, floods, health epidemics and other catastrophic events could harm our business;
+
+•we have not paid dividends in the past and do not intend to pay dividends for the foreseeable future.
+
+15
+
+Risks Related to Our Business and Industry
+
+We expect large purchases by a limited number of customers to continue to represent a substantial portion of our revenue, and any loss, delay, decline or other change in expected purchases could result in material quarter-to-quarter fluctuations of our revenue or otherwise adversely affect our results of operations.
+
+Historically, large purchases by a relatively limited number of customers have accounted for a significant portion of our revenue. We have experienced unpredictability in the timing of orders from these large customers primarily due to the time it takes these customers to evaluate, test, qualify and accept our products, the overall complexity of these large orders and changes in demand patterns specific to these customers, including reductions in or changes in mix of capital expenditures by these customers and the impact of cost reduction and other efficiency efforts by these customers. For example, sales to our end customer Microsoft represented 20%, 18% and 16% of our total revenue for the years ended 2024, 2023 and 2022 respectively. And sales to our end customer Meta Platforms represented 15%, 21% and 26% of our total revenue, respectively for the years ended 2024, 2023 and 2022. This variability in customer concentration has been linked to the timing of new product deployments, and spending cycles with these customers, and we expect continued variability in our customer concentration and timing of sales on a quarterly and annual basis. In addition, we typically provide pricing discounts to large customers, which reduces gross margins for the period in which such sales occur.
+
+As a consequence of the concentrated nature of our customer base and their purchasing behavior, our quarterly revenue and results of operations have fluctuated from quarter to quarter and are difficult to estimate and we expect the fluctuations to continue. Changes in the business requirements or focus, upgrade cycles, vendor selection, project prioritization, manner in which spending allocations are assigned among multiple vendors based upon specific network roles or projects, financial prospects, lack of growth of our large customers, capital resources and expenditures or purchasing behavior and deceleration in spending of these customers could significantly decrease our sales to such customers or could lead to delays, reductions or cancellations of planned purchases of our products or services. In addition, an increased focus on the deployment of AI enabled solutions by these customers has accelerated the need for advanced technology offerings including some offerings from potential new market entrants. This prioritization of AI related infrastructure investment has at times come in conjunction with the announcement of various cost reduction measures by such customers, including optimization and increased efficiency in non-AI related capital expenditures. In addition, although the focus on deployment of AI enabled solutions has driven increased demand for networking, the long-term trajectory is unknown. As such, demand estimates for our new products are difficult to forecast and can create volatility in our revenue. In some instances, such measures have had, and m

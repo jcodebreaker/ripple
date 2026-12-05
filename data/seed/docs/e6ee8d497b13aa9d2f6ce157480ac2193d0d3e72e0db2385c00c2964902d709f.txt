@@ -1,0 +1,199 @@
+a and services. QCT also offers standalone Wi-Fi, Bluetooth, application processor and Ethernet products utilized within these devices and systems. Our networking products include Wi-Fi, Ethernet and passive optical network (PON) chips, network processors, wireless access points and routers, broadband gateway equipment and software. These products help enable home and enterprise networks to support the demand of dense device environments, always-on services and intelligent applications.
+
+We leverage a broad network of suppliers, foundries and other industry partners, together with our engineering, operations, supply chain and process technology expertise, to deliver quality and reliability on a significant scale worldwide. Other than for certain of our RFFE modules and RF filter products, QCT utilizes a fabless production model, which means that we do not own or operate foundries for the production of silicon wafers from which our integrated circuits are made. Therefore, we primarily rely on third parties to perform the manufacturing, including wafer fabrication, assembly, packaging, and most of the testing, of our integrated circuits based primarily on our proprietary designs and test programs. While we directly procure certain raw materials and components used in the production of certain of our products, such as memory, substrates and other components, our suppliers are responsible for the procurement of most of the raw materials and components used in the production of our integrated circuits. We employ both turnkey and two-stage manufacturing models to purchase our integrated circuits. Under the turnkey model, our foundry suppliers are responsible for delivering fully assembled and tested integrated circuits. Under the two-stage manufacturing model, we purchase wafers from semiconductor manufacturing foundries and contract with separate third parties for manufacturing services such as wafer bump, probe, assembly and the majority of our final test requirements. The primary foundry suppliers for our various digital, analog/mixed-signal, RF and PM integrated circuits include Taiwan Semiconductor Manufacturing Company (TSMC), Samsung Electronics and GlobalFoundries. We primarily purchase memory components for certain of our products (including automotive) from Micron Technology and Samsung Electronics. Our primary semiconductor assembly and test suppliers are Amkor Technology, Advanced Semiconductor Engineering, Siliconware Precision Industries and STATS ChipPAC. The majority of our foundry, memory and semiconductor assembly and test suppliers are located in the Asia-Pacific region.
+
+QCT primarily uses internal fabrication facilities to manufacture certain RFFE modules and RF filter products. Front-end wafer fabrication is performed in Germany and Singapore, while back-end assembly, packaging, testing and distribution preparation processes are conducted in China and Singapore.
+
+QCT's marketing strategy aims to promote Qualcomm as the leader of enabling intelligent computing everywhere, Snapdragon as the preferred platform powering premium experiences across handsets (powering Android devices), automotive and personal AI and compute IoT, and Dragonwing as the leading-edge products for industrial, networking and robotics IoT. Through direct marketing efforts, partnerships and collaborations (including marketing programs with customers), products powered by Snapdragon and Dragonwing are marketed to expand the reach of these brands to drive awareness and preference.
+
+QCT’s sales are primarily made through supply terms which implement a purchase order and order confirmation process for delivery of products. QCT generally allows customers to reschedule delivery dates within a defined time frame and to cancel orders prior to shipment with or without payment of a cancellation fee, depending on when the order is canceled.
+
+The industries in which QCT operates are intensely competitive. QCT competes worldwide with a number of U.S. and international designers and manufacturers of semiconductors, ranging from multinational companies with integrated research and development, manufacturing, sales and marketing organizations across a broad spectrum of product lines, to companies that are focused on a single application, industry or standard product, including those that produce products for industries and applications including handsets, automotive or IoT, among others. Most of these competitors compete with us with respect to some, but n
+
+[...]
+
+d to deliver a broad range of data center infrastructure solutions. Beginning in the first quarter of fiscal 2027, our Data Center business will be included in our QCT reportable segment, to align to how we plan to manage the business going forward. QGOV provides development and other services and sells related products to U.S. government agencies and their contractors. Our Modular business provides software platforms, tools and cloud-based services that enable developers and enterprises to build, deploy and scale AI applications across heterogeneous computing environments.
+
+Seasonality. Information regarding seasonality is provided in this Annual Report in “Part II, Item 7. Management’s Discussion and Analysis of Financial Condition and Results of Operations” in the “Our Business and Operating Segments” section under the heading “Seasonality.”
+
+Corporate Structure
+
+We operate our businesses through our parent company, QUALCOMM Incorporated, and multiple direct and indirect subsidiaries. We have developed our corporate structure in order to address various legal, regulatory, tax, contractual compliance, operational and other matters. Substantially all of our products and services businesses, including QCT, and substantially all of our engineering and research and development functions, are operated by Qualcomm Technologies, Inc. (QTI), a subsidiary of QUALCOMM Incorporated, and QTI’s subsidiaries. QTL is operated by QUALCOMM Incorporated, which owns the vast majority of our patent portfolio. Snapdragon and Qualcomm branded products are products of QTI and/or its subsidiaries. Qualcomm patents are licensed by QUALCOMM Incorporated. Neither QTI nor any of its subsidiaries has any right, power or authority to grant any licenses or other rights under or to any patents owned by QUALCOMM Incorporated.
+
+Revenue Concentrations and Significant Customers
+
+A small number of customers/licensees historically have accounted for a significant portion of our consolidated revenues. In fiscal 2026, revenues from Apple and Samsung each comprised 10% or more of our consolidated revenues. Additional information regarding revenue concentrations is provided in this Annual Report in “Notes to Consolidated Financial Statements, Note 2. Composition of Certain Financial Statement Items” and “Notes to Consolidated Financial Statements, Note 8. Segment Information.”
+
+Research and Development
+
+We compete in industries that are characterized by rapid technological change, evolving industry standards and frequent new product introductions, requiring a continuous effort to enhance existing products and technologies and to develop new
+
+11
+
+products and technologies. We have significant engineering resources, including engineers with substantial expertise in modem, advanced SoC (which includes specialized engines such as CPU, GPU and NPU to enable high-performance and low-power computing and other optimization techniques), AI, radio-frequency integrated circuit, RFFE, multimedia (camera, video, display and computer vision), sensor perception and drive policy, packaging, data center infrastructure and networking and a broad range of other technologies. We expect to continue to invest in research and development in a variety of ways in an effort to extend the demand for our products and technologies and to utilize that research and development in industries and applications from mobile handsets to automotive, IoT and data center, including continuing the development of new computing, AI, connectivity and multimedia technologies and other technologies (such as ADAS/AD and XR), developing alternative technologies for certain specialized applications, participating in the formulation of new wireless communication standards and technologies and assisting in deploying digital wireless communications networks around the world. We support Android, Windows, Linux and other client software environments in our chipsets. We are focused on making it easier for developers to design and deploy their applications on our platforms across multiple device categories and industries a
+
+[...]
+
+ong others.
+
+•Geopolitical conflicts, natural disasters, pandemics and other health crises, and other factors outside of our control, could significantly disrupt our business.
+
+•Our business may suffer due to the impact of, or our failure to comply with, the various existing, new or amended laws, regulations, policies or standards to which we are subject.
+
+•There are risks associated with our debt.
+
+•Tax liabilities could adversely affect our results of operations.
+
+Risk Factors:
+
+RISKS RELATED TO REVENUE AND CUSTOMER CONCENTRATION
+
+We derive a significant portion of our revenues from a small number of mobile handset customers and licensees, and particularly from their sale of premium-tier handset devices. If revenues derived from these customers or licensees decrease or the timing of such revenues fluctuates, our business and results of operations could be negatively affected.
+
+Although we expect to derive an increasing portion of our revenues from areas outside of mobile handsets, such as automotive, IoT and data center, we continue to derive a significant portion of our revenues from a small number of mobile handset customers and licensees, and particularly from their sale of premium-tier handset devices. Device share in the mobile industry, particularly at the premium tier, is concentrated among a few companies, including Apple, Samsung and certain Chinese original equipment manufacturers (OEMs), many of whom are or have in the past been our largest customers. This concentration means that the loss of any one of our key mobile handset customers, or a significant reduction in purchases from any such customer, whether due to such customer’s use of their own integrated circuit products (i.e., vertical integration) or our competitors’ integrated circuit products, government restrictions, a decline in global, regional or local economic conditions, a decline in consumer demand or any other reason, would have a significant negative impact on our business. For example, Apple has historically purchased our modem products for use in its devices and has historically been one of our largest customers, but we expect that Apple will primarily use its own internally developed modem products, rather than our products, in its devices going forward. This will have a significant negative impact on our QCT revenues, results of operations and cash flows, and our ability to offset that impact depends on the timing and magnitude of growth in our non-handset revenues, including in automotive, IoT and data center, which may not occur as anticipated. See also “Notes to Consolidated Financial Statements, Note 2. Composition of Certain Financial Statement Items - Concentrations.”
+
+A delay of significant purchases by any of our key mobile handset customers, even if only temporary, would reduce our revenues in the period of the delay. Any such reduction in revenues would also impact our cash resources available for other purposes, such as research and development. In addition, the timing and size of purchases by such customers may be impacted by the timing of such customers’ new or next generation product introductions, over which we have no control, and the timing and success of such introductions may cause our revenues and results of operations to fluctuate.
+
+We spend a significant amount of engineering and development time, funds and resources in understanding our key customers’ feedback and/or specifications and attempt to incorporate such input into our product launches and technologies. These efforts may not require or result in purchase commitments from such customers or we may have lower purchases from such customers than expected, and consequently, we may not achieve the anticipated revenues from these efforts, or these efforts may result in non-recoverable costs. Further, the concentration of device share among a few companies, and the corresponding purchasing power of these companies, may result in lower prices for our products, which could have an adverse effect on our revenues and margins.
+
+The mobile industry has also from time to time experienced declines in sales
+
+[...]
+
+y supply availability, memory and device pricing dynamics and end‑consumer demand for devices, all of which remain uncertain.
+
+•The semiconductor industry is experiencing a broad-based increase in input costs and capacity constraints across wafer fabrication, assembly, test, advanced packaging, memory and other materials, due in part to increasing demand for leading-edge technologies, AI and data center applications. As a result, we continue to see increased product costs from certain of our key suppliers, which have and will continue to negatively impact our margins. In response to these higher costs, we are taking actions to increase our product pricing. We expect the full benefit of these actions to be reflected in our gross margins in the second half of fiscal 2027. Further, if these supply and capacity constraints limit the availability of components, manufacturing capacity or related services from our suppliers, we may be unable to fully satisfy customer demand, which could result in lost or delayed revenue and adversely affect our results of operations, cash flows and financial condition.
+
+•Beginning in the first quarter of fiscal 2027, we expect Data Center revenue growth as shipments begin to ramp under our previously announced custom silicon agreements with certain large hyperscale customers.
+
+•We continue to monitor changes in global trade policy, including tariffs and related trade actions announced by the U.S., China and other countries. The degree to which such tariffs and other related actions impact our business, financial condition and results of operations will depend on future developments, which are uncertain. Changes to global trade policies may negatively impact demand, pricing and cost for our products and technologies, and contribute to the inherent uncertainties in estimating future customer demand, which may result in increased excess or obsolete inventory or reserve charges, negatively impacting our results of operations and cash flows.
+
+•We expect continued intense competition, including from vertical integration by certain of our customers (for example, Apple and Samsung). In particular, Apple currently uses its own internally developed modem in certain of its smartphones and we expect that Apple will primarily use its own modem products, rather than our products, in its devices going forward, which will have a significant negative impact on our QCT revenues, results of operations and cash flows.
+
+•Because a significant portion of our business is concentrated in China, U.S./China trade relations and/or national security protection policies may negatively impact our business, growth prospects and results of operations.
+
+We are also involved in certain legal proceedings, including those described in this Annual Report in “Notes to Consolidated Financial Statements, Note 7. Commitments and Contingencies.” Litigation is inherently uncertain, and, while we intend to continue to vigorously defend ourselves in such matters, the unfavorable resolution of one or more of these matters could have a material adverse effect on our business, results of operations, financial condition or cash flows.
+
+Further discussion of risks related to our business is provided in “Part I, Item 1A. Risk Factors” included in this Annual Report.
+
+42
+
+Liquidity and Capital Resources
+
+Our principal sources of liquidity are our existing cash, cash equivalents and marketable securities, cash generated from operations and cash provided by our debt programs, which we believe will satisfy our working and other capital requirements for at least the next 12 months based on our current business plans.
+
+The following table presents selected financial information related to our liquidity as of and for the years ended September 27, 2026 and September 28, 2025 (in millions):
+
+September 27,
+
+2026 September 28,
+
+2025 Change
+
+Cash, cash equivalents and marketable securities (including restricted cash)
+
+Cash and cash equivalents $ 4,636 $ 5,520 $ (884)
+
+Restricted cash (1) — 2,323 (2,323)
+
+Marketable securities 3,045 4,635 (1,590)
+
+$ 7,681 $ 12,478 $ (4,797)
+
+Debt (2) $ 15,112 $ 14,
+
+[...]
+
+il, tracking and logistics, and other commercial and home applications).
+
+Revenues recognized from performance obligations satisfied (or partially satisfied) in previous periods generally include certain sales-based royalty revenues related to system software, certain amounts related to customer incentives and QTL royalty revenues recognized related to devices sold in prior periods (including revenues resulting from certain settlements and adjustments to prior period royalty estimates, which includes the impact of the reporting by our licensees of actual royalties due) and were as follows (in millions):
+
+2026 2025 2024
+
+Revenues recognized from previously satisfied performance obligations $ 533 $ 783 $ 558
+
+Remaining performance obligations, which are primarily included in unearned revenues (which were not material for the periods presented), represent the aggregate amount of the transaction price of certain customer contracts yet to be recognized as revenues as of the end of the reporting period and exclude revenues related to (a) contracts that have an original expected duration of one year or less and (b) sales-based royalties (i.e., future royalty revenues) pursuant to our license agreements. Our patent license agreements with key OEMs are generally long-term, with terms now expiring at varying dates between fiscal 2030 and 2033, reflecting several recent long-term renewals including with Apple. We generally seek to renew or renegotiate such license agreements prior to expiration.
+
+Concentrations. A significant portion of our revenues are concentrated with a small number of customers/licensees of our QCT and QTL segments. The comparability of customer/licensee concentrations for the periods presented are impacted by the timing of customer/licensee device launches and/or innovation cycles and other seasonal trends, among other fluctuations in demand. Revenues from each customer/licensee that were 10% or greater of total revenues were as follows:
+
+2026 2025 2024
+
+Customer/licensee (x) 22 % 21 % 22 %
+
+Customer/licensee (y) 20 20 19
+
+Customer/licensee (z) * 13 12
+
+* Less than 10%
+
+We rely on sole- or limited-source suppliers for some products, particularly products in our QCT segment, subjecting us to possible shortages of raw materials or manufacturing capacity. The loss of a supplier or the inability of a supplier to meet performance or quality specifications or delivery schedules could harm our ability to meet our delivery obligations and/or negatively impact our revenues, business operations and ability to compete for future business.
+
+Other Costs and Expenses. Other expenses for fiscal 2026, 2025 and 2024 primarily consisted of restructuring and restructuring-related charges (substantially all of which related to severance costs).
+
+F-16
+
+QUALCOMM Incorporated
+
+NOTES TO CONSOLIDATED FINANCIAL STATEMENTS
+
+Investment and Other Income, Net (in millions)
+
+2026 2025 2024
+
+Interest and dividend income $ 424 $ 639 $ 675
+
+Net gains on marketable securities (1) 386 254 14
+
+Net gains on other investments 252 44 175
+
+Net gains on deferred compensation plan assets 176 127 198
+
+Impairment losses on other investments (88) (113) (79)
+
+Net gains (losses) on equity method investments 258 12 (10)
+
+Other 37 9 (11)
+
+$ 1,445 $ 972 $ 962
+
+(1) Primarily consist of net unrealized gains related to certain marketable equity securities.
+
+Note 3. Income Taxes
+
+The components of income from continuing operations before income taxes by U.S. and foreign jurisdictions were as follows (in millions):
+
+2026 2025 2024
+
+United States $ 6,990 $ 11,174 $ 9,169
+
+Foreign 2,424 1,489 1,167
+
+$ 9,414 $ 12,663 $ 10,336
+
+The components of the income tax provision from continuing operations were as follows (in millions):
+
+2026 2025 2024
+
+Current provision:
+
+Federal $ 405 $ 1,682 $ 1,306
+
+State 14 7 3
+
+Foreign (1) 431 981 805
+
+850 2,670 2,114
+
+Deferred (benefit) provision:
+
+Federal (5,118) 4,373 (1,553)
+
+State — (5) (4)
+
+Foreign (1) 54 84 (331)
+
+(5,064) 4,452 (1,888)
+
+$ (4,214) $ 7,122 $ 226
+
+(1) The foreign component of the income tax 

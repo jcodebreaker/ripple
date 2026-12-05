@@ -1,0 +1,81 @@
+oupled together through our CPO solutions.
+
+Our research and development teams are located across our facilities with the primary Center of Excellence based in Korea. In 2025, 2024 and 2023, we incurred $166.7 million, $163.0 million and $177.5 million, respectively, of research and development expense.
+
+SALES AND MARKETING
+
+Our sales offices are located throughout Asia, Europe and the United States. Our support personnel manage and promote our packaging and test services and provide key customer and technical support. To provide comprehensive sales and customer service, we typically assign our customers a direct support team consisting of a sales manager, assembly and test technical program managers and both field and factory customer support representatives. We also support our largest multinational customers from multiple geographic office locations to ensure that we are aligned with their global operational and business requirements.
+
+Our direct support teams are further supported by an extended staff of product, process, quality and reliability engineers, as well as marketing and advertising specialists, information systems technicians and factory personnel. Together, these direct and extended support teams deliver an array of services to our customers.
+
+SEASONALITY
+
+Our sales have generally been higher in the second half of the year than in the first half due to consumer buying patterns in the United States, Europe and Asia and the timing of flagship mobile device launches. In addition, semiconductor companies generally reduce their production during the holidays at the end of December, which generally results in a decrease in packaging and test services during the first quarter. General economic conditions, changes in our product mix or overall demand in any of our end markets can impact our seasonality.
+
+CUSTOMERS
+
+Our customers include most of the world’s largest semiconductor companies. Our ten largest customers accounted for 72% of our net sales in 2025. Direct sales to Apple and Qualcomm accounted for 29.8% and 11.1% of our net sales, respectively, for the year ended December 31, 2025.
+
+MATERIALS AND EQUIPMENT
+
+Materials
+
+Our materials are used primarily for packaging activities. Our packaging operations depend upon obtaining adequate supplies of materials on a timely basis. The principal materials used in our packaging process are laminate substrates, ICs, capacitors, leadframes and bonding wires. The silicon wafer is generally consigned from our customer. We generally do not take ownership of the customer consigned wafer, and title and risk of loss remains with the customer for these materials. Test materials constitute a very small portion of our total test cost. Generally, we purchase materials based on Amkor’s commitments to customer forecasts, and our customers are generally responsible for any unused materials we purchase based on such commitments.
+
+11
+
+Table of Contents
+
+We obtain the materials required for packaging services from various suppliers and source most of our materials, including critical materials such as leadframes, laminate substrates and bonding wires, from a limited group of suppliers. We work closely with our primary material suppliers to ensure consistent quality, availability and timely delivery. We also negotiate worldwide pricing agreements with our major suppliers to take advantage of the scale of our operations.
+
+Equipment
+
+Our ability to meet the changing demand from our customers for manufacturing capacity depends upon obtaining packaging and test equipment in a timely manner. We work closely with our main equipment suppliers to coordinate the ordering and delivery of equipment to meet our expected capacity needs.
+
+The primary types of equipment used in providing our packaging services are wire bonders, die bonders, chip shooters and die attach. In addition, we maintain a variety of other packaging equipment, including mold, singulation, ball attach and wafer backgrind, along with numerous other types of manufacturing equipment. A substantial portion of our packaging equipment base can generally be used and adapt
+
+[...]
+
+products will not have a material adverse effect on our capital expenditures, results of operations and competitive position, we do not currently anticipate material expenditures for compliance with government regulations.
+
+Environmental Matters
+
+We use chemicals and materials in the semiconductor packaging process that generate byproducts such as wastewater, solid waste and flue gas. For example, water used for rinsing or cooling wafers being sawed or used in the etching or solder deposition process produces wastewater. Scrap from metal lead-frame or substrate processing or excessive molding resin produces solid waste. Emissions from solvents used for coating produce flue gases. In addition to byproducts, semiconductor packages have historically contained lead, a naturally occurring element that can be toxic. The use of lead in our packages has decreased over time due to the use of lead-free alternatives. The use and storage of chemicals and materials are subject to various laws and regulations governing waste disposal, water discharge, emissions into the atmosphere and employee health and safety. We make continuous efforts to comply with these environmental laws and regulations, including environmental management systems, safety training for employees and pollution control at our factories.
+
+In the future, we may be subject to changes to existing environmental regulations or new green initiatives required by our customers, investors, governments or other stakeholders. We do not believe that capital expenditures or other costs attributable to compliance with environmental laws and regulations or green initiatives will have a material adverse effect on our business, liquidity, results of operations, financial condition or cash flows.
+
+12
+
+Table of Contents
+
+COMPETITION
+
+The outsourced semiconductor packaging and test market is highly competitive, and geopolitical trade tensions have increased competition from Chinese firms supporting a China-for-China supply chain. We face competition from established packaging and test service providers primarily located in Asia, including ASE Technology, JCET Group and Powertech Technology.
+
+Additionally, we compete with contract foundries and electronic manufacturing service providers or contract electronics manufacturers, which offer certain types of advanced packaging. Our IDM customers also evaluate our services and scale against their own in-house capabilities.
+
+The key competitive factors in the outsourced semiconductor packaging and test services market are:
+
+•Advanced packaging technology
+
+•Geographic location of services
+
+•Manufacturing scale and expertise
+
+•Customer co-development and innovation
+
+•Investment in new technology and capacity
+
+•Quality and reliability
+
+•Price
+
+•Cycle time
+
+We believe we are competitive in these areas.
+
+INTELLECTUAL PROPERTY
+
+We maintain an active program to protect and derive value from our investment in technology and the associated intellectual property rights. Intellectual property rights that apply to our various products and services include patents, copyrights, trade secrets and trademarks. We have filed and obtained a number of patents in the United States and other countries, and their durations vary depending on the jurisdiction in which each patent is filed. Although our patents are an important element of our intellectual property strategy, we are not materially dependent on any one patent or any one technology. We expect to continue to file patent applications when appropriate to protect our proprietary technologies, but we cannot provide assurances that we will receive patents from pending or future applications. In addition, any patents we obtain could be challenged, invalidated or circumvented and may not provide meaningful protection or other commercial advantage to us. Nonetheless, we believe that our patents afford an important means of protection for our technologies. Further, to distinguish our products from our competitors’ products, we have obtained certain trademarks and service marks and may promote our particular brands through advertising and other marketing techniques.
+
+We also protect

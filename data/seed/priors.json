@@ -1,0 +1,12 @@
+{
+  "description": "Hand-set class priors for seed edges whose relationship is documented but whose size is not (BUILD_SPEC section 6.2). These are documented priors, not facts.",
+  "disclosed_p_exists": 0.98,
+  "rows": [
+    {"key": "supplier_named_by_hub", "situation": "Supplier named by the hub in a filing, share undisclosed", "exposure_mean": 0.05, "exposure_n_eff": 2.0, "p_exists_min": 0.95, "p_exists_max": 0.95},
+    {"key": "supplier_reported", "situation": "Supplier relationship reported by company IR or annual report, share undisclosed", "exposure_mean": 0.05, "exposure_n_eff": 2.0, "p_exists_min": 0.9, "p_exists_max": 0.9},
+    {"key": "customer_dependence", "situation": "Customer dependence (dst buys from src), share undisclosed", "exposure_mean": 0.10, "exposure_n_eff": 2.0, "p_exists_min": 0.9, "p_exists_max": 0.9},
+    {"key": "rival_both", "situation": "Rival, both companies name each other as competitors in filings", "exposure_mean": 0.50, "exposure_n_eff": 4.0, "p_exists_min": 1.0, "p_exists_max": 1.0},
+    {"key": "rival_one", "situation": "Rival, named by one side only", "exposure_mean": 0.25, "exposure_n_eff": 4.0, "p_exists_min": 0.9, "p_exists_max": 0.9},
+    {"key": "anonymised_customer", "situation": "Anonymised customer whose name is inferred", "exposure_mean": null, "exposure_n_eff": 20.0, "p_exists_min": 0.5, "p_exists_max": 0.7}
+  ]
+}

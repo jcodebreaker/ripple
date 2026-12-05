@@ -1,0 +1,39 @@
+rs, and laser systems for a variety of industrial applications, including semiconductor capital equipment, display manufacturing, precision manufacturing, and scientific research.
+
+•Laser systems and subsystems, including high-power lasers for materials processing.
+
+•Engineered materials, laser optics, thermoelectric components, and advanced ceramic and metal-matrix composite materials and products.
+
+Markets
+
+For fiscal year 2026, we report revenues of our two business segments in the following markets: (i) Datacenter & Communications, and (ii) Industrial. These markets are consistent with the realignment of our organizational structure into two reporting segments which mirror the markets that they report into. The Company realigned its markets from its four former markets: communications, industrial, instrumentation and electronics.
+
+Datacenter & Communications Market Group
+
+•Datacenter Market Vertical. AI and ML are driving rapid growth in datacenter infrastructure, increasing demand for high-performance optical connectivity that enables greater bandwidth, lower latency, and improved power efficiency.
+
+Coherent is a leading supplier of optical transceivers for AI datacenter and networking applications, offering a comprehensive, protocol-agnostic portfolio supporting Ethernet, InfiniBand, NVIDIA NVLink, and other AI networking architectures. Our vertically integrated technology platform includes the in-house design and manufacture
+
+9
+
+Table of Contents
+
+of transceivers and many of their critical components, including lasers, detectors, ICs, passive optics, thermal solutions, and PICs.
+
+InP is a foundational technology for next-generation AI optical interconnects. We continue to expand our global 6-inch InP manufacturing capacity in the United States and Europe to support increasing customer demand, while also operating multiple 6-inch GaAs VCSEL manufacturing facilities.
+
+During fiscal 2026, we announced the expansion of our Sherman, Texas, manufacturing facility, entered into a strategic multi-year supply agreement with NVIDIA for advanced lasers and optical networking products supporting next-generation AI infrastructure, and received a $50 million preliminary memorandum of terms under the CHIPS and Science Act to support the Sherman expansion.
+
+Our portfolio also includes silicon photonics, CPO, OCS, and other advanced optical technologies that support evolving AI datacenter architectures.
+
+•Communications Market Vertical. We develop optical communications technologies that enable high-speed transmission systems, transport networks, and datacenter connectivity supporting the growing bandwidth demands of AI, cloud computing, and next-generation communications networks. Our customers include optical component and module manufacturers, networking equipment manufacturers, datacenter operators, enterprises, and telecom service providers.
+
+Our portfolio includes coherent transmission components and transceivers, transport products, optical amplifiers, passive optical components, optical line systems, and our multi-rail platform.
+
+As AI infrastructure expands across geographically distributed datacenters, demand for DCI solutions continues to grow. Our expertise across the optical networking stack enables us to deliver components, modules, subsystems, and integrated solutions that provide low power consumption, compact form factors, and efficient deployment for AI networking and communications applications.
+
+Industrial Market Group
+
+•Precision Manufacturing Market Vertical. Our Precision Manufacturing vertical encompasses a broad range of applications across very diverse markets. With complete verticality, from materials to laser solutions, we intersect with any industrial laser process within the application areas of medical device manufacturing, machine tools, consumer goods, and industrial electrical and electronics. Our portfolio of optics, components, and lasers enables a wide variety of applications including EV battery welding, fine processing of medical devices, additive manufacturing, high-temperature superconducting wires and tapes, and even bleaching of jeans.
+
+•Semiconductor 

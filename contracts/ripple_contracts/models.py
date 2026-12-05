@@ -1,7 +1,7 @@
 from datetime import date, datetime
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field
 
 from ripple_contracts.enums import (
     AgentRole,
@@ -87,7 +87,7 @@ class Document(Model):
     form_type: str | None = None
     tier: SourceTier
     published_at: date | None
-    fetched_at: datetime
+    fetched_at: AwareDatetime
     sha256: str
     storage_path: str
 
@@ -106,7 +106,7 @@ class Claim(Model):
     period: str | None = None
     extractor_model: str
     verifier_result: VerifierResult
-    created_at: datetime
+    created_at: AwareDatetime
 
 
 class Evidence(Model):
@@ -140,8 +140,8 @@ class Edge(Model):
     derivation: str | None = None
     valid_from: date
     valid_to: date | None = None
-    recorded_at: datetime
-    superseded_at: datetime | None = None
+    recorded_at: AwareDatetime
+    superseded_at: AwareDatetime | None = None
     pipeline_version: str
     evidence_ids: list[str] = []
 
@@ -420,7 +420,7 @@ class Snapshot(Model):
     version: int
     stage: Stage
     preliminary: bool
-    created_at: datetime
+    created_at: AwareDatetime
     n_runs: int
     seed: int
     spec_id: str
@@ -471,7 +471,7 @@ class LedgerNode(Model):
 class LedgerEntry(Model):
     ledger_id: str
     seq: int
-    created_at: datetime
+    created_at: AwareDatetime
     run_id: str
     snapshot_id: str
     question: str

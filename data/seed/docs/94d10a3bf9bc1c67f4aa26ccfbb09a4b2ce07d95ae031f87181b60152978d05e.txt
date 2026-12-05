@@ -1,0 +1,31 @@
+other parties who claim that we have infringed their patents or misappropriated or misused other intellectual property rights, or who may seek to invalidate one or more of our patents, trademarks, or other rights. Although we defend these claims vigorously, it is possible that we will not prevail in pending or future lawsuits. See “Risk Factors” under Item 1A of this Annual Report on Form 10-K and “Note 8 – Commitments and Contingencies” in our Notes to Consolidated Financial Statements set forth in Part II, Item 8, of this Annual Report on Form 10-K for further discussion of the risks associated with patent litigation matters.
+
+Competition
+
+The markets for our products are intensely competitive, and are characterized by rapid technological change, evolving industry standards, frequent new product introductions and pricing pressures. Competition has intensified as a result of the increasing demand for higher levels of performance, integration and smaller process geometries. We expect competition to further intensify as current competitors strengthen the depth and breadth of their product offerings, either through in-house development or by acquiring existing technology. In addition, some of our customers have chosen to develop certain semiconductor products internally and this trend may continue to proliferate. We believe that our ability to compete successfully in the rapidly evolving markets for our products depends on multiple factors, including, but not limited to:
+
+•the performance, features, quality and price of our products;
+
+•the development execution, timing and success of enhanced and new product introductions by us, our customers and our competitors;
+
+•the emergence, rate of adoption and acceptance of new industry standards;
+
+•market demand trends;
+
+•competitive tactics;
+
+•our ability to obtain adequate foundry capacity with the appropriate technological capability; and
+
+•the number and nature of our competitors in a given market.
+
+11
+
+Table of Contents
+
+Companies that compete directly with our businesses include, but are not limited to, Advanced Micro Devices, Inc. (“AMD”), Alchip Technologies (“Alchip”), Astera Labs, Inc., Ayar Labs, Inc. (“Ayar Labs”), Broadcom Inc. (“Broadcom”), Cisco Systems, Inc. (“Cisco”), Credo Technology Group Holding Ltd, Intel Corporation, Global Unichip Corporation (“GUC”), Lightmatter, Inc. (“Lightmatter”), MACOM Technology Solutions Holdings, Inc., MediaTek Inc., Microchip Technology Inc., Montage Technology, Nvidia Corporation, NXP Semiconductors N.V., Phison Electronics Corporation, Qualcomm Incorporated (“Qualcomm”), Rambus, Inc., Ranovus Inc. (“Ranovus”), Realtek Semiconductor Corporation, Semtech Corporation, Silicon Motion Technology Corporation, and Socionext Inc. We expect increased competition in the future from both emerging and established companies, as well as from alliances among competitors, customers or other third parties, any of which could acquire significant market share. See “Risk Factors” under Item 1A of this Annual Report on Form 10-K for a discussion of competitive risks associated with our business.
+
+We expect that the average unit selling prices of our products will continue to be subject to significant pricing pressures. In order to offset expected declines in the selling prices of our products, we will need to continue to introduce innovative new products and attempt to reduce the cost to design and manufacture our products. To accomplish this, we intend to continue to implement design changes that lower the cost of manufacturing, assembly and testing of our products. See “Risk Factors” under Item 1A of this Annual Report on Form 10-K for a discussion of pricing risks.
+
+Sustainability
+
+By integrating environmental and social considerations into our operations, supply chain and product design, we aim to deliver innovative semiconductor solutions that reduce impacts throughout our full value chain and meet customer expectations. Our sustainability initiatives are a corporate priority and supported by our Board of Directors and leadership team. The following sections prov
