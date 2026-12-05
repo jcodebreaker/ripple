@@ -1,0 +1,45 @@
+on 13 or 15(d) of
+ The Securities Exchange Act of 1934
+
+January 4, 2021 
+Date of Report (Date of earliest event reported)
+
+QUALCOMM Incorporated 
+(Exact name of registrant as specified in its charter)
+
+Delaware 
+(State or other jurisdiction of incorporation)
+
+ 000-19528 95-3685934 
+ (Commission File Number) (IRS Employer Identification No.) 
+
+ 5775 Morehouse Drive, San Diego, California
+ 92121 
+ (Address of principal executive offices) (Zip Code) 
+
+858-587-1121 
+(Registrant’s telephone number, including area code)
+
+Check the appropriate box below if the Form 8-K filing is intended to simultaneously satisfy the filing obligation of the registrant under any of the following provisions:
+☐ Written communications pursuant to Rule 425 under the Securities Act (17 CFR 230.425)
+☐ Soliciting material pursuant to Rule 14a-12 under the Exchange Act (17 CFR 240.14a-12)
+☐ Pre-commencement communications pursuant to Rule 14d-2(b) under the Exchange Act (17 CFR 240.14d-2(b))
+☐ Pre-commencement communications pursuant to Rule 13e-4(c) under the Exchange Act (17 CFR 240.13e-4(c))
+
+Securities registered pursuant to Section 12(b) of the Act:
+
+Title of each class Trading Symbol(s)
+ Name of each exchange on which registered 
+Common Stock, $0.0001 par value QCOM Nasdaq Stock Market 
+
+Indicate by check mark whether the registrant is an emerging growth company as defined in Rule 405 of the Securities Act of 1933 (§ 230.405 of this chapter) or Rule 12b-2 of the Securities Exchange Act of 1934 (§ 240.12b-2 of this chapter).
+Emerging growth company  ☐ 
+If an emerging growth company, indicate by check mark if the registrant has elected not to use the extended transition period for complying with any new or revised financial accounting standards provided pursuant to Section 13(a) of the Exchange Act.  ☐
+
+Item 5.02. Departure of Directors or Certain Officers; Election of Directors; Appointment of Certain Officers; Compensatory Arrangements of Certain Officers.
+
+(b) Effective on January 4, 2021, Steve Mollenkopf, the Chief Executive Officer (“CEO”) of QUALCOMM Incorporated (the “Company”), informed the Chair of the Board of Directors of the Company of his intention to retire as CEO effective June 30, 2021. Following 26 years of service at Qualcomm, including seven years as CEO, Mr. Mollenkopf believes that Qualcomm’s strong position makes this an appropriate time for an orderly transition in leadership. The Board of Directors requested that Mr. Mollenkopf continue his employment with the Company as a Special Advisor following the conclusion of his service as CEO. As discussed below, Mr. Mollenkopf, drawing on his deep experience and relationships, will report to the Board of Directors through its Chair to assist the Company in several key areas. Upon completion of Mr. Mollenkopf’s service as CEO on June 30, 2021, he plans to resign from the Board of Directors. 
+
+(c) Effective on January 4, 2021, the Board of Directors appointed Cristiano Amon as CEO-elect, to serve as the Company’s CEO beginning on July 1, 2021. Mr. Amon, age 50, has served as President of the Company since January 2018. He served as Executive Vice President, Qualcomm Technologies, Inc. (“QTI”), a subsidiary of the Company, and President, Qualcomm CDMA Technologies (“QCT”) from November 2015 to January 2018. He served as Executive Vice President, QTI and Co-President, QCT from October 2012 to November 2015, Senior Vice President of the Company and Co-President, QCT from June 2012 to October 2012, and as Senior Vice President, QCT Product Management of the Company from October 2007 to June 2012, with responsibility for QTI’s product roadmap, including the Qualcomm Snapdragon platforms. He joined Qualcomm in 1995 as an engineer and throughout his tenure at Qualcomm has held several other technical and leadership positions. He holds a B.S. in Electrical Engineering and an honorary doctorate from UNICAMP, the State University of Campinas, Brazil. 
+
+Effective July 1, 2021, in connection with his appointment as CEO, Mr. Amon will receive a base salary of $1,150,000 per year and will be eligible to receive a bonus under the Company’s 2021 Annual Cash Incentive Plan (“2021 ACIP”) of 200% of his base salary a

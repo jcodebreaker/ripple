@@ -1,0 +1,53 @@
+e, application-optimized server, storage and networking solutions. Achieving this objective requires continuous development and innovation of our Total AI/IT Solutions portfolio with better price-performance and architectural advantages over both prior generations of our solutions and competitors’ offerings. Through our strategy, we seek to maintain or improve our relative competitive position in many product areas and pursue markets that provide us with additional long-term growth opportunities. Key elements of our strategy include executing upon the following:
+
+Strong Internal Research and Development and Internal Manufacturing Capability
+
+We are continually investing in our engineering organization. As of June 30, 2026, we had over 3,500 employees in our research and development organization. These resources, along with our understanding of complex computing and storage requirements, enable us to deliver product innovation featuring advanced functionality and capabilities required by our customers. Also, our worldwide manufacturing facilities enable us to reduce the time to delivery in every geography around the world. Our engineers work directly with our manufacturing personnel to plan together and identify and address any issues together.
+
+Introducing Innovative Products Faster
+
+We seek to sustain advantages in both time-to-market and breadth of products by incorporating the latest technological innovations, such as new processors (central processing units (“CPUs”), and GPUs), liquid cooling enhancements, advancements in memory and storage, and evolving input/output ("I/O") technologies. We seek these advantages by leveraging our in-house design capabilities and our Building Block Solutions® architecture. This allows us to offer customers a broad range of products tailored to their specific application requirements and to focus on delivering products with better time-to-market. 
+
+In particular, during the fiscal year ended June 30, 2026 (“fiscal year 2026”):
+
+•We delivered a comprehensive portfolio of AI-focused solutions specifically designed to support the latest AI workloads, including products compatible with NVIDIA's Blackwell and Blackwell Ultra generation platforms, such as the NVIDIA GB300 NVL72, GB200 NVL72, and HGX B300 and B200 systems, in air-cooled and liquid-cooled configurations;
+SMCI | 2026 Form 10-K | 2
+
+Table of Contents
+
+•We continued to scale our DCBBS, which simplify the deployment of liquid-cooled AI factories by integrating all critical infrastructure components—servers, storage, networking, racks, liquid cooling infrastructure, power distribution, software, services, and support. In approximately one year, our DCBBS product lines grew to more than ten key subsystems, including coolant distribution units, liquid-to-air heat exchangers, chilled doors, power shelves, battery backup units, water towers, dry towers, high-speed switching, and data center management software;
+•We continued to deploy our next-generation Direct Liquid Cooling solution, DLC-2, engineered to significantly reduce power and water consumption, noise, and spatial requirements in data centers. DLC-2 provides nearly full liquid-cooling heat capture coverage of up to 98% per server rack, can reduce data center power consumption by up to 40% compared to air-cooled installations, and can decrease total cost of ownership (“TCO”) by up to 20%;
+•We announced support for, and expanded rack-scale manufacturing and liquid-cooling capacity for, the upcoming NVIDIA Vera Rubin platform, including the NVIDIA Vera Rubin NVL72 and NVIDIA HGX Rubin NVL8 systems, and introduced DCBBS Blueprints for these platforms designed to scale AI data centers from a 5 megawatt (“MW”) to a 1 gigawatt ("GW") power envelope;
+•We introduced new products supporting Intel Xeon 6 and Intel Xeon 6+ processors, AMD EPYC processors, and AMD Instinct™ MI350 series GPUs (MI350X and MI355X), and expanded our portfolio with Arm®-based platforms and additional Open Compute Project (“OCP”) ORv3-compliant systems;
+•We announced support for AMD’s next–generation Helios platform. Helios is a 72-GPU double-width rack-scale system powered by AMD Instinct MI455X GPUs, 6th Gen AMD EPYC™ CPUs, and AMD Pensando™ networking technologies all unified by the open AMD ROCm™
+
+[...]
+
+ncome per common share as of the beginning of the period in which all necessary conditions have been satisfied and the only remaining vesting condition is a service vesting condition. Potentially dilutive shares whose effect would be anti-dilutive are excluded from the computation of diluted net income per common share.
+
+SMCI | 2026 Form 10-K | 71
+
+Table of Contents
+
+SUPER MICRO COMPUTER, INC.
+NOTES TO CONSOLIDATED FINANCIAL STATEMENTS—(Continued)
+
+Litigation, Investigation, and Settlement Costs
+
+We currently are, and will likely continue to be, subject to claims, litigation, and other actions, including potential regulatory proceedings, involving patent and other intellectual property matters, taxes, labor and employment, competition and antitrust, commercial disputes, goods and services offered by us and by third parties, and other matters. There are many uncertainties associated with any litigation or investigation, and we cannot be certain that these actions or other third party claims against us will be resolved without litigation, fines and/or substantial settlement payments or judgments. If information becomes available that causes us to determine that a loss in any of our pending litigation, investigations or settlements is probable, and we can reasonably estimate the loss associated with such events, we will record the loss. However, the actual liability in any such litigation or investigation may be materially different from our estimates, which could require us to record additional costs. If we determine that a loss is reasonably possible and the loss or range of loss can be estimated, we disclose the reasonably possible loss. We accrue legal fees for litigation as the legal services are provided.
+
+Concentration of Supplier Risk
+
+Certain materials used by us in the manufacturing of our products are available from a limited number of suppliers. Shortages could occur in these materials due to an interruption of supply or increased demand in the industry. 
+
+One supplier accounted for 63.1%, 64.4%, and 65.4% of total purchases for the fiscal years ended June 30, 2026, 2025, and 2024. 
+
+Purchases from Ablecom and Compuware, our related parties, as shown in Note 11, “Related Party Transactions”, accounted for a combined 2.1%, 3.3%, and 4.3% of cost of sales on our consolidated statements of operations for the fiscal years ended June 30, 2026, 2025, and 2024, respectively.
+
+Concentration of Credit Risk and Significant Customers
+
+Financial instruments that potentially subject us to a significant concentration of credit risk consist of cash and cash equivalents, restricted cash, and accounts receivable. Cash and cash equivalents are maintained with high-quality financial institutions, the composition and maturities of which are regularly monitored by management. We maintain cash and cash equivalents with financial institutions that, at times, may exceed federally insured limits. We have not experienced any losses on such balances and believe that our credit risk is mitigated by maintaining deposits with financial institutions of high credit quality.
+
+We believe that the concentration of credit risk in our trade receivables is substantially mitigated by our credit evaluation process, relatively short collection terms and the high level of credit worthiness of our customers. For customers including distributors and direct customers, we perform ongoing credit evaluations of their financial conditions and limit the amount of credit extended when deemed necessary based upon payment history and their current credit worthiness, but we generally require no collateral other than the products that we deliver to them, in which we sometimes hold a purchase money security interest under our standard terms. We regularly review the allowance for credit losses by considering factors such as historical experience, credit quality, reasonable and supportable forecasts, age of the accounts receivable balances and current economic conditions that may affect a customer’s ability to pay.
+
+As of June 30, 2026, three customers accounted for 23.0%, 17.1%, and 12.5% of our ac

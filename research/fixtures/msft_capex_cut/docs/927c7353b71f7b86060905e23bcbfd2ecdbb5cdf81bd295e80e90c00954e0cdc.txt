@@ -1,0 +1,49 @@
+rter.
+
+Restructuring charges are forecast to be approximately $120M.
+
+Amortization of acquisition-related intangibles is forecast to be approximately $60M.
+
+Other Income Statement Items
+Gains and losses from equity investments and interest and other income are expected to be a net gain of approximately $60M, compared to a net gain of $58M in the first quarter. 
+
+The tax rate for the second quarter is expected to be approximately 20%, down from the first quarter.
+
+*Client Computing Group, Data Center Group, and Internet of Things Group microprocessors and chipsets
+
+Page 5
+
+2015 Outlook
+The Outlook for full year 2015 does not include the effect of any acquisitions, divestitures or similar transactions that may be completed after April 14. The midpoint of the forecast ranges will be referred to when making comparisons to specific periods. 
+
+Revenue
+Revenue for the year is expected to be approximately flat to 2014, down from our previous expectation.
+
+Gross Margin
+Gross margin for the year is expected to be 61%, plus or minus a couple points, down 1.0 point from our previous Outlook of 62%. The decrease is a result of higher platform* unit costs on lower utilization and increased mix to server, and lower platform* volumes. This is partially offset by higher platform* average selling prices and lower factory start-up costs on 14nm.
+
+Spending
+Spending for R&D and MG&A for the year is expected to be approximately $19.7B plus or minus $400M, down $300M from our previous expectation of $20.0B plus or minus $400M. 
+
+Depreciation is forecast to be approximately $8.0B plus or minus $100M, down $100M from our previous expectation of $8.1B plus or minus $100M.
+
+Amortization of acquisition-related intangibles is forecast to be approximately $250M roughly flat to our previous expectation of $255M. 
+
+Other Income Statement Items
+The tax rate for each of the third and fourth quarters is expected to be 25%, down from our previous expectation of 27%.
+
+Balance Sheet and Cash Flow Items
+Capital spending for 2015 is expected to be $8.7B plus or minus $500M, down $1.3B, from our previous expectation of $10.0B plus or minus $500M. The reduction is driven by increased reuse of capital on 14nm and the alignment of capacity with demand. 
+
+*Client Computing Group, Data Center Group, and Internet of Things Group microprocessors and chipsets
+
+Page 6
+
+Risk Factors
+The above statements and any others in this release that refer to plans and expectations for the second quarter, the year and the future are forward-looking statements that involve a number of risks and uncertainties. Words such as "anticipates," "expects," "intends," "plans," "believes," "seeks," "estimates," "may," "will," "should" and their variations identify forward-looking statements. Statements that refer to or are based on projections, uncertain events or assumptions also identify forward-looking statements. Many factors could affect Intel's actual results, and variances from Intel's current expectations regarding such factors could cause actual results to differ materially from those expressed in these forward-looking statements. Intel presently considers the following to be important factors that could cause actual results to differ materially from the company's expectations. 
+
+•
+ Demand for Intel's products is highly variable and could differ from expectations due to factors including changes in business and economic conditions; consumer confidence or income levels; the introduction, availability and market acceptance of Intel's products, products used together with Intel products and competitors' products; competitive and pricing pressures, including actions taken by competitors; supply constraints and other disruptions affecting customers; changes in customer order patterns including order cancellations; and changes in the level of inventory at customers. 
+
+•
+ Intel's gross margin percentage could vary significantly from expectations based on capacity utilization; variations in inventory valuation, including variations related to the timing of qualifying products for sale; changes in revenue levels; segment product mix; the t

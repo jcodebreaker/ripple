@@ -1,0 +1,46 @@
+r share) FY26 FY25 Y/Y 
+Revenue $215,938 $130,497 65 % 
+Gross margin 71.1 % 75.0 % (3.9) pts 
+Operating expenses $23,076 $16,405 41 % 
+Operating income $130,387 $81,453 60 % 
+Net income $120,067 $72,880 65 % 
+Diluted earnings per share
+ $4.90 $2.94 67 % 
+
+Non-GAAP 
+($ in millions, except earnings per share) FY26 FY25 Y/Y 
+Revenue $215,938 $130,497 65 % 
+Gross margin 71.3 % 75.5 % (4.2) pts 
+Operating expenses $16,694 $11,716 42 % 
+Operating income $137,300 $86,789 58 % 
+Net income $116,997 $74,265 58 % 
+Diluted earnings per share
+ $4.77 $2.99 60 % 
+
+Outlook
+Beginning in the first quarter of fiscal 2027, NVIDIA will include stock-based compensation expense in non-GAAP financial measures. Stock-based compensation is a foundational component of NVIDIA’s compensation program to attract and retain world-class talent.
+NVIDIA’s outlook for the first quarter of fiscal 2027 is as follows:
+•Revenue is expected to be $78.0 billion, plus or minus 2%. NVIDIA is not assuming any Data Center compute revenue from China in its outlook.
+•GAAP and non-GAAP gross margins are expected to be 74.9% and 75.0%, respectively, plus or minus 50 basis points, inclusive of a 0.1% impact from stock-based compensation expense.
+•GAAP and non-GAAP operating expenses are expected to be approximately $7.7 billion and $7.5 billion, respectively, inclusive of $1.9 billion of stock-based compensation expense.
+For the full year fiscal 2027, GAAP and non-GAAP tax rates are expected to be between 17.0% and 19.0%, excluding any discrete items and material changes to NVIDIA’s tax environment.
+Highlights
+Data Center
+•Fourth-quarter revenue was a record $62.3 billion, up 22% from the previous quarter and up 75% from a year ago, driven by the major platform shifts — accelerated computing and AI. Full-year revenue rose 68% to a record $193.7 billion.
+•Unveiled the NVIDIA Rubin platform, comprising six new chips to deliver up to a 10x reduction in inference token cost, compared with the NVIDIA Blackwell platform; cloud providers Amazon Web Services (AWS), Google Cloud, Microsoft Azure and Oracle Cloud Infrastructure will be among the first to deploy Vera Rubin-based instances.
+•Announced that the NVIDIA BlueField®-4 data processor powers the NVIDIA Inference Context Memory Storage Platform, a new class of AI-native storage infrastructure for the next frontier of AI.
+•Announced a multiyear, multigenerational strategic partnership with Meta spanning on-premises, cloud and AI infrastructure, including the large-scale deployment of NVIDIA CPUs, networking and millions of NVIDIA Blackwell and Rubin GPUs.
+•Revealed that NVIDIA Blackwell Ultra delivers up to 50x better performance and 35x lower cost for agentic AI compared with the NVIDIA Hopper platform, according to new SemiAnalysis InferenceX benchmark results.
+•Expanded AWS partnership with new technology integrations across interconnect technology, cloud infrastructure, open models and physical AI.
+•Revealed that leading inference providers, including Baseten, DeepInfra, Fireworks AI and Together AI, cut AI costs by up to 10x with open source models on NVIDIA Blackwell.
+•Debuted the NVIDIA Nemotron™ 3 family of open models, data and libraries designed to power transparent, efficient and specialized agentic AI development across industries; released new open models, data and tools for agentic AI, physical AI and autonomous vehicle development.
+•Announced an investment and deep technology partnership with Anthropic, which is scaling its Claude model on Microsoft Azure, powered by NVIDIA systems.
+
+•Entered into a non-exclusive licensing agreement with Groq to accelerate AI inference at global scale.
+•Strengthened a collaboration with CoreWeave to accelerate the buildout of more than 5 gigawatts of AI factories by 2030.
+•Announced an expanded strategic partnership with Synopsys to revolutionize engineering and design across industries.
+•Announced a co-innovation AI lab with Lilly to reinvent drug discovery in the age of AI.
+•Announced a major expansion of NVIDIA BioNeMo™, an open development platform that enables lab-in-the-loop workflows to develop breakthroughs in AI-driven biology and drug discovery.
+•Joined the U.S. Department of Energy’s Genesis Mission as a private industry partner to support U.S. AI leadership in key areas including energy, scientific research and national security.
+•Launched the NVIDIA Earth-2 family of open models — the world’s first fully open, accelerated set of models and tools for AI weather.
+•Revealed that India’s global systems integrators Infosys, Persistent, Tech Mahindra and Wipro

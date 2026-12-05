@@ -1,0 +1,675 @@
+{
+  "scenario_id": "nvda_ceo_departure",
+  "shock_class": "key_person_departure",
+  "target_id": "nvda",
+  "example_questions": [
+    "What if Nvidia's CEO left?",
+    "What if Jensen Huang stepped down as Nvidia's CEO?"
+  ],
+  "recorded_with": "hand-authored: model outputs written by the research builder from real SEC filings fetched during the build; no model was called",
+  "calls": [
+    {
+      "key": "planner:1:0",
+      "role": "planner",
+      "model": "claude-opus-5-5",
+      "delay_ms": 2500,
+      "output": {
+        "assignments": [
+          {
+            "agent_role": "link_researcher",
+            "slot_ids": [
+              "edge:nvda>tsmc:supplier:exposure",
+              "edge:nvda>tsmc:supplier:exists",
+              "edge:nvda>skhynix:supplier:exists",
+              "edge:nvda>mu:supplier:exists",
+              "edge:nvda>smci:customer:exposure",
+              "edge:nvda>smci:customer:exists"
+            ],
+            "guidance": "Confirm NVIDIA's foundry, memory and server-maker links from the latest annual filings, and look for the size of TSMC's and Super Micro's dependence on NVIDIA."
+          },
+          {
+            "agent_role": "link_researcher",
+            "slot_ids": [
+              "edge:nvda>meta:customer:exists",
+              "edge:nvda>msft:customer:exists",
+              "edge:nvda>amd:rival:exists"
+            ],
+            "guidance": "Confirm the customer links to Meta and Microsoft and the rivalry with AMD from filings or NVIDIA's own releases."
+          },
+          {
+            "agent_role": "analogue_researcher",
+            "slot_ids": [
+              "shock:analogues"
+            ],
+            "guidance": "Find sudden or founder CEO departures at chip companies with an 8-K."
+          },
+          {
+            "agent_role": "player_profiler",
+            "slot_ids": [
+              "player:peer_buyers:policy"
+            ],
+            "guidance": "Profile how the cloud buyers would adjust GPU orders."
+          }
+        ]
+      }
+    },
+    {
+      "key": "link_researcher:1:0",
+      "role": "link_researcher",
+      "model": "claude-sonnet-5-5",
+      "delay_ms": 21000,
+      "steps": [
+        {
+          "delay_ms": 2500,
+          "state": "searching",
+          "detail": "Searching annual filings for NVIDIA's foundry and memory suppliers"
+        },
+        {
+          "delay_ms": 5500,
+          "state": "reading",
+          "detail": "Reading NVIDIA's 10-K for fiscal 2026"
+        },
+        {
+          "delay_ms": 5000,
+          "state": "searching",
+          "detail": "Searching TSMC's 20-F for customer concentration"
+        },
+        {
+          "delay_ms": 4000,
+          "state": "reading",
+          "detail": "Reading Super Micro's 10-K for supplier concentration"
+        }
+      ],
+      "output": {
+        "leads": [
+          {
+            "slot_id": "edge:nvda>tsmc:supplier:exposure",
+            "url": "https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm",
+            "section_hint": "Item 3 risk factors, customer concentration",
+            "reason": "TSMC discloses the revenue share of its largest customers."
+          },
+          {
+            "slot_id": "edge:nvda>tsmc:supplier:exists",
+            "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+            "section_hint": "Item 1 business, manufacturing",
+            "reason": "NVIDIA names its wafer foundries."
+          },
+          {
+            "slot_id": "edge:nvda>skhynix:supplier:exists",
+            "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+            "section_hint": "Item 1 business, manufacturing",
+            "reason": "NVIDIA names its memory suppliers."
+          },
+          {
+            "slot_id": "edge:nvda>skhynix:supplier:exists",
+            "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000073/q2fy27pr.htm",
+            "section_hint": "Recent highlights",
+            "reason": "NVIDIA announced a memory partnership with SK hynix."
+          },
+          {
+            "slot_id": "edge:nvda>mu:supplier:exists",
+            "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+            "section_hint": "Item 1 business, manufacturing",
+            "reason": "NVIDIA names its memory suppliers."
+          },
+          {
+            "slot_id": "edge:nvda>smci:customer:exposure",
+            "url": "https://www.sec.gov/Archives/edgar/data/1375365/000137536526000022/smci-20260630.htm",
+            "section_hint": "Notes, concentration of supplier risk",
+            "reason": "Super Micro discloses purchases from its largest supplier."
+          },
+          {
+            "slot_id": "edge:nvda>smci:customer:exists",
+            "url": "https://www.sec.gov/Archives/edgar/data/1375365/000137536526000022/smci-20260630.htm",
+            "section_hint": "Item 1 business, AI solutions",
+            "reason": "Super Micro describes its NVIDIA-based systems."
+          }
+        ]
+      }
+    },
+    {
+      "key": "link_researcher:1:1",
+      "role": "link_researcher",
+      "model": "claude-sonnet-5-5",
+      "delay_ms": 19000,
+      "steps": [
+        {
+          "delay_ms": 3000,
+          "state": "searching",
+          "detail": "Searching NVIDIA's releases for named cloud customers"
+        },
+        {
+          "delay_ms": 6000,
+          "state": "reading",
+          "detail": "Reading NVIDIA's fourth-quarter fiscal 2026 release"
+        },
+        {
+          "delay_ms": 5000,
+          "state": "reading",
+          "detail": "Reading AMD's 10-K competition section"
+        }
+      ],
+      "output": {
+        "leads": [
+          {
+            "slot_id": "edge:nvda>meta:customer:exists",
+            "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000019/q4fy26pr.htm",
+            "section_hint": "Recent highlights",
+            "reason": "NVIDIA announced a strategic partnership with Meta."
+          },
+          {
+            "slot_id": "edge:nvda>msft:customer:exists",
+            "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000019/q4fy26pr.htm",
+            "section_hint": "Recent highlights",
+            "reason": "NVIDIA names Microsoft Azure among first Vera Rubin deployments."
+          },
+          {
+            "slot_id": "edge:nvda>amd:rival:exists",
+            "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm",
+            "section_hint": "Item 1 business, competition",
+            "reason": "AMD names its data-center competitors."
+          },
+          {
+            "slot_id": "edge:nvda>amd:rival:exists",
+            "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+            "section_hint": "Item 1 business, competition",
+            "reason": "NVIDIA names its competitors."
+          }
+        ]
+      }
+    },
+    {
+      "key": "analogue_researcher:1:0",
+      "role": "analogue_researcher",
+      "model": "claude-sonnet-5-5",
+      "delay_ms": 14000,
+      "steps": [
+        {
+          "delay_ms": 2000,
+          "state": "searching",
+          "detail": "Checking events already in the database"
+        },
+        {
+          "delay_ms": 5000,
+          "state": "searching",
+          "detail": "Searching 8-K Item 5.02 filings for chip-company CEO exits"
+        },
+        {
+          "delay_ms": 4000,
+          "state": "reading",
+          "detail": "Reading Marvell's April 2016 release"
+        }
+      ],
+      "output": {
+        "events": [
+          {
+            "company": "Marvell Technology Group",
+            "yf_symbol": "MRVL",
+            "event_date": "2016-04-05",
+            "features": [
+              {
+                "key": "onset",
+                "value": "sudden"
+              },
+              {
+                "key": "successor",
+                "value": "unnamed"
+              },
+              {
+                "key": "founder",
+                "value": "yes"
+              }
+            ],
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1058057/000119312516530109/d170699dex991.htm",
+            "quote": "today announced the departure of Chief Executive Officer Sehat Sutardja and President Weili Dai from their management positions, effective immediately."
+          },
+          {
+            "company": "Qualcomm",
+            "yf_symbol": "QCOM",
+            "event_date": "2021-01-07",
+            "features": [
+              {
+                "key": "onset",
+                "value": "planned"
+              },
+              {
+                "key": "successor",
+                "value": "insider"
+              },
+              {
+                "key": "founder",
+                "value": "no"
+              }
+            ],
+            "source_url": "https://www.sec.gov/Archives/edgar/data/804328/000172894921000004/qcom-20210104.htm",
+            "quote": "Steve Mollenkopf, the Chief Executive Officer (“CEO”) of QUALCOMM Incorporated (the “Company”), informed the Chair of the Board of Directors of the Company of his intention to retire as CEO effective June 30, 2021."
+          }
+        ]
+      }
+    },
+    {
+      "key": "player_profiler:1:0",
+      "role": "player_profiler",
+      "model": "claude-sonnet-5-5",
+      "delay_ms": 9000,
+      "steps": [
+        {
+          "delay_ms": 3000,
+          "state": "reading",
+          "detail": "Looking up Microsoft's and Meta's dependence on NVIDIA"
+        }
+      ],
+      "output": {
+        "rows": [
+          {
+            "bucket": "mild",
+            "probs": [
+              0.8,
+              0.15,
+              0.05
+            ],
+            "rationale": "Buyers keep orders when supply is scarce and the roadmap is unchanged.",
+            "precedent": "GPU orders held through earlier chip-company leadership changes"
+          },
+          {
+            "bucket": "moderate",
+            "probs": [
+              0.6,
+              0.3,
+              0.1
+            ],
+            "rationale": "Some buyers slow new commitments until the successor confirms the roadmap.",
+            "precedent": "Order pauses after the 2016 Marvell leadership change"
+          },
+          {
+            "bucket": "severe",
+            "probs": [
+              0.4,
+              0.35,
+              0.25
+            ],
+            "rationale": "A disorderly exit pushes buyers to qualify rival accelerators faster.",
+            "precedent": "Buyers dual-sourcing after supplier turmoil"
+          }
+        ]
+      }
+    },
+    {
+      "key": "extractor:1:54bb0b8588d1e77f:0",
+      "role": "extractor",
+      "model": "claude-haiku-5-5",
+      "delay_ms": 900,
+      "output": {
+        "claims": [
+          {
+            "slot_id": "edge:nvda>tsmc:supplier:exists",
+            "quote": "We utilize foundries, such as Taiwan Semiconductor Manufacturing Company Limited, or TSMC, and Samsung Electronics Co., Ltd., or Samsung, to produce our semiconductor wafers.",
+            "value": null,
+            "unit": "text",
+            "period": null,
+            "subject": "NVIDIA",
+            "object": "Taiwan Semiconductor Manufacturing Company Limited"
+          },
+          {
+            "slot_id": "edge:nvda>skhynix:supplier:exists",
+            "quote": "We purchase memory from SK Hynix Inc., Micron Technology, Inc., and Samsung.",
+            "value": null,
+            "unit": "text",
+            "period": null,
+            "subject": "NVIDIA",
+            "object": "SK Hynix Inc."
+          },
+          {
+            "slot_id": "edge:nvda>mu:supplier:exists",
+            "quote": "We purchase memory from SK Hynix Inc., Micron Technology, Inc.",
+            "value": null,
+            "unit": "text",
+            "period": null,
+            "subject": "NVIDIA",
+            "object": "Micron Technology, Inc."
+          },
+          {
+            "slot_id": "edge:nvda>amd:rival:exists",
+            "quote": "suppliers and licensors of hardware and software for discrete and integrated GPUs, custom chips and other accelerated computing solutions, including solutions offered for AI, such as Advanced Micro Devices, Inc., or AMD, Huawei Technologies Co. Ltd., or Huawei, and Intel Corporation, or Intel;",
+            "value": null,
+            "unit": "text",
+            "period": null,
+            "subject": "NVIDIA",
+            "object": "Advanced Micro Devices, Inc."
+          }
+        ]
+      }
+    },
+    {
+      "key": "extractor:1:3de3fdd9da1ffb21:0",
+      "role": "extractor",
+      "model": "claude-haiku-5-5",
+      "delay_ms": 700,
+      "output": {
+        "claims": [
+          {
+            "slot_id": "edge:nvda>tsmc:supplier:exposure",
+            "quote": "Our second largest customer in 2023, 2024 and 2025 accounted for 11%, 12%, and 17% of our net revenue in the respective year.",
+            "value": 0.17,
+            "unit": "fraction",
+            "period": "2025",
+            "subject": "NVIDIA",
+            "object": "TSMC"
+          }
+        ]
+      }
+    },
+    {
+      "key": "extractor:1:c4a852791b45f517:0",
+      "role": "extractor",
+      "model": "claude-haiku-5-5",
+      "delay_ms": 600,
+      "output": {
+        "claims": [
+          {
+            "slot_id": "edge:nvda>meta:customer:exists",
+            "quote": "Announced a multiyear, multigenerational strategic partnership with Meta spanning on-premises, cloud and AI infrastructure, including the large-scale deployment of NVIDIA CPUs, networking and millions of NVIDIA Blackwell and Rubin GPUs.",
+            "value": null,
+            "unit": "text",
+            "period": null,
+            "subject": "NVIDIA",
+            "object": "Meta"
+          },
+          {
+            "slot_id": "edge:nvda>msft:customer:exists",
+            "quote": "cloud providers Amazon Web Services (AWS), Google Cloud, Microsoft Azure and Oracle Cloud Infrastructure will be among the first to deploy Vera Rubin-based instances",
+            "value": null,
+            "unit": "text",
+            "period": null,
+            "subject": "NVIDIA",
+            "object": "Microsoft"
+          }
+        ]
+      }
+    },
+    {
+      "key": "extractor:1:5712be6ff2427485:0",
+      "role": "extractor",
+      "model": "claude-haiku-5-5",
+      "delay_ms": 800,
+      "output": {
+        "claims": [
+          {
+            "slot_id": "edge:nvda>amd:rival:exists",
+            "quote": "In the Data Center segment, we compete primarily against Intel Corporation (Intel) and Nvidia Corporation (Nvidia with our CPU, GPU DPU and AI NIC server products.",
+            "value": null,
+            "unit": "text",
+            "period": null,
+            "subject": "Nvidia Corporation",
+            "object": "AMD"
+          }
+        ]
+      }
+    },
+    {
+      "key": "extractor:1:053da15d9c4ab8e6:0",
+      "role": "extractor",
+      "model": "claude-haiku-5-5",
+      "delay_ms": 900,
+      "output": {
+        "claims": [
+          {
+            "slot_id": "edge:nvda>smci:customer:exists",
+            "quote": "We delivered a comprehensive portfolio of AI-focused solutions specifically designed to support the latest AI workloads, including products compatible with NVIDIA's Blackwell and Blackwell Ultra generation platforms, such as the NVIDIA GB300 NVL72, GB200 NVL72, and HGX B300 and B200 systems",
+            "value": null,
+            "unit": "text",
+            "period": null,
+            "subject": "NVIDIA",
+            "object": "Super Micro"
+          },
+          {
+            "slot_id": "edge:nvda>smci:customer:exposure",
+            "quote": "One supplier accounted for 63.1%, 64.4%, and 65.4% of total purchases for the fiscal years ended June 30, 2026, 2025, and 2024.",
+            "value": 0.631,
+            "unit": "fraction",
+            "period": "fiscal 2026",
+            "subject": "NVIDIA",
+            "object": "Super Micro"
+          }
+        ]
+      }
+    },
+    {
+      "key": "extractor:1:c4b832bbd128cdff:0",
+      "role": "extractor",
+      "model": "claude-haiku-5-5",
+      "delay_ms": 600,
+      "output": {
+        "claims": [
+          {
+            "slot_id": "edge:nvda>skhynix:supplier:exists",
+            "quote": "Announced a multiyear technology partnership with SK hynix to advance next-generation memory for the global AI factory buildout.",
+            "value": null,
+            "unit": "text",
+            "period": null,
+            "subject": "NVIDIA",
+            "object": "SK hynix"
+          }
+        ]
+      }
+    },
+    {
+      "key": "planner:2:0",
+      "role": "planner",
+      "model": "claude-opus-5-5",
+      "delay_ms": 2000,
+      "output": {
+        "assignments": [
+          {
+            "agent_role": "link_researcher",
+            "slot_ids": [
+              "edge:nvda>avgo:rival:exists"
+            ],
+            "guidance": "Confirm from NVIDIA's own filing that Broadcom competes with it."
+          }
+        ]
+      }
+    },
+    {
+      "key": "link_researcher:2:0",
+      "role": "link_researcher",
+      "model": "claude-sonnet-5-5",
+      "delay_ms": 28000,
+      "steps": [
+        {
+          "delay_ms": 4000,
+          "state": "searching",
+          "detail": "Searching NVIDIA's 10-K for named competitors"
+        },
+        {
+          "delay_ms": 9000,
+          "state": "reading",
+          "detail": "Reading NVIDIA's competition section"
+        }
+      ],
+      "output": {
+        "leads": [
+          {
+            "slot_id": "edge:nvda>avgo:rival:exists",
+            "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+            "section_hint": "Item 1 business, competition",
+            "reason": "NVIDIA lists Broadcom among its competitors."
+          }
+        ]
+      }
+    },
+    {
+      "key": "extractor:2:54bb0b8588d1e77f:0",
+      "role": "extractor",
+      "model": "claude-haiku-5-5",
+      "delay_ms": 900,
+      "output": {
+        "claims": [
+          {
+            "slot_id": "edge:nvda>avgo:rival:exists",
+            "quote": "such as Ambarella, Inc., AMD, Broadcom, Intel, Qualcomm Incorporated, Renesas Electronics Corporation, and Samsung",
+            "value": null,
+            "unit": "text",
+            "period": null,
+            "subject": "NVIDIA",
+            "object": "Broadcom"
+          }
+        ]
+      }
+    }
+  ],
+  "documents": [
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+      "sha256": "54bb0b8588d1e77f03237180f7b1edba7ef297cdca4b549e8c45263da9357080",
+      "title": "NVIDIA Corporation annual report on Form 10-K for fiscal year 2026",
+      "publisher": "SEC EDGAR",
+      "form_type": "10-K",
+      "tier": "filing",
+      "published_at": "2026-02-25",
+      "meta": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+        "form_type": "10-K",
+        "document_type": "10-K",
+        "registrant_cik": "0001045810",
+        "registrant_name": "NVIDIA CORP",
+        "filed": "2026-02-25",
+        "accepted_at": null,
+        "period_of_report": "2026-01-25"
+      }
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm",
+      "sha256": "3de3fdd9da1ffb2195d14fb7b2617c2534949a4f69fec2540b738672df0e64fb",
+      "title": "Taiwan Semiconductor Manufacturing Company Limited annual report on Form 20-F for 2025",
+      "publisher": "SEC EDGAR",
+      "form_type": "20-F",
+      "tier": "filing",
+      "published_at": "2026-04-16",
+      "meta": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm",
+        "form_type": "20-F",
+        "document_type": "20-F",
+        "registrant_cik": "0001046179",
+        "registrant_name": "TAIWAN SEMICONDUCTOR MANUFACTURING CO LTD",
+        "filed": "2026-04-16",
+        "accepted_at": null,
+        "period_of_report": "2025-12-31"
+      }
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000019/q4fy26pr.htm",
+      "sha256": "c4a852791b45f517f33c58e6197ed3c34cf0c142bf6ca9c4432cb0dbf75a0ff9",
+      "title": "NVIDIA Corporation press release: fourth-quarter and fiscal 2026 results (Form 8-K exhibit 99.1)",
+      "publisher": "SEC EDGAR",
+      "form_type": "8-K",
+      "tier": "filing",
+      "published_at": "2026-02-25",
+      "meta": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000019/q4fy26pr.htm",
+        "form_type": "8-K",
+        "document_type": "EX-99.1",
+        "registrant_cik": "0001045810",
+        "registrant_name": "NVIDIA CORP",
+        "filed": "2026-02-25",
+        "accepted_at": null,
+        "period_of_report": "2026-02-25"
+      }
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm",
+      "sha256": "5712be6ff2427485ed816eb9ff5d8cf5ed6c98323a4c7f8cc79452d9b1de950d",
+      "title": "Advanced Micro Devices, Inc. annual report on Form 10-K for fiscal year 2025",
+      "publisher": "SEC EDGAR",
+      "form_type": "10-K",
+      "tier": "filing",
+      "published_at": "2026-02-04",
+      "meta": {
+        "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm",
+        "form_type": "10-K",
+        "document_type": "10-K",
+        "registrant_cik": "0000002488",
+        "registrant_name": "ADVANCED MICRO DEVICES INC",
+        "filed": "2026-02-04",
+        "accepted_at": null,
+        "period_of_report": "2025-12-27"
+      }
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1375365/000137536526000022/smci-20260630.htm",
+      "sha256": "053da15d9c4ab8e62d683aa67b495ce508ca9ae140cec5004f1aefe0f6d5fbf9",
+      "title": "Super Micro Computer, Inc. annual report on Form 10-K for fiscal year 2026",
+      "publisher": "SEC EDGAR",
+      "form_type": "10-K",
+      "tier": "filing",
+      "published_at": "2026-08-31",
+      "meta": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1375365/000137536526000022/smci-20260630.htm",
+        "form_type": "10-K",
+        "document_type": "10-K",
+        "registrant_cik": "0001375365",
+        "registrant_name": "Super Micro Computer, Inc.",
+        "filed": "2026-08-31",
+        "accepted_at": null,
+        "period_of_report": "2026-06-30"
+      }
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000073/q2fy27pr.htm",
+      "sha256": "c4b832bbd128cdffd7b051ce7dd2fda90f7561257225faf6e8e7cc1a9c4b25f1",
+      "title": "NVIDIA Corporation press release: second-quarter fiscal 2027 results (Form 8-K exhibit 99.1)",
+      "publisher": "SEC EDGAR",
+      "form_type": "8-K",
+      "tier": "filing",
+      "published_at": "2026-08-26",
+      "meta": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000073/q2fy27pr.htm",
+        "form_type": "8-K",
+        "document_type": "EX-99.1",
+        "registrant_cik": "0001045810",
+        "registrant_name": "NVIDIA CORP",
+        "filed": "2026-08-26",
+        "accepted_at": null,
+        "period_of_report": "2026-08-26"
+      }
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1058057/000119312516530109/d170699dex991.htm",
+      "sha256": "08795d8a1b4196b49a35fcf45f39ba05fdd6f2f6eefb967ffc095145a7cc22e5",
+      "title": "Marvell Technology Group Ltd. press release on senior leadership transition (Form 8-K exhibit 99.1)",
+      "publisher": "SEC EDGAR",
+      "form_type": "8-K",
+      "tier": "filing",
+      "published_at": "2016-04-05",
+      "meta": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1058057/000119312516530109/d170699dex991.htm",
+        "form_type": "8-K",
+        "document_type": "EX-99.1",
+        "registrant_cik": "0001058057",
+        "registrant_name": "MARVELL TECHNOLOGY GROUP LTD",
+        "filed": "2016-04-05",
+        "accepted_at": null,
+        "period_of_report": "2016-04-05"
+      }
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/804328/000172894921000004/qcom-20210104.htm",
+      "sha256": "c49fb8dde3e2456e2e0ec20e83fc77a1ed9ea295e762899cbe5c65f529375f80",
+      "title": "QUALCOMM Incorporated current report on Form 8-K, Item 5.02",
+      "publisher": "SEC EDGAR",
+      "form_type": "8-K",
+      "tier": "filing",
+      "published_at": "2021-01-08",
+      "meta": {
+        "url": "https://www.sec.gov/Archives/edgar/data/804328/000172894921000004/qcom-20210104.htm",
+        "form_type": "8-K",
+        "document_type": "8-K",
+        "registrant_cik": "0000804328",
+        "registrant_name": "QUALCOMM INC/DE",
+        "filed": "2021-01-08",
+        "accepted_at": null,
+        "period_of_report": "2021-01-04"
+      }
+    }
+  ]
+}

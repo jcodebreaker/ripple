@@ -1,0 +1,271 @@
+import json
+from pathlib import Path
+
+import pytest
+
+from ripple_contracts.enums import ResearchMode, SlotKind, Stage
+from ripple_contracts.errors import ValidationFailed
+from ripple_contracts.models import (
+    Edge,
+    RunDone,
+    RunError,
+    RunEvent,
+    RunRequest,
+    SimDiff,
+    SimSnapshot,
+    Snapshot,
+)
+from ripple_contracts.settings import Settings
+from ripple_contracts.testing import FakeEngine, FakeFilingSource, InMemoryKB
+from ripple_research import create_orchestrator
+from ripple_research.budget import RunBudget
+from ripple_research.context import RunContext
+from ripple_research.events import EventLog
+from ripple_research.fork import parent_result
+from ripple_research.simulate import RESEARCH_SKIPPED
+from ripple_research.specs import rehash
+from ripple_research.testing import (
+    FIXTURES,
+    MSFT_QUESTION,
+    NVDA_QUESTION,
+    FakeClock,
+    RecordingEngine,
+    Runner,
+    research_kb,
+    research_kb_data,
+    run_request,
+    run_with,
+)
+
+RESEARCH_KINDS = {
+    SlotKind.EDGE_EXPOSURE,
+    SlotKind.EDGE_EXISTS,
+    SlotKind.EDGE_SIGN,
+    SlotKind.PRICED_IN,
+    SlotKind.ANALOGUE_SET,
+    SlotKind.PLAYER_POLICY,
+}
+
+
+async def test_unknown_fixture_takes_the_no_research_path(run_question: Runner) -> None:
+    events = await run_question("What if AMD's CEO left?")
+    kinds = [e.event.type for e in events]
+    assert kinds == [
+        "run.started",
+        "shock.parsed",
+        "sim.snapshot",
+        "slot.status",
+        "sim.snapshot",
+        "sim.diff",
+        "run.done",
+    ]
+    final = events[4].event
+    assert isinstance(final, SimSnapshot)
+    assert final.snapshot.stage == Stage.FINAL
+    assert RESEARCH_SKIPPED in final.snapshot.meta.flags
+
+
+async def test_unsupported_question_stops_at_the_error(run_question: Runner) -> None:
+    events = await run_question("What if oil hits $120?")
+    assert [e.event.type for e in events] == ["run.started", "run.error"]
+    error = events[-1].event
+    assert isinstance(error, RunError)
+    assert error.code == "unsupported_question"
+    assert not error.recoverable
+
+
+async def test_question_without_a_universe_company_is_unsupported(run_question: Runner) -> None:
+    events = await run_question("What if the CEO of a small bakery left?")
+    error = events[-1].event
+    assert isinstance(error, RunError)
+    assert error.code == "unsupported_question"
+
+
+@pytest.mark.parametrize(
+    ("question", "overrides"),
+    [
+        (NVDA_QUESTION, {"onset": "planned", "successor": "outsider"}),
+        (MSFT_QUESTION, {"magnitude": "0.30"}),
+    ],
+)
+async def test_forked_run_reuses_research(
+    tmp_path: Path, offline_settings: Settings, question: str, overrides: dict[str, str]
+) -> None:
+    kb = research_kb()
+    await run_with(kb, RecordingEngine(), offline_settings, tmp_path, question, "run_00000000000a")
+    parent = kb.load_spec("run_00000000000a")
+    engine = RecordingEngine()
+    request = RunRequest(
+        run_id="run_00000000000b",
+        question=question,
+        parent_run_id="run_00000000000a",
+        assumption_overrides=overrides,
+    )
+    events = await run_request(kb, engine, offline_settings, tmp_path, request)
+    assert [e.event.type for e in events] == [
+        "run.started",
+        "shock.parsed",
+        "sim.snapshot",
+        "sim.diff",
+        "run.done",
+    ]
+    parent_final = kb.load_snapshot("run_00000000000a")
+    diff = events[3].event
+    assert isinstance(diff, SimDiff)
+    assert diff.from_version == parent_final.version
+    assert diff.to_version == 0
+    assert engine.diffs == [
+        (parent_final.spec_hash, kb.load_snapshot("run_00000000000b").spec_hash)
+    ]
+    child = kb.load_spec("run_00000000000b")
+    assert child.spec_version == parent.spec_version + 1
+    research = [s for s in parent.slots if s.kind in RESEARCH_KINDS]
+    assert [s for s in child.slots if s.kind in RESEARCH_KINDS] == research
+    for key, value in overrides.items():
+        assert next(a.value for a in child.shock.assumptions if a.key == key) == value
+
+
+async def test_fork_with_a_bad_override_fails(run_question: Runner) -> None:
+    kb = InMemoryKB()
+    await run_question(NVDA_QUESTION, kb=kb)
+    events = await run_question(
+        NVDA_QUESTION,
+        kb=kb,
+        run_id="run_00000000000c",
+        parent_run_id="run_00000000000a",
+        overrides={"onset": "never"},
+    )
+    error = events[-1].event
+    assert isinstance(error, RunError)
+    assert not error.recoverable
+
+
+async def test_cost_cap_stops_research_and_finishes(
+    run_question: Runner, offline_settings: Settings
+) -> None:
+    capped = offline_settings.model_copy(update={"cost_cap_usd": 0.0})
+    events = await run_question(NVDA_QUESTION, settings=capped)
+    kinds = [e.event.type for e in events]
+    errors = [e.event for e in events if isinstance(e.event, RunError)]
+    assert errors[0].code == "cost_cap_reached"
+    assert errors[0].recoverable
+    assert "evidence.added" not in kinds
+    assert kinds[-1] == "run.done"
+    assert isinstance(events[-1].event, RunDone)
+
+
+async def test_missing_fixture_key_is_a_recoverable_agent_error(
+    run_question: Runner, tmp_path: Path, offline_settings: Settings
+) -> None:
+    target = tmp_path / "fixtures"
+    source = FIXTURES / "nvda_ceo_departure"
+    (target / "nvda_ceo_departure" / "docs").mkdir(parents=True)
+    manifest = json.loads((source / "manifest.json").read_text("utf-8"))
+    manifest["calls"] = [c for c in manifest["calls"] if c["key"] != "link_researcher:1:1"]
+    (target / "nvda_ceo_departure" / "manifest.json").write_text(json.dumps(manifest), "utf-8")
+    for doc in (source / "docs").iterdir():
+        (target / "nvda_ceo_departure" / "docs" / doc.name).write_bytes(doc.read_bytes())
+    orchestrator = create_orchestrator(
+        InMemoryKB(),
+        FakeEngine(),
+        FakeFilingSource(tmp_path),
+        offline_settings,
+        clock=FakeClock(),
+        fixture_root=target,
+        credentials=lambda: False,
+    )
+    request = RunRequest(run_id="run_00000000000d", question=NVDA_QUESTION)
+    events = [e async for e in orchestrator.run(request)]
+    errors = [e.event for e in events if isinstance(e.event, RunError)]
+    assert errors[0].code == "fixture_key_missing"
+    assert "link_researcher:1:1" in errors[0].message
+    assert errors[0].recoverable
+    assert events[-1].event.type == "run.done"
+
+
+async def test_fork_finds_the_spec_behind_the_parent_snapshot(
+    tmp_path: Path, offline_settings: Settings
+) -> None:
+    kb = research_kb()
+    await run_with(
+        kb, RecordingEngine(), offline_settings, tmp_path, NVDA_QUESTION, "run_00000000000a"
+    )
+    final = kb.load_snapshot("run_00000000000a")
+    latest = kb.load_spec("run_00000000000a")
+    newer = rehash(
+        latest.model_copy(
+            update={"spec_version": latest.spec_version + 1, "slots": latest.slots[1:]}
+        )
+    )
+    kb.save_spec(newer)
+    context = RunContext(
+        request=RunRequest(run_id="run_00000000000b", question=NVDA_QUESTION),
+        settings=offline_settings,
+        kb=kb,
+        engine=RecordingEngine(),
+        filings=FakeFilingSource(tmp_path),
+        clock=FakeClock(),
+        log=EventLog("run_00000000000b", FakeClock()),
+        mode=ResearchMode.OFFLINE,
+        backend=None,
+        budget=RunBudget(1.0),
+    )
+    found = parent_result(context, "run_00000000000a", newer)
+    assert found is not None
+    assert found.spec.input_hash == final.spec_hash
+    assert found.spec.spec_version < newer.spec_version
+    kb.save_spec(newer.model_copy(update={"run_id": "run_00000000000c"}))
+    assert parent_result(context, "run_00000000000c", newer) is None
+    stranger = newer.model_copy(update={"input_hash": "0" * 64, "spec_version": 1})
+    assert parent_result(context, "run_00000000000a", stranger) is None
+
+
+class BrokenEngine(FakeEngine):
+    def simulate(
+        self, spec: object, stage: Stage, version: int, n_runs: int, previous: object = None
+    ) -> Snapshot:
+        raise RuntimeError("engine bug")
+
+
+async def test_internal_errors_are_reported_then_raised(
+    tmp_path: Path, offline_settings: Settings
+) -> None:
+    orchestrator = create_orchestrator(
+        research_kb(),
+        BrokenEngine(),
+        FakeFilingSource(tmp_path),
+        offline_settings,
+        clock=FakeClock(),
+        fixture_root=FIXTURES,
+        credentials=lambda: False,
+    )
+    seen: list[RunEvent] = []
+    request = RunRequest(run_id="run_0000000000c2", question=NVDA_QUESTION)
+
+    async def consume() -> None:
+        async for event in orchestrator.run(request):
+            seen.append(event)
+
+    with pytest.raises(RuntimeError, match="engine bug"):
+        await consume()
+    last = seen[-1].event
+    assert isinstance(last, RunError)
+    assert (last.code, last.recoverable) == ("internal_error", False)
+
+
+class RefusingKB(InMemoryKB):
+    def upsert_edge(self, edge: Edge) -> Edge:
+        raise ValidationFailed("the edge store refused the write")
+
+
+async def test_ripple_errors_during_research_are_recoverable(
+    tmp_path: Path, offline_settings: Settings
+) -> None:
+    kb = RefusingKB(research_kb_data())
+    events = await run_with(
+        kb, FakeEngine(), offline_settings, tmp_path, NVDA_QUESTION, "run_0000000000c3"
+    )
+    assert [
+        (e.event.code, e.event.recoverable) for e in events if isinstance(e.event, RunError)
+    ] == [("validation_failed", True)]
+    assert events[-1].event.type == "run.done"

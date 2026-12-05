@@ -4,24 +4,13 @@ import unicodedata
 from collections.abc import Iterable, Iterator
 from dataclasses import dataclass
 from datetime import date
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 
 from ripple_contracts.enums import SlotKind, SourceTier, VerifierResult
 from ripple_contracts.models import Claim, Document, Evidence
 
 STRAIGHT_QUOTES = str.maketrans(
-    {
-        "\u2018": "'",
-        "\u2019": "'",
-        "\u201a": "'",
-        "\u201b": "'",
-        "\u2032": "'",
-        "\u201c": '"',
-        "\u201d": '"',
-        "\u201e": '"',
-        "\u201f": '"',
-        "\u2033": '"',
-    }
+    "\u2018\u2019\u201a\u201b\u2032\u201c\u201d\u201e\u201f\u2033", "'''''\"\"\"\"\""
 )
 TIER_WEIGHTS: dict[SourceTier, float] = {
     SourceTier.FILING: 0.95,
@@ -44,83 +33,69 @@ N_EFF_BASE = 2.0
 N_EFF_SCALE = 60.0
 MULTI_PART_SUFFIXES = frozenset(
     {
-        "co.uk",
-        "org.uk",
-        "ac.uk",
-        "gov.uk",
-        "com.au",
-        "net.au",
-        "org.au",
-        "co.jp",
-        "ne.jp",
-        "or.jp",
-        "com.tw",
-        "org.tw",
-        "co.kr",
-        "or.kr",
-        "com.cn",
-        "com.hk",
-        "com.sg",
-        "co.in",
-        "co.nz",
-        "com.br",
-        "com.mx",
+        *("co.uk", "org.uk", "ac.uk", "gov.uk", "com.au", "net.au", "org.au", "co.jp", "ne.jp"),
+        *("or.jp", "com.tw", "org.tw", "co.kr", "or.kr", "com.cn", "com.hk", "com.sg", "co.in"),
+        *("co.nz", "com.br", "com.mx"),
     }
 )
 FILING_DOMAINS = frozenset({"sec.gov"})
-COMPANY_DOMAINS: dict[str, tuple[str, ...]] = {
-    "nvda": ("nvidia.com",),
-    "amd": ("amd.com",),
-    "avgo": ("broadcom.com",),
-    "mrvl": ("marvell.com",),
-    "intc": ("intel.com",),
-    "qcom": ("qualcomm.com",),
-    "msft": ("microsoft.com",),
-    "googl": ("abc.xyz", "google.com"),
-    "amzn": ("amazon.com", "aboutamazon.com"),
-    "meta": ("meta.com", "atmeta.com"),
-    "orcl": ("oracle.com",),
-    "aapl": ("apple.com",),
-    "tsmc": ("tsmc.com",),
-    "samsung": ("samsung.com",),
-    "skhynix": ("skhynix.com",),
-    "mu": ("micron.com",),
-    "asml": ("asml.com",),
-    "amat": ("appliedmaterials.com",),
-    "lrcx": ("lamresearch.com",),
-    "klac": ("kla.com",),
-    "tel": ("tel.com",),
-    "advantest": ("advantest.com",),
-    "ase": ("aseglobal.com",),
-    "amkr": ("amkor.com",),
-    "smci": ("supermicro.com",),
-    "dell": ("dell.com", "delltechnologies.com"),
-    "hpe": ("hpe.com",),
-    "honhai": ("foxconn.com", "honhai.com"),
-    "quanta": ("quantatw.com",),
-    "wistron": ("wistron.com",),
-    "wiwynn": ("wiwynn.com",),
-    "anet": ("arista.com",),
-    "cls": ("celestica.com",),
-    "cohr": ("coherent.com",),
-    "lite": ("lumentum.com",),
-    "crdo": ("credosemi.com",),
-    "vrt": ("vertiv.com",),
-    "delta": ("deltaww.com",),
-    "mpwr": ("monolithicpower.com",),
-    "ibiden": ("ibiden.com", "ibiden.co.jp"),
-    "swks": ("skyworksinc.com",),
-    "crus": ("cirrus.com",),
+COMPANY_HOSTS: dict[str, tuple[str, ...]] = {
+    "nvda": ("www.nvidia.com", "investor.nvidia.com", "nvidianews.nvidia.com"),
+    "amd": ("www.amd.com", "ir.amd.com"),
+    "avgo": ("www.broadcom.com", "investors.broadcom.com"),
+    "mrvl": ("www.marvell.com", "investor.marvell.com"),
+    "intc": ("www.intel.com", "newsroom.intel.com", "www.intc.com"),
+    "qcom": ("www.qualcomm.com", "investor.qualcomm.com"),
+    "msft": ("www.microsoft.com", "news.microsoft.com"),
+    "googl": ("abc.xyz",),
+    "amzn": ("ir.aboutamazon.com", "press.aboutamazon.com"),
+    "meta": ("investor.atmeta.com", "about.fb.com"),
+    "orcl": ("www.oracle.com", "investor.oracle.com"),
+    "aapl": ("www.apple.com", "investor.apple.com"),
+    "tsmc": ("www.tsmc.com", "investor.tsmc.com", "pr.tsmc.com"),
+    "samsung": ("www.samsung.com", "news.samsung.com", "semiconductor.samsung.com"),
+    "skhynix": ("www.skhynix.com", "news.skhynix.com"),
+    "mu": ("www.micron.com", "investors.micron.com"),
+    "asml": ("www.asml.com",),
+    "amat": ("www.appliedmaterials.com", "ir.appliedmaterials.com"),
+    "lrcx": ("www.lamresearch.com", "investor.lamresearch.com", "newsroom.lamresearch.com"),
+    "klac": ("www.kla.com", "ir.kla.com"),
+    "tel": ("www.tel.com",),
+    "advantest": ("www.advantest.com",),
+    "ase": ("www.aseglobal.com", "ir.aseglobal.com"),
+    "amkr": ("www.amkor.com", "ir.amkor.com"),
+    "smci": ("www.supermicro.com", "ir.supermicro.com"),
+    "dell": ("www.dell.com", "www.delltechnologies.com", "investors.delltechnologies.com"),
+    "hpe": ("www.hpe.com", "investors.hpe.com"),
+    "honhai": ("www.foxconn.com", "www.honhai.com"),
+    "quanta": ("www.quantatw.com",),
+    "wistron": ("www.wistron.com",),
+    "wiwynn": ("www.wiwynn.com",),
+    "anet": ("www.arista.com", "investors.arista.com"),
+    "cls": ("www.celestica.com", "corporate.celestica.com"),
+    "cohr": ("www.coherent.com",),
+    "lite": ("www.lumentum.com", "investor.lumentum.com"),
+    "crdo": ("www.credosemi.com", "investors.credosemi.com"),
+    "vrt": ("www.vertiv.com", "investors.vertiv.com"),
+    "delta": ("www.deltaww.com",),
+    "mpwr": ("www.monolithicpower.com", "ir.monolithicpower.com"),
+    "ibiden": ("www.ibiden.com", "www.ibiden.co.jp"),
+    "swks": ("www.skyworksinc.com", "investors.skyworksinc.com"),
+    "crus": ("www.cirrus.com", "investor.cirrus.com"),
 }
-DOMAIN_OWNERS: dict[str, str] = {d: e for e, domains in COMPANY_DOMAINS.items() for d in domains}
-COMPANY_HOST_PREFIXES = frozenset({"", "www", "investor", "investors", "ir", "newsroom", "news"})
-COMPANY_NEWSROOM_HOSTS = frozenset(
-    {"nvidianews.nvidia.com", "pr.tsmc.com", "press.aboutamazon.com"}
+HOST_OWNERS: dict[str, str] = {h: e for e, hosts in COMPANY_HOSTS.items() for h in hosts}
+FORUM_SEGMENTS = ("answers", "ask", "community", "feedback", "groups", "questions", "t5", "wiki")
+USER_CONTENT_SEGMENTS = frozenset({*FORUM_SEGMENTS, "thread", "threads", "users"})
+USER_CONTENT_LEAD = re.compile(
+    r"\w*(?:communit\w*|forums?|discussions?|(?<!re)search\w*)|blogs?|comments?"
 )
-FORUM_SEGMENTS = ("answers", "ask", "community", "discussions", "forum", "forums", "groups", "t5")
-POST_SEGMENTS = ("blog", "blogs", "customer-reviews", "product-reviews", "profile", "questions")
-REVIEW_SEGMENTS = ("review", "reviews", "thread", "threads", "users")
-USER_CONTENT_SEGMENTS = frozenset({*FORUM_SEGMENTS, *POST_SEGMENTS, *REVIEW_SEGMENTS})
+USER_CONTENT_WORDS = ("forum", "discussion", "blog", "comment", "member", "review", "profile")
+USER_PLURALS = (*USER_CONTENT_WORDS, *(w + "s" for w in USER_CONTENT_WORDS))
+USER_CONTENT_TOKENS = frozenset({"search", "ideas", "qna", "discuss", *USER_PLURALS})
+SHORT_SLUG_WORDS = 3
+SEC_USER_CONTENT = frozenset({"comments"})
+ENCODED_SEPARATOR = re.compile(r"%(?:2f|5c|00|25)", re.IGNORECASE)
+INVISIBLE = re.compile("[\u00ad\u034f\u180e\u200b-\u200f\u2060-\u2064\ufeff]")
 HOST_PATTERN = re.compile(r"[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+")
 
 
@@ -183,27 +158,59 @@ def registrable_domain(url: str) -> str:
     return ".".join(labels[-2:])
 
 
+COMPANY_DOMAINS: dict[str, tuple[str, ...]] = {
+    e: tuple(sorted({registrable_domain("https://" + h) for h in hosts}))
+    for e, hosts in COMPANY_HOSTS.items()
+}
+DOMAIN_OWNERS: dict[str, str] = {d: e for e, domains in COMPANY_DOMAINS.items() for d in domains}
+
+
 def domain_owner(url: str) -> str | None:
     return DOMAIN_OWNERS.get(registrable_domain(url))
 
 
+def path_names(url: str) -> list[str]:
+    path = unicodedata.normalize("NFKC", unquote(urlsplit(url).path))
+    return re.split(r"[/\\]", INVISIBLE.sub("", path).casefold())
+
+
+def _user_part(part: str) -> bool:
+    tokens = [token for token in re.split(r"[\W_]+", part) if token] or [""]
+    if part in USER_CONTENT_SEGMENTS or USER_CONTENT_LEAD.fullmatch(tokens[0]):
+        return True
+    if len(tokens) <= SHORT_SLUG_WORDS and any(t.startswith("communit") for t in tokens):
+        return True
+    return any(token in USER_CONTENT_TOKENS for token in tokens)
+
+
+def _user_named(name: str) -> bool:
+    return any(_user_part(part) for part in name.split("."))
+
+
 def user_content_path(url: str) -> bool:
-    segments = urlsplit(url).path.lower().split("/")
-    return any(segment in USER_CONTENT_SEGMENTS for segment in segments)
+    parts = urlsplit(url)
+    if parts.query or parts.fragment or "?" in url or "#" in url or ";" in parts.path:
+        return True
+    if ENCODED_SEPARATOR.search(parts.path):
+        return True
+    names = path_names(url)
+    if any(name and not name.strip(".") for name in names):
+        return True
+    return any(_user_named(name) for name in names)
 
 
 def company_host(url: str) -> bool:
-    domain = registrable_domain(url)
-    if domain not in DOMAIN_OWNERS:
+    return host_of(url) in HOST_OWNERS and not user_content_path(url)
+
+
+def filing_host(url: str) -> bool:
+    if registrable_domain(url) not in FILING_DOMAINS:
         return False
-    host = host_of(url)
-    prefix = host[: -len(domain)].rstrip(".")
-    listed = prefix in COMPANY_HOST_PREFIXES or host in COMPANY_NEWSROOM_HOSTS
-    return listed and not user_content_path(url)
+    return not any(name in SEC_USER_CONTENT for name in path_names(url))
 
 
 def tier_from_url(url: str) -> SourceTier:
-    if registrable_domain(url) in FILING_DOMAINS:
+    if filing_host(url):
         return SourceTier.FILING
     if company_host(url):
         return SourceTier.COMPANY_IR
@@ -223,7 +230,7 @@ def _clean(url: str) -> bool:
 def fetch_allowed(url: str) -> bool:
     if not _clean(url):
         return False
-    return registrable_domain(url) in FILING_DOMAINS or company_host(url)
+    return filing_host(url) or company_host(url)
 
 
 def origin_key(document: Document) -> str:

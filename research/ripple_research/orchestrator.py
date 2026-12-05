@@ -1,0 +1,214 @@
+import asyncio
+import contextlib
+from collections.abc import AsyncIterator
+from dataclasses import dataclass
+
+from ripple_contracts.enums import AgentRole, ResearchMode, SlotStatus, Stage
+from ripple_contracts.errors import RippleError
+from ripple_contracts.models import (
+    Budget,
+    RunDone,
+    RunError,
+    RunEvent,
+    RunRequest,
+    RunStarted,
+    ShockParsed,
+    Slot,
+)
+from ripple_contracts.protocols import Engine, FilingSource, KnowledgeBase
+from ripple_contracts.settings import Settings
+from ripple_research.budget import RunBudget
+from ripple_research.context import RunContext
+from ripple_research.documents import DocumentStore
+from ripple_research.errors import error_code
+from ripple_research.events import EventLog, slot_status
+from ripple_research.fork import run_fork
+from ripple_research.ledger import ledger_entry
+from ripple_research.mode import resolve_research_mode
+from ripple_research.planner import gap_slot
+from ripple_research.roles import MAX_ROUNDS, ROLE_TABLE, ROUND_DEADLINE_S, max_agents
+from ripple_research.round import research_round
+from ripple_research.setup import ResearchSetup, SetupConfig, live_setup, offline_setup
+from ripple_research.simulate import RESEARCH_SKIPPED, Simulated, simulate
+from ripple_research.specs import commit_spec, save_first_spec
+from ripple_research.structurer import structure
+
+FATAL_CODE = "internal_error"
+SETTLED = frozenset({SlotStatus.FILLED, SlotStatus.UNFILLED})
+
+
+@dataclass(frozen=True)
+class Services:
+    kb: KnowledgeBase
+    engine: Engine
+    filings: FilingSource
+    settings: Settings
+    setup: SetupConfig
+
+
+def budget_summary(settings: Settings) -> Budget:
+    return Budget(
+        cost_cap_usd=settings.cost_cap_usd,
+        max_agents=max_agents(),
+        max_searches_per_agent=ROLE_TABLE[AgentRole.LINK_RESEARCHER].max_tool_calls,
+        round_deadline_s=ROUND_DEADLINE_S,
+        max_rounds=MAX_ROUNDS,
+    )
+
+
+def _covered(current: Slot, covered: Slot | None) -> Slot:
+    if covered is None:
+        return current
+    if current.status in SETTLED:
+        return current.model_copy(update={"voi": covered.voi})
+    return covered
+
+
+def apply_coverage(context: RunContext) -> None:
+    spec = context.working_spec()
+    covered = {s.slot_id: s for s in context.engine.coverage(spec)}
+    slots = [_covered(s, covered.get(s.slot_id)) for s in spec.slots]
+    commit_spec(context, spec.model_copy(update={"slots": slots}))
+
+
+def recoverable(context: RunContext, error: RippleError) -> None:
+    context.log.emit(RunError(code=error_code(error), message=str(error), recoverable=True))
+
+
+async def research(context: RunContext, v0: Simulated) -> Simulated:
+    last = v0
+    try:
+        if not await research_round(context, 1):
+            return last
+        last = simulate(context, Stage.V1, 1, v0)
+        apply_coverage(context)
+        gaps = any(gap_slot(s) for s in context.working_spec().slots)
+        if gaps and not context.budget.exhausted:
+            await research_round(context, 2)
+    except RippleError as error:
+        recoverable(context, error)
+    return last
+
+
+def finish(context: RunContext, previous: Simulated, flags: list[str]) -> None:
+    version = previous.snapshot.version + 1
+    final = simulate(context, Stage.FINAL, version, previous, flags).snapshot
+    entry = context.kb.ledger_append(ledger_entry(context, final))
+    unfilled = [s.slot_id for s in context.working_spec().slots if s.status == SlotStatus.UNFILLED]
+    context.log.emit(
+        RunDone(
+            final_version=final.version,
+            ledger_id=entry.ledger_id,
+            cost_usd=context.budget.measured_usd,
+            duration_s=context.clock.monotonic() - context.started,
+            searches=context.searches,
+            unfilled_slot_ids=unfilled,
+        )
+    )
+
+
+class ResearchOrchestrator:
+    def __init__(self, services: Services) -> None:
+        self._services = services
+
+    def _context(self, request: RunRequest) -> RunContext:
+        services = self._services
+        clock = services.setup.clock
+        return RunContext(
+            request=request,
+            settings=services.settings,
+            kb=services.kb,
+            engine=services.engine,
+            filings=services.filings,
+            clock=clock,
+            log=EventLog(request.run_id, clock),
+            mode=resolve_research_mode(services.settings, services.setup.credentials),
+            backend=None,
+            budget=RunBudget(services.settings.cost_cap_usd),
+            started=clock.monotonic(),
+        )
+
+    async def run(self, request: RunRequest) -> AsyncIterator[RunEvent]:
+        context = self._context(request)
+        task = asyncio.create_task(self._pipeline(context))
+        try:
+            async for event in context.log.drain():
+                yield event
+            await task
+        finally:
+            if not task.done():
+                task.cancel()
+                with contextlib.suppress(asyncio.CancelledError):
+                    await task
+
+    async def _pipeline(self, context: RunContext) -> None:
+        try:
+            await self._steps(context)
+        except RippleError as error:
+            context.log.emit(
+                RunError(code=error_code(error), message=str(error), recoverable=False)
+            )
+        except Exception as error:
+            message = f"the run stopped on an internal error: {type(error).__name__}"
+            context.log.emit(RunError(code=FATAL_CODE, message=message, recoverable=False))
+            raise
+        finally:
+            await context.close_backend()
+            context.log.close()
+
+    def _attach(self, context: RunContext, setup: ResearchSetup) -> ResearchSetup:
+        context.backend = setup.backend
+        context.filings = setup.filings
+        context.documents = DocumentStore(setup.filings, context.kb)
+        return setup
+
+    def _live(self, context: RunContext) -> ResearchSetup | None:
+        if context.mode != ResearchMode.LIVE:
+            return None
+        setup = live_setup(self._services.setup, self._services.filings, context.run_id)
+        return self._attach(context, setup)
+
+    def _offline(self, context: RunContext) -> ResearchSetup:
+        shock = context.working_spec().shock
+        setup = offline_setup(self._services.setup, shock, self._services.filings)
+        return self._attach(context, setup)
+
+    def _record(self, context: RunContext, setup: ResearchSetup) -> None:
+        directory = self._services.setup.record_dir
+        if setup.recorder is None or directory is None:
+            return
+        shock = context.working_spec().shock
+        try:
+            setup.recorder.write(directory, shock.shock_class, shock.target_id, shock.question)
+        except OSError as error:
+            message = f"could not write the recorded fixture: {error.strerror}"
+            context.log.emit(RunError(code="record_failed", message=message, recoverable=True))
+
+    async def _steps(self, context: RunContext) -> None:
+        request = context.request
+        context.log.emit(
+            RunStarted(
+                question=request.question,
+                mode=context.mode,
+                parent_run_id=request.parent_run_id,
+                budget=budget_summary(context.settings),
+            )
+        )
+        if request.parent_run_id is not None:
+            await run_fork(context, request.parent_run_id)
+            return
+        live = self._live(context)
+        shock, notes = await structure(context)
+        context.log.emit(ShockParsed(shock=shock, notes=notes))
+        save_first_spec(context, context.engine.build_spec(shock, context.kb, context.run_id))
+        v0 = simulate(context, Stage.V0, 0, None)
+        apply_coverage(context)
+        context.log.emit(slot_status(context.working_spec().slots))
+        setup = live if live is not None else self._offline(context)
+        if setup.backend is None:
+            finish(context, v0, [RESEARCH_SKIPPED])
+            return
+        last = await research(context, v0)
+        self._record(context, setup)
+        apply_coverage(context)
+        finish(context, last, [])

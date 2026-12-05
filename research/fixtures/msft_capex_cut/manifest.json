@@ -1,0 +1,654 @@
+{
+  "scenario_id": "msft_capex_cut",
+  "shock_class": "customer_spend_cut",
+  "target_id": "msft",
+  "example_questions": [
+    "What if Microsoft cut data-center spending by 20%?",
+    "What if Microsoft cut capex by 20%?"
+  ],
+  "recorded_with": "hand-authored: model outputs written by the research builder from real SEC filings fetched during the build; no model was called",
+  "calls": [
+    {
+      "key": "planner:1:0",
+      "role": "planner",
+      "model": "claude-opus-5-5",
+      "delay_ms": 2500,
+      "output": {
+        "assignments": [
+          {
+            "agent_role": "link_researcher",
+            "slot_ids": [
+              "edge:msft>anet:supplier:exposure",
+              "edge:msft>anet:supplier:exists",
+              "edge:msft>amd:supplier:exists",
+              "shock:priced_in"
+            ],
+            "guidance": "Find how much of Arista's revenue comes from Microsoft, confirm AMD as a Microsoft supplier, and check whether Microsoft has already signalled lower spending."
+          },
+          {
+            "agent_role": "link_researcher",
+            "slot_ids": [
+              "edge:msft>nvda:supplier:exposure",
+              "edge:msft>nvda:supplier:exists",
+              "edge:nvda>meta:customer:exists"
+            ],
+            "guidance": "Find NVIDIA's revenue share from Microsoft and confirm the Microsoft and Meta links in NVIDIA's releases."
+          },
+          {
+            "agent_role": "analogue_researcher",
+            "slot_ids": [
+              "shock:analogues"
+            ],
+            "guidance": "Find announced capital-spending cuts by large chip buyers with an 8-K exhibit."
+          },
+          {
+            "agent_role": "player_profiler",
+            "slot_ids": [
+              "player:peer_buyers:policy"
+            ],
+            "guidance": "Profile whether other cloud buyers would follow a cut."
+          }
+        ]
+      }
+    },
+    {
+      "key": "link_researcher:1:0",
+      "role": "link_researcher",
+      "model": "claude-sonnet-5-5",
+      "delay_ms": 21000,
+      "steps": [
+        {
+          "delay_ms": 2500,
+          "state": "searching",
+          "detail": "Searching Arista's 10-K filings for end-customer concentration"
+        },
+        {
+          "delay_ms": 5500,
+          "state": "reading",
+          "detail": "Reading Arista's 10-K for 2024"
+        },
+        {
+          "delay_ms": 4500,
+          "state": "reading",
+          "detail": "Reading AMD's 10-K for semi-custom customers"
+        },
+        {
+          "delay_ms": 4000,
+          "state": "reading",
+          "detail": "Reading Microsoft's 10-K for 2026 on capital spending"
+        }
+      ],
+      "output": {
+        "leads": [
+          {
+            "slot_id": "edge:msft>anet:supplier:exposure",
+            "url": "https://www.sec.gov/Archives/edgar/data/1596532/000159653225000028/anet-20241231.htm",
+            "section_hint": "Item 1A risk factors, customer concentration",
+            "reason": "Arista names Microsoft and its revenue share."
+          },
+          {
+            "slot_id": "edge:msft>anet:supplier:exposure",
+            "url": "https://www.sec.gov/Archives/edgar/data/1596532/000159653226000013/anet-20251231.htm",
+            "section_hint": "Item 1A risk factors, customer concentration",
+            "reason": "The latest Arista 10-K gives end-customer shares."
+          },
+          {
+            "slot_id": "edge:msft>anet:supplier:exists",
+            "url": "https://www.sec.gov/Archives/edgar/data/1596532/000159653225000028/anet-20241231.htm",
+            "section_hint": "Item 1 business, customers",
+            "reason": "Arista names Microsoft as a Cloud and AI Titan customer."
+          },
+          {
+            "slot_id": "edge:msft>amd:supplier:exists",
+            "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm",
+            "section_hint": "Item 1 business, gaming",
+            "reason": "AMD says its semi-custom chips power Microsoft's Xbox."
+          },
+          {
+            "slot_id": "shock:priced_in",
+            "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+            "section_hint": "Item 1A risk factors, AI investment",
+            "reason": "Microsoft's own statement on its spending plans."
+          }
+        ]
+      }
+    },
+    {
+      "key": "link_researcher:1:1",
+      "role": "link_researcher",
+      "model": "claude-sonnet-5-5",
+      "delay_ms": 20000,
+      "steps": [
+        {
+          "delay_ms": 3000,
+          "state": "searching",
+          "detail": "Searching NVIDIA's 10-K for customer concentration"
+        },
+        {
+          "delay_ms": 6000,
+          "state": "reading",
+          "detail": "Reading NVIDIA's fourth-quarter fiscal 2026 release"
+        },
+        {
+          "delay_ms": 4000,
+          "state": "reading",
+          "detail": "Reading NVIDIA's third-quarter fiscal 2026 release"
+        }
+      ],
+      "output": {
+        "leads": [
+          {
+            "slot_id": "edge:msft>nvda:supplier:exposure",
+            "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+            "section_hint": "Item 1A risk factors, customer concentration",
+            "reason": "NVIDIA discloses its largest direct customers' shares."
+          },
+          {
+            "slot_id": "edge:msft>nvda:supplier:exists",
+            "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000019/q4fy26pr.htm",
+            "section_hint": "Recent highlights",
+            "reason": "NVIDIA names Microsoft Azure among first Vera Rubin deployments."
+          },
+          {
+            "slot_id": "edge:msft>nvda:supplier:exists",
+            "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000228/q3fy26pr.htm",
+            "section_hint": "Recent highlights",
+            "reason": "NVIDIA names Microsoft as a Spectrum-X buyer."
+          },
+          {
+            "slot_id": "edge:nvda>meta:customer:exists",
+            "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000019/q4fy26pr.htm",
+            "section_hint": "Recent highlights",
+            "reason": "NVIDIA announced a strategic partnership with Meta."
+          }
+        ]
+      }
+    },
+    {
+      "key": "analogue_researcher:1:0",
+      "role": "analogue_researcher",
+      "model": "claude-sonnet-5-5",
+      "delay_ms": 14000,
+      "steps": [
+        {
+          "delay_ms": 2000,
+          "state": "searching",
+          "detail": "Checking events already in the database"
+        },
+        {
+          "delay_ms": 5000,
+          "state": "searching",
+          "detail": "Searching 8-K earnings exhibits for capital-spending cuts"
+        },
+        {
+          "delay_ms": 4000,
+          "state": "reading",
+          "detail": "Reading Intel's first-quarter 2015 CFO commentary"
+        }
+      ],
+      "output": {
+        "events": [
+          {
+            "company": "Intel",
+            "yf_symbol": "INTC",
+            "event_date": "2015-04-15",
+            "features": [
+              {
+                "key": "onset",
+                "value": "planned"
+              },
+              {
+                "key": "size",
+                "value": "small"
+              }
+            ],
+            "source_url": "https://www.sec.gov/Archives/edgar/data/50863/000005086315000025/cfocommentaryq12015.htm",
+            "quote": "Capital spending for 2015 is expected to be $8.7B plus or minus $500M, down $1.3B, from our previous expectation of $10.0B plus or minus $500M."
+          },
+          {
+            "company": "Meta Platforms",
+            "yf_symbol": "META",
+            "event_date": "2023-02-02",
+            "features": [
+              {
+                "key": "onset",
+                "value": "planned"
+              },
+              {
+                "key": "size",
+                "value": "small"
+              }
+            ],
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1326801/000132680123000008/meta-12312022xexhibit991.htm",
+            "quote": "We expect capital expenditures to be in the range of $30-33 billion, lowered from our prior estimate of $34-37 billion."
+          }
+        ]
+      }
+    },
+    {
+      "key": "player_profiler:1:0",
+      "role": "player_profiler",
+      "model": "claude-sonnet-5-5",
+      "delay_ms": 9000,
+      "steps": [
+        {
+          "delay_ms": 3000,
+          "state": "reading",
+          "detail": "Looking up Meta's dependence on shared suppliers"
+        }
+      ],
+      "output": {
+        "rows": [
+          {
+            "bucket": "mild",
+            "probs": [
+              0.75,
+              0.2,
+              0.05
+            ],
+            "rationale": "A small cut by one buyer rarely changes another buyer's plans.",
+            "precedent": "Capex plans held after single-company guidance trims"
+          },
+          {
+            "bucket": "moderate",
+            "probs": [
+              0.55,
+              0.35,
+              0.1
+            ],
+            "rationale": "A visible cut gives other buyers cover to trim their own budgets.",
+            "precedent": "Meta's 2023 capex trims followed sector-wide caution"
+          },
+          {
+            "bucket": "severe",
+            "probs": [
+              0.35,
+              0.5,
+              0.15
+            ],
+            "rationale": "A large cut signals weaker demand and buyers follow to protect margins.",
+            "precedent": "Memory-maker capex cuts in late 2022"
+          }
+        ]
+      }
+    },
+    {
+      "key": "extractor:1:e5c14442a574d871:0",
+      "role": "extractor",
+      "model": "claude-haiku-5-5",
+      "delay_ms": 900,
+      "output": {
+        "claims": [
+          {
+            "slot_id": "edge:msft>anet:supplier:exposure",
+            "quote": "sales to our end customer Microsoft represented 20%, 18% and 16% of our total revenue for the years ended 2024, 2023 and 2022 respectively.",
+            "value": 0.2,
+            "unit": "fraction",
+            "period": "2024",
+            "subject": "Microsoft",
+            "object": "Arista Networks"
+          },
+          {
+            "slot_id": "edge:msft>anet:supplier:exists",
+            "quote": "Meta Platforms and Microsoft, two of our Cloud and AI Titan end customers, each accounted for more than 10% of our total revenue for the years ended December 31, 2024, and December 31, 2023.",
+            "value": null,
+            "unit": "text",
+            "period": null,
+            "subject": "Microsoft",
+            "object": "Arista Networks"
+          }
+        ]
+      }
+    },
+    {
+      "key": "extractor:1:4d5c8cba25ab9155:0",
+      "role": "extractor",
+      "model": "claude-haiku-5-5",
+      "delay_ms": 800,
+      "output": {
+        "claims": [
+          {
+            "slot_id": "edge:msft>anet:supplier:exposure",
+            "quote": "sales to the other end customer represented 26%, 20%, and 18% of our total revenue for the years ended December 31, 2025, 2024, and 2023, respectively.",
+            "value": 0.26,
+            "unit": "fraction",
+            "period": "2025",
+            "subject": "Microsoft",
+            "object": "Arista Networks"
+          }
+        ]
+      }
+    },
+    {
+      "key": "extractor:1:5712be6ff2427485:0",
+      "role": "extractor",
+      "model": "claude-haiku-5-5",
+      "delay_ms": 700,
+      "output": {
+        "claims": [
+          {
+            "slot_id": "edge:msft>amd:supplier:exists",
+            "quote": "AMD semi-custom SoC products power the Sony PlayStation® 5, the Microsoft® Xbox Series S™ and X™ game consoles",
+            "value": null,
+            "unit": "text",
+            "period": null,
+            "subject": "Microsoft",
+            "object": "AMD"
+          }
+        ]
+      }
+    },
+    {
+      "key": "extractor:1:c4a852791b45f517:0",
+      "role": "extractor",
+      "model": "claude-haiku-5-5",
+      "delay_ms": 600,
+      "output": {
+        "claims": [
+          {
+            "slot_id": "edge:msft>nvda:supplier:exists",
+            "quote": "cloud providers Amazon Web Services (AWS), Google Cloud, Microsoft Azure and Oracle Cloud Infrastructure will be among the first to deploy Vera Rubin-based instances",
+            "value": null,
+            "unit": "text",
+            "period": null,
+            "subject": "Microsoft",
+            "object": "NVIDIA"
+          },
+          {
+            "slot_id": "edge:nvda>meta:customer:exists",
+            "quote": "Announced a multiyear, multigenerational strategic partnership with Meta spanning on-premises, cloud and AI infrastructure, including the large-scale deployment of NVIDIA CPUs, networking and millions of NVIDIA Blackwell and Rubin GPUs.",
+            "value": null,
+            "unit": "text",
+            "period": null,
+            "subject": "NVIDIA",
+            "object": "Meta"
+          }
+        ]
+      }
+    },
+    {
+      "key": "extractor:1:54bb0b8588d1e77f:0",
+      "role": "extractor",
+      "model": "claude-haiku-5-5",
+      "delay_ms": 900,
+      "output": {
+        "claims": [
+          {
+            "slot_id": "edge:msft>nvda:supplier:exposure",
+            "quote": "For fiscal year 2026, sales to one direct customer represented 22% of total revenue and sales to another direct customer represented 14% of total revenue",
+            "value": 0.22,
+            "unit": "fraction",
+            "period": "fiscal 2026",
+            "subject": "Microsoft",
+            "object": "NVIDIA"
+          }
+        ]
+      }
+    },
+    {
+      "key": "extractor:1:235e9e12e23904f4:0",
+      "role": "extractor",
+      "model": "claude-haiku-5-5",
+      "delay_ms": 700,
+      "output": {
+        "claims": []
+      }
+    },
+    {
+      "key": "extractor:1:93651fb4abad4521:0",
+      "role": "extractor",
+      "model": "claude-haiku-5-5",
+      "delay_ms": 600,
+      "output": {
+        "claims": [
+          {
+            "slot_id": "edge:msft>nvda:supplier:exists",
+            "quote": "Revealed that Meta, Microsoft and Oracle will boost their AI data center networks with NVIDIA Spectrum-X™ Ethernet networking switches.",
+            "value": null,
+            "unit": "text",
+            "period": null,
+            "subject": "Microsoft",
+            "object": "NVIDIA"
+          }
+        ]
+      }
+    },
+    {
+      "key": "planner:2:0",
+      "role": "planner",
+      "model": "claude-opus-5-5",
+      "delay_ms": 2000,
+      "output": {
+        "assignments": [
+          {
+            "agent_role": "link_researcher",
+            "slot_ids": [
+              "edge:nvda>amd:rival:exists"
+            ],
+            "guidance": "Confirm from AMD's filing that it competes with NVIDIA in data-center GPUs."
+          }
+        ]
+      }
+    },
+    {
+      "key": "link_researcher:2:0",
+      "role": "link_researcher",
+      "model": "claude-sonnet-5-5",
+      "delay_ms": 28000,
+      "steps": [
+        {
+          "delay_ms": 4000,
+          "state": "searching",
+          "detail": "Searching AMD's 10-K for named competitors"
+        },
+        {
+          "delay_ms": 9000,
+          "state": "reading",
+          "detail": "Reading AMD's competition section"
+        }
+      ],
+      "output": {
+        "leads": [
+          {
+            "slot_id": "edge:nvda>amd:rival:exists",
+            "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm",
+            "section_hint": "Item 1 business, competition",
+            "reason": "AMD names NVIDIA as a data-center competitor."
+          }
+        ]
+      }
+    },
+    {
+      "key": "extractor:2:5712be6ff2427485:0",
+      "role": "extractor",
+      "model": "claude-haiku-5-5",
+      "delay_ms": 900,
+      "output": {
+        "claims": [
+          {
+            "slot_id": "edge:nvda>amd:rival:exists",
+            "quote": "In the Data Center segment, we compete primarily against Intel Corporation (Intel) and Nvidia Corporation (Nvidia with our CPU, GPU DPU and AI NIC server products.",
+            "value": null,
+            "unit": "text",
+            "period": null,
+            "subject": "Nvidia Corporation",
+            "object": "AMD"
+          }
+        ]
+      }
+    }
+  ],
+  "documents": [
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1596532/000159653225000028/anet-20241231.htm",
+      "sha256": "e5c14442a574d8716ebe571329545dfedec6d53aaca5b9b5f62e1fa5b01b85d2",
+      "title": "Arista Networks, Inc. annual report on Form 10-K for fiscal year 2024",
+      "publisher": "SEC EDGAR",
+      "form_type": "10-K",
+      "tier": "filing",
+      "published_at": "2025-02-19",
+      "meta": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1596532/000159653225000028/anet-20241231.htm",
+        "form_type": "10-K",
+        "document_type": "10-K",
+        "registrant_cik": "0001596532",
+        "registrant_name": "Arista Networks, Inc.",
+        "filed": "2025-02-19",
+        "accepted_at": null,
+        "period_of_report": "2024-12-31"
+      }
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1596532/000159653226000013/anet-20251231.htm",
+      "sha256": "4d5c8cba25ab9155a3b8e21b6276cfb7748c5f3a77645e42fa274563a7875830",
+      "title": "Arista Networks, Inc. annual report on Form 10-K for fiscal year 2025",
+      "publisher": "SEC EDGAR",
+      "form_type": "10-K",
+      "tier": "filing",
+      "published_at": "2026-02-17",
+      "meta": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1596532/000159653226000013/anet-20251231.htm",
+        "form_type": "10-K",
+        "document_type": "10-K",
+        "registrant_cik": "0001596532",
+        "registrant_name": "Arista Networks, Inc.",
+        "filed": "2026-02-17",
+        "accepted_at": null,
+        "period_of_report": "2025-12-31"
+      }
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm",
+      "sha256": "5712be6ff2427485ed816eb9ff5d8cf5ed6c98323a4c7f8cc79452d9b1de950d",
+      "title": "Advanced Micro Devices, Inc. annual report on Form 10-K for fiscal year 2025",
+      "publisher": "SEC EDGAR",
+      "form_type": "10-K",
+      "tier": "filing",
+      "published_at": "2026-02-04",
+      "meta": {
+        "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm",
+        "form_type": "10-K",
+        "document_type": "10-K",
+        "registrant_cik": "0000002488",
+        "registrant_name": "ADVANCED MICRO DEVICES INC",
+        "filed": "2026-02-04",
+        "accepted_at": null,
+        "period_of_report": "2025-12-27"
+      }
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000019/q4fy26pr.htm",
+      "sha256": "c4a852791b45f517f33c58e6197ed3c34cf0c142bf6ca9c4432cb0dbf75a0ff9",
+      "title": "NVIDIA Corporation press release: fourth-quarter and fiscal 2026 results (Form 8-K exhibit 99.1)",
+      "publisher": "SEC EDGAR",
+      "form_type": "8-K",
+      "tier": "filing",
+      "published_at": "2026-02-25",
+      "meta": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000019/q4fy26pr.htm",
+        "form_type": "8-K",
+        "document_type": "EX-99.1",
+        "registrant_cik": "0001045810",
+        "registrant_name": "NVIDIA CORP",
+        "filed": "2026-02-25",
+        "accepted_at": null,
+        "period_of_report": "2026-02-25"
+      }
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+      "sha256": "54bb0b8588d1e77f03237180f7b1edba7ef297cdca4b549e8c45263da9357080",
+      "title": "NVIDIA Corporation annual report on Form 10-K for fiscal year 2026",
+      "publisher": "SEC EDGAR",
+      "form_type": "10-K",
+      "tier": "filing",
+      "published_at": "2026-02-25",
+      "meta": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+        "form_type": "10-K",
+        "document_type": "10-K",
+        "registrant_cik": "0001045810",
+        "registrant_name": "NVIDIA CORP",
+        "filed": "2026-02-25",
+        "accepted_at": null,
+        "period_of_report": "2026-01-25"
+      }
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+      "sha256": "235e9e12e23904f49d3572b5c7dd66cf6b77e82655eba86de9bb8b780e4a5bdf",
+      "title": "Microsoft Corporation annual report on Form 10-K for fiscal year 2026",
+      "publisher": "SEC EDGAR",
+      "form_type": "10-K",
+      "tier": "filing",
+      "published_at": "2026-07-29",
+      "meta": {
+        "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+        "form_type": "10-K",
+        "document_type": "10-K",
+        "registrant_cik": "0000789019",
+        "registrant_name": "MICROSOFT CORP",
+        "filed": "2026-07-29",
+        "accepted_at": null,
+        "period_of_report": "2026-06-30"
+      }
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000228/q3fy26pr.htm",
+      "sha256": "93651fb4abad45210f755985227d85083642d910586c8adb2af353a6ea50224e",
+      "title": "NVIDIA Corporation press release: third-quarter fiscal 2026 results (Form 8-K exhibit 99.1)",
+      "publisher": "SEC EDGAR",
+      "form_type": "8-K",
+      "tier": "filing",
+      "published_at": "2025-11-19",
+      "meta": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000228/q3fy26pr.htm",
+        "form_type": "8-K",
+        "document_type": "EX-99.1",
+        "registrant_cik": "0001045810",
+        "registrant_name": "NVIDIA CORP",
+        "filed": "2025-11-19",
+        "accepted_at": null,
+        "period_of_report": "2025-11-19"
+      }
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086315000025/cfocommentaryq12015.htm",
+      "sha256": "927c7353b71f7b86060905e23bcbfd2ecdbb5cdf81bd295e80e90c00954e0cdc",
+      "title": "Intel Corporation CFO commentary on first-quarter 2015 results (Form 8-K exhibit 99.2)",
+      "publisher": "SEC EDGAR",
+      "form_type": "8-K",
+      "tier": "filing",
+      "published_at": "2015-04-14",
+      "meta": {
+        "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086315000025/cfocommentaryq12015.htm",
+        "form_type": "8-K",
+        "document_type": "EX-99.1",
+        "registrant_cik": "0000050863",
+        "registrant_name": "INTEL CORP",
+        "filed": "2015-04-14",
+        "accepted_at": null,
+        "period_of_report": "2015-04-14"
+      }
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000132680123000008/meta-12312022xexhibit991.htm",
+      "sha256": "23286c4233b8034982df70277c1165a9d1f8eb086d2f5b622322dc78efd03fef",
+      "title": "Meta Platforms, Inc. press release: fourth-quarter and full-year 2022 results (Form 8-K exhibit 99.1)",
+      "publisher": "SEC EDGAR",
+      "form_type": "8-K",
+      "tier": "filing",
+      "published_at": "2023-02-01",
+      "meta": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1326801/000132680123000008/meta-12312022xexhibit991.htm",
+        "form_type": "8-K",
+        "document_type": "EX-99.1",
+        "registrant_cik": "0001326801",
+        "registrant_name": "Meta Platforms, Inc.",
+        "filed": "2023-02-01",
+        "accepted_at": null,
+        "period_of_report": "2023-02-01"
+      }
+    }
+  ]
+}

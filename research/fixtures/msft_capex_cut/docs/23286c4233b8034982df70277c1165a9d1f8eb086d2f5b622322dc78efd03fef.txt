@@ -1,0 +1,40 @@
+gments, and a pivot towards a next generation data center design, including cancellation of multiple data center projects.
+
+A summary of our restructuring charges during the three months ended December 31, 2022 by major activity type is as follows (in millions):
+
+ Facilities Consolidation Severance and Other Personnel Costs Data Center Assets Total 
+Cost of revenue $ 121 $ — $ 1,341 $ 1,462 
+Research and development 1,080 408 — 1,488 
+Marketing and sales 330 234 — 564 
+General and administrative 351 333 — 684 
+Total $ 1,882 $ 975 $ 1,341 $ 4,198 
+
+Total restructuring charges recorded under our FoA segment were $3.76 billion and RL segment were $440 million during the fourth quarter of 2022. Excluding these charges, our operating margin would have been 13 percentage points higher, our effective tax rate would have been one percentage point lower, and our diluted EPS would have been $1.24 higher for the fourth quarter of 2022. The impact of the severance and other personnel costs recorded in the fourth quarter of 2022 was not material after offsetting with the savings from the decreases in payroll, bonus and other benefits expenses.
+
+2
+
+CFO Outlook Commentary
+
+We expect first quarter 2023 total revenue to be in the range of $26-28.5 billion. Our guidance assumes foreign currency will be an approximately 2% headwind to year-over-year total revenue growth in the first quarter, based on current exchange rates.
+
+We anticipate our full-year 2023 total expenses will be in the range of $89-95 billion, lowered from our prior outlook of $94-100_billion due to slower anticipated growth in payroll expenses and cost of revenue. We now expect to record an estimated $1 billion in restructuring charges in 2023 related to consolidating our office facilities footprint. This is down from our prior estimate of $2 billion as we recorded a portion of the charges in the fourth quarter of 2022. We may incur additional restructuring charges as we progress further in our efficiency efforts.
+
+We expect capital expenditures to be in the range of $30-33 billion, lowered from our prior estimate of $34-37 billion. The reduced outlook reflects our updated plans for lower data center construction spend in 2023 as we shift to a new data center architecture that is more cost efficient and can support both AI and non-AI workloads. Substantially all of our capital expenditures continue to support the Family of Apps.
+
+Absent any changes to U.S. tax law, we expect our full-year 2023 tax rate percentage to be in the low twenties.
+
+In addition, as previously noted, we continue to monitor developments regarding the viability of transatlantic data transfers and their potential impact on our European operations.
+
+3
+
+Webcast and Conference Call Information
+
+Meta will host a conference call to discuss the results at 2 p.m. PT / 5 p.m. ET today. The live webcast of Meta's earnings conference call can be accessed at investor.fb.com, along with the earnings press release, financial tables, and slide presentation. Meta uses the investor.fb.com and about.fb.com/news/ websites as well as Mark Zuckerberg's Facebook Page (facebook.com/zuck) and Instagram account (instagram.com/zuck) as means of disclosing material non-public information and for complying with its disclosure obligations under Regulation FD. 
+
+Following the call, a replay will be available at the same website. A telephonic replay will be available for one week following the conference call at +1 (800) 633-8284 or +1 (402) 977-9140, conference ID 22025147.
+
+Transcripts of conference calls with publishing equity research analysts held today will also be posted to the investor.fb.com website.
+
+About Meta
+
+Meta builds technologies that help people connect, find communities, and grow businesses. When Facebook launched in 2004, it changed the way people connect. Apps like Messenger, Instagram and WhatsApp further empowered billions around the world. Now, Meta is moving beyond 2D screens toward immersive experiences like augmented and virtual reality to help build the next evolution in social technology.
