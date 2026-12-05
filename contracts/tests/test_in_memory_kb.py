@@ -201,8 +201,9 @@ def test_added_documents_and_claims_become_evidence(kb: InMemoryKB) -> None:
     )
     assert kb.add_claim(claim) == claim
     [evidence] = kb.evidence([claim.claim_id])
-    assert evidence.score == pytest.approx(0.6 * 0.6)
-    assert evidence.origin_key == document.sha256
+    assert evidence.recency == pytest.approx(0.5)
+    assert evidence.score == pytest.approx(0.6 * 0.6 * 0.5)
+    assert evidence.origin_key == "example.com:undated"
     with pytest.raises(ValidationFailed):
         kb.add_document(document, text + " changed")
     with pytest.raises(NotFoundError):

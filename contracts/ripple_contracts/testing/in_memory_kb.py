@@ -2,8 +2,9 @@ import hashlib
 import re
 from datetime import date
 
-from ripple_contracts.enums import ShockClass, SourceTier, VerifierResult
+from ripple_contracts.enums import ShockClass
 from ripple_contracts.errors import NotFoundError, ValidationFailed
+from ripple_contracts.evidence import scored_evidence
 from ripple_contracts.models import (
     Claim,
     Document,
@@ -21,16 +22,6 @@ from ripple_contracts.models import (
 from ripple_contracts.testing.edge_versions import is_replaced_by, is_visible
 from ripple_contracts.testing.ledger_chain import GENESIS_HASH, chain_entry, chain_is_valid
 from ripple_contracts.testing.mini_kb import MiniKBData, load_mini_kb
-
-TIER_WEIGHTS = {
-    SourceTier.FILING: 0.95,
-    SourceTier.COMPANY_IR: 0.90,
-    SourceTier.VENDOR: 0.70,
-    SourceTier.NEWS: 0.60,
-    SourceTier.INFERENCE: 0.30,
-    SourceTier.HUMAN: 0.98,
-}
-MATCH_WEIGHTS = {VerifierResult.EXACT: 1.0, VerifierResult.PARTIAL: 0.6, VerifierResult.FAILED: 0.0}
 
 
 def _names(entity: Entity) -> list[str]:
@@ -191,16 +182,4 @@ class InMemoryKB:
         if evidence_id not in self._claims:
             raise NotFoundError(f"unknown evidence {evidence_id}")
         claim = self._claims[evidence_id]
-        document = self.document(claim.doc_id)
-        tier_weight = TIER_WEIGHTS[document.tier]
-        match = MATCH_WEIGHTS[claim.verifier_result]
-        return Evidence(
-            evidence_id=evidence_id,
-            claim=claim,
-            document=document,
-            tier_weight=tier_weight,
-            recency=1.0,
-            match=match,
-            origin_key=document.sha256,
-            score=tier_weight * match,
-        )
+        return scored_evidence(claim, self.document(claim.doc_id))
