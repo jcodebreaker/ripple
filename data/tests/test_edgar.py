@@ -17,7 +17,7 @@ from ripple_data.sources.edgar_index import accepted_in, filing_date_in
 from ripple_data.sources.html_text import html_to_text
 from ripple_data.sources.rate_limit import TokenBucket
 from ripple_data.sources.sec_http import retry_after_s
-from ripple_data.testing_http import VirtualClock, edgar_client, page
+from ripple_testing.data_http import VirtualClock, edgar_client, page
 
 FIXTURES = Path(__file__).parent / "fixtures"
 FILING = "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm"

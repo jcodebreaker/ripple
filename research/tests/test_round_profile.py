@@ -17,7 +17,7 @@ from ripple_research.pricing import (
     reachable_models,
 )
 from ripple_research.roles import EXTRACTION_CONCURRENCY, WEB_SEARCH_MAX_USES
-from ripple_research.testing import MSFT_QUESTION, Runner
+from ripple_testing.research import MSFT_QUESTION, Runner
 
 CAP = 5.0
 TOOL_WINDOW_CHARS = 6_000

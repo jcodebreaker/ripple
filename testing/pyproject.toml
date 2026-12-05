@@ -1,0 +1,27 @@
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ripple-testing"
+version = "0.1.0"
+description = "Development only: fakes, fixtures, the fake-mode CLI and the golden harness."
+requires-python = "==3.12.*"
+dependencies = [
+    "ripple-app",
+    "ripple-contracts",
+    "ripple-data",
+    "ripple-engine",
+    "ripple-research",
+    "httpx==0.29.0",
+    "numpy==2.5.5",
+    "pandas==3.1.2",
+    "pydantic==2.14.4",
+    "typer==0.29.3",
+]
+
+[project.scripts]
+ripple-dev = "ripple_testing.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["ripple_testing"]

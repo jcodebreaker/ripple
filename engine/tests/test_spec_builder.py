@@ -4,10 +4,10 @@ from ripple_contracts.enums import DistKind, ParamSource, ShockClass, SlotKind, 
 from ripple_contracts.errors import NotFoundError
 from ripple_contracts.hashing import spec_input_hash
 from ripple_contracts.models import MarketState, ScenarioSpec
-from ripple_contracts.testing import InMemoryKB, make_shock
-from ripple_contracts.testing.mini_kb import load_mini_kb
 from ripple_engine.ids import ANALOGUES, MAGNITUDE, PRICED_IN, policy_slot
 from ripple_engine.spec_builder import build_spec, market_states
+from ripple_testing import InMemoryKB, make_shock
+from ripple_testing.mini_kb import load_mini_kb
 
 RUN_ID = "run_000000000002"
 

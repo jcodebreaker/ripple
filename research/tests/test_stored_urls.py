@@ -1,7 +1,7 @@
 import json
 
 from ripple_contracts.evidence import fetch_allowed, tier_from_url
-from ripple_research.testing import FIXTURES
+from ripple_testing.research import FIXTURES
 
 SEED_DOCUMENTS = FIXTURES.parents[1] / "data" / "seed" / "documents.jsonl"
 STORED_URLS = 141

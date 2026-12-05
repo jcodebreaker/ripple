@@ -7,7 +7,6 @@ import pytest
 from anthropic.types.beta import BetaMessageParam, BetaToolResultBlockParam
 
 from ripple_contracts.enums import AgentRole, AgentState
-from ripple_contracts.testing import FakeFilingSource, InMemoryKB
 from ripple_research.backends.base import CallRequest
 from ripple_research.backends.live import LiveBackend
 from ripple_research.backends.live_request import (
@@ -21,9 +20,10 @@ from ripple_research.pricing import priced_model
 from ripple_research.query_ledger import QueryLedger
 from ripple_research.roles import HAIKU, OPUS, REQUEST_MAX_TOKENS, SONNET
 from ripple_research.schemas import LeadBatch
-from ripple_research.testing import FakeClock, research_kb
 from ripple_research.tools import ResearchTools
 from ripple_research.windows import WINDOW_CHARS, extraction_windows
+from ripple_testing import FakeFilingSource, InMemoryKB
+from ripple_testing.research import FakeClock, research_kb
 
 type Json = dict[str, object]
 FILING_URL = "https://www.sec.gov/Archives/edgar/data/1596532/filing.htm"

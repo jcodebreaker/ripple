@@ -18,8 +18,8 @@ from ripple_research.entities import is_mentioned, resolve_name
 from ripple_research.event_rules import event_session
 from ripple_research.schemas import ExtractedClaim
 from ripple_research.sessions import NEW_YORK, half_days, reaction_session
-from ripple_research.testing import analogue_entity, annual_meta, research_kb
 from ripple_research.verify import ClaimCheck, verify_claim
+from ripple_testing.research import analogue_entity, annual_meta, research_kb
 
 NOW = datetime(2026, 12, 4, tzinfo=UTC)
 UNIVERSE = research_kb().list_entities()

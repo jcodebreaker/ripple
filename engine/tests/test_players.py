@@ -2,7 +2,6 @@ import numpy as np
 
 from ripple_contracts.enums import RoleClass, SeverityBucket, ShockClass
 from ripple_contracts.models import PolicyRow
-from ripple_contracts.testing import InMemoryKB, make_shock
 from ripple_engine.players import (
     actions,
     base_rate_policy,
@@ -11,6 +10,7 @@ from ripple_engine.players import (
     player_policy_slot,
     policy_matrix,
 )
+from ripple_testing import InMemoryKB, make_shock
 
 
 def test_key_person_members_buy_from_the_hub() -> None:

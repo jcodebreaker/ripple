@@ -6,7 +6,7 @@ from ripple_contracts.enums import EdgeType, RoleClass, ShockClass, Stage
 from ripple_contracts.models import ScenarioSpec, Snapshot
 from ripple_engine import create_engine
 from ripple_engine.ids import MAGNITUDE, PRICED_IN
-from ripple_engine.testing import (
+from ripple_testing.engine import (
     Link,
     column,
     fresh_spec,

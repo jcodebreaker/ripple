@@ -14,10 +14,10 @@ from ripple_contracts.errors import NotFoundError, ValidationFailed
 from ripple_contracts.evidence import origin_key
 from ripple_contracts.models import Claim, Document
 from ripple_contracts.protocols import KnowledgeBase
-from ripple_contracts.testing import InMemoryKB, make_snapshot, make_spec
-from ripple_contracts.testing.mini_kb import load_mini_kb
 from ripple_data.kb.sqlite_kb import SqliteKB
-from ripple_data.testing import make_entry
+from ripple_testing import InMemoryKB, make_snapshot, make_spec
+from ripple_testing.data import make_entry
+from ripple_testing.mini_kb import load_mini_kb
 
 NOW = datetime(2026, 12, 4, tzinfo=UTC)
 

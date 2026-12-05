@@ -1,0 +1,149 @@
+{
+ "development": {
+  "arms": {
+   "B1": "f0bfc175f790e36fa78a3081e9c1336e32dc32a599b417b52a809f3df21cf50c",
+   "B1*": "c2b4ee21ffdc7359aa73bf262ed47cb2dc9355e80ad69b81de82a8356d1deea3",
+   "B2": "6fb216281f52cad3eb8d19afcab020273c07c06ad65accb1e3c3b4e5b17e0d03",
+   "M": "46720b9fa0ae322d7d6907f3033a228ea82e28e9542a288643f1f30409920921"
+  },
+  "edges": "cde798ca71e9d3091a666715375ef6fc44d3df5da189d2bd822e236e9bbd2627",
+  "fits": "7603d15354aec80ad23af5bbd944a94c76c0c655ea3886cd335982770237b2ce",
+  "inputs": "0c2b8a99280933759c211de675bdf05f75b79e5b2c5518a3a6db2e8b2266a298",
+  "variants": {
+   "alpha_1": {
+    "B1": "f0bfc175f790e36fa78a3081e9c1336e32dc32a599b417b52a809f3df21cf50c",
+    "B1*": "c2b4ee21ffdc7359aa73bf262ed47cb2dc9355e80ad69b81de82a8356d1deea3",
+    "B2": "6fb216281f52cad3eb8d19afcab020273c07c06ad65accb1e3c3b4e5b17e0d03",
+    "M": "25b8cc51ab351f4cccec68c5499b33327726667e60402b3e42f61e3db51b7048"
+   },
+   "asian_names_excluded": {
+    "B1": "afbac3585fc08a40135844cd11d9b2488490d0d2f1329bdeede81b9a883d34a8",
+    "B1*": "db6b676ff9ff61a73400f676802a3c34c00a9ce5829d1d6ab513a2665e33d5d8",
+    "B2": "b1d958beb00ae7ba3f1308c9696439f0f7fda52ebc701d07ce49fbb8483a7785",
+    "M": "2b48adc54d4c5cc6116d3cca39fc3ba0c929769cf792aec622ca6057ed712074"
+   },
+   "customers_only": {
+    "B1": "f0bfc175f790e36fa78a3081e9c1336e32dc32a599b417b52a809f3df21cf50c",
+    "B1*": "c2b4ee21ffdc7359aa73bf262ed47cb2dc9355e80ad69b81de82a8356d1deea3",
+    "B2": "6fb216281f52cad3eb8d19afcab020273c07c06ad65accb1e3c3b4e5b17e0d03",
+    "M": "98b14ad99d582df1b284e2c913b97b8992fc5ffa8ee763128ad11202117d4b9b"
+   },
+   "excluding_hub_earnings_days": {
+    "B1": "f0bfc175f790e36fa78a3081e9c1336e32dc32a599b417b52a809f3df21cf50c",
+    "B1*": "c2b4ee21ffdc7359aa73bf262ed47cb2dc9355e80ad69b81de82a8356d1deea3",
+    "B2": "6fb216281f52cad3eb8d19afcab020273c07c06ad65accb1e3c3b4e5b17e0d03",
+    "M": "46720b9fa0ae322d7d6907f3033a228ea82e28e9542a288643f1f30409920921"
+   },
+   "first_hop_only": {
+    "B1": "f0bfc175f790e36fa78a3081e9c1336e32dc32a599b417b52a809f3df21cf50c",
+    "B1*": "c2b4ee21ffdc7359aa73bf262ed47cb2dc9355e80ad69b81de82a8356d1deea3",
+    "B2": "6fb216281f52cad3eb8d19afcab020273c07c06ad65accb1e3c3b4e5b17e0d03",
+    "M": "217fe6cf3aadd93fa196aeb0aa86a297c156ed331d2307b73ee51c68680b9de8"
+   },
+   "other_hubs_removed": {
+    "B1": "bf6d36008e1fd10c7c74007bbe3e060d0775cac8eed717f6504f1ffd29462cec",
+    "B1*": "67d619aff664a920d460ac38e9fbcfb0344cb5abb93402c965aa060d43844aea",
+    "B2": "689f508e8d54b5905af0f0778112a857cf4777e32635e5d779318741f3b2e00c",
+    "M": "adc4d41d2e3ded0c84e4270ff6c3fefe4f02c33071fa86279a7cb626019cea30"
+   },
+   "rivals_only": {
+    "B1": "f0bfc175f790e36fa78a3081e9c1336e32dc32a599b417b52a809f3df21cf50c",
+    "B1*": "c2b4ee21ffdc7359aa73bf262ed47cb2dc9355e80ad69b81de82a8356d1deea3",
+    "B2": "6fb216281f52cad3eb8d19afcab020273c07c06ad65accb1e3c3b4e5b17e0d03",
+    "M": "95c13213eb4b5516a13a94ad55b5a7792f94bf72cb0b0deb096d7095fc929438"
+   },
+   "suppliers_only": {
+    "B1": "f0bfc175f790e36fa78a3081e9c1336e32dc32a599b417b52a809f3df21cf50c",
+    "B1*": "c2b4ee21ffdc7359aa73bf262ed47cb2dc9355e80ad69b81de82a8356d1deea3",
+    "B2": "6fb216281f52cad3eb8d19afcab020273c07c06ad65accb1e3c3b4e5b17e0d03",
+    "M": "30f10bf5d538bbc56615cb90252747041898f0ade920457e32119549408e2764"
+   },
+   "theme_off": {
+    "B1": "f0bfc175f790e36fa78a3081e9c1336e32dc32a599b417b52a809f3df21cf50c",
+    "B1*": "c2b4ee21ffdc7359aa73bf262ed47cb2dc9355e80ad69b81de82a8356d1deea3",
+    "B2": "6fb216281f52cad3eb8d19afcab020273c07c06ad65accb1e3c3b4e5b17e0d03",
+    "M": "aa9995ed86af8ac4539cb8628e13f8ca618e23769a508e631ad992ff38afc4d0"
+   }
+  }
+ },
+ "forward": {
+  "arms": {},
+  "edges": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "fits": "19cbeed86ed18fecc19c0144afcd389e73e08a114c6bd9ee39732dd94ef3da2d",
+  "inputs": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "variants": {}
+ },
+ "holdout": {
+  "arms": {
+   "B1": "eb0ebb7075c837c42b3b7fe5d118ef49588372badd52909fcad105c210e41af1",
+   "B1*": "107e0527dbaab5ccb1c19e74e73f5b00c3eed8ae6c7bc51dc4494a28b56b8bf0",
+   "B2": "b51afaf1e0938cfb1c6972a4d8c88f83d5b2e54dc6bb6016962bd2b17718177c",
+   "M": "466ab7325aedd84c080238841cdcf03cb6ba64e0a571ad11292d29895742b0f1"
+  },
+  "edges": "cde798ca71e9d3091a666715375ef6fc44d3df5da189d2bd822e236e9bbd2627",
+  "fits": "baec0be4ae667b92d6ff15972a639de27134aabdf25ebd3191720d5ec60f51e9",
+  "inputs": "24b06edde63a8e4cff9b6ad8528cf1e1b494598154a5d1c91d90403a1d0dc295",
+  "variants": {
+   "alpha_1": {
+    "B1": "eb0ebb7075c837c42b3b7fe5d118ef49588372badd52909fcad105c210e41af1",
+    "B1*": "107e0527dbaab5ccb1c19e74e73f5b00c3eed8ae6c7bc51dc4494a28b56b8bf0",
+    "B2": "b51afaf1e0938cfb1c6972a4d8c88f83d5b2e54dc6bb6016962bd2b17718177c",
+    "M": "f979a2c7bbbbb680c571ead21368de34251ff9002bc2bd5724bb9307d8218dcb"
+   },
+   "asian_names_excluded": {
+    "B1": "21ef8b6b82e9593955e10222556a9037e4fb7431f5bf8577725f6f3e4b4be7ae",
+    "B1*": "cdcabc6144dd56dc254491f0a52f7842913e610e1b843c47a659316083d17ada",
+    "B2": "87003d64c7bed247b6a383aaec140aea7a1df72361b95a755f2a274a375f318c",
+    "M": "bd73982c650b782f11884f617bcd331c7c7b943c6616e7e2227b0a4a76406d23"
+   },
+   "customers_only": {
+    "B1": "eb0ebb7075c837c42b3b7fe5d118ef49588372badd52909fcad105c210e41af1",
+    "B1*": "107e0527dbaab5ccb1c19e74e73f5b00c3eed8ae6c7bc51dc4494a28b56b8bf0",
+    "B2": "b51afaf1e0938cfb1c6972a4d8c88f83d5b2e54dc6bb6016962bd2b17718177c",
+    "M": "447590adc7ba44edfd582d83d44f96cc48ccc8c0c23a7925e690c940bc084d73"
+   },
+   "excluding_hub_earnings_days": {
+    "B1": "ad3dbf1058a4f324f649b50d6c18d5975dd253fdee15ca3cb2f9dbbc0c48eedd",
+    "B1*": "529ecdc01a977473204ed0a5c9df17eacec2ffaa51ae001a571d1532aea11635",
+    "B2": "d11948479fcb8641bbe4c5d49d8e796a7c1ae82ae34a97f6579b314f04126fb0",
+    "M": "b129ad27965f7870ef15204a0cf12f3a989ee465d08290faee68e60445db2121"
+   },
+   "first_hop_only": {
+    "B1": "eb0ebb7075c837c42b3b7fe5d118ef49588372badd52909fcad105c210e41af1",
+    "B1*": "107e0527dbaab5ccb1c19e74e73f5b00c3eed8ae6c7bc51dc4494a28b56b8bf0",
+    "B2": "b51afaf1e0938cfb1c6972a4d8c88f83d5b2e54dc6bb6016962bd2b17718177c",
+    "M": "09041060a70eed0272e128d28dd5b5b1f435479ed1437361cbb7fb099b95559b"
+   },
+   "other_hubs_removed": {
+    "B1": "eeb9631ae1c79bc6f9f013a42ae94e863f2c72a0639eea99bf729cf239527a52",
+    "B1*": "3f76818365de0bc0375aa6bc85a159063f9ea84cd3ca4cb0f8dd92d02f787a8d",
+    "B2": "6ca556b79281d3f47d125f0920394fdfc84c7ea77b0ac670360f0d93da2cd47a",
+    "M": "8e1d9932076b72181cfb369278781cfc693f5c561f011cab38efcc5f1026921f"
+   },
+   "rivals_only": {
+    "B1": "eb0ebb7075c837c42b3b7fe5d118ef49588372badd52909fcad105c210e41af1",
+    "B1*": "107e0527dbaab5ccb1c19e74e73f5b00c3eed8ae6c7bc51dc4494a28b56b8bf0",
+    "B2": "b51afaf1e0938cfb1c6972a4d8c88f83d5b2e54dc6bb6016962bd2b17718177c",
+    "M": "eb0ebb7075c837c42b3b7fe5d118ef49588372badd52909fcad105c210e41af1"
+   },
+   "suppliers_only": {
+    "B1": "eb0ebb7075c837c42b3b7fe5d118ef49588372badd52909fcad105c210e41af1",
+    "B1*": "107e0527dbaab5ccb1c19e74e73f5b00c3eed8ae6c7bc51dc4494a28b56b8bf0",
+    "B2": "b51afaf1e0938cfb1c6972a4d8c88f83d5b2e54dc6bb6016962bd2b17718177c",
+    "M": "892da023679e04a2f8bb135f9c4a15604afcafda4002404280b525e3ff9b52a0"
+   },
+   "theme_off": {
+    "B1": "eb0ebb7075c837c42b3b7fe5d118ef49588372badd52909fcad105c210e41af1",
+    "B1*": "107e0527dbaab5ccb1c19e74e73f5b00c3eed8ae6c7bc51dc4494a28b56b8bf0",
+    "B2": "b51afaf1e0938cfb1c6972a4d8c88f83d5b2e54dc6bb6016962bd2b17718177c",
+    "M": "5afc10ba049aa9139258cb99f268657274ea53c256021687bce1ef171dccbb3f"
+   }
+  }
+ },
+ "report": {
+  "development_exploratory": "679e3d068d6baae83f37b79d7be77f9fb46ed75c6dde826e2b1618cbfb493e6d",
+  "fitted_parameters": "f662c58a96b3f19fa4875a27931b20515382937703a32ae66f46da62fa65b474",
+  "forward": "c922ef7eca8966c1a635ec15bbef4d01949d0c9fabe96184eebf8f3f979b86bf",
+  "rules": "515144e261cc335fa008885d18d881f4f3e3c1c358c33fe9c73a11f655f859be"
+ }
+}

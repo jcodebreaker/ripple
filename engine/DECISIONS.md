@@ -76,7 +76,7 @@ The fitted parameters (`kappa_*`, `phi_theme:*`, `phi_theme_pooled`, `theme_vol_
 
 ## Test helpers
 
-`ripple_engine.testing` holds the synthetic graphs (wide, chain and hypothesis-generated), the raw-simulation helper and the edge-induced component of property 3 used by the tests, as `ripple_contracts.testing` does for contracts. Test modules cannot import from `conftest.py` under `--import-mode=importlib`.
+`ripple_testing.engine`, in the development-only `testing` package, holds the synthetic graphs (wide, chain and hypothesis-generated), the raw-simulation helper and the edge-induced component of property 3 used by the tests. Test modules cannot import from `conftest.py` under `--import-mode=importlib`.
 
 ## Property 3 (DECISIONS P18)
 

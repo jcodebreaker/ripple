@@ -7,7 +7,7 @@ from ripple_engine import graph
 from ripple_engine.model import compile_model
 from ripple_engine.sampling import mean_draws
 from ripple_engine.spec_builder import with_hash
-from ripple_engine.testing import chain_kb, column, fresh_spec, point, simulate_raw
+from ripple_testing.engine import chain_kb, column, fresh_spec, point, simulate_raw
 
 
 def test_edge_weights_combine_sign_kappa_exposure_and_existence(key_spec: ScenarioSpec) -> None:

@@ -5,7 +5,9 @@ from pathlib import Path
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
+from ripple_app.main import create_app
 from ripple_contracts.settings import Settings
+from ripple_testing.app.container import build_fake_container
 
 NVDA_QUESTION = "What if Nvidia's CEO left?"
 BASE_URL = "http://127.0.0.1"
@@ -15,10 +17,13 @@ def client_for(app: FastAPI) -> TestClient:
     return TestClient(app, base_url=BASE_URL)
 
 
+def fake_app(settings: Settings) -> FastAPI:
+    return create_app(settings, build=build_fake_container)
+
+
 def fake_settings(tmp_path: Path) -> Settings:
     return Settings(
         _env_file=None,
-        use_fakes=True,
         replay_speed=0.0,
         db_path=tmp_path / "ripple.db",
         log_level="WARNING",

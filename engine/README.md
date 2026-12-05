@@ -13,7 +13,6 @@ The engine is a pure, deterministic function of the spec and holds no state betw
   - `diff(previous_spec, previous, current_spec, current)` explains what the change of inputs did: it re-simulates the previous spec on the current snapshot's random numbers, so it never reports Monte Carlo noise, and names the changed slot by putting each one back. It holds no state: any engine instance gives the same answer. Each snapshot must come with the spec it was simulated from, and both specs' hashes are checked before anything else.
   - `provenance(spec, snapshot, value_id, kb)` explains one number.
 - CLI `ripple-engine`:
-  - `ripple-engine build-spec --question-class key_person_departure --target nvda --fake-kb --out spec.json` (`--magnitude 0.2` for a spending cut; `--run-id` to pin the run ID). Only the in-memory knowledge base is wired in Phase 1, so `--fake-kb` is required.
   - `ripple-engine simulate --spec spec.json --stage final --runs 10000 --out snapshot.json` (`--runs` defaults to `Settings().final_runs`).
 
 ## Data flow
@@ -37,6 +36,6 @@ uv run pytest engine/tests --cov=ripple_engine --cov-fail-under=90
 uv run python tools/check_no_comments.py
 ```
 
-`engine/tests/fixtures/` holds one committed spec per shock class, built from the in-memory knowledge base with `run_id run_000000000001`. `test_spec_builder` checks that rebuilding them gives the same JSON; regenerate them with the `build-spec` command above if the builder changes on purpose. `ripple_engine.testing` holds the synthetic graphs (a 42-node wide graph for the performance budgets, a 3-node chain for hop decay) and the raw-simulation helper used by the property tests.
+`engine/tests/fixtures/` holds one committed spec per shock class, built from the in-memory knowledge base with `run_id run_000000000001`. `test_spec_builder` checks that rebuilding them gives the same JSON; regenerate them with `ripple-dev build-spec --question-class key_person_departure --target nvda --out spec.json` (`--magnitude 0.2` for a spending cut; `--run-id` to pin the run ID), which builds on the in-memory knowledge base, if the builder changes on purpose. `tests/goldens/` pins every number of `simulate`, `coverage`, one fork's `diff`, 20 provenance lookups and the mean-input outcome for both fixtures (see the root README). `ripple_testing.engine` holds the synthetic graphs (a 42-node wide graph for the performance budgets, a 3-node chain for hop decay) and the raw-simulation helper used by the property tests.
 
 Design choices and every prior with its rationale are in `DECISIONS.md`.

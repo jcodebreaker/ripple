@@ -16,7 +16,7 @@ from ripple_engine.ids import (
     sign_slot,
 )
 from ripple_engine.spec_builder import with_hash
-from ripple_engine.testing import beta, point, set_slot
+from ripple_testing.engine import beta, point, set_slot
 
 RUNS = 2000
 

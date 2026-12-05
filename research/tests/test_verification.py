@@ -24,9 +24,9 @@ from ripple_research.entities import (
 from ripple_research.fixtures import load_manifest
 from ripple_research.grammar import WRONG_PAIRING
 from ripple_research.schemas import ExtractedClaim
-from ripple_research.testing import FIXTURES, annual_meta, research_kb
 from ripple_research.tie import FRACTION_CHARACTER, NOT_STATED, PERIOD_MISMATCH
 from ripple_research.verify import BAD_LENGTH, NOT_FOUND, WRONG_COMPANIES, ClaimCheck, verify_claim
+from ripple_testing.research import FIXTURES, annual_meta, research_kb
 
 UNIVERSE = research_kb().list_entities()
 ENTITIES = {e.entity_id: e for e in UNIVERSE}

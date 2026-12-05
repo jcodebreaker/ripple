@@ -8,7 +8,6 @@ from ripple_contracts.settings import Settings
 
 PACKAGE_DIR = Path(__file__).resolve().parent
 REPO_ROOT = PACKAGE_DIR.parents[1]
-FAKE_FILINGS_DIR = PACKAGE_DIR / "fake_filings"
 REPORTS_DIR = REPO_ROOT / "data" / "reports"
 EXAMPLE_QUESTIONS = (
     "What if Nvidia's CEO left?",
@@ -39,30 +38,6 @@ def resolve_mode(settings: Settings) -> ResearchMode:
     return ResearchMode(resolve_research_mode(settings))
 
 
-def fakes_db_path(settings: Settings) -> Path:
-    path = settings.db_path
-    return path.with_name(f"{path.stem}_fakes{path.suffix or '.db'}")
-
-
-def build_fake_container(settings: Settings) -> Container:
-    from ripple_app.fixture_orchestrator import FixtureOrchestrator
-    from ripple_contracts.testing import FakeEngine, FakeFilingSource, InMemoryKB
-
-    kb = InMemoryKB()
-    engine = FakeEngine()
-    return Container(
-        settings=settings,
-        kb=kb,
-        engine=engine,
-        filings=FakeFilingSource(FAKE_FILINGS_DIR),
-        orchestrator=FixtureOrchestrator(kb, engine, settings),
-        research_mode=ResearchMode.OFFLINE,
-        runs_db_path=fakes_db_path(settings),
-        reports_dir=REPORTS_DIR,
-        uses_fakes=True,
-    )
-
-
 def build_real_container(settings: Settings) -> Container:
     try:
         from ripple_data import open_filing_source, open_kb
@@ -84,9 +59,3 @@ def build_real_container(settings: Settings) -> Container:
         reports_dir=REPORTS_DIR,
         uses_fakes=False,
     )
-
-
-def build_container(settings: Settings) -> Container:
-    if settings.use_fakes:
-        return build_fake_container(settings)
-    return build_real_container(settings)

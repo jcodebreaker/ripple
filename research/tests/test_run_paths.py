@@ -16,7 +16,6 @@ from ripple_contracts.models import (
     Snapshot,
 )
 from ripple_contracts.settings import Settings
-from ripple_contracts.testing import FakeEngine, FakeFilingSource, InMemoryKB
 from ripple_research import create_orchestrator
 from ripple_research.budget import RunBudget
 from ripple_research.context import RunContext
@@ -24,7 +23,8 @@ from ripple_research.events import EventLog
 from ripple_research.fork import parent_result
 from ripple_research.simulate import RESEARCH_SKIPPED
 from ripple_research.specs import rehash
-from ripple_research.testing import (
+from ripple_testing import FakeEngine, FakeFilingSource, InMemoryKB
+from ripple_testing.research import (
     FIXTURES,
     MSFT_QUESTION,
     NVDA_QUESTION,

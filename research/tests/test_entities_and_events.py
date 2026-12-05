@@ -6,7 +6,6 @@ import pytest
 from ripple_contracts.enums import ShockClass, SourceTier
 from ripple_contracts.errors import ExternalSourceError
 from ripple_contracts.models import Document, EventRecord, FilingMeta
-from ripple_contracts.testing import FakeFilingSource, InMemoryKB
 from ripple_research.documents import DocumentStore
 from ripple_research.entities import is_mentioned, resolve_name
 from ripple_research.event_rules import DUPLICATE, event_session, known_event, tag_follows_name
@@ -17,7 +16,8 @@ from ripple_research.sessions import (
     session_on_or_after,
     sessions_apart,
 )
-from ripple_research.testing import analogue_entity, annual_meta, research_kb
+from ripple_testing import FakeFilingSource, InMemoryKB
+from ripple_testing.research import analogue_entity, annual_meta, research_kb
 
 EXTRA = (
     ("aapl", "Apple Inc.", "Apple", "AAPL", "0000320193", "Apple Inc"),

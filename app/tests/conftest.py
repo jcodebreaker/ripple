@@ -6,7 +6,6 @@ from typing import TYPE_CHECKING
 import pytest
 from fastapi.testclient import TestClient
 
-from ripple_app.main import create_app
 from ripple_contracts.settings import Settings
 
 if TYPE_CHECKING:
@@ -24,9 +23,9 @@ def settings(tmp_path: Path) -> Settings:
 
 @pytest.fixture
 def client(settings: Settings) -> Iterator[TestClient]:
-    from app_support import client_for
+    from app_support import client_for, fake_app
 
-    with client_for(create_app(settings)) as test_client:
+    with client_for(fake_app(settings)) as test_client:
         yield test_client
 
 

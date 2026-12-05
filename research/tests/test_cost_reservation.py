@@ -9,7 +9,6 @@ from anthropic.types.beta import BetaMessage
 
 from ripple_contracts.models import RunDone, RunError, RunRequest
 from ripple_contracts.settings import Settings
-from ripple_contracts.testing import FakeEngine, FakeFilingSource
 from ripple_research import create_orchestrator
 from ripple_research.backends.charging import Retry, reserved_call
 from ripple_research.budget import RunBudget
@@ -25,7 +24,8 @@ from ripple_research.pricing import (
     reachable_models,
 )
 from ripple_research.roles import EXTRACTION_CONCURRENCY, HAIKU, OPUS, SONNET
-from ripple_research.testing import FIXTURES, NVDA_QUESTION, FakeClock, research_kb
+from ripple_testing import FakeEngine, FakeFilingSource
+from ripple_testing.research import FIXTURES, NVDA_QUESTION, FakeClock, research_kb
 
 type Json = dict[str, object]
 EXTRACTOR_PROMPT_CHARS = 15_000

@@ -3,9 +3,9 @@ import pytest
 from ripple_contracts.enums import ClaimUnit, EdgeType, SourceTier, VerifierResult
 from ripple_contracts.models import Entity, FilingMeta
 from ripple_research.grammar import NOT_TEMPLATE, OTHER_COMPANY, WRONG_PAIRING
-from ripple_research.testing import annual_meta, research_kb
 from ripple_research.tie import AMBIGUOUS, PERIOD_FORM, PERIOD_MISMATCH
 from ripple_research.verify import ClaimCheck, Verification, verify_claim
+from ripple_testing.research import annual_meta, research_kb
 
 UNIVERSE = research_kb().list_entities()
 BY_ID = {e.entity_id: e for e in UNIVERSE}

@@ -110,7 +110,7 @@ Version 2 follows BUILD_SPEC 7.4 v2 (pins P24 to P33). Version 1 is kept unchang
 
 **Typed series.** pandas-stubs makes a bare `pd.Series` an explicit `Any`, which the strict mypy settings refuse, and `pd.Series[float]` fails at runtime. `ripple_data/frames.py` declares lazy type aliases `FloatSeries` and `BoolSeries`.
 
-**Test helpers in the package.** pytest runs in importlib mode, so test modules cannot import each other or `conftest`. Shared builders (mini knowledge base loader, ledger entry, synthetic prices) live in `ripple_data/testing.py`, like `ripple_engine/testing.py`.
+**Test helpers in the package.** pytest runs in importlib mode, so test modules cannot import each other or `conftest`. Shared builders (mini knowledge base loader, ledger entry, synthetic prices) live in the development-only `testing` package (`ripple_testing.data`, `data_forward`, `data_http`, `data_seed`).
 
 **Extra CLI commands.** `snapshot-seed` is not in the spec; it is how the committed snapshots were produced and how they can be refreshed. `lock-seed [--init]` appends every new edge version to the hash chain in `seed/edges.lock.jsonl` and prints the head to pin (see Recorded times).
 

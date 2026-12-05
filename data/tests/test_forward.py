@@ -24,7 +24,7 @@ from ripple_data.killtest.forward_runner import (
 from ripple_data.killtest.forward_store import FORWARD_FILE, fit_from_json, fit_json
 from ripple_data.killtest.placebo import placebo_mappings
 from ripple_data.killtest.rendering import render_markdown
-from ripple_data.testing_forward import HUBS, NAMES, SPLIT, forward_edges, forward_world, suppliers
+from ripple_testing.data_forward import HUBS, NAMES, SPLIT, forward_edges, forward_world, suppliers
 
 type Json = dict[str, object]
 

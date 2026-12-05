@@ -7,7 +7,7 @@ from ripple_contracts.enums import ShockClass, Stage
 from ripple_contracts.models import ScenarioSpec
 from ripple_engine import create_engine
 from ripple_engine.ids import PRICED_IN
-from ripple_engine.testing import beta, fresh_spec, set_slot, wide_kb
+from ripple_testing.engine import beta, fresh_spec, set_slot, wide_kb
 
 NODES = 42
 CHANGED_SLOTS = 12

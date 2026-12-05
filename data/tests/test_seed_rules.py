@@ -5,7 +5,7 @@ from ripple_data.build import SEED_DIR
 from ripple_data.kb.sqlite_kb import SqliteKB
 from ripple_data.seeding.files import SeedFiles
 from ripple_data.seeding.verify import verify_seed
-from ripple_data.testing_seed import Record, append_seed, copy_seed, edit_seed, load_edges
+from ripple_testing.data_seed import Record, append_seed, copy_seed, edit_seed, load_edges
 
 
 def _claims(record: Record) -> list[dict[str, object]]:

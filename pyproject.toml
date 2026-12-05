@@ -1,7 +1,3 @@
-[build-system]
-requires = ["hatchling==1.33.0"]
-build-backend = "hatchling.build"
-
 [project]
 name = "ripple"
 version = "0.1.0"
@@ -9,32 +5,17 @@ description = "Market what-if research prototype: how a shock spreads through li
 readme = "README.md"
 requires-python = "==3.12.*"
 dependencies = [
-    "anthropic==2.17.0",
-    "beautifulsoup4==4.15.0",
-    "fastapi==0.165.1",
-    "httpx==0.29.0",
-    "lxml==6.2.1",
-    "numpy==2.5.5",
-    "pandas==3.1.2",
-    "pydantic==2.14.4",
-    "pydantic-settings==2.16.4",
-    "scipy==1.18.1",
-    "sse-starlette==3.7.1",
-    "structlog==26.1.0",
-    "typer==0.29.3",
-    "uvicorn==0.55.0",
-    "yfinance==1.8.0",
+    "ripple-app",
+    "ripple-contracts",
+    "ripple-data",
+    "ripple-engine",
+    "ripple-research",
 ]
-
-[project.scripts]
-ripple = "ripple_app.cli:main"
-ripple-data = "ripple_data.cli:main"
-ripple-engine = "ripple_engine.cli:main"
-ripple-research = "ripple_research.cli:main"
 
 [dependency-groups]
 dev = [
     "hypothesis==6.170.28",
+    "import-linter==2.17",
     "lxml-stubs==0.5.1",
     "mypy==2.4.1",
     "pandas-stubs==3.1.2.261202",
@@ -42,24 +23,58 @@ dev = [
     "pytest-asyncio==1.5.0",
     "pytest-cov==7.1.0",
     "pytest-socket==0.8.1",
+    "ripple-testing",
     "ruff==0.17.6",
     "scipy-stubs==1.18.1.1",
-    "types-beautifulsoup4==4.12.0.20250516",
 ]
 
-[tool.hatch.build.targets.wheel]
-packages = [
-    "contracts/ripple_contracts",
-    "data/ripple_data",
-    "engine/ripple_engine",
-    "research/ripple_research",
-    "app/ripple_app",
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["contracts", "data", "engine", "research", "app", "testing"]
+
+[tool.uv.sources]
+ripple-app = { workspace = true }
+ripple-contracts = { workspace = true }
+ripple-data = { workspace = true }
+ripple-engine = { workspace = true }
+ripple-research = { workspace = true }
+ripple-testing = { workspace = true }
+
+[tool.importlinter]
+root_packages = [
+    "ripple_app",
+    "ripple_contracts",
+    "ripple_data",
+    "ripple_engine",
+    "ripple_research",
+    "ripple_testing",
 ]
+
+[[tool.importlinter.contracts]]
+id = "layers"
+name = "The app composes; data, engine and research are independent; contracts is the base"
+type = "layers"
+layers = ["ripple_app", "ripple_data | ripple_engine | ripple_research", "ripple_contracts"]
+
+[[tool.importlinter.contracts]]
+id = "dev-only"
+name = "Runtime packages never import the development-only testing package"
+type = "forbidden"
+source_modules = [
+    "ripple_app",
+    "ripple_contracts",
+    "ripple_data",
+    "ripple_engine",
+    "ripple_research",
+]
+forbidden_modules = ["ripple_testing"]
 
 [tool.ruff]
 line-length = 100
 target-version = "py312"
-src = ["contracts", "data", "engine", "research", "app", "tools", "."]
+src = ["contracts", "data", "engine", "research", "app", "testing", "tools", "."]
 extend-exclude = ["var", "docs"]
 
 [tool.ruff.lint]
@@ -101,6 +116,9 @@ ban-relative-imports = "all"
 "os.environ".msg = "Read configuration through ripple_contracts.settings.Settings."
 "os.getenv".msg = "Read configuration through ripple_contracts.settings.Settings."
 "yfinance".msg = "Only ripple_data.sources.yfinance_source may import yfinance."
+"importlib.import_module".msg = "Import modules statically so the import rules can see them."
+"importlib.__import__".msg = "Import modules statically so the import rules can see them."
+"builtins.__import__".msg = "Import modules statically so the import rules can see them."
 
 [tool.ruff.lint.isort]
 known-first-party = [
@@ -109,6 +127,7 @@ known-first-party = [
     "ripple_engine",
     "ripple_research",
     "ripple_app",
+    "ripple_testing",
     "check_no_comments",
 ]
 
@@ -118,7 +137,7 @@ strict = true
 disallow_any_explicit = true
 warn_unreachable = true
 plugins = ["pydantic.mypy"]
-mypy_path = "contracts:data:engine:research:app:tools"
+mypy_path = "contracts:data:engine:research:app:testing:tools"
 
 [[tool.mypy.overrides]]
 module = ["yfinance", "yfinance.*"]
@@ -145,6 +164,9 @@ pythonpath = ["tools"]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
 xfail_strict = true
+markers = [
+    "golden: numeric golden outputs that later refactors must leave unchanged",
+]
 
 [tool.coverage.run]
 branch = true

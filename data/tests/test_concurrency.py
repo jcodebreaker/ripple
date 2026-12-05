@@ -12,11 +12,11 @@ import pytest
 
 from ripple_contracts.errors import RippleError
 from ripple_contracts.models import Edge
-from ripple_contracts.testing.mini_kb import load_mini_kb
 from ripple_data.db import Database
 from ripple_data.errors import StorageConflictError, StorageError
 from ripple_data.kb.sqlite_kb import SqliteKB
-from ripple_data.testing import load_mini_into, make_entry
+from ripple_testing.data import load_mini_into, make_entry
+from ripple_testing.mini_kb import load_mini_kb
 
 WRITES = 40
 FD_SLACK = 2

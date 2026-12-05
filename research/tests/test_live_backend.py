@@ -7,7 +7,6 @@ import pytest
 
 from ripple_contracts.enums import AgentRole, AgentState
 from ripple_contracts.errors import BudgetExceeded
-from ripple_contracts.testing import FakeFilingSource, InMemoryKB
 from ripple_research.backends.base import CallRequest
 from ripple_research.backends.live import LiveBackend
 from ripple_research.budget import AgentLimits, RunBudget
@@ -16,8 +15,9 @@ from ripple_research.errors import AgentFailedError, AgentRefusedError, AgentTru
 from ripple_research.query_ledger import QueryLedger
 from ripple_research.roles import HAIKU, OPUS, REQUEST_MAX_TOKENS, SONNET
 from ripple_research.schemas import ExtractedClaims, LeadBatch, Plan
-from ripple_research.testing import FakeClock
 from ripple_research.tools import ResearchTools
+from ripple_testing import FakeFilingSource, InMemoryKB
+from ripple_testing.research import FakeClock
 
 type Json = dict[str, object]
 FORBIDDEN = ("temperature", "top_p", "top_k", "budget_tokens")

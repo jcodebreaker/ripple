@@ -15,7 +15,7 @@ from ripple_data.killtest.graph import build_graph
 from ripple_data.killtest.matched import Bands, make_bands, matched_mappings
 from ripple_data.killtest.models import DayObs, HubDay
 from ripple_data.killtest.ranges import Centres, centres, interval_score, quantiles, range_test
-from ripple_data.testing import make_edge
+from ripple_testing.data import make_edge
 
 
 def test_bands_cut_equal_counts_and_place_late_entities() -> None:

@@ -1,0 +1,27 @@
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ripple-data"
+version = "0.1.0"
+description = "Ripple knowledge base: SQLite store, price and filing sources, seed graph and kill test."
+requires-python = "==3.12.*"
+dependencies = [
+    "ripple-contracts",
+    "httpx==0.29.0",
+    "lxml==6.2.1",
+    "numpy==2.5.5",
+    "pandas==3.1.2",
+    "pydantic==2.14.4",
+    "scipy==1.18.1",
+    "structlog==26.1.0",
+    "typer==0.29.3",
+    "yfinance==1.8.0",
+]
+
+[project.scripts]
+ripple-data = "ripple_data.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["ripple_data"]

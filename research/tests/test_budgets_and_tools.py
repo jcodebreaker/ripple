@@ -7,7 +7,6 @@ import pytest
 from ripple_contracts.enums import AgentRole, ShockClass, SourceTier
 from ripple_contracts.errors import BudgetExceeded
 from ripple_contracts.models import Document, FilingHit, SlotStatusChanged
-from ripple_contracts.testing import FakeFilingSource, InMemoryKB
 from ripple_research.backends.live import LiveBackend
 from ripple_research.budget import AgentBudget, AgentLimits, RunBudget
 from ripple_research.documents import DocumentStore
@@ -18,9 +17,10 @@ from ripple_research.pricing import TokenUsage, cost_usd, priced_model
 from ripple_research.query_ledger import QueryLedger, query_key
 from ripple_research.roles import HAIKU, OPUS, ROLE_TABLE
 from ripple_research.schemas import Lead
-from ripple_research.testing import FakeClock
 from ripple_research.tools import ResearchTools, windows_around
 from ripple_research.windows import WINDOW_CHARS, extraction_windows
+from ripple_testing import FakeFilingSource, InMemoryKB
+from ripple_testing.research import FakeClock
 
 LIMITS = AgentLimits(max_tool_calls=3, deadline_s=60.0, max_output_tokens=1000, cost_budget_usd=0.5)
 

@@ -4,15 +4,15 @@ from pathlib import Path
 from app_support import Runs
 from fastapi.testclient import TestClient
 
-from ripple_app.fixture_log import (
+from ripple_contracts.hashing import claim_id
+from ripple_contracts.models import EvidenceAdded, RunEvent, SimSnapshot, Snapshot
+from ripple_testing.app.fixture_log import (
     FIXTURE_QUESTION,
     FIXTURE_RUN_ID,
     read_fixture,
     record_events,
     to_jsonl,
 )
-from ripple_contracts.hashing import claim_id
-from ripple_contracts.models import EvidenceAdded, RunEvent, SimSnapshot, Snapshot
 
 FIXTURE = Path(__file__).parent / "fixtures" / "run_nvda.jsonl"
 

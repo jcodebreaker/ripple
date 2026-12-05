@@ -19,7 +19,7 @@ from ripple_research.pricing import (
     search_contexts,
 )
 from ripple_research.roles import HAIKU, OPUS, SONNET
-from ripple_research.testing import FakeClock
+from ripple_testing.research import FakeClock
 
 REQUEST = httpx2.Request("POST", "https://x.test")
 CAP = 5.0

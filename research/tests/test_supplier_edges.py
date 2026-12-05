@@ -13,13 +13,13 @@ from ripple_contracts.enums import (
 )
 from ripple_contracts.evidence import scored_evidence
 from ripple_contracts.models import Claim, Dist, Document, FilingMeta, Slot
-from ripple_contracts.testing import InMemoryKB
 from ripple_research.claims import BAD_EXPOSURE, Checked, ClaimInput, check_claim
 from ripple_research.schemas import ExtractedClaim
 from ripple_research.slotref import edge_ref
-from ripple_research.testing import research_kb
 from ripple_research.verify import NOT_SUPPLIER, ClaimCheck, verify_claim
 from ripple_research.writeback import EdgeFill, updated_edge
+from ripple_testing import InMemoryKB
+from ripple_testing.research import research_kb
 
 NOW = datetime(2026, 12, 4, tzinfo=UTC)
 BASE = research_kb().list_entities()

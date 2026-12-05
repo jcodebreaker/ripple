@@ -7,7 +7,7 @@ import httpx
 import pytest
 
 from ripple_data.sources.edgar_index import filing_meta_in
-from ripple_data.testing_http import edgar_client, page
+from ripple_testing.data_http import edgar_client, page
 
 FOLDER = "https://www.sec.gov/Archives/edgar/data/{cik}/{folder}/"
 NVDA = FOLDER.format(cik=1045810, folder="000104581024000029")

@@ -4,10 +4,10 @@ from pathlib import Path
 
 import pytest
 
-from ripple_contracts.testing.ledger_chain import chain_entry as reference_chain
 from ripple_data.kb.sqlite_kb import SqliteKB
 from ripple_data.ledger import GENESIS_HASH, chain_entry
-from ripple_data.testing import make_entry
+from ripple_testing.data import make_entry
+from ripple_testing.ledger_chain import chain_entry as reference_chain
 
 
 def test_hash_matches_the_contract_reference() -> None:

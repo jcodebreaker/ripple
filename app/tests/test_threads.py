@@ -6,10 +6,11 @@ from typing import cast
 
 from app_support import Runs, client_for, fake_settings
 
-from ripple_app.container import Container, build_container
+from ripple_app.container import Container
 from ripple_app.main import create_app
 from ripple_contracts.protocols import KnowledgeBase
 from ripple_contracts.settings import Settings
+from ripple_testing.app.container import build_fake_container
 
 
 class ThreadRecorder:
@@ -41,7 +42,7 @@ def test_knowledge_base_is_only_used_on_the_event_loop(tmp_path: Path) -> None:
     recorders: list[ThreadRecorder] = []
 
     def build(settings: Settings) -> Container:
-        container = build_container(settings)
+        container = build_fake_container(settings)
         recorder = ThreadRecorder(container.kb)
         recorders.append(recorder)
         return replace(container, kb=cast(KnowledgeBase, recorder))

@@ -5,9 +5,9 @@ import pytest
 from ripple_contracts.enums import ClaimUnit, EdgeType, VerifierResult
 from ripple_contracts.models import Entity, FilingMeta
 from ripple_research.grammar import OWNER_LISTED, REPEATED, Token, skeleton, token_keys
-from ripple_research.testing import annual_meta, research_kb
 from ripple_research.tie import CALENDAR, YEAR_END, Reading, fiscal_label, tied_year
 from ripple_research.verify import ClaimCheck, Verification, verify_claim
+from ripple_testing.research import annual_meta, research_kb
 
 UNIVERSE = research_kb().list_entities()
 BY_ID = {e.entity_id: e for e in UNIVERSE}

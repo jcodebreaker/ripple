@@ -19,6 +19,8 @@ jobs:
         run: uv run ruff format --check .
       - name: Lint
         run: uv run ruff check .
+      - name: Import rules
+        run: uv run lint-imports --no-cache
       - name: No comments or docstrings
         run: uv run python tools/check_no_comments.py
       - name: Types

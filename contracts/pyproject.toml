@@ -1,0 +1,16 @@
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ripple-contracts"
+version = "0.1.0"
+description = "Shared Ripple types: domain models, events, settings and canonical hashing."
+requires-python = "==3.12.*"
+dependencies = [
+    "pydantic-settings==2.16.4",
+    "pydantic==2.14.4",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["ripple_contracts"]

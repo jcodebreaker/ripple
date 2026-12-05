@@ -1,7 +1,7 @@
 from ripple_contracts.enums import Calendar, ExposureBasis, LagClass
 from ripple_contracts.models import Edge, ScenarioSpec
-from ripple_contracts.testing import InMemoryKB
 from ripple_engine.routes import Route, find_routes, link_score, timing
+from ripple_testing import InMemoryKB
 
 
 def test_routes_pick_the_strongest_path() -> None:

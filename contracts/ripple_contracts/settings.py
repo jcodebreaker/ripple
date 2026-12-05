@@ -22,6 +22,5 @@ class Settings(BaseSettings):
     price_start: str = "2019-01-01"
     log_level: str = "INFO"
     log_format: Literal["json", "console"] = "console"
-    use_fakes: bool = False
     v0_runs: int = 2000
     final_runs: int = 10000

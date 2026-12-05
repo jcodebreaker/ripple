@@ -2,8 +2,8 @@ import pytest
 
 from ripple_contracts.errors import NotFoundError, ValidationFailed
 from ripple_contracts.models import ScenarioSpec, Snapshot
-from ripple_contracts.testing import InMemoryKB
 from ripple_engine.provenance import provenance
+from ripple_testing import InMemoryKB
 
 
 def test_node_values(key_spec: ScenarioSpec, key_snapshot: Snapshot) -> None:

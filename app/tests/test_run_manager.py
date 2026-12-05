@@ -6,12 +6,13 @@ from pathlib import Path
 
 from app_support import Runs, client_for, fake_settings
 
-from ripple_app.container import Container, build_fake_container
+from ripple_app.container import Container
 from ripple_app.main import create_app
 from ripple_contracts.enums import ResearchMode
 from ripple_contracts.models import Budget, RunEvent, RunRequest, RunStarted
 from ripple_contracts.protocols import Orchestrator
 from ripple_contracts.settings import Settings
+from ripple_testing.app.container import build_fake_container
 
 NOW = datetime(2026, 12, 4, tzinfo=UTC)
 

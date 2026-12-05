@@ -27,7 +27,7 @@ from ripple_data.killtest.runner import (
     run_killtest,
 )
 from ripple_data.seeding.files import EDGES_FILE, SeedFiles
-from ripple_data.testing import synthetic_closes
+from ripple_testing.data import synthetic_closes
 
 runner = CliRunner()
 

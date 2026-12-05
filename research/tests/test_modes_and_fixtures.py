@@ -6,19 +6,16 @@ from typing import ClassVar
 import anthropic
 import httpx2
 import pytest
-from typer.testing import CliRunner
 
 from ripple_contracts.enums import AgentRole, AgentState, Onset, ResearchMode, ShockClass, Successor
 from ripple_contracts.errors import NotFoundError, ValidationFailed
 from ripple_contracts.settings import Settings
-from ripple_contracts.testing import FakeFilingSource, InMemoryKB
 from ripple_research import resolve_research_mode
 from ripple_research.backends.base import CallRequest
 from ripple_research.backends.live import LiveBackend
 from ripple_research.backends.record import FixtureRecorder, RecordingBackend, RecordingFilingSource
 from ripple_research.backends.replay import ReplayBackend
 from ripple_research.budget import AgentLimits
-from ripple_research.cli import app
 from ripple_research.errors import (
     FixtureInvalidError,
     FixtureKeyMissingError,
@@ -31,7 +28,8 @@ from ripple_research.roles import OPUS
 from ripple_research.schemas import Plan, StructuredShock
 from ripple_research.shock_builder import apply_overrides, build_shock
 from ripple_research.structurer import from_structured
-from ripple_research.testing import FIXTURES, FakeClock
+from ripple_testing import FakeFilingSource, InMemoryKB
+from ripple_testing.research import FIXTURES, FakeClock
 
 ENTITIES = InMemoryKB().list_entities()
 
@@ -277,18 +275,3 @@ async def test_fixture_source_checks_hashes(tmp_path: Path, clock: FakeClock) ->
     with pytest.raises(FixtureInvalidError):
         load_manifest(broken)
     assert find_scenario(tmp_path / "missing", ShockClass.CUSTOMER_SPEND_CUT, "msft") is None
-
-
-def test_cli_runs_offline_with_fakes(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.chdir(tmp_path)
-    monkeypatch.setenv("RIPPLE_REPLAY_SPEED", "0")
-    monkeypatch.setenv("RIPPLE_V0_RUNS", "100")
-    monkeypatch.setenv("RIPPLE_FINAL_RUNS", "200")
-    out = tmp_path / "events.jsonl"
-    result = CliRunner().invoke(
-        app, ["run", "What if Nvidia's CEO left?", "--offline", "--fakes", "--jsonl", str(out)]
-    )
-    assert result.exit_code == 0, result.output
-    lines = out.read_text("utf-8").splitlines()
-    assert json.loads(lines[0])["event"]["type"] == "run.started"
-    assert json.loads(lines[-1])["event"]["type"] == "run.done"

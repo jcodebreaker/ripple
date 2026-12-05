@@ -1,10 +1,9 @@
 from pathlib import Path
 
-from app_support import Runs, client_for
+from app_support import Runs, client_for, fake_app
 from fastapi.testclient import TestClient
 
 from ripple_app.api_models import AppConfig, EntityDetail, Excerpt, Health, LedgerView
-from ripple_app.main import create_app
 from ripple_contracts.models import (
     CONTRACT_VERSION,
     Entity,
@@ -135,7 +134,7 @@ def test_ledger_has_entry_per_finished_run(client: TestClient, runs: Runs) -> No
 
 
 def test_killtest_missing_then_present(settings: Settings, tmp_path: Path) -> None:
-    app = create_app(settings)
+    app = fake_app(settings)
     with client_for(app) as test_client:
         container = app.state.services.container
         reports = tmp_path / "reports"

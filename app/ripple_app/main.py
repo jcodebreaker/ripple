@@ -10,7 +10,7 @@ from starlette.exceptions import HTTPException
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from ripple_app.api_models import ErrorBody, ErrorResponse
-from ripple_app.container import Container, build_container
+from ripple_app.container import Container, build_real_container
 from ripple_app.deps import Services
 from ripple_app.errors import ApiError
 from ripple_app.log import configure_logging, get_logger
@@ -89,7 +89,7 @@ def _lifespan(
 
 def create_app(
     settings: Settings | None = None,
-    build: Builder = build_container,
+    build: Builder = build_real_container,
     heartbeat_s: float = HEARTBEAT_S,
 ) -> FastAPI:
     chosen = settings or Settings()

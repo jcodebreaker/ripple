@@ -14,7 +14,8 @@ from ripple_engine.players import ACTION_IDS
 from ripple_engine.sampling import simulation_seed
 from ripple_engine.simulation import Outcome
 from ripple_engine.spec_builder import with_hash
-from ripple_engine.testing import (
+from ripple_engine.timing import arrival, half_width_80
+from ripple_testing.engine import (
     beta,
     chain_kb,
     column,
@@ -27,7 +28,6 @@ from ripple_engine.testing import (
     simulate_raw,
     without_rivals,
 )
-from ripple_engine.timing import arrival, half_width_80
 
 PROPERTY = settings(
     max_examples=8, deadline=None, suppress_health_check=[HealthCheck.function_scoped_fixture]

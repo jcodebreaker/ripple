@@ -14,7 +14,7 @@ from ripple_engine.diffing import (
 from ripple_engine.errors import InvalidSpecError
 from ripple_engine.ids import PRICED_IN
 from ripple_engine.spec_builder import with_hash
-from ripple_engine.testing import beta, point, set_slot
+from ripple_testing.engine import beta, point, set_slot
 
 
 def finals(medians: dict[str, float], widths: dict[str, float]) -> Finals:

@@ -7,7 +7,6 @@ from ripple_contracts.enums import ResearchMode, ShockClass, SlotKind
 from ripple_contracts.errors import ValidationFailed
 from ripple_contracts.models import EventRecord, EvidenceAdded, RunError, RunRequest, Slot
 from ripple_contracts.settings import Settings
-from ripple_contracts.testing import FakeEngine, FakeFilingSource, InMemoryKB
 from ripple_research.analogues import (
     BAD_LENGTH,
     NO_DATE,
@@ -28,7 +27,8 @@ from ripple_research.offline_parser import parse_question
 from ripple_research.schemas import FeatureTag, ProposedEvent
 from ripple_research.sessions import NEW_YORK
 from ripple_research.shock_builder import build_shock
-from ripple_research.testing import MSFT_QUESTION, FakeClock, annual_meta, research_kb_data
+from ripple_testing import FakeEngine, FakeFilingSource, InMemoryKB
+from ripple_testing.research import MSFT_QUESTION, FakeClock, annual_meta, research_kb_data
 
 BASE = "https://www.sec.gov/Archives/edgar/data/1/"
 DOCS = {

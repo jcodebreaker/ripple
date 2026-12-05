@@ -4,10 +4,10 @@
 
 ## Public entry points
 
-- `ripple serve [--fakes]` starts uvicorn on `RIPPLE_HOST:RIPPLE_PORT` (default `127.0.0.1:8787`). It binds only to `127.0.0.1`, `localhost` or `::1`, accepts only `127.0.0.1`, `localhost` and `[::1]` in the `Host` header, and on Ctrl-C marks live runs interrupted and closes open streams before waiting at most 3 s. `--fakes` (or `RIPPLE_USE_FAKES=1`) runs on the synthetic contracts fakes and the app's own fixture orchestrator, with no database and no network.
-- `ripple record-fixture [--out PATH]` regenerates `app/tests/fixtures/run_nvda.jsonl`, a deterministic event log of the showcase question under the fakes.
-- `ripple_app.main.create_app(settings=None, build=build_container, heartbeat_s=15.0) -> FastAPI` builds the app for tests or embedding.
-- `ripple_app.container.build_container(settings) -> Container` wires the knowledge base, engine, filing source and orchestrator.
+- `ripple serve` starts uvicorn on `RIPPLE_HOST:RIPPLE_PORT` (default `127.0.0.1:8787`). It binds only to `127.0.0.1`, `localhost` or `::1`, accepts only `127.0.0.1`, `localhost` and `[::1]` in the `Host` header, and on Ctrl-C marks live runs interrupted and closes open streams before waiting at most 3 s. The same server on the synthetic fakes and the fixture orchestrator, with no database and no network, is `ripple-dev serve` from the development-only `testing` package.
+- `ripple research "<question>" [--offline] [--jsonl <file>]` runs one question through the real research orchestrator, knowledge base and engine, and prints one JSON event per line.
+- `ripple_app.main.create_app(settings=None, build=build_real_container, heartbeat_s=15.0) -> FastAPI` builds the app for tests or embedding; tests pass `ripple_testing.app.container.build_fake_container`.
+- `ripple_app.container.build_real_container(settings) -> Container` wires the knowledge base, engine, filing source and orchestrator.
 
 ## Endpoints
 
@@ -32,7 +32,7 @@ Errors are always `{"error": {"code", "message"}}`.
 ## Run and test
 
 ```
-uv run ripple serve --fakes            # synthetic data, no keys, no network
+uv run ripple-dev serve                # synthetic data, no keys, no network
 uv run ripple serve                    # real packages and var/ripple.db
 uv run pytest app/tests --cov=ripple_app --cov-fail-under=80
 uv run ruff check app && uv run mypy app/ripple_app app/tests
@@ -56,7 +56,7 @@ cd app && npm ci && npm run lint && npm test
 
 ## Browser check (2026-12-04, fakes, 1440 × 900)
 
-Done by hand in the desktop app's browser against `ripple serve --fakes`, with `docs/ui-reference.html` open next to it. Screenshots are in `app/docs/`:
+Done by hand in the desktop app's browser against the fakes (then `ripple serve --fakes`, now `ripple-dev serve`), with `docs/ui-reference.html` open next to it. Screenshots are in `app/docs/`:
 
 | File | What it shows |
 |---|---|

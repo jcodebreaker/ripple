@@ -12,8 +12,8 @@ from ripple_data.killtest import dataset
 from ripple_data.killtest.blocks import GraphSource
 from ripple_data.killtest.dataset import DaySets, HubDayBuilder
 from ripple_data.killtest.runner import Context, forward_inputs, holdout_candidates
-from ripple_data.testing import synthetic_closes
-from ripple_data.testing_forward import bump, entity, forward_closes, forward_world
+from ripple_testing.data import synthetic_closes
+from ripple_testing.data_forward import bump, entity, forward_closes, forward_world
 
 
 def _drop(series: FloatSeries, position: int) -> FloatSeries:

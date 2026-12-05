@@ -5,12 +5,12 @@ import pytest
 from ripple_contracts.enums import Stage
 from ripple_contracts.models import CONTRACT_VERSION, ScenarioSpec, Snapshot, TextTemplate
 from ripple_contracts.protocols import Engine
-from ripple_contracts.testing import InMemoryKB, make_shock
 from ripple_engine import ENGINE_VERSION, MonteCarloEngine, create_engine, priors
 from ripple_engine.errors import InvalidSpecError
 from ripple_engine.ids import PRICED_IN
 from ripple_engine.spec_builder import with_hash
-from ripple_engine.testing import beta, set_slot
+from ripple_testing import InMemoryKB, make_shock
+from ripple_testing.engine import beta, set_slot
 
 TOKEN = re.compile(r"\{\{[^{}]+\}\}")
 

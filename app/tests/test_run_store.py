@@ -2,9 +2,8 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
-from app_support import Runs, client_for, fake_settings
+from app_support import Runs, client_for, fake_app, fake_settings
 
-from ripple_app.main import create_app
 from ripple_app.run_store import RunStore
 from ripple_contracts.enums import ResearchMode, Stage
 from ripple_contracts.errors import NotFoundError
@@ -53,10 +52,10 @@ def test_events_persist_across_connections(tmp_path: Path) -> None:
 
 def test_restart_serves_finished_runs(tmp_path: Path) -> None:
     settings = fake_settings(tmp_path)
-    with client_for(create_app(settings)) as first:
+    with client_for(fake_app(settings)) as first:
         run_id = Runs(first).finished()
         total = len(Runs(first).frames(run_id))
-    with client_for(create_app(settings)) as second:
+    with client_for(fake_app(settings)) as second:
         helper = Runs(second)
         assert second.get("/api/runs").json()[0]["run_id"] == run_id
         assert len(helper.frames(run_id)) == total
@@ -69,7 +68,7 @@ def test_restart_marks_interrupted_runs(tmp_path: Path) -> None:
     store = RunStore(tmp_path / "ripple_fakes.db")
     store.create_run(_summary("run_stale"), None)
     store.close()
-    with client_for(create_app(settings)) as client:
+    with client_for(fake_app(settings)) as client:
         assert client.get("/api/runs/run_stale").json()["status"] == "error"
         frames = Runs(client).frames("run_stale")
         assert Runs.types(frames) == ["run.error"]

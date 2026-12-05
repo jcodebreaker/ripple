@@ -7,10 +7,10 @@ import httpx2
 from ripple_contracts.enums import ResearchMode
 from ripple_contracts.models import RunRequest, RunStarted
 from ripple_contracts.settings import Settings
-from ripple_contracts.testing import FakeEngine, FakeFilingSource, InMemoryKB
 from ripple_research import create_orchestrator
 from ripple_research.fixtures import load_manifest
-from ripple_research.testing import FakeClock
+from ripple_testing import FakeEngine, FakeFilingSource, InMemoryKB
+from ripple_testing.research import FakeClock
 
 SHOCK = {
     "shock_class": "key_person_departure",

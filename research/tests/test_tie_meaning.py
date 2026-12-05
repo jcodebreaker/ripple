@@ -6,7 +6,6 @@ from ripple_contracts.enums import ClaimUnit, EdgeType, SourceTier, VerifierResu
 from ripple_contracts.models import Entity, FilingMeta
 from ripple_research.filing import EXHIBIT, NO_META, NOT_ANNUAL, cover_end, fiscal_end
 from ripple_research.sentences import narrow_bounds, sentence_bounds
-from ripple_research.testing import annual_meta, research_kb
 from ripple_research.tie import (
     CALENDAR,
     DISQUALIFIED,
@@ -24,6 +23,7 @@ from ripple_research.verify import (
     Verification,
     verify_claim,
 )
+from ripple_testing.research import annual_meta, research_kb
 
 UNIVERSE = research_kb().list_entities()
 BY_ID = {e.entity_id: e for e in UNIVERSE}

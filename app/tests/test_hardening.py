@@ -2,11 +2,11 @@ import re
 from ipaddress import IPv4Address
 
 import pytest
-from app_support import Runs
+from app_support import Runs, fake_app
 from fastapi.testclient import TestClient
 
 from ripple_app.errors import ContainerError
-from ripple_app.main import TRUSTED_HOSTS, create_app
+from ripple_app.main import TRUSTED_HOSTS
 from ripple_app.server import BIND_HOSTS, is_loopback, require_loopback
 from ripple_contracts.settings import Settings
 
@@ -59,9 +59,9 @@ def test_fork_with_unknown_parent_is_404_even_with_a_question(client: TestClient
 
 
 def test_untrusted_host_is_refused(settings: Settings) -> None:
-    with TestClient(create_app(settings), base_url="http://evil.example") as client:
+    with TestClient(fake_app(settings), base_url="http://evil.example") as client:
         assert client.get("/api/health").status_code == 400
-    with TestClient(create_app(settings), base_url="http://localhost:8787") as client:
+    with TestClient(fake_app(settings), base_url="http://localhost:8787") as client:
         assert client.get("/api/health").status_code == 200
 
 

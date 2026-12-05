@@ -2,7 +2,7 @@ from pathlib import Path
 
 from ripple_contracts.enums import ShockClass, Stage
 from ripple_contracts.protocols import Engine, FilingSource, KnowledgeBase
-from ripple_contracts.testing import (
+from ripple_testing import (
     FakeEngine,
     FakeFilingSource,
     InMemoryKB,

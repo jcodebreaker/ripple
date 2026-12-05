@@ -19,7 +19,7 @@ from ripple_data.seeding.lock import (
     read_lock,
 )
 from ripple_data.seeding.verify import verify_seed
-from ripple_data.testing_seed import Record, append_seed, copy_seed, edit_seed, load_edges, recorded
+from ripple_testing.data_seed import Record, append_seed, copy_seed, edit_seed, load_edges, recorded
 
 EDGE = "aapl>amkr:supplier"
 

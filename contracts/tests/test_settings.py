@@ -19,15 +19,12 @@ def test_defaults_are_safe() -> None:
     assert settings.record_fixture_dir is None
     assert settings.cost_cap_usd == 5.0
     assert settings.sec_user_agent == "Ripple research prototype contact@example.com"
-    assert settings.use_fakes is False
 
 
 def test_environment_overrides(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("RIPPLE_PORT", "9000")
-    monkeypatch.setenv("RIPPLE_USE_FAKES", "1")
     settings = Settings()
     assert settings.port == 9000
-    assert settings.use_fakes is True
 
 
 def test_empty_values_fall_back_to_defaults(monkeypatch: pytest.MonkeyPatch) -> None:

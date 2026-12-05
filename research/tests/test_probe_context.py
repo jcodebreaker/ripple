@@ -8,9 +8,9 @@ from ripple_research.sentences import (
     previous_sentence,
     sentence_bounds,
 )
-from ripple_research.testing import annual_meta, research_kb
 from ripple_research.tie import DISQUALIFIED, SCOPED, SPLIT
 from ripple_research.verify import ClaimCheck, Verification, verify_claim
+from ripple_testing.research import annual_meta, research_kb
 
 UNIVERSE = research_kb().list_entities()
 BY_ID = {e.entity_id: e for e in UNIVERSE}

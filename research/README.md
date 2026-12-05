@@ -6,7 +6,7 @@ The research layer. It turns a what-if question into a shock, asks the engine fo
 
 - `ripple_research.create_orchestrator(kb, engine, filings, settings) -> Orchestrator`: the app's composition root finds this by name. Optional keyword arguments (`clock`, `fixture_root`, `credentials`, `client_factory`) exist for tests.
 - `ripple_research.resolve_research_mode(settings) -> ResearchMode`: the one place that turns `auto` into `live` or `offline` (decision P7). The orchestrator uses it too, so `/api/health` and runs always agree.
-- CLI: `ripple-research run "<question>" [--offline] [--jsonl <file>] [--fakes]`. Prints one JSON event per line. `--fakes` uses the in-memory knowledge base, fake engine and fake filings from `ripple_contracts.testing`; without it the real `ripple_data` and `ripple_engine` factories are loaded by name.
+- Command line: `ripple research "<question>" [--offline] [--jsonl <file>]` in the app, which composes the real packages, and `ripple-dev research ...` on the in-memory knowledge base, fake engine and fake filings. Both print one JSON event per line. Research itself imports only the contracts package.
 
 ## Data flow
 

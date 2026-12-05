@@ -12,7 +12,7 @@ from ripple_contracts.hashing import (
     spec_input_hash,
 )
 from ripple_contracts.models import Dist, Driver
-from ripple_contracts.testing.factories import make_shock, make_spec
+from ripple_testing.factories import make_shock, make_spec
 
 
 def test_canonical_json_sorts_keys_without_whitespace() -> None:

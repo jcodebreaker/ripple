@@ -3,7 +3,6 @@ from hypothesis import given
 from hypothesis import strategies as st
 
 from ripple_contracts.enums import ClaimUnit, EdgeType, VerifierResult
-from ripple_contracts.testing import InMemoryKB
 from ripple_research.numbers import (
     claimed_year,
     cuts_a_number,
@@ -11,8 +10,9 @@ from ripple_research.numbers import (
     parse_numbers,
     year_mentions,
 )
-from ripple_research.testing import annual_meta
 from ripple_research.verify import CUT_NUMBER, ClaimCheck, locate_quote, verify_claim
+from ripple_testing import InMemoryKB
+from ripple_testing.research import annual_meta
 
 ENTITIES = {e.entity_id: e for e in InMemoryKB().list_entities()}
 MSFT = ENTITIES["msft"]

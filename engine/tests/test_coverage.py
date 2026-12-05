@@ -16,7 +16,7 @@ from ripple_engine.coverage import (
 )
 from ripple_engine.ids import ANALOGUES, MAGNITUDE
 from ripple_engine.model import compile_model
-from ripple_engine.testing import few_events, point, set_slot
+from ripple_testing.engine import few_events, point, set_slot
 
 GAP_VOI = 0.05
 

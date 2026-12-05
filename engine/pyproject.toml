@@ -1,0 +1,22 @@
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ripple-engine"
+version = "0.1.0"
+description = "Ripple simulation engine: scenario specs, Monte Carlo runs and snapshots."
+requires-python = "==3.12.*"
+dependencies = [
+    "ripple-contracts",
+    "numpy==2.5.5",
+    "scipy==1.18.1",
+    "structlog==26.1.0",
+    "typer==0.29.3",
+]
+
+[project.scripts]
+ripple-engine = "ripple_engine.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["ripple_engine"]

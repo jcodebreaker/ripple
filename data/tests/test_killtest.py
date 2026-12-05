@@ -31,7 +31,7 @@ from ripple_data.killtest.metrics import direction_hits, ndcg, spearman, tie_dis
 from ripple_data.killtest.models import DayObs, FloatArray, HubDay, Options, Placebo
 from ripple_data.killtest.params import fitted_params
 from ripple_data.killtest.placebo import run_placebo
-from ripple_data.testing import make_edge
+from ripple_testing.data import make_edge
 
 TRUE_KAPPA = {"supplier": 0.8, "customer": 0.4, "rival": 0.3}
 HUBS = ("h0", "h1", "h2")

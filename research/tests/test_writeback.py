@@ -25,10 +25,11 @@ from ripple_contracts.models import (
     Slot,
 )
 from ripple_contracts.settings import Settings
-from ripple_contracts.testing import InMemoryKB
 from ripple_research.merge import best_exposure, evidence_pool, merge_exposure
 from ripple_research.slotref import edge_ref
-from ripple_research.testing import (
+from ripple_research.writeback import EdgeFill, same_version, updated_edge
+from ripple_testing import InMemoryKB
+from ripple_testing.research import (
     MSFT_QUESTION,
     NVDA_QUESTION,
     RecordingEngine,
@@ -36,7 +37,6 @@ from ripple_research.testing import (
     research_kb_data,
     run_with,
 )
-from ripple_research.writeback import EdgeFill, same_version, updated_edge
 
 NOW = datetime(2026, 12, 4, tzinfo=UTC)
 EXPOSURE = "edge:msft>anet:supplier:exposure"

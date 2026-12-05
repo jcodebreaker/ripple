@@ -26,7 +26,7 @@ Each entry gives the decision, the options, the choice and the reason.
 
 ## Fixture orchestrator (fakes mode only)
 
-**D10. Why the app has one.** Fakes mode must play a full run (spec 9.1 order) without the research package. `fixture_orchestrator.py` and its helpers emit the real event types from the contracts fakes and are used only when `use_fakes` is set.
+**D10. Why the app has one.** Fakes mode must play a full run (spec 9.1 order) without the research package. `ripple_testing.app.fixture_orchestrator` and its helpers emit the real event types from the shared fakes. They live in the development-only `testing` package and are wired only by `build_fake_container`, which `ripple-dev serve` and the app tests use.
 
 **D11. Hand-set values in the fixture orchestrator.** These are synthetic and exist only to make the demo move:
 - `shock:priced_in` by assumption: key person sudden and insider 0.05, sudden and outsider 0.0, planned and insider 0.5, planned and outsider 0.35; spend cut sudden 0.05, guided ahead 0.4. `FakeEngine`'s hub move depends only on that slot, so this is how the assumption controls change the numbers.
@@ -34,7 +34,7 @@ Each entry gives the decision, the options, the choice and the reason.
 - Research rounds: researched link confidence becomes `1 − (1 − c)(1 − 0.855)`, with `n_eff = 2 + 60c`; the first slot of the first researcher gets one rejected evidence copy and a revised edge (exposure × 1.25); policy blending uses λ = 0.5 against a fixed proposal; the gap round leaves slots with VOI ≥ 0.05 unfilled.
 - Ledger entries cover sessions 1, 5 and 21 with model IDs `offline-rules` and `app-fixture`, and use the band's p05 to p95 directly (P9).
 
-**D12. The committed fixture.** `app/tests/fixtures/run_nvda.jsonl` is produced by `ripple record-fixture` with replay speed 0, a stepping clock from 2026-12-04T18:30Z in 250 ms steps, and run ID `run_0000000000a1`. A test regenerates it and compares it with the committed file byte for byte.
+**D12. The committed fixture.** `app/tests/fixtures/run_nvda.jsonl` is produced by `ripple-dev record-fixture` with replay speed 0, a stepping clock from 2026-12-04T18:30Z in 250 ms steps, and run ID `run_0000000000a1`. A test regenerates it and compares it with the committed file byte for byte.
 
 ## Front end
 
@@ -95,7 +95,7 @@ The run endpoints report a run that is stored as `running` but has no task in th
 
 **D30. Hashes from the contracts.** Spec input hashes use `ripple_contracts.hashing.spec_input_hash`, and the fixture shock's ID is `shock_content_id` over its final content (features, assumptions and priced-in prior included), so a fork with other assumptions gets another ID (P20). The fixture's rejected evidence uses `ripple_contracts.hashing.claim_id(doc_id, span, slot_id, quote)` (P19). Because the value is not part of that key, the rejected misread shares the ID that an accepted claim for the same quote and slot would get. The fixture's accepted evidence comes from the contracts' mini knowledge base with its own IDs, so nothing collides. The committed fixture was regenerated.
 
-**D31. `ripple serve` loads no fakes.** `cli.py` imports the fixture log only inside `record-fixture`. A subprocess test runs `serve` and asserts that `ripple_contracts.testing`, `fixture_log` and `fixture_orchestrator` are not in `sys.modules`. The container tests stub `ripple_data`, `ripple_engine` and `ripple_research` in `sys.modules`, so they do not depend on those packages' state.
+**D31. `ripple serve` loads no fakes.** The import rules forbid any runtime package to import `ripple_testing`, and a subprocess test runs `serve` and asserts that no `ripple_testing` module is in `sys.modules`. The container tests stub `ripple_data`, `ripple_engine` and `ripple_research` in `sys.modules`, so they do not depend on those packages' state.
 
 ## Requests to bootstrap
 

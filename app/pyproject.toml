@@ -1,0 +1,28 @@
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ripple-app"
+version = "0.1.0"
+description = "Ripple app: the composition root, HTTP and SSE API and the web interface."
+requires-python = "==3.12.*"
+dependencies = [
+    "ripple-contracts",
+    "ripple-data",
+    "ripple-engine",
+    "ripple-research",
+    "anyio==4.16.0",
+    "fastapi==0.165.1",
+    "pydantic==2.14.4",
+    "starlette==1.10.0",
+    "structlog==26.1.0",
+    "typer==0.29.3",
+    "uvicorn==0.55.0",
+]
+
+[project.scripts]
+ripple = "ripple_app.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["ripple_app"]

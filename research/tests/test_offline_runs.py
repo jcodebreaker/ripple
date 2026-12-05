@@ -13,7 +13,7 @@ from ripple_contracts.models import (
 )
 from ripple_research.fixtures import load_manifest
 from ripple_research.grammar import NOT_TEMPLATE
-from ripple_research.testing import FIXTURES, MSFT_QUESTION, NVDA_QUESTION, Runner, research_kb
+from ripple_testing.research import FIXTURES, MSFT_QUESTION, NVDA_QUESTION, Runner, research_kb
 
 
 def types(events: list[RunEvent]) -> list[str]:

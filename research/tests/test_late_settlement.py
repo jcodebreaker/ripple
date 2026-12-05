@@ -13,7 +13,7 @@ from ripple_research.backends.live import LiveBackend, drop_paused_turns
 from ripple_research.budget import AgentLimits, RunBudget
 from ripple_research.roles import HAIKU, REQUEST_MAX_TOKENS, SONNET
 from ripple_research.schemas import LeadBatch
-from ripple_research.testing import FakeClock
+from ripple_testing.research import FakeClock
 
 type Json = dict[str, object]
 REQUEST = httpx2.Request("POST", "https://x.test")

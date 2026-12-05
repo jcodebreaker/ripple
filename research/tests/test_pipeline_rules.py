@@ -18,11 +18,11 @@ from ripple_contracts.models import (
     SlotStatusChanged,
 )
 from ripple_contracts.settings import Settings
-from ripple_contracts.testing import FakeEngine, FakeFilingSource
 from ripple_research import create_orchestrator
 from ripple_research import round as research_round_module
 from ripple_research.fixtures import load_manifest
-from ripple_research.testing import (
+from ripple_testing import FakeEngine, FakeFilingSource
+from ripple_testing.research import (
     FIXTURES,
     NVDA_QUESTION,
     FakeClock,

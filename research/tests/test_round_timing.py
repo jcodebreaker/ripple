@@ -9,7 +9,6 @@ from pydantic import BaseModel
 from ripple_contracts.enums import AgentRole, ResearchMode, SlotKind
 from ripple_contracts.models import Document, EvidenceAdded, RunRequest
 from ripple_contracts.settings import Settings
-from ripple_contracts.testing import FakeEngine, FakeFilingSource, InMemoryKB
 from ripple_research.agents.runner import AgentTask
 from ripple_research.backends.base import CallRequest, CallResult, ProgressSink
 from ripple_research.budget import RunBudget
@@ -24,8 +23,9 @@ from ripple_research.offline_parser import parse_question
 from ripple_research.round import RoundState, _analogue_checks, finalize_round
 from ripple_research.schemas import ProposedEvent
 from ripple_research.shock_builder import build_shock
-from ripple_research.testing import MSFT_QUESTION, FakeClock, research_kb_data
 from ripple_research.windows import WINDOW_CHARS
+from ripple_testing import FakeEngine, FakeFilingSource, InMemoryKB
+from ripple_testing.research import MSFT_QUESTION, FakeClock, research_kb_data
 
 BASE = "https://www.sec.gov/Archives/edgar/data/1/"
 FILLER = "Switching revenue grew across regions. " * (WINDOW_CHARS // 30)

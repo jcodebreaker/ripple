@@ -6,9 +6,9 @@ import pytest
 from ripple_contracts.models import RunEvent, RunRequest
 from ripple_contracts.protocols import KnowledgeBase
 from ripple_contracts.settings import Settings
-from ripple_contracts.testing import FakeEngine, FakeFilingSource
 from ripple_research import create_orchestrator
-from ripple_research.testing import FIXTURES, FakeClock, Runner, research_kb
+from ripple_testing import FakeEngine, FakeFilingSource
+from ripple_testing.research import FIXTURES, FakeClock, Runner, research_kb
 
 
 @pytest.fixture

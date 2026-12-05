@@ -1,0 +1,11 @@
+{
+  "holdout_scored_at": "2026-12-05T03:07:05.220118+00:00",
+  "reason": "The holdout in kill_test_holdout.json was scored with these values. About ten minutes later the P42 seed change rewrote this edge in place, with a backdated recorded_at, so the current knowledge base no longer holds the graph the holdout saw. Applying these values to a copy of the knowledge base reproduces the frozen kappas and the whole stored holdout block: every scored day of all four arms, the placebo, the bootstrap, the variants and the verdict. The seed and its lock chain are not edited; seed changes are append-only from now on (P47).",
+  "edges": [
+    {
+      "edge_id": "tsmc>klac:supplier",
+      "p_exists": 0.98,
+      "inferred": false
+    }
+  ]
+}
