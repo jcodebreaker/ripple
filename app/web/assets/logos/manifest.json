@@ -1,0 +1,296 @@
+{
+  "nvda": {
+    "file": "nvda.svg",
+    "bg": "#000000",
+    "scale": 0.62,
+    "source": "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/nvidia.svg",
+    "kind": "symbol"
+  },
+  "amd": {
+    "file": "amd.svg",
+    "bg": "#000000",
+    "scale": 0.8,
+    "source": "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/amd.svg",
+    "kind": "wordmark"
+  },
+  "avgo": {
+    "file": "avgo.svg",
+    "bg": "#FFFFFF",
+    "scale": 0.78,
+    "source": "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/broadcom.svg",
+    "kind": "symbol"
+  },
+  "mrvl": {
+    "file": "mrvl.svg",
+    "bg": "#FFFFFF",
+    "scale": 0.62,
+    "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Marvell_Logo.svg",
+    "kind": "symbol"
+  },
+  "intc": {
+    "file": "intc.svg",
+    "bg": "#FFFFFF",
+    "scale": 0.8,
+    "source": "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/intel.svg",
+    "kind": "wordmark"
+  },
+  "qcom": {
+    "file": "qcom.svg",
+    "bg": "#FFFFFF",
+    "scale": 0.66,
+    "source": "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/qualcomm.svg",
+    "kind": "symbol"
+  },
+  "msft": {
+    "file": "msft.svg",
+    "bg": "#FFFFFF",
+    "scale": 0.56,
+    "source": "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/microsoft.svg",
+    "kind": "symbol"
+  },
+  "googl": {
+    "file": "googl.svg",
+    "bg": "#FFFFFF",
+    "scale": 0.62,
+    "source": "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/google.svg",
+    "kind": "symbol"
+  },
+  "amzn": {
+    "file": "amzn.svg",
+    "bg": "#FFFFFF",
+    "scale": 0.6,
+    "source": "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/amazon.svg",
+    "kind": "symbol"
+  },
+  "meta": {
+    "file": "meta.svg",
+    "bg": "#FFFFFF",
+    "scale": 0.66,
+    "source": "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/meta.svg",
+    "kind": "symbol"
+  },
+  "orcl": {
+    "file": "orcl.svg",
+    "bg": "#FFFFFF",
+    "scale": 0.72,
+    "source": "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/oracle.svg",
+    "kind": "symbol"
+  },
+  "aapl": {
+    "file": "aapl.svg",
+    "bg": "#FFFFFF",
+    "scale": 0.56,
+    "source": "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/apple.svg",
+    "kind": "symbol"
+  },
+  "tsmc": {
+    "file": "tsmc.svg",
+    "bg": "#FFFFFF",
+    "scale": 0.78,
+    "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Tsmc.svg",
+    "kind": "symbol"
+  },
+  "samsung": {
+    "file": "samsung.svg",
+    "bg": "#1428A0",
+    "scale": 0.8,
+    "source": "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/samsung.svg",
+    "kind": "wordmark"
+  },
+  "skhynix": {
+    "file": "skhynix.svg",
+    "bg": "#FFFFFF",
+    "scale": 0.66,
+    "source": "https://commons.wikimedia.org/wiki/Special:FilePath/SK_Hynix.svg",
+    "kind": "symbol"
+  },
+  "mu": {
+    "file": "mu.svg",
+    "bg": "#FFFFFF",
+    "scale": 0.7,
+    "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Micron_Technology_logo_2024.svg",
+    "kind": "symbol"
+  },
+  "asml": {
+    "file": "asml.svg",
+    "bg": "#FFFFFF",
+    "scale": 0.84,
+    "source": "https://commons.wikimedia.org/wiki/Special:FilePath/ASML_Holding_N.V._logo.svg",
+    "kind": "wordmark"
+  },
+  "amat": {
+    "file": "amat.svg",
+    "bg": "#FFFFFF",
+    "scale": 0.62,
+    "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Applied_Materials_Inc._Logo.svg",
+    "kind": "symbol"
+  },
+  "lrcx": {
+    "file": "lrcx.svg",
+    "bg": "#FFFFFF",
+    "scale": 0.6,
+    "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Lam_Research_logo.svg",
+    "kind": "symbol"
+  },
+  "klac": {
+    "file": "klac.svg",
+    "bg": "#FFFFFF",
+    "scale": 0.84,
+    "source": "https://commons.wikimedia.org/wiki/Special:FilePath/KLA_Corp._logo.svg",
+    "kind": "wordmark"
+  },
+  "tel": {
+    "file": "tel.svg",
+    "bg": "#FFFFFF",
+    "scale": 0.74,
+    "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Tokyo_Electron_logo.svg",
+    "kind": "wordmark"
+  },
+  "advantest": {
+    "file": "advantest.svg",
+    "bg": "#FFFFFF",
+    "scale": 0.6,
+    "source": "https://commons.wikimedia.org/wiki/Special:FilePath/ADVANTEST_company_logos.svg",
+    "kind": "symbol"
+  },
+  "ase": {
+    "file": "ase.png",
+    "bg": "#FFFFFF",
+    "scale": 0.66,
+    "source": "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://ase.aseglobal.com&size=128",
+    "kind": "favicon"
+  },
+  "amkor": {
+    "file": "amkor.svg",
+    "bg": "#FFFFFF",
+    "scale": 0.74,
+    "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Amkor_Technology_logo_%28B%29.svg",
+    "kind": "symbol"
+  },
+  "smci": {
+    "file": "smci.svg",
+    "bg": "#FFFFFF",
+    "scale": 0.84,
+    "source": "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/supermicro.svg",
+    "kind": "wordmark"
+  },
+  "dell": {
+    "file": "dell.svg",
+    "bg": "#FFFFFF",
+    "scale": 0.74,
+    "source": "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/dell.svg",
+    "kind": "symbol"
+  },
+  "hpe": {
+    "file": "hpe.svg",
+    "bg": "#FFFFFF",
+    "scale": 0.84,
+    "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Hewlett_Packard_Enterprise_logo_2025.svg",
+    "kind": "wordmark"
+  },
+  "honhai": {
+    "file": "honhai.svg",
+    "bg": "#FFFFFF",
+    "scale": 0.6,
+    "source": "https://commons.wikimedia.org/wiki/Special:FilePath/FoxconnLogo-special.svg",
+    "kind": "symbol"
+  },
+  "quanta": {
+    "file": "quanta.svg",
+    "bg": "#FFFFFF",
+    "scale": 0.68,
+    "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Quanta_Computer.svg",
+    "kind": "symbol"
+  },
+  "wistron": {
+    "file": "wistron.svg",
+    "bg": "#FFFFFF",
+    "scale": 0.84,
+    "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Wistron_logo.svg",
+    "kind": "wordmark"
+  },
+  "wiwynn": {
+    "file": "wiwynn.svg",
+    "bg": "#FFFFFF",
+    "scale": 0.88,
+    "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Wiwynn_NAME_Blue_Green.svg",
+    "kind": "wordmark"
+  },
+  "anet": {
+    "file": "anet.svg",
+    "bg": "#FFFFFF",
+    "scale": 0.6,
+    "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Arista-networks-logo.svg",
+    "kind": "symbol"
+  },
+  "cls": {
+    "file": "cls.svg",
+    "bg": "#FFFFFF",
+    "scale": 0.7,
+    "source": "https://en.wikipedia.org/wiki/Special:FilePath/Celestica_logo.svg",
+    "kind": "symbol"
+  },
+  "cohr": {
+    "file": "cohr.svg",
+    "bg": "#FFFFFF",
+    "scale": 0.8,
+    "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Coherent_logo.svg",
+    "kind": "symbol"
+  },
+  "lite": {
+    "file": "lite.png",
+    "bg": "#FFFFFF",
+    "scale": 0.64,
+    "source": "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://lumentum.com&size=128",
+    "kind": "favicon"
+  },
+  "crdo": {
+    "file": "crdo.png",
+    "bg": "#FFFFFF",
+    "scale": 0.62,
+    "source": "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://credosemi.com&size=128",
+    "kind": "favicon"
+  },
+  "vrt": {
+    "file": "vrt.svg",
+    "bg": "#FFFFFF",
+    "scale": 0.66,
+    "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Vertiv_logo.svg",
+    "kind": "symbol"
+  },
+  "delta": {
+    "file": "delta.svg",
+    "bg": "#FFFFFF",
+    "scale": 0.7,
+    "source": "https://commons.wikimedia.org/wiki/Special:FilePath/DeltaPSU-Logo.svg",
+    "kind": "symbol"
+  },
+  "mpwr": {
+    "file": "mpwr.svg",
+    "bg": "#FFFFFF",
+    "scale": 0.8,
+    "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Monolithic_Power_Systems_Logo.svg",
+    "kind": "wordmark"
+  },
+  "ibiden": {
+    "file": "ibiden.svg",
+    "bg": "#FFFFFF",
+    "scale": 0.86,
+    "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Ibiden_company_logo.svg",
+    "kind": "wordmark"
+  },
+  "swks": {
+    "file": "swks.svg",
+    "bg": "#FFFFFF",
+    "scale": 0.68,
+    "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Skyworks_logo.svg",
+    "kind": "symbol"
+  },
+  "crus": {
+    "file": "crus.svg",
+    "bg": "#FFFFFF",
+    "scale": 0.62,
+    "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Cirrus_Logic_logo.svg",
+    "kind": "symbol"
+  }
+}
