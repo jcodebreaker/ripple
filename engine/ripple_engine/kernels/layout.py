@@ -1,3 +1,4 @@
+from collections.abc import Sequence
 from dataclasses import dataclass
 
 import numpy as np
@@ -12,7 +13,7 @@ LAG_ORDER = (LagClass.IMMEDIATE, LagClass.NEXT_SESSION, LagClass.DRIFT)
 
 
 @dataclass(frozen=True)
-class Layout:
+class Links:
     node_ids: tuple[str, ...]
     hub: int
     edges: tuple[Edge, ...]
@@ -20,13 +21,6 @@ class Layout:
     dst: IntArray
     types: tuple[EdgeType, ...]
     scatter: FloatArray
-    onset: FloatArray
-    lag: IntArray
-    beta_theme: FloatArray
-    implied_vol: FloatArray
-    idio_vol: FloatArray
-    t_hours: FloatArray
-    sessions: FloatArray
 
     @property
     def n_nodes(self) -> int:
@@ -45,10 +39,21 @@ class Layout:
         return self.node_ids.index(entity_id)
 
 
-def _edges(spec: ScenarioSpec, ids: dict[str, int]) -> tuple[Edge, ...]:
+@dataclass(frozen=True)
+class Layout(Links):
+    onset: FloatArray
+    lag: IntArray
+    beta_theme: FloatArray
+    implied_vol: FloatArray
+    idio_vol: FloatArray
+    t_hours: FloatArray
+    sessions: FloatArray
+
+
+def _edges(edges: Sequence[Edge], ids: dict[str, int]) -> tuple[Edge, ...]:
     seen: set[str] = set()
     kept: list[Edge] = []
-    for edge in spec.edges:
+    for edge in edges:
         if edge.edge_id in seen or edge.src_id == edge.dst_id:
             continue
         if edge.src_id in ids and edge.dst_id in ids:
@@ -63,22 +68,35 @@ def _scatter(dst: IntArray, n_nodes: int) -> FloatArray:
     return scatter
 
 
+def build_links(node_ids: tuple[str, ...], hub_id: str, edges: Sequence[Edge]) -> Links:
+    ids = {k: i for i, k in enumerate(node_ids)}
+    if hub_id not in ids or len(ids) != len(node_ids):
+        raise InvalidSpecError("the spec must hold each node once, including the shocked company")
+    kept = _edges(edges, ids)
+    dst = np.array([ids[e.dst_id] for e in kept], dtype=np.int64)
+    return Links(
+        node_ids=node_ids,
+        hub=ids[hub_id],
+        edges=kept,
+        src=np.array([ids[e.src_id] for e in kept], dtype=np.int64),
+        dst=dst,
+        types=tuple(e.type for e in kept),
+        scatter=_scatter(dst, len(node_ids)),
+    )
+
+
 def build_layout(spec: ScenarioSpec) -> Layout:
     node_ids = tuple(n.entity.entity_id for n in spec.nodes)
-    ids = {k: i for i, k in enumerate(node_ids)}
-    if spec.shock.target_id not in ids or len(ids) != len(node_ids):
-        raise InvalidSpecError("the spec must hold each node once, including the shocked company")
-    edges = _edges(spec, ids)
-    dst = np.array([ids[e.dst_id] for e in edges], dtype=np.int64)
+    links = build_links(node_ids, spec.shock.target_id, spec.edges)
     states = [n.state for n in spec.nodes]
     return Layout(
-        node_ids=node_ids,
-        hub=ids[spec.shock.target_id],
-        edges=edges,
-        src=np.array([ids[e.src_id] for e in edges], dtype=np.int64),
-        dst=dst,
-        types=tuple(e.type for e in edges),
-        scatter=_scatter(dst, len(node_ids)),
+        node_ids=links.node_ids,
+        hub=links.hub,
+        edges=links.edges,
+        src=links.src,
+        dst=links.dst,
+        types=links.types,
+        scatter=links.scatter,
         onset=np.array([n.onset_hours for n in spec.nodes]),
         lag=np.array([LAG_ORDER.index(n.lag_class) for n in spec.nodes], dtype=np.int64),
         beta_theme=np.array([s.beta_theme for s in states]),

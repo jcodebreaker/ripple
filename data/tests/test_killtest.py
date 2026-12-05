@@ -8,6 +8,7 @@ import pytest
 from ripple_contracts.dists import Normal
 from ripple_contracts.enums import EdgeType
 from ripple_contracts.models import Edge
+from ripple_data.errors import DataError
 from ripple_data.killtest.evaluate import (
     FAIL,
     INCONCLUSIVE,
@@ -32,6 +33,7 @@ from ripple_data.killtest.metrics import direction_hits, ndcg, spearman, tie_dis
 from ripple_data.killtest.models import DayObs, FloatArray, HubDay, Options, Placebo
 from ripple_data.killtest.params import fitted_params
 from ripple_data.killtest.placebo import run_placebo
+from ripple_data.killtest.table import fitted_table
 from ripple_testing.data import make_edge
 
 TRUE_KAPPA = {"supplier": 0.8, "customer": 0.4, "rival": 0.3}
@@ -96,7 +98,7 @@ def test_known_kappa_world_passes_and_recovers_kappa() -> None:
         assert fit.kappa[kind] == pytest.approx(value, abs=0.1)
         assert 0 < fit.kappa_se[kind] < 0.2
     assert fit.phi_pooled == pytest.approx(0.3, abs=0.05)
-    params = fitted_params(fit, len(days))
+    params = fitted_params(fitted_table(fit))
     assert {p.name for p in params} >= {"kappa_supplier", "phi_theme:h0", "phi_theme_pooled"}
 
 
@@ -247,7 +249,16 @@ def test_fitted_params_skip_non_finite_values() -> None:
     graph = synthetic_graph()
     fit = fit_all(synthetic_days(graph, with_graph=True, n_days=4), graph)
     broken = fit.__class__(**{**fit.__dict__, "phi_pooled_se": math.nan})
-    assert "phi_theme_pooled" not in [p.name for p in fitted_params(broken, 4)]
+    assert "phi_theme_pooled" not in [p.name for p in fitted_params(fitted_table(broken))]
+
+
+def test_a_fit_without_its_statistics_is_refused() -> None:
+    graph = synthetic_graph()
+    fit = fit_all(synthetic_days(graph, with_graph=True, n_days=4), graph)
+    with pytest.raises(DataError, match="kappa"):
+        fitted_table(fit.__class__(**{**fit.__dict__, "kappa_se": {}}))
+    with pytest.raises(DataError, match="0 days"):
+        fitted_table(fit.__class__(**{**fit.__dict__, "n_days": 0}))
 
 
 def test_phi_is_shrunk_towards_the_pooled_slope_with_its_own_error() -> None:
@@ -276,7 +287,7 @@ def test_clipped_kappa_is_written_as_its_unclipped_mean() -> None:
     fit = fit_all(synthetic_days(graph, with_graph=False, seed=101), graph)
     clipped = [t for t, v in fit.kappa.items() if v == 0.0]
     assert clipped
-    params = {p.name: p for p in fitted_params(fit, 36)}
+    params = {p.name: p for p in fitted_params(fitted_table(fit))}
     for kind in clipped:
         dist = params[f"kappa_{kind}"].dist
         assert isinstance(dist, Normal)

@@ -14,12 +14,17 @@ from ripple_testing import FakeFilingSource, InMemoryKB, make_shock
 from ripple_testing.app.container import build_fake_container
 from ripple_testing.app.fixture_log import write_fixture
 from ripple_testing.goldens.database import freeze_database
+from ripple_testing.goldens.killtest_core import freeze_recording
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_FIXTURE = REPO_ROOT / "app" / "tests" / "fixtures" / "run_nvda.jsonl"
 DEFAULT_RUN_ID = "run_000000000001"
 LIVE_DATABASE = REPO_ROOT / "var" / "ripple.db"
 FROZEN_DATABASE = REPO_ROOT / "var" / "goldens" / "ripple.db"
+RECORDING = REPO_ROOT / "var" / "goldens" / "killtest.json"
+PRESWITCH = REPO_ROOT / "var" / "goldens" / "killtest_preswitch.json"
+KILLTEST_GOLDEN = REPO_ROOT / "data" / "tests" / "goldens" / "killtest_sha256.json"
+PRESWITCH_RECORD = REPO_ROOT / "data" / "tests" / "goldens" / "killtest_preswitch_sha256.json"
 
 cli = typer.Typer(
     add_completion=False, no_args_is_help=True, help="Developer commands on the synthetic fakes."
@@ -78,6 +83,17 @@ def freeze_golden_db(
         typer.echo(f"{source} is absent: the kill-test goldens keep their frozen copy")
         return
     typer.echo(f"Froze {source} to {target} (sha256 {freeze_database(source, target)})")
+
+
+@cli.command("freeze-killtest-recording")
+def freeze_killtest_recording(
+    recording: Annotated[Path, typer.Option(help="The kill-test recording.")] = RECORDING,
+    golden: Annotated[Path, typer.Option(help="The committed digests.")] = KILLTEST_GOLDEN,
+    target: Annotated[Path, typer.Option(help="The frozen copy.")] = PRESWITCH,
+    record: Annotated[Path, typer.Option(help="Its committed digest.")] = PRESWITCH_RECORD,
+) -> None:
+    found = freeze_recording(recording, golden, target, record)
+    typer.echo(f"Froze the predictions of {recording} to {target} (sha256 {found})")
 
 
 def main() -> None:

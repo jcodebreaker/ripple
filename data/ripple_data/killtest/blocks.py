@@ -56,14 +56,16 @@ class GraphSource:
     as_of: EdgesAsOf | None = None
     cache: dict[tuple[float, date | None], Graph] = field(default_factory=dict)
 
+    def edges(self, day: date | None = None) -> list[Edge]:
+        if day is not None and self.as_of is not None:
+            return self.as_of(day)
+        return self.current
+
     def graph(self, alpha: float, day: date | None = None) -> Graph:
         moment = day if self.as_of is not None else None
         key = (alpha, moment)
         if key not in self.cache:
-            edges = self.current
-            if moment is not None and self.as_of is not None:
-                edges = self.as_of(moment)
-            self.cache[key] = build_graph(self.ids, edges, alpha)
+            self.cache[key] = build_graph(self.ids, self.edges(moment), alpha)
         return self.cache[key]
 
 

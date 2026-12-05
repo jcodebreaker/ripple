@@ -11,6 +11,7 @@ from ripple_data.killtest.params import fitted_params
 from ripple_data.killtest.placebo import PLACEBO_DRAWS, placebo_mappings
 from ripple_data.killtest.report import block_json, rules_json
 from ripple_data.killtest.runner import VERSION_1_FILE, check_development
+from ripple_data.killtest.table import fitted_table
 from ripple_testing.goldens.core import Json, as_json
 from ripple_testing.goldens.world import World
 
@@ -43,7 +44,7 @@ def development_report(world: World, report_dir: Path) -> Json:
     mappings = placebo_mappings(world.ids, world.hubs, PLACEBO_DRAWS)
     block = development_block(world.development, world.source, mappings)
     fit = fit_all(world.development_days, world.source.graph(Options().alpha))
-    params = fitted_params(fit, len(world.development_days))
+    params = fitted_params(fitted_table(fit))
     return {
         "rules": as_json(rules_json(world.sets.threshold)),
         "development_exploratory": as_json(block_json(block)),

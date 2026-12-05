@@ -11,9 +11,13 @@ from ripple_engine.params.registry import FollowHub, OwnDraws, Windows
 from ripple_engine.units import PERCENT
 
 
+def followed(phi: FloatArray, move: FloatArray) -> FloatArray:
+    return phi * move
+
+
 def follow_hub(context: Context, hub: Moves) -> Moves:
     phi = context.draws.params.reaction.phi
-    return Moves(reaction=phi * hub.reaction, drift=phi * hub.drift)
+    return Moves(reaction=followed(phi, hub.reaction), drift=followed(phi, hub.drift))
 
 
 def own_draws(context: Context, windows: Windows) -> Moves:

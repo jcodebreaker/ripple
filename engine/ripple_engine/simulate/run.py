@@ -48,7 +48,6 @@ def primary(model: Model, given: Context, weights: FloatArray) -> Primary:
     sector = sector_moves(given, hub)
     multiplier = draws.params.network.multiplier
     demand = pass_through.demand_impulse(given)
-    tilde = pass_through.masked(weights, pass_through.hub_free(layout))
     delta = draws.params.network.delta_hop
     first = pass_through.from_hub(layout, weights, multiplier * hub.reaction) + demand
     first_drift = pass_through.from_hub(layout, weights, multiplier * hub.drift)
@@ -57,8 +56,8 @@ def primary(model: Model, given: Context, weights: FloatArray) -> Primary:
         drift=hub.drift,
         f1=sector.reaction,
         fd=sector.drift,
-        g=pass_through.propagate(tilde, first, delta, layout, model.hops),
-        gd=pass_through.propagate(tilde, first_drift, delta, layout, model.hops),
+        g=pass_through.spread(layout, weights, first, delta, model.hops),
+        gd=pass_through.spread(layout, weights, first_drift, delta, model.hops),
         demand=demand,
     )
 

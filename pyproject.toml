@@ -54,9 +54,18 @@ root_packages = [
 
 [[tool.importlinter.contracts]]
 id = "layers"
-name = "The app composes; data, engine and research are independent; contracts is the base"
+name = "The app composes; data and research are independent; the engine is below them; contracts is the base"
 type = "layers"
-layers = ["ripple_app", "ripple_data | ripple_engine | ripple_research", "ripple_contracts"]
+layers = ["ripple_app", "ripple_data | ripple_research", "ripple_engine", "ripple_contracts"]
+
+[[tool.importlinter.contracts]]
+id = "engine-users"
+name = "Data imports the engine only through its public backtest module"
+type = "forbidden"
+source_modules = ["ripple_data"]
+forbidden_modules = ["ripple_engine"]
+allow_indirect_imports = true
+ignore_imports = ["ripple_data.** -> ripple_engine.backtest"]
 
 [[tool.importlinter.contracts]]
 id = "dev-only"
@@ -95,7 +104,7 @@ exhaustive = true
 layers = [
     "cli",
     "engine",
-    "sensitivity | spec",
+    "backtest | sensitivity | spec",
     "simulate",
     "plan",
     "kernels",

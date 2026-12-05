@@ -27,6 +27,7 @@ from ripple_data.killtest.params import fitted_params
 from ripple_data.killtest.placebo import PLACEBO_DRAWS, placebo_mappings
 from ripple_data.killtest.rendering import write_reports
 from ripple_data.killtest.report import INTEGRITY, VERSION, KillReport, block_json, report_json
+from ripple_data.killtest.table import fitted_table
 from ripple_data.market.prices import load_panel
 from ripple_data.seeding.files import SeedFiles
 
@@ -145,7 +146,7 @@ def _score(
     mappings = placebo_mappings(context.ids, context.hubs, options.draws or PLACEBO_DRAWS)
     dev_block = development_block(development, context.source, mappings)
     fit = fit_all(development.days, context.source.graph(Options().alpha))
-    params = fitted_params(fit, len(development.days))
+    params = fitted_params(fitted_table(fit))
     stored: dict[str, object] | None = None
     if reservation is not None:
         stored = _holdout(context, development, mappings, params)

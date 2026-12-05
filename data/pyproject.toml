@@ -9,6 +9,7 @@ description = "Ripple knowledge base: SQLite store, price and filing sources, se
 requires-python = "==3.12.*"
 dependencies = [
     "ripple-contracts",
+    "ripple-engine",
     "httpx==0.29.0",
     "lxml==6.2.1",
     "numpy==2.5.5",

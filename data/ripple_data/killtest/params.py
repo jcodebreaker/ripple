@@ -3,7 +3,7 @@ import math
 from ripple_contracts.dists import Normal, NormalParams
 from ripple_contracts.enums import DistKind, ParamSource
 from ripple_contracts.models import PIPELINE_VERSION, ModelParam
-from ripple_data.killtest.models import EDGE_TYPES, Fit
+from ripple_data.killtest.table import FittedTable
 
 
 def _normal(name: str, mu: float, sigma: float, n_obs: int, note: str) -> ModelParam | None:
@@ -19,29 +19,30 @@ def _normal(name: str, mu: float, sigma: float, n_obs: int, note: str) -> ModelP
     )
 
 
-def fitted_params(fit: Fit, n_days: int) -> list[ModelParam]:
+def fitted_params(table: FittedTable) -> list[ModelParam]:
+    n_days = table.n_days
     found: list[ModelParam | None] = []
-    for edge_type in EDGE_TYPES:
+    for kind, kappa in table.kappa.items():
         found.append(
             _normal(
-                f"kappa_{edge_type}",
-                fit.kappa_raw.get(edge_type, fit.kappa[edge_type]),
-                fit.kappa_se[edge_type],
-                fit.kappa_n[edge_type],
+                f"kappa_{kind}",
+                kappa.centre,
+                kappa.se,
+                kappa.n,
                 f"Kill test fit on the {n_days} development hub-move days: pooled least squares "
                 "through the origin of the theme-residual move on first-hop features. mu is the "
                 "unclipped estimate and sigma its standard error clustered by day; the engine "
                 "draws every kappa_* from this normal truncated at 0, so no draw is negative and "
-                f"the kill test's point value is the clip, {fit.kappa[edge_type]:.4f}.",
+                f"the kill test's point value is the clip, {kappa.point:.4f}.",
             )
         )
-    for hub, value in sorted(fit.phi.items()):
+    for hub, phi in sorted(table.phi.items()):
         found.append(
             _normal(
                 f"phi_theme:{hub}",
-                value,
-                fit.phi_se[hub],
-                fit.phi_n[hub],
+                phi.point,
+                phi.se,
+                phi.n,
                 f"Theme move per unit of {hub} move on its hub-move days, shrunk to the pooled "
                 "slope with a prior weight of 5 days; sigma is the standard error of the shrunk "
                 "estimate (own and pooled slopes combined, their covariance taken as the pooled "
@@ -51,8 +52,8 @@ def fitted_params(fit: Fit, n_days: int) -> list[ModelParam]:
     found.append(
         _normal(
             "phi_theme_pooled",
-            fit.phi_pooled,
-            fit.phi_pooled_se,
+            table.phi_pooled.point,
+            table.phi_pooled.se,
             n_days,
             f"Theme move per unit of hub move, pooled over {n_days} hub-move days.",
         )

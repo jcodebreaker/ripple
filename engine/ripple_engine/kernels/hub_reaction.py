@@ -120,3 +120,7 @@ def hub_reaction(context: Context) -> Moves:
     r1 = draws.z[template.hub.reaction] * sigma * context.kept
     drift = draws.z[template.hub.drift] * sigma * math.sqrt(DRIFT_SESSIONS) * context.kept
     return Moves(reaction=r1, drift=drift)
+
+
+def observed_move(move: float, n: int) -> FloatArray:
+    return np.full(n, move, dtype=np.float64)

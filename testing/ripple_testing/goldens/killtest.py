@@ -15,7 +15,7 @@ from ripple_data.killtest.forward_store import (
     stored_rows,
 )
 from ripple_data.killtest.graph import Graph
-from ripple_data.killtest.models import DayObs, Fit, Options
+from ripple_data.killtest.models import DayObs, Fit, FloatArray, Options
 from ripple_testing.goldens.core import Json, as_json, differences, render
 from ripple_testing.goldens.killtest_report import development_report
 from ripple_testing.goldens.world import World, copy_database, open_world
@@ -48,18 +48,23 @@ def day_key(day: DayObs) -> Json:
     return {"hub": day.hub_day.hub, "date": day.hub_day.day.isoformat()}
 
 
-def predictions(
-    days: list[DayObs], graphs: list[Graph], fits: list[Fit], options: Options
-) -> dict[str, Json]:
-    found = [
-        (day, predict(day, graph, fit, options))
-        for day, graph, fit in zip(days, graphs, fits, strict=True)
-    ]
+def arm_rows(found: list[tuple[DayObs, dict[str, FloatArray]]]) -> dict[str, Json]:
     arms = sorted({arm for _, predicted in found for arm in predicted})
     return {
         arm: [[day_key(day), list(day.names), predicted[arm].tolist()] for day, predicted in found]
         for arm in arms
     }
+
+
+def predictions(
+    days: list[DayObs], graphs: list[Graph], fits: list[Fit], options: Options
+) -> dict[str, Json]:
+    return arm_rows(
+        [
+            (day, predict(day, graph, fit, options))
+            for day, graph, fit in zip(days, graphs, fits, strict=True)
+        ]
+    )
 
 
 def filtered(days: list[DayObs], variant: Variant) -> list[DayObs]:
@@ -79,11 +84,15 @@ def holdout_fit(world: World, variant: Variant) -> Fit:
     return fit_all(filtered(world.development_days, variant), graph, variant.options)
 
 
-def holdout_arms(world: World, variant: Variant) -> dict[str, Json]:
-    fit = holdout_fit(world, variant)
+def holdout_days(world: World, variant: Variant) -> list[DayObs]:
     days = filtered(world.holdout_days, variant)
     wanted = variant.days
-    days = days if wanted is None else [d for d in days if wanted(d)]
+    return days if wanted is None else [d for d in days if wanted(d)]
+
+
+def holdout_arms(world: World, variant: Variant) -> dict[str, Json]:
+    fit = holdout_fit(world, variant)
+    days = holdout_days(world, variant)
     alpha = variant.options.alpha
     graphs = [world.source.graph(alpha, d.hub_day.day) for d in days]
     return predictions(days, graphs, [fit] * len(days), variant.options)
@@ -123,7 +132,7 @@ def holdout_dataset(world: World) -> Json:
     }
 
 
-def forward_dataset(world: World, report_dir: Path) -> Json:
+def forward_days(world: World, report_dir: Path) -> tuple[list[DayObs], GraphSource, Fit]:
     store = load_store(report_dir / FORWARD_FILE)
     if store is None:
         raise DataError(f"{report_dir / FORWARD_FILE} is missing")
@@ -133,6 +142,11 @@ def forward_dataset(world: World, report_dir: Path) -> Json:
     days = [world.builder.observe(hub, day, score)[0] for score, hub, day in chosen]
     ids, kb = world.ids, world.kb
     source = GraphSource(ids, world.source.current, as_of=lambda d: kb.edges_between(ids, d))
+    return days, source, fit
+
+
+def forward_dataset(world: World, report_dir: Path) -> Json:
+    days, source, fit = forward_days(world, report_dir)
     graphs = [source.graph(REGISTERED.options.alpha, d.hub_day.day) for d in days]
     return {
         "inputs": [day_inputs(d) for d in days],
