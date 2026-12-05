@@ -3,7 +3,6 @@ from typing import Literal
 import numpy as np
 
 from ripple_contracts.enums import (
-    EdgeType,
     PolicySource,
     RoleClass,
     SeverityBucket,
@@ -23,13 +22,17 @@ from ripple_contracts.models import (
 )
 from ripple_contracts.refs import PolicySlot
 from ripple_engine.arrays import FloatArray
+from ripple_engine.params.registry import PlayerRule
 
 type ActionId = Literal["hold", "trim", "counter"]
 
 PLAYER_ID = "peer_buyers"
 ACTION_IDS: tuple[ActionId, ...] = ("hold", "trim", "counter")
 BUCKETS = (SeverityBucket.MILD, SeverityBucket.MODERATE, SeverityBucket.SEVERE)
-BUYER_ROLES = frozenset({RoleClass.CLOUD_BUYER, RoleClass.DEVICE_MAKER})
+MEMBER_ROLES = {
+    ShockClass.KEY_PERSON_DEPARTURE: frozenset({RoleClass.CLOUD_BUYER, RoleClass.DEVICE_MAKER}),
+    ShockClass.CUSTOMER_SPEND_CUT: frozenset({RoleClass.CLOUD_BUYER}),
+}
 DECISION_HOURS = 48.0
 POLICY_CONFIDENCE = 0.3
 POLICY_N_EFF = 3.0
@@ -56,12 +59,25 @@ SEES = {
 }
 
 
-def members(shock: Shock, entities: list[Entity], edges: list[Edge]) -> list[Entity]:
+def _linked(rule: PlayerRule, hub: str, edges: list[Edge]) -> set[str] | None:
+    if not rule.into_origin:
+        return None
+    return {e.src_id for e in edges if e.dst_id == hub and e.type == rule.buys_through}
+
+
+def members(
+    shock: Shock, entities: list[Entity], edges: list[Edge], rule: PlayerRule
+) -> list[Entity]:
     hub = shock.target_id
-    if shock.shock_class == ShockClass.KEY_PERSON_DEPARTURE:
-        buyers = {e.src_id for e in edges if e.dst_id == hub and e.type == EdgeType.SUPPLIER}
-        return [e for e in entities if e.entity_id in buyers and e.role_class in BUYER_ROLES]
-    return [e for e in entities if e.role_class == RoleClass.CLOUD_BUYER and e.entity_id != hub]
+    linked = _linked(rule, hub, edges)
+    roles = MEMBER_ROLES[shock.shock_class]
+    return [
+        e
+        for e in entities
+        if e.role_class in roles
+        and e.entity_id != hub
+        and (linked is None or e.entity_id in linked)
+    ]
 
 
 def _name(shock_class: ShockClass, chosen: list[Entity]) -> str:
@@ -79,8 +95,10 @@ def actions(shock_class: ShockClass) -> list[ActionDef]:
     ]
 
 
-def build_player(shock: Shock, entities: list[Entity], edges: list[Edge]) -> Player | None:
-    chosen = sorted(members(shock, entities, edges), key=lambda e: e.entity_id)
+def build_player(
+    shock: Shock, entities: list[Entity], edges: list[Edge], rule: PlayerRule
+) -> Player | None:
+    chosen = sorted(members(shock, entities, edges, rule), key=lambda e: e.entity_id)
     if not chosen:
         return None
     hub = next((e.short_name for e in entities if e.entity_id == shock.target_id), "the company")

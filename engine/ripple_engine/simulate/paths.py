@@ -4,7 +4,7 @@ from dataclasses import dataclass
 import numpy as np
 
 from ripple_engine.arrays import FloatArray, NodeSlice
-from ripple_engine.kernels.sector import theme_exposure
+from ripple_engine.kernels.sector import sector_exposure
 from ripple_engine.kernels.timing import arrival, drift_ramp, player_ramp, started
 from ripple_engine.params.draws import Streams
 from ripple_engine.plan.model import Model
@@ -33,7 +33,7 @@ class PathSummary:
 
 def node_terms(model: Model, outcome: Outcome) -> Terms:
     layout, shock = model.layout, outcome.primary
-    betas = theme_exposure(layout.beta_theme, layout.hub)[None, :]
+    betas = sector_exposure(layout.beta_theme, layout.hub)[None, :]
     fast = betas * shock.f1[:, None] + shock.g
     slow = betas * shock.fd[:, None] + shock.gd
     fast[:, layout.hub] = shock.r1

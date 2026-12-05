@@ -32,8 +32,8 @@ class Layout:
     def n_nodes(self) -> int:
         return len(self.node_ids)
 
-    def of_type(self, edge_type: EdgeType) -> BoolArray:
-        return np.array([t == edge_type for t in self.types], dtype=np.bool_)
+    def of_kinds(self, *kinds: EdgeType) -> BoolArray:
+        return np.array([t in kinds for t in self.types], dtype=np.bool_)
 
     def from_hub(self) -> BoolArray:
         return np.asarray(self.src == self.hub, dtype=np.bool_)

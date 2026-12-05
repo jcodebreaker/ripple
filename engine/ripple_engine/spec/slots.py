@@ -12,6 +12,7 @@ from ripple_contracts.dists import (
 from ripple_contracts.enums import DistKind, EdgeType, ShockClass, SlotKind, SlotStatus
 from ripple_contracts.models import AnalogueSet, Edge, EventRecord, Shock, Slot
 from ripple_contracts.refs import ANALOGUES, MAGNITUDE, PRICED_IN, EdgeSlot
+from ripple_engine.params.registry import Registry, Template
 
 PRICED_IN_N_EFF = 10.0
 PRICED_IN_CONFIDENCE = 0.3
@@ -45,7 +46,7 @@ def _edge_slot(
     )
 
 
-def edge_slots(edge: Edge, names: dict[str, str], as_of: date) -> list[Slot]:
+def edge_slots(edge: Edge, names: dict[str, str], as_of: date, registry: Registry) -> list[Slot]:
     src, dst = names[edge.src_id], names[edge.dst_id]
     exposure = Beta(
         kind=DistKind.BETA, params=BetaParams(mean=edge.exposure_mean, n_eff=edge.exposure_n_eff)
@@ -70,7 +71,7 @@ def edge_slots(edge: Edge, names: dict[str, str], as_of: date) -> list[Slot]:
             as_of,
         ),
     ]
-    if edge.type == EdgeType.RIVAL:
+    if registry.link_kind(edge.type).sign == "from_input":
         sign = Bernoulli(kind=DistKind.BERNOULLI, params=BernoulliParams(p=edge.sign_prior))
         label = f"Whether {dst} moves with {src}"
         slots.append(
@@ -124,9 +125,11 @@ def analogue_slot(shock: Shock, events: list[EventRecord]) -> Slot:
     )
 
 
-def shock_slots(shock: Shock, events: list[EventRecord], m_ref: float) -> list[Slot]:
+def shock_slots(
+    shock: Shock, events: list[EventRecord], m_ref: float, template: Template
+) -> list[Slot]:
     slots = [priced_in_slot(shock)]
-    if shock.shock_class == ShockClass.CUSTOMER_SPEND_CUT:
+    if template.size == "relative":
         slots.append(magnitude_slot(shock, m_ref))
     slots.append(analogue_slot(shock, events))
     return slots

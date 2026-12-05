@@ -3,10 +3,14 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from ripple_contracts.enums import EventSeries, EventWindow, ShockClass
 from ripple_contracts.models import EventRecord, ScenarioSpec, Shock
 from ripple_contracts.refs import ANALOGUES
 from ripple_engine.arrays import FloatArray
+from ripple_engine.kernels.base import Context, Moves
+from ripple_engine.params.draws import Draws
+from ripple_engine.params.registry import SizeRule, Template
+from ripple_engine.params.windows import WINDOW_SOURCES, Window
+from ripple_engine.units import PERCENT, TRADING_DAYS
 
 MIN_EVENTS = 3
 MIN_SCALE = 0.5
@@ -15,12 +19,6 @@ FALLBACK_SCALE = 1.5
 DRIFT_SESSIONS = 20.0
 SCALE_FLOOR = 0.25
 SCALE_CAP = 3.0
-Z_KEYS = {
-    "firm1": (EventSeries.FIRM, EventWindow.REACTION_1),
-    "firm20": (EventSeries.FIRM, EventWindow.DRIFT_2_21),
-    "theme1": (EventSeries.THEME, EventWindow.REACTION_1),
-    "theme20": (EventSeries.THEME, EventWindow.DRIFT_2_21),
-}
 
 
 @dataclass(frozen=True)
@@ -33,7 +31,7 @@ class TParams:
 
 @dataclass(frozen=True)
 class ReactionStats:
-    windows: dict[str, TParams]
+    windows: dict[Window, TParams]
     n_events: int
 
     @property
@@ -61,15 +59,15 @@ def analogue_events(spec: ScenarioSpec) -> list[EventRecord]:
     return [e for e in spec.events if e.event_id in wanted]
 
 
-def _z(event: EventRecord, key: str) -> float | None:
-    series, window = Z_KEYS[key]
+def _z(event: EventRecord, key: Window) -> float | None:
+    series, window = WINDOW_SOURCES[key]
     for reaction in event.reactions:
         if reaction.series == series and reaction.window == window:
             return reaction.z
     return None
 
 
-def _pairs(events: list[EventRecord], key: str) -> list[tuple[EventRecord, float]]:
+def _pairs(events: list[EventRecord], key: Window) -> list[tuple[EventRecord, float]]:
     return [(e, z) for e in events for z in [_z(e, key)] if z is not None]
 
 
@@ -77,7 +75,7 @@ def fit_window(
     analogues: list[EventRecord],
     peers: list[EventRecord],
     features: dict[str, str],
-    key: str,
+    key: Window,
     gamma: float,
     kappa0: float,
 ) -> TParams:
@@ -100,22 +98,25 @@ def reaction_stats(spec: ScenarioSpec, gamma: float, kappa0: float) -> ReactionS
     analogues = analogue_events(spec)
     peers = [e for e in spec.events if e.shock_class == spec.shock.shock_class]
     features = shock_features(spec.shock)
-    windows = {k: fit_window(analogues, peers, features, k, gamma, kappa0) for k in Z_KEYS}
+    windows = {k: fit_window(analogues, peers, features, k, gamma, kappa0) for k in Window}
     return ReactionStats(windows=windows, n_events=len(analogues))
 
 
-def magnitude_scale(
-    shock_class: ShockClass, magnitude: FloatArray, m_ref: FloatArray
-) -> FloatArray:
-    if shock_class == ShockClass.KEY_PERSON_DEPARTURE:
+def magnitude_scale(size: SizeRule, magnitude: FloatArray, m_ref: FloatArray) -> FloatArray:
+    if size == "unsized":
         return np.ones_like(magnitude)
     ratio = np.clip(magnitude / np.maximum(m_ref, 1e-12), SCALE_FLOOR, SCALE_CAP)
     return np.where(magnitude > 0.0, ratio, 0.0)
 
 
-def hub_reaction(
-    z_reaction: FloatArray, z_drift: FloatArray, sigma_pct: float, kept: FloatArray
-) -> tuple[FloatArray, FloatArray]:
-    r1 = z_reaction * sigma_pct * kept
-    drift = z_drift * sigma_pct * math.sqrt(DRIFT_SESSIONS) * kept
-    return r1, drift
+def kept_share(template: Template, draws: Draws) -> FloatArray:
+    scale = magnitude_scale(template.size, draws.magnitude, draws.params.reaction.m_ref)
+    return (1.0 - draws.priced_in) * scale
+
+
+def hub_reaction(context: Context) -> Moves:
+    layout, draws, template = context.layout, context.draws, context.template
+    sigma = float(layout.implied_vol[layout.hub]) / math.sqrt(TRADING_DAYS) * PERCENT
+    r1 = draws.z[template.hub.reaction] * sigma * context.kept
+    drift = draws.z[template.hub.drift] * sigma * math.sqrt(DRIFT_SESSIONS) * context.kept
+    return Moves(reaction=r1, drift=drift)

@@ -9,6 +9,7 @@ from ripple_contracts.models import ScenarioSpec, Slot
 from ripple_contracts.refs import MAGNITUDE, PRICED_IN, ShockSlot
 from ripple_engine.arrays import FloatArray, IntArray
 from ripple_engine.params.draws import Draws, Streams
+from ripple_engine.params.registry import Registry
 from ripple_engine.plan.model import Model, compile_model
 from ripple_engine.plan.sampling import draw, fix_slot, simulation_seed
 from ripple_engine.simulate.paths import WORKERS, final_effect
@@ -114,6 +115,6 @@ def with_voi(slot: Slot, value: float) -> Slot:
     return slot.model_copy(update={"voi": value, "status": status})
 
 
-def coverage(spec: ScenarioSpec) -> list[Slot]:
-    values = slot_voi(compile_model(spec))
+def coverage(spec: ScenarioSpec, registry: Registry) -> list[Slot]:
+    values = slot_voi(compile_model(spec, registry))
     return [with_voi(s, values[s.slot_id]) for s in spec.slots]

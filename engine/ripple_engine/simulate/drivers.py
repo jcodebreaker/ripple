@@ -2,11 +2,10 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from ripple_contracts.enums import EdgeType, ShockClass
 from ripple_contracts.results import AnalogueTerm, Contribution, LinkTerm, PlayerTerm, ThemeTerm
 from ripple_engine.arrays import FloatArray
 from ripple_engine.kernels import pass_through
-from ripple_engine.kernels.sector import theme_exposure
+from ripple_engine.kernels.sector import sector_exposure
 from ripple_engine.kernels.timing import arrival, drift_ramp, player_ramp, started
 from ripple_engine.params.draws import Draws
 from ripple_engine.plan.model import Model
@@ -44,11 +43,11 @@ def edge_contributions(
     weights = pass_through.edge_weights(layout, draws)[0]
     base = pass_through.revenue_base(draws)[0]
     multiplier = float(draws.params.network.multiplier[0])
-    spend_cut = model.shock_class == ShockClass.CUSTOMER_SPEND_CUT
+    targets = model.template.demand_through
     fast = np.zeros((len(hub_edges), layout.n_nodes))
     slow = np.zeros_like(fast)
     for row, e in enumerate(hub_edges):
-        cut = spend_cut and layout.types[e] == EdgeType.SUPPLIER
+        cut = layout.types[e] in targets
         demand = -base[e] * float(draws.magnitude[0]) if cut else 0.0
         fast[row, layout.dst[e]] = weights[e] * multiplier * float(shock.r1[0]) + demand
         slow[row, layout.dst[e]] = weights[e] * multiplier * float(shock.drift[0])
@@ -57,8 +56,8 @@ def edge_contributions(
     )
     delta = np.full(len(hub_edges), float(draws.params.network.delta_hop[0]))
     ends = end_factors(model, outcome)
-    spread_fast = pass_through.spread(tilde, fast, delta, layout)
-    spread_slow = pass_through.spread(tilde, slow, delta, layout)
+    spread_fast = pass_through.propagate(tilde, fast, delta, layout, model.hops)
+    spread_slow = pass_through.propagate(tilde, slow, delta, layout, model.hops)
     return hub_edges, spread_fast * ends.fade[None, :] + spread_slow * ends.ramp[None, :]
 
 
@@ -87,7 +86,7 @@ def node_terms(model: Model) -> list[list[Contribution]]:
     outcome = run(model, draws)
     ends = end_factors(model, outcome)
     hub_edges, contributions = edge_contributions(model, draws, outcome)
-    betas = theme_exposure(model.layout.beta_theme, model.layout.hub)
+    betas = sector_exposure(model.layout.beta_theme, model.layout.hub)
     shock = outcome.primary
     out: list[list[Contribution]] = []
     for i in range(model.layout.n_nodes):

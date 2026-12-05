@@ -20,6 +20,15 @@ type GridIndex = int | Literal["final"]
 FINAL: Literal["final"] = "final"
 EFFECT_QUANTILES: tuple[EffectQuantile, ...] = get_args(EffectQuantile.__value__)
 TOTAL_QUANTILES: tuple[TotalQuantile, ...] = get_args(TotalQuantile.__value__)
+QUANTILE_PROBABILITY: dict[EffectQuantile, float] = {
+    "p05": 0.05,
+    "p10": 0.10,
+    "p25": 0.25,
+    "p50": 0.50,
+    "p75": 0.75,
+    "p90": 0.90,
+    "p95": 0.95,
+}
 SCENARIO_FIELDS: tuple[ScenarioField, ...] = get_args(ScenarioField.__value__)
 INDEX = re.compile(r"0|[1-9][0-9]*")
 

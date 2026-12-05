@@ -1,16 +1,14 @@
-import math
 from dataclasses import dataclass
 
 import numpy as np
 
-from ripple_contracts.enums import ShockClass
 from ripple_engine.arrays import BoolArray, FloatArray, IntArray
 from ripple_engine.kernels import actions, pass_through
-from ripple_engine.kernels.hub_reaction import hub_reaction, magnitude_scale
-from ripple_engine.kernels.sector import theme_moves
+from ripple_engine.kernels.base import Context
+from ripple_engine.kernels.hub_reaction import hub_reaction, kept_share
+from ripple_engine.kernels.sector import sector_moves
 from ripple_engine.params.draws import Draws
 from ripple_engine.plan.model import Model
-from ripple_engine.units import PERCENT, TRADING_DAYS
 
 
 @dataclass(frozen=True)
@@ -34,36 +32,33 @@ class Outcome:
     shape: FloatArray
 
 
-def hub_moves(model: Model, draws: Draws) -> tuple[FloatArray, FloatArray, FloatArray]:
-    sigma = float(model.layout.implied_vol[model.layout.hub]) / math.sqrt(TRADING_DAYS) * PERCENT
-    scale = magnitude_scale(model.shock_class, draws.magnitude, draws.params.reaction.m_ref)
-    kept = (1.0 - draws.priced_in) * scale
-    r1, drift = hub_reaction(draws.z["firm1"], draws.z["firm20"], sigma, kept)
-    return r1, drift, kept
-
-
-def primary(model: Model, draws: Draws, weights: FloatArray, base: FloatArray) -> Primary:
-    layout = model.layout
-    r1, drift, kept = hub_moves(model, draws)
-    f1, fd = theme_moves(model.shock_class, draws, (r1, drift), kept)
-    multiplier = draws.params.network.multiplier
-    shock_class = model.shock_class
-    demand = (
-        pass_through.demand(layout, base, draws.magnitude)
-        if shock_class == ShockClass.CUSTOMER_SPEND_CUT
-        else np.zeros((draws.n, layout.n_nodes))
+def channel_context(model: Model, draws: Draws) -> Context:
+    return Context(
+        layout=model.layout,
+        template=model.template,
+        draws=draws,
+        kept=kept_share(model.template, draws),
+        base=pass_through.revenue_base(draws),
     )
+
+
+def primary(model: Model, given: Context, weights: FloatArray) -> Primary:
+    layout, draws = model.layout, given.draws
+    hub = hub_reaction(given)
+    sector = sector_moves(given, hub)
+    multiplier = draws.params.network.multiplier
+    demand = pass_through.demand_impulse(given)
     tilde = pass_through.masked(weights, pass_through.hub_free(layout))
     delta = draws.params.network.delta_hop
-    first = pass_through.from_hub(layout, weights, multiplier * r1) + demand
-    first_drift = pass_through.from_hub(layout, weights, multiplier * drift)
+    first = pass_through.from_hub(layout, weights, multiplier * hub.reaction) + demand
+    first_drift = pass_through.from_hub(layout, weights, multiplier * hub.drift)
     return Primary(
-        r1=r1,
-        drift=drift,
-        f1=f1,
-        fd=fd,
-        g=pass_through.spread(tilde, first, delta, layout),
-        gd=pass_through.spread(tilde, first_drift, delta, layout),
+        r1=hub.reaction,
+        drift=hub.drift,
+        f1=sector.reaction,
+        fd=sector.drift,
+        g=pass_through.propagate(tilde, first, delta, layout, model.hops),
+        gd=pass_through.propagate(tilde, first_drift, delta, layout, model.hops),
         demand=demand,
     )
 
@@ -74,8 +69,7 @@ def is_active(shock: Primary) -> BoolArray:
 
 
 def severity(model: Model, draws: Draws) -> FloatArray:
-    key = "firm1" if model.shock_class == ShockClass.KEY_PERSON_DEPARTURE else "theme1"
-    return np.abs(draws.z[key])
+    return np.abs(draws.z[model.template.severity])
 
 
 def _action_weights(model: Model, draws: Draws, shock: Primary) -> tuple[FloatArray, IntArray]:
@@ -91,27 +85,26 @@ def _action_weights(model: Model, draws: Draws, shock: Primary) -> tuple[FloatAr
     return actions.one_hot(chosen), chosen
 
 
-def secondary(
-    model: Model, draws: Draws, weights: FloatArray, base: FloatArray, choice: FloatArray
-) -> FloatArray:
-    config = model.player
+def secondary(model: Model, given: Context, weights: FloatArray, choice: FloatArray) -> FloatArray:
+    config, draws, base = model.player, given.draws, given.base
     if config is None:
         return np.zeros((draws.n, model.layout.n_nodes))
     sizes = (draws.params.responses.trim_cut, draws.params.responses.counter_raise)
     trim, counter = actions.impulses(config, model.layout, base, draws.exposure, sizes)
     first = actions.first_impulse(choice, trim, counter)
     through = pass_through.masked(weights, config.propagate_edges)
-    return pass_through.spread(through, first, draws.params.network.delta_hop, model.layout)
+    delta = draws.params.network.delta_hop
+    return pass_through.propagate(through, first, delta, model.layout, model.hops)
 
 
 def run(model: Model, draws: Draws) -> Outcome:
     weights = pass_through.edge_weights(model.layout, draws)
-    base = pass_through.revenue_base(draws)
-    shock = primary(model, draws, weights, base)
+    given = channel_context(model, draws)
+    shock = primary(model, given, weights)
     choice, action = _action_weights(model, draws, shock)
     return Outcome(
         primary=shock,
-        sec=secondary(model, draws, weights, base, choice),
+        sec=secondary(model, given, weights, choice),
         weights=choice,
         action=action,
         tau=np.column_stack(draws.params.timing.tau),

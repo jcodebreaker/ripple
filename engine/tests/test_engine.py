@@ -8,6 +8,7 @@ from ripple_contracts.results import SimResult
 from ripple_engine import MonteCarloEngine, create_engine
 from ripple_engine.errors import InvalidSpecError
 from ripple_engine.params import priors
+from ripple_engine.params.registry import LEGACY
 from ripple_engine.spec.build import with_hash
 from ripple_engine.version import ENGINE_VERSION
 from ripple_testing import InMemoryKB, make_shock
@@ -71,7 +72,7 @@ def test_priced_in_conflict_flag() -> None:
 def test_engine_holds_no_state(key_spec: ScenarioSpec) -> None:
     engine = create_engine()
     engine.simulate(key_spec, Stage.V0, 10)
-    assert vars(engine) == {}
+    assert vars(engine) == {"registry": LEGACY}
 
 
 def test_input_hash_is_verified(key_spec: ScenarioSpec) -> None:

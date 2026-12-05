@@ -11,6 +11,7 @@ from ripple_engine.kernels.actions import (
     player_config,
 )
 from ripple_engine.kernels.layout import build_layout
+from ripple_engine.params.registry import LEGACY
 from ripple_engine.plan.model import compile_model
 from ripple_engine.plan.sampling import mean_draws
 
@@ -36,12 +37,12 @@ def test_expected_weights() -> None:
 
 def test_key_person_config_and_impulses(key_spec: ScenarioSpec) -> None:
     layout = build_layout(key_spec)
-    model = compile_model(key_spec)
-    config = player_config(key_spec, layout, model.slots)
+    model = compile_model(key_spec, LEGACY)
+    config = player_config(key_spec, layout, model.slots, model.template.player)
     assert config is not None
     impulse = [layout.edges[i].edge_id for i in np.flatnonzero(config.impulse_edges)]
     assert impulse == ["meta>nvda:supplier", "msft>nvda:supplier"]
-    assert config.rival_edges.sum() == 2
+    assert config.bonus_edges.sum() == 2
     draws = mean_draws(model)
     base = np.ones((1, len(layout.edges)))
     cut = (np.array([0.1]), np.array([0.05]))
@@ -55,16 +56,17 @@ def test_key_person_config_and_impulses(key_spec: ScenarioSpec) -> None:
 
 
 def test_spend_cut_impulses(cut_spec: ScenarioSpec) -> None:
-    model = compile_model(cut_spec)
+    model = compile_model(cut_spec, LEGACY)
     config = model.player
     assert config is not None
     base = np.ones((1, len(model.layout.edges)))
     trim, counter = impulses(config, model.layout, base, base, (np.array([0.1]), np.array([0.05])))
     assert trim[0, model.layout.index("nvda")] == -0.1
     assert counter[0, model.layout.index("nvda")] == 0.05
-    assert not config.rival_edges.any()
+    assert not config.bonus_edges.any()
 
 
 def test_no_players_no_config(key_spec: ScenarioSpec) -> None:
     spec = key_spec.model_copy(update={"players": []})
-    assert player_config(spec, build_layout(spec), {}) is None
+    rule = LEGACY.templates[spec.shock.shock_class].player
+    assert player_config(spec, build_layout(spec), {}, rule) is None

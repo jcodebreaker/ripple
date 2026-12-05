@@ -15,6 +15,8 @@ from ripple_contracts.refs import (
 )
 from ripple_engine.params.dists import truncated_normal_mean
 from ripple_engine.params.draws import Streams
+from ripple_engine.params.registry import LEGACY
+from ripple_engine.params.windows import Window
 from ripple_engine.plan.model import compile_model, slot_ref
 from ripple_engine.plan.sampling import draw, fix_slot, mean_draws, redraw, simulation_seed
 from ripple_engine.spec.build import with_hash
@@ -48,37 +50,38 @@ def test_uniforms_are_stratified() -> None:
 
 
 def test_adding_a_slot_leaves_other_draws_unchanged(key_spec: ScenarioSpec) -> None:
-    model = compile_model(key_spec)
+    model = compile_model(key_spec, LEGACY)
     trimmed = compile_model(
         key_spec.model_copy(
             update={"slots": [s for s in key_spec.slots if s.slot_id != str(MAGNITUDE)]}
-        )
+        ),
+        LEGACY,
     )
     full, short = draw(model, Streams(5), 300), draw(trimmed, Streams(5), 300)
     assert np.array_equal(full.exposure, short.exposure)
-    assert np.array_equal(full.z["firm1"], short.z["firm1"])
+    assert np.array_equal(full.z[Window.FIRM_REACTION], short.z[Window.FIRM_REACTION])
 
 
 def test_draw_shapes_and_ranges(cut_spec: ScenarioSpec) -> None:
-    model = compile_model(cut_spec)
+    model = compile_model(cut_spec, LEGACY)
     draws = draw(model, Streams(3), 200)
     edges = len(model.layout.edges)
     assert draws.exposure.shape == (200, edges)
     assert np.all((draws.exposure >= 0.0) & (draws.exposure <= 1.0))
     assert set(np.unique(draws.exists)) <= {0.0, 1.0}
     assert set(np.unique(draws.sign)) <= {-1.0, 1.0}
-    assert np.all(draws.params.network.kappa_supplier >= 0.0)
+    assert np.all(draws.params.network.kappas[EdgeType.SUPPLIER] >= 0.0)
     assert np.all((draws.params.network.delta_hop >= 0.1) & (draws.params.network.delta_hop <= 0.9))
     assert np.all(draws.magnitude == 0.2)
 
 
 def test_mean_draws_use_means(key_spec: ScenarioSpec) -> None:
-    model = compile_model(key_spec)
+    model = compile_model(key_spec, LEGACY)
     means = mean_draws(model)
     assert means.n == 1
     assert means.policy_expected
     assert means.priced_in[0] == pytest.approx(0.05)
-    assert means.z["firm1"][0] == model.reaction.windows["firm1"].mu
+    assert means.z[Window.FIRM_REACTION][0] == model.reaction.windows[Window.FIRM_REACTION].mu
     rival = [i for i, e in enumerate(model.layout.edges) if e.type == "rival"]
     assert means.sign[0, rival[0]] == pytest.approx(-0.2)
 
@@ -87,14 +90,14 @@ def test_mean_draws_truncate_and_clip_through_the_handles(key_spec: ScenarioSpec
     moved = {"kappa_supplier": normal(-0.5, 1.0), "delta_hop": normal(2.0, 0.1)}
     params = [p.model_copy(update={"dist": moved.get(p.name, p.dist)}) for p in key_spec.params]
     spec = with_hash(key_spec.model_copy(update={"params": params}))
-    network = mean_draws(compile_model(spec)).params.network
-    assert network.kappa_supplier[0] == pytest.approx(truncated_normal_mean(-0.5, 1.0))
-    assert network.kappa_supplier[0] > 0.0
+    network = mean_draws(compile_model(spec, LEGACY)).params.network
+    assert network.kappas[EdgeType.SUPPLIER][0] == pytest.approx(truncated_normal_mean(-0.5, 1.0))
+    assert network.kappas[EdgeType.SUPPLIER][0] > 0.0
     assert network.delta_hop[0] == 0.9
 
 
 def test_fix_slot_replaces_only_that_slot(key_spec: ScenarioSpec) -> None:
-    model = compile_model(key_spec)
+    model = compile_model(key_spec, LEGACY)
     draws = draw(model, Streams(9), 100)
     edge = model.layout.edges[0]
     fields: tuple[EdgeField, ...] = ("exposure", "exists")
@@ -108,7 +111,8 @@ def test_fix_slot_replaces_only_that_slot(key_spec: ScenarioSpec) -> None:
     assert np.all(fix_slot(draws, model, PRICED_IN).priced_in == pytest.approx(0.05))
     assert np.all(fix_slot(draws, model, MAGNITUDE).magnitude == 0.0)
     assert np.all(
-        fix_slot(draws, model, ANALOGUES).z["firm20"] == model.reaction.windows["firm20"].mu
+        fix_slot(draws, model, ANALOGUES).z[Window.FIRM_DRIFT]
+        == model.reaction.windows[Window.FIRM_DRIFT].mu
     )
     assert fix_slot(draws, model, PolicySlot("peer_buyers")).policy_expected
     absent = EdgeId("absent", "edge", EdgeType.SUPPLIER)
@@ -142,7 +146,7 @@ def test_redraw_matches_a_full_draw(key_spec: ScenarioSpec, slot_id: str) -> Non
     if slot_id == str(ANALOGUES):
         changed = few_events(key_spec, 2)
     streams = Streams(11)
-    model, other = compile_model(key_spec), compile_model(changed)
+    model, other = compile_model(key_spec, LEGACY), compile_model(changed, LEGACY)
     fresh = redraw(draw(model, streams, 64), other, streams, ref)
     full = draw(other, streams, 64)
     for name in ("exposure", "exists", "sign", "priced_in", "magnitude", "policy_u"):
@@ -152,6 +156,6 @@ def test_redraw_matches_a_full_draw(key_spec: ScenarioSpec, slot_id: str) -> Non
 
 def test_magnitude_and_priced_in_use_separate_streams(cut_spec: ScenarioSpec) -> None:
     spec = set_slot(cut_spec, MAGNITUDE, beta(0.2, 20.0))
-    draws = draw(compile_model(spec), Streams(6), 4000)
+    draws = draw(compile_model(spec, LEGACY), Streams(6), 4000)
     assert np.unique(draws.magnitude).size > 100
     assert abs(np.corrcoef(draws.magnitude, draws.priced_in)[0, 1]) < 0.1

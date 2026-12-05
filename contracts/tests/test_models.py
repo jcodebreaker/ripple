@@ -7,14 +7,17 @@ from pydantic import ValidationError
 from ripple_contracts.enums import EdgeType, ExposureBasis, ResearchMode, Stage
 from ripple_contracts.models import (
     CONTRACT_VERSION,
+    Band,
     Budget,
     Driver,
     Edge,
+    QuantileSeries,
     RunEvent,
     RunStarted,
     SimSnapshot,
     Snapshot,
 )
+from ripple_contracts.value_refs import EFFECT_QUANTILES, QUANTILE_PROBABILITY, TOTAL_QUANTILES
 from ripple_testing.engine import edge
 
 EXAMPLE = Path(__file__).parent / "fixtures" / "snapshot_example.json"
@@ -87,3 +90,9 @@ def test_run_event_rejects_unknown_type() -> None:
     raw = '{"run_id":"r","seq":1,"ts":"2026-12-04T00:00:00Z","event":{"type":"nope"}}'
     with pytest.raises(ValidationError):
         RunEvent.model_validate_json(raw)
+
+
+def test_quantile_columns_match_the_value_grammar() -> None:
+    assert tuple(QuantileSeries.model_fields) == EFFECT_QUANTILES
+    assert tuple(Band.model_fields) == TOTAL_QUANTILES
+    assert tuple(QUANTILE_PROBABILITY) == EFFECT_QUANTILES

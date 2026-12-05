@@ -18,7 +18,8 @@ from ripple_engine.errors import InvalidSpecError
 from ripple_engine.params import dists
 from ripple_engine.params.players import build_player, player_policy_slot
 from ripple_engine.params.priors import overlay, prior_params, theme_vol_param
-from ripple_engine.params.resolve import resolve
+from ripple_engine.params.registry import Registry
+from ripple_engine.params.resolve import calibration_means, resolve
 from ripple_engine.spec.routes import MAX_HOPS, Route, find_routes, timing
 from ripple_engine.spec.slots import edge_slots, shock_slots
 
@@ -77,18 +78,21 @@ def _graph(
     return entities, states, routes, sorted(edges, key=lambda e: e.edge_id)
 
 
-def build_spec(shock: Shock, kb: KnowledgeBase, run_id: str) -> ScenarioSpec:
+def build_spec(shock: Shock, kb: KnowledgeBase, run_id: str, registry: Registry) -> ScenarioSpec:
     entities, states, routes, edges = _graph(shock, kb)
     nodes = _nodes(entities, states, routes)
     params = build_params(kb)
-    resolved = resolve(params, shock)
+    resolved = resolve(params, shock, registry.link_kinds)
+    template = registry.template(shock.shock_class)
     events = kb.events(shock.shock_class)
     names = {k: entities[k].short_name for k in routes}
-    slots = [s for edge in edges for s in edge_slots(edge, names, shock.as_of)]
-    slots.extend(shock_slots(shock, events, dists.mean(resolved.kernels.reaction.m_ref.dist)))
-    player = build_player(shock, [n.entity for n in nodes], edges)
+    slots = [s for edge in edges for s in edge_slots(edge, names, shock.as_of, registry)]
+    m_ref = dists.mean(resolved.kernels.reaction.m_ref.dist)
+    slots.extend(shock_slots(shock, events, m_ref, template))
+    player = build_player(shock, [n.entity for n in nodes], edges, template.player)
     if player is not None:
-        slots.append(player_policy_slot(player, resolved.calibration.lambda_policy))
+        lambda_policy = calibration_means(resolved).lambda_policy
+        slots.append(player_policy_slot(player, lambda_policy))
     spec = ScenarioSpec(
         spec_id=f"{run_id}:s1",
         spec_version=1,

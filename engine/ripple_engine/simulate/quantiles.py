@@ -3,15 +3,14 @@ import math
 import numpy as np
 
 from ripple_contracts.models import Band, QuantileSeries
+from ripple_contracts.value_refs import EFFECT_QUANTILES, QUANTILE_PROBABILITY, TOTAL_QUANTILES
 from ripple_engine.arrays import FloatArray
 from ripple_engine.kernels.timing import FINAL_SESSIONS
 from ripple_engine.units import PERCENT, TRADING_DAYS
 
-QUANTILES = (0.05, 0.10, 0.25, 0.50, 0.75, 0.90, 0.95)
-QUANTILE_NAMES = ("p05", "p10", "p25", "p50", "p75", "p90", "p95")
-BAND = (0.05, 0.10, 0.50, 0.90, 0.95)
-BAND_NAMES = ("p05", "p10", "p50", "p90", "p95")
-MEDIAN = QUANTILE_NAMES.index("p50")
+QUANTILES = tuple(QUANTILE_PROBABILITY[name] for name in EFFECT_QUANTILES)
+BAND = tuple(QUANTILE_PROBABILITY[name] for name in TOTAL_QUANTILES)
+MEDIAN = EFFECT_QUANTILES.index("p50")
 DECIMALS = 6
 
 
@@ -32,12 +31,12 @@ def round_one(value: float) -> float:
 
 
 def quantile_series(values: FloatArray) -> QuantileSeries:
-    columns = {name: rounded(values[i]) for i, name in enumerate(QUANTILE_NAMES)}
+    columns = {name: rounded(values[i]) for i, name in enumerate(EFFECT_QUANTILES)}
     return QuantileSeries(**columns)
 
 
 def band(values: FloatArray) -> Band:
-    columns = {name: rounded(values[i]) for i, name in enumerate(BAND_NAMES)}
+    columns = {name: rounded(values[i]) for i, name in enumerate(TOTAL_QUANTILES)}
     return Band(**columns)
 
 

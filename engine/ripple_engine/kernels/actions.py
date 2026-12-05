@@ -2,13 +2,13 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from ripple_contracts.enums import EdgeType, ShockClass
 from ripple_contracts.models import Player, PolicyTable, ScenarioSpec, Slot
 from ripple_contracts.refs import PolicySlot
 from ripple_engine.arrays import BoolArray, FloatArray, IntArray
 from ripple_engine.errors import InvalidSpecError
 from ripple_engine.kernels.layout import Layout
 from ripple_engine.params.players import ACTION_IDS, policy_matrix
+from ripple_engine.params.registry import Lift, PlayerRule, RivalBonus
 
 MODERATE_FROM = 1.0
 SEVERE_ABOVE = 2.0
@@ -21,9 +21,9 @@ class PlayerConfig:
     table: PolicyTable
     policy: FloatArray
     impulse_edges: BoolArray
-    rival_edges: BoolArray
+    bonus_edges: BoolArray
     propagate_edges: BoolArray
-    shock_class: ShockClass
+    rule: PlayerRule
 
 
 def _table(slots: dict[str, Slot], player: Player) -> PolicyTable:
@@ -49,8 +49,16 @@ def check_members(player: Player, layout: Layout) -> None:
         raise InvalidSpecError(f"player {player.player_id} has {'; '.join(problems)}")
 
 
+def _bonus_edges(layout: Layout, rule: PlayerRule) -> BoolArray:
+    match rule.counter:
+        case Lift():
+            return np.zeros(len(layout.edges), dtype=np.bool_)
+        case RivalBonus(through=through):
+            return np.asarray(layout.of_kinds(through) & layout.from_hub(), dtype=np.bool_)
+
+
 def player_config(
-    spec: ScenarioSpec, layout: Layout, slots: dict[str, Slot]
+    spec: ScenarioSpec, layout: Layout, slots: dict[str, Slot], rule: PlayerRule
 ) -> PlayerConfig | None:
     if not spec.players:
         return None
@@ -58,18 +66,16 @@ def player_config(
     check_members(player, layout)
     table = _table(slots, player)
     chosen = np.array([k in set(player.member_ids) for k in layout.node_ids], dtype=np.bool_)
-    from_members = chosen[layout.src] & layout.of_type(EdgeType.SUPPLIER)
-    key_person = spec.shock.shock_class == ShockClass.KEY_PERSON_DEPARTURE
-    impulse = from_members & (layout.dst == layout.hub) if key_person else from_members
-    rivals = layout.of_type(EdgeType.RIVAL) & layout.from_hub()
+    from_members = chosen[layout.src] & layout.of_kinds(rule.buys_through)
+    impulse = from_members & (layout.dst == layout.hub) if rule.into_origin else from_members
     return PlayerConfig(
         player=player,
         table=table,
         policy=policy_matrix(table),
         impulse_edges=np.asarray(impulse, dtype=np.bool_),
-        rival_edges=rivals if key_person else np.zeros_like(rivals),
+        bonus_edges=_bonus_edges(layout, rule),
         propagate_edges=layout.avoiding(chosen),
-        shock_class=spec.shock.shock_class,
+        rule=rule,
     )
 
 
@@ -94,6 +100,38 @@ def expected(policy: FloatArray, bucket: IntArray, active: BoolArray) -> FloatAr
     return np.where(active[:, None], policy[bucket], hold)
 
 
+@dataclass(frozen=True)
+class Sizing:
+    base: FloatArray
+    exposure: FloatArray
+    cut: FloatArray
+    raise_by: FloatArray
+
+
+def lift(config: PlayerConfig, layout: Layout, sizing: Sizing) -> FloatArray:
+    gain = np.where(config.impulse_edges[None, :], sizing.base * sizing.raise_by[:, None], 0.0)
+    return np.asarray(gain @ layout.scatter, dtype=np.float64)
+
+
+def rival_bonus(
+    config: PlayerConfig, layout: Layout, sizing: Sizing, trim: FloatArray
+) -> FloatArray:
+    share = np.where(config.impulse_edges[None, :], sizing.exposure, 0.0).sum(axis=1)
+    cut = sizing.cut
+    bonus = np.where(config.bonus_edges[None, :], sizing.base * (cut * share)[:, None], 0.0)
+    return np.asarray(trim + bonus @ layout.scatter, dtype=np.float64)
+
+
+def counter_impulse(
+    config: PlayerConfig, layout: Layout, sizing: Sizing, trim: FloatArray
+) -> FloatArray:
+    match config.rule.counter:
+        case Lift():
+            return lift(config, layout, sizing)
+        case RivalBonus():
+            return rival_bonus(config, layout, sizing, trim)
+
+
 def impulses(
     config: PlayerConfig,
     layout: Layout,
@@ -101,15 +139,11 @@ def impulses(
     exposure: FloatArray,
     sizes: tuple[FloatArray, FloatArray],
 ) -> tuple[FloatArray, FloatArray]:
-    cut, lift = sizes
+    cut, raise_by = sizes
     loss = np.where(config.impulse_edges[None, :], -base * cut[:, None], 0.0)
     trim = loss @ layout.scatter
-    if config.shock_class == ShockClass.CUSTOMER_SPEND_CUT:
-        gain = np.where(config.impulse_edges[None, :], base * lift[:, None], 0.0)
-        return trim, gain @ layout.scatter
-    share = np.where(config.impulse_edges[None, :], exposure, 0.0).sum(axis=1)
-    bonus = np.where(config.rival_edges[None, :], base * (cut * share)[:, None], 0.0)
-    return trim, trim + bonus @ layout.scatter
+    sizing = Sizing(base=base, exposure=exposure, cut=cut, raise_by=raise_by)
+    return trim, counter_impulse(config, layout, sizing, trim)
 
 
 def first_impulse(weights: FloatArray, trim: FloatArray, counter: FloatArray) -> FloatArray:

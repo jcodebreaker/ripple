@@ -5,6 +5,7 @@ import numpy as np
 
 from ripple_engine.arrays import FloatArray
 from ripple_engine.params.resolve import Kernels
+from ripple_engine.params.windows import Window
 
 U_EDGE = 1e-15
 
@@ -39,7 +40,7 @@ class Draws:
     sign: FloatArray
     priced_in: FloatArray
     magnitude: FloatArray
-    z: dict[str, FloatArray]
+    z: dict[Window, FloatArray]
     policy_u: FloatArray
     policy_expected: bool
     params: Kernels[FloatArray]

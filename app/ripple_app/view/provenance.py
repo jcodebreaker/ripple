@@ -1,7 +1,6 @@
 from typing import Literal
 
 from ripple_app.view.errors import MalformedValueIdError, UnknownValueError
-from ripple_contracts.enums import ShockClass
 from ripple_contracts.errors import NotFoundError
 from ripple_contracts.models import (
     Driver,
@@ -31,21 +30,10 @@ from ripple_contracts.value_refs import (
     parse_value_ref,
 )
 from ripple_engine.params import dists
-from ripple_engine.params.priors import POOLED_PHI, THEME_VOL
+from ripple_engine.sensitivity.inputs import value_params
 
 type Unit = Literal["pct", "fraction", "usd"]
 type Resolved = tuple[float, Unit, str, list[Driver]]
-
-CHANNEL_PARAMS = {
-    ShockClass.KEY_PERSON_DEPARTURE: ("kernel_gamma", "shrink_kappa0", POOLED_PHI),
-    ShockClass.CUSTOMER_SPEND_CUT: ("kernel_gamma", "shrink_kappa0", "m_ref", THEME_VOL),
-}
-GRAPH_PARAMS = ("exposure_alpha", "delta_hop", "kappa_supplier", "kappa_customer", "kappa_rival")
-LAG_PARAMS = {
-    "immediate": ("tau_immediate_h", "k_immediate"),
-    "next_session": ("tau_next_session_h", "k_next_session"),
-    "drift": ("tau_drift_h", "k_drift"),
-}
 
 
 def _node(snapshot: Snapshot, entity_id: str) -> NodeSeries:
@@ -63,22 +51,14 @@ def _at(series: list[float], index: GridIndex) -> float:
     return series[index]
 
 
-def _columns(node: NodeSeries) -> tuple[dict[str, list[float]], dict[str, list[float]]]:
-    e, t = node.effect, node.total
-    effect = {"p05": e.p05, "p10": e.p10, "p25": e.p25, "p50": e.p50, "p75": e.p75}
-    effect.update({"p90": e.p90, "p95": e.p95})
-    total = {"p05": t.p05, "p10": t.p10, "p50": t.p50, "p90": t.p90, "p95": t.p95}
-    return effect, total
-
-
 def _series(node: NodeSeries, ref: EffectValue | TotalValue | BaselineValue) -> Resolved:
-    effect, total = _columns(node)
+    series: list[float]
     match ref:
         case EffectValue(quantile=q):
-            series = effect[q]
+            series = getattr(node.effect, q)
             text = f"Shock effect on {node.short_name}, {q} of runs"
         case TotalValue(quantile=q):
-            series = total[q]
+            series = getattr(node.total, q)
             text = f"Total move of {node.short_name} with everyday noise, {q} of runs"
         case BaselineValue():
             series = node.baseline.half_width_80
@@ -166,16 +146,10 @@ def _refs(kb: KnowledgeBase, drivers: list[Driver]) -> list[EvidenceRef]:
 def _params(spec: ScenarioSpec, snapshot: Snapshot, ref: ValueRef) -> list[ModelParam]:
     if not isinstance(ref, EffectValue | TotalValue):
         return []
-    table = {p.name: p for p in spec.params}
     node = _node(snapshot, ref.entity_id)
-    names = [*CHANNEL_PARAMS[spec.shock.shock_class], *GRAPH_PARAMS, *LAG_PARAMS[node.lag_class]]
-    names.extend(["kappa_rev", "action_trim_cut", "action_counter_raise", "lambda_policy"])
-    if isinstance(ref, TotalValue):
-        names.append("recalibration")
-    hub_phi = f"phi_theme:{spec.shock.target_id}"
-    if hub_phi in table:
-        names.append(hub_phi)
-    return [table[n] for n in sorted(set(names)) if n in table]
+    table = {p.name: p for p in spec.params}
+    names = value_params(spec, node.entity_id, isinstance(ref, TotalValue))
+    return [table[n] for n in names]
 
 
 def provenance(

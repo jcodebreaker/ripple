@@ -22,6 +22,7 @@ from ripple_engine.kernels.hub_reaction import TParams
 from ripple_engine.params import dists
 from ripple_engine.params.draws import Draws, Streams
 from ripple_engine.params.resolve import Param
+from ripple_engine.params.windows import Window
 from ripple_engine.plan.model import Model
 
 
@@ -82,7 +83,7 @@ def _magnitude(model: Model, streams: Streams, n: int) -> FloatArray:
     return dists.ppf(model.magnitude, streams.uniforms(str(MAGNITUDE), n))
 
 
-def _z(model: Model, streams: Streams, n: int) -> dict[str, FloatArray]:
+def _z(model: Model, streams: Streams, n: int) -> dict[Window, FloatArray]:
     windows = model.reaction.windows
     return {k: _t_draw(t, streams.uniforms(f"{ANALOGUES}:{k}", n)) for k, t in windows.items()}
 

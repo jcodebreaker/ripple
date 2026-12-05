@@ -2,34 +2,39 @@ import math
 
 import numpy as np
 
-from ripple_contracts.enums import ShockClass
 from ripple_engine.arrays import FloatArray
 from ripple_engine.errors import InvalidSpecError
+from ripple_engine.kernels.base import Context, Moves
 from ripple_engine.kernels.hub_reaction import DRIFT_SESSIONS
-from ripple_engine.params.draws import Draws
 from ripple_engine.params.priors import THEME_VOL
+from ripple_engine.params.registry import FollowHub, OwnDraws, Windows
 from ripple_engine.units import PERCENT
 
 
-def theme_moves(
-    shock_class: ShockClass,
-    draws: Draws,
-    hub_moves: tuple[FloatArray, FloatArray],
-    scale: FloatArray,
-) -> tuple[FloatArray, FloatArray]:
-    r1, drift = hub_moves
-    if shock_class == ShockClass.KEY_PERSON_DEPARTURE:
-        phi = draws.params.reaction.phi
-        return phi * r1, phi * drift
+def follow_hub(context: Context, hub: Moves) -> Moves:
+    phi = context.draws.params.reaction.phi
+    return Moves(reaction=phi * hub.reaction, drift=phi * hub.drift)
+
+
+def own_draws(context: Context, windows: Windows) -> Moves:
+    draws = context.draws
     theme_vol = draws.params.reaction.theme_vol
     if theme_vol is None:
-        raise InvalidSpecError(f"a spending cut needs the parameter {THEME_VOL}")
-    sigma = theme_vol * PERCENT * scale
-    first = draws.z["theme1"] * sigma
-    return first, draws.z["theme20"] * sigma * math.sqrt(DRIFT_SESSIONS)
+        raise InvalidSpecError(f"an own-draws sector channel needs the parameter {THEME_VOL}")
+    sigma = theme_vol * PERCENT * context.kept
+    first = draws.z[windows.reaction] * sigma
+    return Moves(reaction=first, drift=draws.z[windows.drift] * sigma * math.sqrt(DRIFT_SESSIONS))
 
 
-def theme_exposure(beta_theme: FloatArray, hub: int) -> FloatArray:
-    betas = np.array(beta_theme, copy=True)
+def sector_moves(context: Context, hub: Moves) -> Moves:
+    match context.template.sector:
+        case FollowHub():
+            return follow_hub(context, hub)
+        case OwnDraws(windows=windows):
+            return own_draws(context, windows)
+
+
+def sector_exposure(beta_sector: FloatArray, hub: int) -> FloatArray:
+    betas = np.array(beta_sector, copy=True)
     betas[hub] = 0.0
     return betas

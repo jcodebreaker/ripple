@@ -20,6 +20,7 @@ from ripple_contracts.results import SimResult
 from ripple_engine import create_engine
 from ripple_engine.kernels.timing import arrival, half_width_80
 from ripple_engine.params.players import ACTION_IDS
+from ripple_engine.params.registry import LEGACY
 from ripple_engine.plan.model import slot_ref
 from ripple_engine.plan.sampling import simulation_seed
 from ripple_engine.sensitivity.coverage import coverage
@@ -273,7 +274,7 @@ def test_voi(any_spec: ScenarioSpec, data: st.DataObject) -> None:
     edge = data.draw(st.sampled_from(any_spec.edges))
     pinned = set_slot(any_spec, EdgeSlot(edge.ref, "exposure"), point(edge.exposure_mean))
     pinned = set_slot(pinned, PRICED_IN, point(0.05))
-    slots = coverage(pinned)
+    slots = coverage(pinned, LEGACY)
     assert all(s.voi is not None and 0.0 <= s.voi <= 1.0 for s in slots)
     voi = {s.slot_id: s.voi for s in slots}
     assert voi[str(EdgeSlot(edge.ref, "exposure"))] == 0.0

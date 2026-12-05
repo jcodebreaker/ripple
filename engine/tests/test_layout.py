@@ -13,7 +13,7 @@ def test_layout_indexes_nodes_and_edges(key_spec: ScenarioSpec) -> None:
     assert layout.n_nodes == len(key_spec.nodes)
     assert len(layout.edges) == len(key_spec.edges)
     assert np.all(layout.scatter.sum(axis=1) == 1.0)
-    assert layout.of_type(EdgeType.RIVAL).sum() == 3
+    assert layout.of_kinds(EdgeType.RIVAL).sum() == 3
     assert layout.from_hub().sum() == 8
     assert layout.index("tsmc") == layout.node_ids.index("tsmc")
     assert layout.sessions[-1] == 21.0

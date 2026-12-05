@@ -14,6 +14,7 @@ from ripple_engine.params.priors import (
     shrink,
     theme_vol_param,
 )
+from ripple_engine.params.registry import LEGACY
 from ripple_engine.params.resolve import resolve
 from ripple_testing import make_shock
 
@@ -118,12 +119,12 @@ def test_theme_vol_param_keeps_observation_count() -> None:
 @pytest.mark.parametrize("shock_class", list(ShockClass))
 def test_priors_cover_every_parameter_the_engine_reads(shock_class: ShockClass) -> None:
     shock = make_shock(shock_class, target_id="nvda")
-    found = resolve([*prior_params(), fitted("phi_theme:nvda", 0.4, 0.1)], shock)
+    found = resolve([*prior_params(), fitted("phi_theme:nvda", 0.4, 0.1)], shock, LEGACY.link_kinds)
     assert found.kernels.reaction.phi.dist == Normal(
         kind=DistKind.NORMAL, params=NormalParams(mu=0.4, sigma=0.1)
     )
     assert found.kernels.network.multiplier.name == f"class_return_multiplier:{shock_class}"
-    assert resolve(prior_params(), shock).kernels.reaction.phi.name == POOLED_PHI
+    assert resolve(prior_params(), shock, LEGACY.link_kinds).kernels.reaction.phi.name == POOLED_PHI
     partial = [p for p in prior_params() if p.name != "delta_hop"]
     with pytest.raises(InvalidSpecError, match="delta_hop"):
-        resolve(partial, shock)
+        resolve(partial, shock, LEGACY.link_kinds)
