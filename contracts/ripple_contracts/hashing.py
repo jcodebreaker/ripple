@@ -28,7 +28,15 @@ def shock_content_id(shock: BaseModel) -> str:
     return f"shk_{content_hash(shock, SHOCK_ID_EXCLUDED)[:SHORT_ID_LENGTH]}"
 
 
-def claim_id(doc_id: str, span: tuple[int, int], slot_id: str, quote: str) -> str:
+def claim_id(
+    doc_id: str,
+    span: tuple[int, int],
+    slot_id: str,
+    quote: str,
+    value_span: tuple[int, int] | None = None,
+) -> str:
     quote_digest = hashlib.sha256(quote.encode("utf-8")).hexdigest()[:SHORT_ID_LENGTH]
     key = f"{doc_id}:{span[0]}:{span[1]}:{slot_id}:{quote_digest}"
+    if value_span is not None:
+        key = f"{key}:{value_span[0]}:{value_span[1]}"
     return f"clm_{hashlib.sha256(key.encode('utf-8')).hexdigest()[:SHORT_ID_LENGTH]}"

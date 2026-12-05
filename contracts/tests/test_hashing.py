@@ -69,3 +69,12 @@ def test_claim_id_separates_slots_and_quotes_sharing_a_span() -> None:
     assert base == claim_id("doc_1", (10, 40), "edge:nvda>skhynix:supplier:exists", "q")
     assert base.startswith("clm_")
     assert len(base) == 20
+
+
+def test_claim_id_separates_values_tied_inside_one_quote() -> None:
+    slot = "edge:msft>anet:customer:exposure"
+    plain = claim_id("doc_1", (10, 90), slot, "q")
+    first = claim_id("doc_1", (10, 90), slot, "q", value_span=(30, 33))
+    second = claim_id("doc_1", (10, 90), slot, "q", value_span=(35, 38))
+    assert len({plain, first, second}) == 3
+    assert first == claim_id("doc_1", (10, 90), slot, "q", value_span=(30, 33))
