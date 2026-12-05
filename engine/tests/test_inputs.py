@@ -38,8 +38,13 @@ def test_unknown_company_is_refused(key_spec: ScenarioSpec) -> None:
         value_params(key_spec, "absent", False)
 
 
-def test_missing_params_are_left_out_not_refused(key_spec: ScenarioSpec) -> None:
-    params = [p for p in key_spec.params if p.name not in {"kappa_rival", "phi_theme_pooled"}]
-    spec = key_spec.model_copy(update={"params": params})
-    found = set(value_params(spec, "amd", False))
-    assert found == SHARED - {"kappa_rival"} | {"k_drift", "tau_drift_h", "phi_theme:nvda"}
+def test_a_missing_parameter_is_refused(key_spec: ScenarioSpec) -> None:
+    params = [p for p in key_spec.params if p.name != "kappa_rival"]
+    with pytest.raises(InvalidSpecError, match="kappa_rival"):
+        value_params(key_spec.model_copy(update={"params": params}), "amd", False)
+
+
+def test_pooled_theme_is_listed_only_when_the_spec_has_it(key_spec: ScenarioSpec) -> None:
+    params = [p for p in key_spec.params if p.name != "phi_theme_pooled"]
+    found = set(value_params(key_spec.model_copy(update={"params": params}), "amd", False))
+    assert found == SHARED | {"k_drift", "tau_drift_h", "phi_theme:nvda"}

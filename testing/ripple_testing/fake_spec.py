@@ -7,10 +7,6 @@ from ripple_contracts.dists import (
     Beta,
     BetaParams,
     Dist,
-    LogNormal,
-    LogNormalParams,
-    Normal,
-    NormalParams,
     Point,
     PointParams,
 )
@@ -20,7 +16,6 @@ from ripple_contracts.enums import (
     EdgeType,
     ExposureBasis,
     LagClass,
-    ParamSource,
     ShockClass,
     SlotKind,
     SlotStatus,
@@ -42,18 +37,11 @@ from ripple_contracts.models import (
 )
 from ripple_contracts.protocols import KnowledgeBase
 from ripple_contracts.refs import ANALOGUES, MAGNITUDE, PRICED_IN, EdgeField, EdgeSlot
+from ripple_engine.params.priors import prior_params
 from ripple_testing.fake_players import build_player, policy_slot
 
 FAST_ONSET = {Calendar.US: 0.05, Calendar.JP: 2.5, Calendar.KR: 2.5, Calendar.TW: 3.5}
 DRIFT_ONSET = {Calendar.US: 17.0, Calendar.JP: 26.5, Calendar.KR: 26.5, Calendar.TW: 27.5}
-PRIOR_PARAMS = (
-    ("exposure_alpha", Point(kind=DistKind.POINT, params=PointParams(value=0.5))),
-    ("delta_hop", Normal(kind=DistKind.NORMAL, params=NormalParams(mu=0.5, sigma=0.1))),
-    (
-        "kappa_rev",
-        LogNormal(kind=DistKind.LOGNORMAL, params=LogNormalParams(median=1.5, sigma=0.5)),
-    ),
-)
 EXPOSURE_LABELS = {
     EdgeType.SUPPLIER: "Share of {dst} sales from {src}",
     EdgeType.CUSTOMER: "Share of {dst} purchases from {src}",
@@ -188,16 +176,7 @@ def _shock_slots(shock: Shock, n_events: int) -> list[Slot]:
 
 
 def _params(kb: KnowledgeBase) -> list[ModelParam]:
-    merged = {
-        name: ModelParam(
-            name=name,
-            dist=dist,
-            source=ParamSource.PRIOR,
-            note="Fake engine prior.",
-            pipeline_version=PIPELINE_VERSION,
-        )
-        for name, dist in PRIOR_PARAMS
-    }
+    merged = {p.name: p for p in prior_params()}
     merged.update({p.name: p for p in kb.model_params()})
     return [merged[k] for k in sorted(merged)]
 

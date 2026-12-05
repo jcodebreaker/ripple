@@ -1,6 +1,5 @@
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass
-from typing import Protocol
 
 from ripple_contracts.dists import Dist
 from ripple_contracts.enums import EdgeType
@@ -105,38 +104,14 @@ class Calibration[T]:
 
 
 @dataclass(frozen=True)
-class Parameters[T]:
-    kernels: Kernels[T]
-    calibration: Calibration[T]
-
-
-class _Lookup[T](Protocol):
-    def param(
-        self, name: str, truncated: bool = False, clip: tuple[float, float] | None = None
-    ) -> T: ...
-
-    def has(self, name: str) -> bool: ...
-
-
-@dataclass(frozen=True)
-class _Names:
-    present: frozenset[str]
-
-    def param(
-        self, name: str, truncated: bool = False, clip: tuple[float, float] | None = None
-    ) -> str:
-        return name
-
-    def has(self, name: str) -> bool:
-        return name in self.present
+class Parameters:
+    kernels: Kernels[Param]
+    calibration: Calibration[Param]
 
 
 @dataclass(frozen=True)
 class _Table:
     rows: dict[str, ModelParam]
-
-    def has(self, name: str) -> bool:
-        return name in self.rows
 
     def param(
         self, name: str, truncated: bool = False, clip: tuple[float, float] | None = None
@@ -147,7 +122,7 @@ class _Table:
         return Param(name=name, dist=found.dist, truncated=truncated, clip=clip)
 
 
-def _network[T](table: _Lookup[T], shock: Shock, link_kinds: tuple[LinkKind, ...]) -> Network[T]:
+def _network(table: _Table, shock: Shock, link_kinds: tuple[LinkKind, ...]) -> Network[Param]:
     return Network(
         kappas={k.id: table.param(k.kappa, truncated=True) for k in link_kinds},
         alpha=table.param("exposure_alpha"),
@@ -157,17 +132,17 @@ def _network[T](table: _Lookup[T], shock: Shock, link_kinds: tuple[LinkKind, ...
     )
 
 
-def _reaction[T](table: _Lookup[T], shock: Shock) -> Reaction[T]:
+def _reaction(table: _Table, shock: Shock) -> Reaction[Param]:
     hub_phi = f"{PHI_PREFIX}{shock.target_id}"
     return Reaction(
         m_ref=table.param("m_ref"),
-        phi=table.param(hub_phi if table.has(hub_phi) else POOLED_PHI),
-        theme_vol=table.param(THEME_VOL) if table.has(THEME_VOL) else None,
+        phi=table.param(hub_phi if hub_phi in table.rows else POOLED_PHI),
+        theme_vol=table.param(THEME_VOL) if THEME_VOL in table.rows else None,
     )
 
 
-def _kernels[T](table: _Lookup[T], shock: Shock, link_kinds: tuple[LinkKind, ...]) -> Kernels[T]:
-    def named(*names: str) -> tuple[T, T, T]:
+def _kernels(table: _Table, shock: Shock, link_kinds: tuple[LinkKind, ...]) -> Kernels[Param]:
+    def named(*names: str) -> tuple[Param, Param, Param]:
         first, second, third = (table.param(n) for n in names)
         return first, second, third
 
@@ -186,9 +161,7 @@ def _kernels[T](table: _Lookup[T], shock: Shock, link_kinds: tuple[LinkKind, ...
     )
 
 
-def _parameters[T](
-    table: _Lookup[T], shock: Shock, link_kinds: tuple[LinkKind, ...]
-) -> Parameters[T]:
+def _parameters(table: _Table, shock: Shock, link_kinds: tuple[LinkKind, ...]) -> Parameters:
     return Parameters(
         kernels=_kernels(table, shock, link_kinds),
         calibration=Calibration(
@@ -201,15 +174,9 @@ def _parameters[T](
 
 def resolve(
     params: Iterable[ModelParam], shock: Shock, link_kinds: tuple[LinkKind, ...]
-) -> Parameters[Param]:
+) -> Parameters:
     return _parameters(_Table({p.name: p for p in params}), shock, link_kinds)
 
 
-def parameter_names(
-    params: Iterable[ModelParam], shock: Shock, link_kinds: tuple[LinkKind, ...]
-) -> Parameters[str]:
-    return _parameters(_Names(frozenset(p.name for p in params)), shock, link_kinds)
-
-
-def calibration_means(parameters: Parameters[Param]) -> Calibration[float]:
+def calibration_means(parameters: Parameters) -> Calibration[float]:
     return parameters.calibration.map(lambda p: dists.mean(p.dist))
