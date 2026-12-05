@@ -1805,46 +1805,69 @@ For an event on `event_date` with symbol S: `sigma_daily` is the EWMA standard d
 
 ### 7.4 The kill test (builder A, `make killtest`)
 
-**Question.** On days when a hub moves sharply, does exposure-weighted propagation rank and sign the moves of the other 41 companies better than sector beta alone? No LLM is involved.
+**Status.** Version 1 of this test (the earlier text of this section) ran on 40 hub-move days from 2022-01-03 to 2026-10-29 and returned `MARGINAL`: mean Spearman 0.049 for M against 0.029 for B1 (gain 0.020, bootstrap probability 0.86, 95% interval −0.016 to 0.057), NDCG@10 0.387 against 0.391. A label-permutation placebo reached that gain in 12.5% of draws, so the gain is not distinguishable from zero. **That result stands and is treated as not passed** (DECISIONS P24): the pause before any external demo applies. Builder A copies the version 1 files unchanged to `data/reports/kill_test_v1.json` and `kill_test_v1.md`. Nothing computed on those 40 days can change that verdict; from now on they are the **development set** and every number from them is labelled exploratory. This section is version 2. It was written before any holdout day was scored and is the pre-registration for the next run (DECISIONS P25–P31).
 
-**Hub-move days.**
+**Question.** On days when a hub moves sharply, do direct, evidenced links to the hub rank and sign the moves of the other companies better than sector beta alone, and better than the same links attached to the wrong companies? No LLM is involved.
+
+**Hub-move days.** Selection is unchanged from version 1, including the abnormal-return definition of section 7.2 for the hub's score, so the candidate list is identical:
 
 1. For each of the 7 hubs and each US session d from 2022-01-03 to the latest date: `score = |AR_hub,d| / σ_hub,d−1`, with σ the EWMA (λ = 0.94) standard deviation of the hub's abnormal return through d−1 (at least 120 observations).
 2. Candidate if `score ≥ 3.0`.
 3. Drop macro days: `|r_SPY,d| ≥ 2 × EWMA σ_SPY,d−1`.
 4. If several hubs qualify on one date, keep the hub with the highest score.
-5. Keep the 40 highest scores. If fewer than 25 remain, lower the threshold to 2.5 and say so in the report. Fewer than 15 days is verdict `INCONCLUSIVE`.
+5. A day needs at least 25 scored names (after the exclusions below); thinner days are skipped and counted.
 
-**Realised target** for neighbour i on hub day d: US-calendar names use `AR_i,d`; TW, KR and JP names use the sum of their abnormal returns on local dates d and d+1 (the hub's news can land on either side of the Asian session). Names with missing data that day are skipped; a day needs at least 25 names.
+**Three day sets.**
+
+| Set | Days | Use |
+|---|---|---|
+| Development | The 40 days of version 1 (the 40 highest scores) | Fitting and exploration only. Never a verdict |
+| Holdout | Every other candidate up to 2026-12-04 (116 candidates less the 40; scores from 3.0 to about 4.7) | Scored **once**, with everything frozen. Gives the verdict |
+| Forward | Every candidate on a US session after 2026-12-04, as it occurs, no cap | Scored with the parameters and the graph version current on that day; cumulative verdict reported at 20 and at 40 days |
+
+The holdout is valid only if nobody has scored a model on those days. Builder A states in the report whether any earlier run, script or notebook touched them; if one did, the holdout verdict is reported as `COMPROMISED` and only the forward set counts. The coordinator commits this section before the holdout is scored; that commit is the registration.
+
+**Realised target** for neighbour i on hub day d.
+
+- US-calendar names: `AR_i,d` as in section 7.2.
+- TW, KR and JP names: the local index is not used, because TSMC, Samsung and SK Hynix dominate their own indexes and adjusting against them removes part of the hub's effect. For local session t let `u(t)` be the latest US session dated strictly before t. `AR^kt_i,t = r_i,t − β^us_i × r_SPY,u(t)`, with `β^us_i` the slope (with intercept) of `r_i,t` on `r_SPY,u(t)` over the 250 local sessions ending 21 sessions before d. The target is `AR^kt_i,t + AR^kt_i,t+1` for the local session t dated d and the next one. The theme beta of these names inside the kill test is the slope of `AR^kt_i,t` on `θ_u(t)` over the same window, and their theme term uses `θ_u(t) + θ_u(t+1)`. `market_state` (section 7.2) is not changed.
+- Names with missing data that day are skipped, as before.
+
+**Scored set.** All entities except the day's hub, less any other hub for which d is one of its own earnings sessions (the filing date in `data/seed/earnings_days.csv` or the next US session, the rule the code already uses for the hub). Reason: that company's move is its own news. Other hubs stay in on all other days. Non-hub earnings dates are not in the seed, so non-hub names are never excluded; this is a stated limitation.
 
 **Predictions** (percent points, all using only data before d for betas and volatilities):
 
 - `B1` sector beta: `ŷ_i = β_theme,i × φ_hub × AR_hub,d`.
-- `B2` naive revenue share: `ŷ_i = e_i,hub × AR_hub,d`, where `e` is the direct `supplier` exposure from the hub and 0 where there is no such edge.
+- `B2` direct revenue share: `ŷ_i = e_i,hub × AR_hub,d`, where `e` is the direct `supplier` exposure from the hub and 0 where there is no such edge. B2 has no fitted parameter.
 - `M` Ripple propagation: `ŷ_i = B1_i + g_i`, where `g` is the three-hop graph channel of section 8.4 with exposure exponent α = 0.5, hop decay δ = 0.5, mean exposures, `p_exists` as a multiplier and `(2 × sign_prior − 1)` as the sign.
+- `B1*` realised sector (reported only, not a forecast): `ŷ_i = β_theme,i × θ_d`. It shows how much the sector move explains once it is known.
 
-**Fitting, leave one day out.** For each test day, fit on all other hub days:
-
-- `φ_hub`: slope through the origin of θ on `AR_hub` across the hub's own days, shrunk toward the pooled slope with prior weight equal to 5 days.
-- `κ_supplier`, `κ_customer`, `κ_rival`: pooled least squares through the origin of the theme-residual target `u_i,d = y_i,d − β_theme,i × θ_d` on the three first-hop features `x_type,i,d = (2 × sign_prior − 1) × p_exists × e^α × AR_hub,d`, one per edge type. Negative estimates are clipped to 0.
+**Fitting.** `φ_hub` and `κ_*` are fitted on the development set only, by the version 1 method with the version 2 target: `φ_hub` is the slope through the origin of θ on `AR_hub` across the hub's own days, shrunk toward the pooled slope with prior weight equal to 5 days; `κ_supplier`, `κ_customer`, `κ_rival` are pooled least squares through the origin of `u_i,d = y_i,d − β_theme,i × θ_d` on `x_type,i,d = (2 × sign_prior − 1) × p_exists × e^α × AR_hub,d`, negative estimates clipped to 0. Standard errors are clustered by day. Inside the development set the fit is leave one day out. For the holdout and the forward set the all-development-days fit is frozen; no holdout or forward day ever enters a fit used to score it.
 
 **Metrics per day, then averaged over days.**
 
-- **Spearman ρ** between `ŷ` and the realised target across neighbours (signed).
-- **NDCG@10**: rank neighbours by `|ŷ|`; gain is the realised `|target|` in percent points; discount `1 / log2(rank + 1)`; normalised by the ideal ordering.
+- **Spearman ρ** between `ŷ` and the realised target across the scored set (signed, average ranks, 0 when either side is constant).
+- **NDCG@10, tie-averaged:** order names by `|ŷ|` descending. Position k has discount `1 / log2(k + 1)` for k ≤ 10 and 0 beyond. Names with equal `|ŷ|` (to 1e-12) that occupy positions a to b each receive the mean discount of positions a to b. `DCG = Σ gain_i × discount_i` with gain the realised `|target|` in percent points; normalised by the DCG of the ideal ordering. This is the expected NDCG over random tie orders and replaces the alphabetical tie-break, which was a bug.
 - Direction hit rate among names with `|ŷ|` in the top 10 (reported, not part of the verdict; rivals reported separately).
 
-**Verdict.**
+**Placebo.** Draw a uniform random permutation of the non-hub entity IDs and apply it to every non-hub endpoint of every edge; hubs keep their place, and prices, betas and targets stay with the true names. Recompute the model on the permuted graph (for M on the development set this includes the leave-one-day-out refit; on the holdout the frozen parameters are used) and its mean Spearman gain over B1. 1,000 permutations, seed 20261204. `p_placebo = (1 + number of permutations with gain ≥ the real gain) / 1001`.
 
-- `PASS` if all three hold: mean ρ(M) − mean ρ(B1) ≥ 0.05; a paired bootstrap over days (10,000 resamples, seed 20261204) gives P(mean ρ(M) > mean ρ(B1)) ≥ 0.90; mean NDCG@10(M) ≥ mean NDCG@10(B1).
-- `MARGINAL` if mean ρ(M) > mean ρ(B1) but a condition above fails.
-- `FAIL` otherwise.
+**Verdict** of a model X against B1 on a day set:
 
-**Report.** `data/reports/kill_test.json` (verdict, thresholds, per-day rows with hub, date, score, n names, ρ and NDCG for B1, B2, M; means; bootstrap interval; fitted parameters; sensitivity results) and `data/reports/kill_test.md` (one-paragraph plain-language verdict first, then the tables). Sensitivities: α = 1.0; first hop only; excluding the hub's earnings days; Asian names excluded. Limitations stated in the report: the latest edge versions are applied to past dates; yfinance is an unofficial source; about 30 to 40 days is a small sample.
+- `PASS` if all four hold: mean ρ(X) − mean ρ(B1) ≥ 0.05; a paired bootstrap over days (10,000 resamples, seed 20261204) gives P(mean ρ(X) > mean ρ(B1)) ≥ 0.90; mean NDCG@10(X) ≥ mean NDCG@10(B1); `p_placebo ≤ 0.05`.
+- `MARGINAL` if the gain is positive and `p_placebo ≤ 0.05` but another condition fails. The links carry signal; the size is unproven.
+- `FAIL` otherwise. A gain that the placebo reaches more than 1 time in 20 is a fail, whatever its sign.
+- `INCONCLUSIVE` with fewer than 15 days.
 
-**After the test**, the same code fits `κ_*` and `φ_hub` on all hub days and writes them to `model_param` with `source = fitted`, standard errors as `normal` sigma and `n_obs`. The engine uses these.
+**Primary and secondary.** The primary, verdict-giving comparison is **B2 against B1 on the holdout**. It was B2, not M, that showed signal on the development set (0.080 against 0.029, placebo percentile 99), and that observation was not pre-registered, so it is a hypothesis until the holdout confirms it. M against B1 gets the same verdict function and is reported as secondary. Reported without a verdict: M with first hop only; suppliers only; customers only; rivals only; theme off; other hubs removed from the scored set on every day; Asian names excluded; α = 1.0; excluding the hub's earnings days. None of these can be promoted to a verdict after the fact.
 
-**If the verdict is `FAIL`:** the build continues, the app shows the verdict in the Track record view, and the coordinator stops before any external demo and takes the pivot question in the architecture (exposure mapping without price ranges) to the user.
+**Null check (test).** In the synthetic world with no graph effect, the verdict function returns `FAIL` on at least 18 of 20 seeds.
+
+**Report.** `data/reports/kill_test.json` and `kill_test.md`, with three blocks: development (exploratory), holdout (verdict), forward (running). Each block: per-day rows with hub, date, score, n names, ρ and NDCG for B1, B2, M, B1*; means; bootstrap interval; placebo mean, 95th percentile and `p_placebo`; verdicts for B2 and M; the reported variants. Fitted parameters with day-clustered standard errors. The markdown opens with one plain-language paragraph giving the holdout verdict. Limitations stated: the latest edge versions are applied to past dates; yfinance is an unofficial source; holdout shocks are smaller than development shocks, so a real effect may look weaker there; non-hub earnings are not excluded; SOXX holds the hubs, so `φ` for nvda and tsmc is partly mechanical (it cannot change B1's ranking within a day, which depends only on `β_theme` and the sign of `φ`, but it overstates the theme channel's size); the holdout's integrity statement.
+
+**Parameters for the engine.** The same code writes the development-set `κ_*` and `φ_hub` to `model_param` with `source = fitted`, day-clustered standard errors as `normal` sigma and `n_obs`. Holdout days are not added to this fit before the holdout is scored.
+
+**What the verdict triggers.** The app shows the version 1 result now and the holdout verdict when it exists, in the Track record view, in plain words. The coordinator makes no external demo until the user has answered item 6 of "Needs the user" in `docs/DECISIONS.md`, which sets what each verdict means for the product.
 
 ---
 
