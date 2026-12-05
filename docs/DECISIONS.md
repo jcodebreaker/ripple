@@ -82,3 +82,4 @@ These resolve small gaps the bootstrap found between the spec and the shared fak
 | P9 | Total band quantiles | `Band` carries `p05`, `p10`, `p50`, `p90`, `p95`. The engine computes all five from its runs; the ledger's `total_p05..p95` copy them at the final horizon. Nothing derives tail quantiles from a distributional assumption |
 | P10 | Credential check | `resolve_research_mode` asks the Anthropic SDK whether it resolved a credential (`AsyncAnthropic()` has a non-empty `api_key` or `auth_token`); Ripple code never reads, logs or stores the key; the probe is injectable for tests |
 | P11 | Query ledger | Research keeps the query ledger in memory per run in Phase 1; no `KnowledgeBase` method is added |
+| P12 | Value IDs for drawer figures | Grammar adds `n:{id}:d:{k}` (driver share), `sc:{id}:hub` (hub median in a scenario) and total quantiles `p05,p50,p95`; every figure carries its own ID and resolves to its own provenance |

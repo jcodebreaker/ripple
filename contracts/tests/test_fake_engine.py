@@ -144,6 +144,7 @@ def test_provenance_resolves_every_value_id_form() -> None:
     spec = make_spec(kb=kb)
     snapshot = ENGINE.simulate(spec, Stage.FINAL, 1, 2000)
     tsmc = next(n for n in snapshot.nodes if n.entity_id == "tsmc")
+    trim = next(s for s in snapshot.scenarios if s.scenario_id == "trim")
     checks = {
         "n:tsmc:e:p50:final": (tsmc.effect.p50[-1], "pct"),
         "n:tsmc:e:p05:3": (tsmc.effect.p05[3], "pct"),
@@ -155,11 +156,18 @@ def test_provenance_resolves_every_value_id_form() -> None:
         "s:shock:priced_in": (0.05, "fraction"),
         "p:peer_buyers:hold": (0.7, "fraction"),
         "sc:trim:p": (0.2, "fraction"),
+        "n:tsmc:t:p05:final": (tsmc.total.p05[-1], "pct"),
+        "n:tsmc:t:p50:4": (tsmc.total.p50[4], "pct"),
+        "n:tsmc:t:p95:final": (tsmc.total.p95[-1], "pct"),
+        "n:tsmc:d:0": (tsmc.drivers[0].share, "fraction"),
+        "sc:trim:hub": (trim.hub_p50_final, "pct"),
     }
     for value_id, (value, unit) in checks.items():
         resolved = ENGINE.provenance(spec, snapshot, value_id, kb)
         assert resolved.value == value
         assert resolved.unit == unit
+    driver = ENGINE.provenance(spec, snapshot, "n:tsmc:d:0", kb)
+    assert driver.drivers == [tsmc.drivers[0]]
     exposure = ENGINE.provenance(spec, snapshot, "n:tsmc:e:p50:final", kb)
     assert exposure.evidence
     assert exposure.evidence[0].quote in kb.document_text(
@@ -177,6 +185,9 @@ def test_provenance_resolves_every_value_id_form() -> None:
         ("n:tsmc:e:p50:x", ValidationFailed),
         ("s:shock:analogues", ValidationFailed),
         ("s:missing", ValidationFailed),
+        ("n:tsmc:d:99", ValidationFailed),
+        ("n:tsmc:t:p25:final", ValidationFailed),
+        ("sc:trim:x", ValidationFailed),
         ("p:peer_buyers:dance", NotFoundError),
         ("sc:dance:p", NotFoundError),
     ],

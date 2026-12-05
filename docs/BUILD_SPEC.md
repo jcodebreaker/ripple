@@ -208,12 +208,14 @@ Bootstrap copies the blocks below verbatim into the named modules of `contracts/
 | Value ID | Meaning |
 |---|---|
 | `n:{entity_id}:e:{q}:{i}` | Effect quantile `q` ∈ `p05,p10,p25,p50,p75,p90,p95` at grid index `i` (or `final`) |
-| `n:{entity_id}:t:{q}:{i}` | Total (effect plus normal noise) quantile `q` ∈ `p10,p90` |
+| `n:{entity_id}:t:{q}:{i}` | Total (effect plus normal noise) quantile `q` ∈ `p05,p10,p50,p90,p95` |
+| `n:{entity_id}:d:{k}` | Share of the node's final effect median attributed to driver `k` (index into `NodeSeries.drivers`) |
 | `n:{entity_id}:b:{i}` | Baseline 80% half-width at grid index `i` |
 | `n:{entity_id}:mcap` | Market value used |
 | `s:{slot_id}` | Mean of a slot's distribution (for example a revenue share) |
 | `p:{player_id}:{action_id}` | Share of runs in which the player chose the action |
 | `sc:{scenario_id}:p` | Scenario probability |
+| `sc:{scenario_id}:hub` | Hub's final effect median within the scenario (`Scenario.hub_p50_final`) |
 
 Text shown to users is a `TextTemplate`: `text` may contain `{{value_id}}` tokens and never literal figures derived from data; the UI substitutes formatted values. Template authors are code, never an LLM, in Phase 1.
 

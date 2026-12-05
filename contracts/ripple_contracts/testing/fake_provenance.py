@@ -41,13 +41,21 @@ def _node_value(node: NodeSeries, parts: list[str]) -> tuple[float, Unit]:
         "p90": effect.p90,
         "p95": effect.p95,
     }
+    total = node.total
+    totals = {
+        "p05": total.p05,
+        "p10": total.p10,
+        "p50": total.p50,
+        "p90": total.p90,
+        "p95": total.p95,
+    }
     match parts:
         case ["e", q, i] if q in quantiles:
             return _at(quantiles[q], i), "pct"
-        case ["t", "p10", i]:
-            return _at(node.total.p10, i), "pct"
-        case ["t", "p90", i]:
-            return _at(node.total.p90, i), "pct"
+        case ["t", q, i] if q in totals:
+            return _at(totals[q], i), "pct"
+        case ["d", k] if k.isdigit() and int(k) < len(node.drivers):
+            return node.drivers[int(k)].share, "fraction"
         case ["b", i]:
             return _at(node.baseline.half_width_80, i), "pct"
         case ["mcap"] if node.mcap_usd is not None:
@@ -87,11 +95,20 @@ def _share(snapshot: Snapshot, player_id: str, action_id: str) -> float:
     raise NotFoundError(f"no share for {player_id}:{action_id}")
 
 
-def _probability(snapshot: Snapshot, scenario_id: str) -> float:
+def _scenario_value(snapshot: Snapshot, scenario_id: str, field: str) -> tuple[float, Unit]:
     for scenario in snapshot.scenarios:
         if scenario.scenario_id == scenario_id:
-            return scenario.probability
+            if field == "hub":
+                return scenario.hub_p50_final, "pct"
+            return scenario.probability, "fraction"
     raise NotFoundError(f"no scenario {scenario_id}")
+
+
+def _node_drivers(node: NodeSeries, parts: list[str]) -> list[Driver]:
+    match parts:
+        case ["d", k]:
+            return [node.drivers[int(k)]]
+    return list(node.drivers)
 
 
 def resolve_value(
@@ -104,13 +121,13 @@ def resolve_value(
         case "n", [entity_id, *parts]:
             node = _node(snapshot, entity_id)
             value, unit = _node_value(node, parts)
-            drivers = list(node.drivers)
+            drivers = _node_drivers(node, parts)
         case "s", _:
             value, drivers = _slot_drivers(spec, rest)
         case "p", [player_id, action_id]:
             value = _share(snapshot, player_id, action_id)
-        case "sc", [scenario_id, "p"]:
-            value = _probability(snapshot, scenario_id)
+        case "sc", [scenario_id, ("p" | "hub") as field]:
+            value, unit = _scenario_value(snapshot, scenario_id, field)
         case _:
             raise ValidationFailed(f"unknown value id {value_id}")
     evidence_ids = [e for d in drivers for e in d.evidence_ids]
