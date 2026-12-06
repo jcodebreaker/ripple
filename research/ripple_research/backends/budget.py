@@ -28,6 +28,10 @@ class RunBudget:
         self._queue: deque[asyncio.Event] = deque()
 
     @property
+    def cap_usd(self) -> float:
+        return self._cap / MICRO
+
+    @property
     def spent_usd(self) -> float:
         return self._spent / MICRO
 

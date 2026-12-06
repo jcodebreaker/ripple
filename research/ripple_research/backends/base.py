@@ -44,6 +44,7 @@ class CallRequest[T: BaseModel]:
     max_tokens: int
     tools: ToolExecutor | None = None
     run_budget: RunBudget | None = None
+    fallbacks: bool = True
 
 
 @dataclass(frozen=True)
@@ -53,6 +54,7 @@ class CallResult[T: BaseModel]:
     cost_usd: float = 0.0
     searches: int = 0
     stop_reason: str | None = None
+    served_model: str | None = None
 
 
 class LLMBackend(Protocol):

@@ -88,7 +88,7 @@ class RecordingBackend:
             FixtureCall(
                 key=request.key,
                 role=request.role,
-                model=result.model,
+                model=result.served_model or result.model,
                 delay_ms=round((self._clock.monotonic() - started) * MS_PER_S),
                 steps=steps,
                 output=result.output.model_dump(mode="json"),

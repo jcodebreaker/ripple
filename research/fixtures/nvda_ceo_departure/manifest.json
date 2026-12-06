@@ -516,6 +516,468 @@
           }
         ]
       }
+    },
+    {
+      "key": "link_judge:0:0",
+      "role": "link_judge",
+      "model": "claude-opus-5-5",
+      "delay_ms": 9000,
+      "output": {
+        "links": [
+          {
+            "edge_id": "nvda>amd:rival",
+            "reach": "yes",
+            "direction": "opposite",
+            "strength": "stronger",
+            "timing": "same_session",
+            "confidence": "medium",
+            "mechanism": "share_shift",
+            "rationale": "A sudden change at the top of Nvidia could push some buyers toward AMD, so the rival may gain.",
+            "link_evidence_ids": [
+              "clm_a5ee156cf5c408b4",
+              "clm_4932ad3f8892bbbd"
+            ],
+            "passage_ids": [
+              "sp1",
+              "sp3"
+            ]
+          },
+          {
+            "edge_id": "nvda>avgo:rival",
+            "reach": "possible",
+            "direction": "opposite",
+            "strength": "typical",
+            "timing": "next_session",
+            "confidence": "low",
+            "mechanism": "share_shift",
+            "rationale": "Custom chip work at Broadcom may look more attractive if Nvidia stumbles.",
+            "link_evidence_ids": [],
+            "passage_ids": [
+              "sp1"
+            ]
+          },
+          {
+            "edge_id": "nvda>meta:customer",
+            "reach": "yes",
+            "direction": "same",
+            "strength": "typical",
+            "timing": "next_session",
+            "confidence": "medium",
+            "mechanism": "read_across",
+            "rationale": "Investors may read trouble at Nvidia as a delay to the hardware Meta is waiting for.",
+            "link_evidence_ids": [
+              "clm_9ae32e317c780ab2"
+            ],
+            "passage_ids": [
+              "sp1",
+              "sp2"
+            ]
+          },
+          {
+            "edge_id": "nvda>msft:customer",
+            "reach": "yes",
+            "direction": "same",
+            "strength": "weaker",
+            "timing": "next_session",
+            "confidence": "medium",
+            "mechanism": "read_across",
+            "rationale": "Microsoft buys from several chip makers, so a leadership change at Nvidia should touch it only lightly.",
+            "link_evidence_ids": [
+              "clm_cd5a5a208105d062"
+            ],
+            "passage_ids": [
+              "sp1",
+              "sp2"
+            ]
+          },
+          {
+            "edge_id": "nvda>mu:supplier",
+            "reach": "possible",
+            "direction": "same",
+            "strength": "typical",
+            "timing": "gradual",
+            "confidence": "low",
+            "mechanism": "demand_volume",
+            "rationale": "Memory orders from Nvidia would only slow if the change at the top disrupted its product plans, which would weigh on Micron.",
+            "link_evidence_ids": [
+              "clm_5e212bddc37c3755"
+            ],
+            "passage_ids": [
+              "sp1"
+            ]
+          },
+          {
+            "edge_id": "nvda>skhynix:supplier",
+            "reach": "yes",
+            "direction": "same",
+            "strength": "typical",
+            "timing": "next_session",
+            "confidence": "medium",
+            "mechanism": "demand_volume",
+            "rationale": "SK Hynix sells high bandwidth memory to Nvidia, so doubts about Nvidia's plans would reach it.",
+            "link_evidence_ids": [
+              "clm_b15f5978132c2a45",
+              "clm_3eea90805fc2cf21"
+            ],
+            "passage_ids": [
+              "sp1",
+              "sp3"
+            ]
+          },
+          {
+            "edge_id": "nvda>smci:customer",
+            "reach": "yes",
+            "direction": "same",
+            "strength": "stronger",
+            "timing": "same_session",
+            "confidence": "medium",
+            "mechanism": "demand_volume",
+            "rationale": "Super Micro builds servers around Nvidia parts and trades closely with Nvidia news.",
+            "link_evidence_ids": [
+              "clm_70b8f55c6ec6e240"
+            ],
+            "passage_ids": [
+              "sp1",
+              "sp3"
+            ]
+          },
+          {
+            "edge_id": "nvda>tsmc:supplier",
+            "reach": "yes",
+            "direction": "same",
+            "strength": "weaker",
+            "timing": "gradual",
+            "confidence": "medium",
+            "mechanism": "demand_volume",
+            "rationale": "TSMC has many large customers, so a leadership change at Nvidia should move it less than the hub.",
+            "link_evidence_ids": [
+              "clm_f1eb577fb7c4eaf6"
+            ],
+            "passage_ids": [
+              "sp1",
+              "sp2"
+            ]
+          }
+        ],
+        "sector": {
+          "call": "with_hub",
+          "strength": "typical",
+          "confidence": "medium",
+          "rationale": "Chip stocks tend to move with Nvidia when its leadership is in doubt.",
+          "passage_ids": [
+            "sp1",
+            "sp3"
+          ]
+        }
+      }
+    },
+    {
+      "key": "link_judge:0:1",
+      "role": "link_judge",
+      "model": "claude-opus-5-5",
+      "delay_ms": 10500,
+      "output": {
+        "links": [
+          {
+            "edge_id": "nvda>amd:rival",
+            "reach": "yes",
+            "direction": "opposite",
+            "strength": "stronger",
+            "timing": "same_session",
+            "confidence": "medium",
+            "mechanism": "share_shift",
+            "rationale": "A sudden change at the top of Nvidia could push some buyers toward AMD, so the rival may gain.",
+            "link_evidence_ids": [
+              "clm_a5ee156cf5c408b4",
+              "clm_4932ad3f8892bbbd"
+            ],
+            "passage_ids": [
+              "sp1",
+              "sp3"
+            ]
+          },
+          {
+            "edge_id": "nvda>avgo:rival",
+            "reach": "possible",
+            "direction": "opposite",
+            "strength": "typical",
+            "timing": "next_session",
+            "confidence": "low",
+            "mechanism": "share_shift",
+            "rationale": "Custom chip work at Broadcom may look more attractive if Nvidia stumbles.",
+            "link_evidence_ids": [],
+            "passage_ids": [
+              "sp1"
+            ]
+          },
+          {
+            "edge_id": "nvda>meta:customer",
+            "reach": "yes",
+            "direction": "same",
+            "strength": "typical",
+            "timing": "next_session",
+            "confidence": "medium",
+            "mechanism": "read_across",
+            "rationale": "Investors may read trouble at Nvidia as a delay to the hardware Meta is waiting for.",
+            "link_evidence_ids": [
+              "clm_9ae32e317c780ab2"
+            ],
+            "passage_ids": [
+              "sp1",
+              "sp2"
+            ]
+          },
+          {
+            "edge_id": "nvda>msft:customer",
+            "reach": "yes",
+            "direction": "same",
+            "strength": "weaker",
+            "timing": "next_session",
+            "confidence": "medium",
+            "mechanism": "read_across",
+            "rationale": "Microsoft buys from several chip makers, so a leadership change at Nvidia should touch it only lightly.",
+            "link_evidence_ids": [
+              "clm_cd5a5a208105d062"
+            ],
+            "passage_ids": [
+              "sp1",
+              "sp2"
+            ]
+          },
+          {
+            "edge_id": "nvda>mu:supplier",
+            "reach": "possible",
+            "direction": "same",
+            "strength": "typical",
+            "timing": "gradual",
+            "confidence": "low",
+            "mechanism": "demand_volume",
+            "rationale": "Memory orders from Nvidia would only slow if the change at the top disrupted its product plans, which would weigh on Micron.",
+            "link_evidence_ids": [
+              "clm_5e212bddc37c3755"
+            ],
+            "passage_ids": [
+              "sp1"
+            ]
+          },
+          {
+            "edge_id": "nvda>skhynix:supplier",
+            "reach": "yes",
+            "direction": "same",
+            "strength": "typical",
+            "timing": "next_session",
+            "confidence": "medium",
+            "mechanism": "demand_volume",
+            "rationale": "SK Hynix sells high bandwidth memory to Nvidia, so doubts about Nvidia's plans would reach it.",
+            "link_evidence_ids": [
+              "clm_b15f5978132c2a45",
+              "clm_3eea90805fc2cf21"
+            ],
+            "passage_ids": [
+              "sp1",
+              "sp3"
+            ]
+          },
+          {
+            "edge_id": "nvda>smci:customer",
+            "reach": "yes",
+            "direction": "same",
+            "strength": "stronger",
+            "timing": "same_session",
+            "confidence": "medium",
+            "mechanism": "demand_volume",
+            "rationale": "Super Micro builds servers around Nvidia parts and trades closely with Nvidia news.",
+            "link_evidence_ids": [
+              "clm_70b8f55c6ec6e240"
+            ],
+            "passage_ids": [
+              "sp1",
+              "sp3"
+            ]
+          },
+          {
+            "edge_id": "nvda>tsmc:supplier",
+            "reach": "yes",
+            "direction": "same",
+            "strength": "weaker",
+            "timing": "gradual",
+            "confidence": "medium",
+            "mechanism": "demand_volume",
+            "rationale": "TSMC has many large customers, so a leadership change at Nvidia should move it less than the hub.",
+            "link_evidence_ids": [
+              "clm_f1eb577fb7c4eaf6"
+            ],
+            "passage_ids": [
+              "sp1",
+              "sp2"
+            ]
+          }
+        ],
+        "sector": {
+          "call": "with_hub",
+          "strength": "typical",
+          "confidence": "medium",
+          "rationale": "Chip stocks tend to move with Nvidia when its leadership is in doubt.",
+          "passage_ids": [
+            "sp1",
+            "sp3"
+          ]
+        }
+      }
+    },
+    {
+      "key": "link_judge:0:2",
+      "role": "link_judge",
+      "model": "claude-opus-5-5",
+      "delay_ms": 12000,
+      "output": {
+        "links": [
+          {
+            "edge_id": "nvda>amd:rival",
+            "reach": "yes",
+            "direction": "opposite",
+            "strength": "stronger",
+            "timing": "same_session",
+            "confidence": "medium",
+            "mechanism": "share_shift",
+            "rationale": "A sudden change at the top of Nvidia could push some buyers toward AMD, so the rival may gain.",
+            "link_evidence_ids": [
+              "clm_a5ee156cf5c408b4",
+              "clm_4932ad3f8892bbbd"
+            ],
+            "passage_ids": [
+              "sp1",
+              "sp3"
+            ]
+          },
+          {
+            "edge_id": "nvda>avgo:rival",
+            "reach": "possible",
+            "direction": "opposite",
+            "strength": "typical",
+            "timing": "next_session",
+            "confidence": "low",
+            "mechanism": "share_shift",
+            "rationale": "Custom chip work at Broadcom may look more attractive if Nvidia stumbles.",
+            "link_evidence_ids": [],
+            "passage_ids": [
+              "sp1"
+            ]
+          },
+          {
+            "edge_id": "nvda>meta:customer",
+            "reach": "yes",
+            "direction": "same",
+            "strength": "typical",
+            "timing": "next_session",
+            "confidence": "medium",
+            "mechanism": "read_across",
+            "rationale": "Investors may read trouble at Nvidia as a delay to the hardware Meta is waiting for.",
+            "link_evidence_ids": [
+              "clm_9ae32e317c780ab2"
+            ],
+            "passage_ids": [
+              "sp1",
+              "sp2"
+            ]
+          },
+          {
+            "edge_id": "nvda>msft:customer",
+            "reach": "yes",
+            "direction": "same",
+            "strength": "weaker",
+            "timing": "next_session",
+            "confidence": "medium",
+            "mechanism": "read_across",
+            "rationale": "Microsoft buys from several chip makers, so a leadership change at Nvidia should touch it only lightly.",
+            "link_evidence_ids": [
+              "clm_cd5a5a208105d062"
+            ],
+            "passage_ids": [
+              "sp1",
+              "sp2"
+            ]
+          },
+          {
+            "edge_id": "nvda>mu:supplier",
+            "reach": "possible",
+            "direction": "same",
+            "strength": "typical",
+            "timing": "gradual",
+            "confidence": "low",
+            "mechanism": "demand_volume",
+            "rationale": "Memory orders from Nvidia would only slow if the change at the top disrupted its product plans, which would weigh on Micron.",
+            "link_evidence_ids": [
+              "clm_5e212bddc37c3755"
+            ],
+            "passage_ids": [
+              "sp1"
+            ]
+          },
+          {
+            "edge_id": "nvda>skhynix:supplier",
+            "reach": "yes",
+            "direction": "same",
+            "strength": "typical",
+            "timing": "next_session",
+            "confidence": "medium",
+            "mechanism": "demand_volume",
+            "rationale": "SK Hynix sells high bandwidth memory to Nvidia, so doubts about Nvidia's plans would reach it.",
+            "link_evidence_ids": [
+              "clm_b15f5978132c2a45",
+              "clm_3eea90805fc2cf21"
+            ],
+            "passage_ids": [
+              "sp1",
+              "sp3"
+            ]
+          },
+          {
+            "edge_id": "nvda>smci:customer",
+            "reach": "yes",
+            "direction": "opposite",
+            "strength": "typical",
+            "timing": "same_session",
+            "confidence": "medium",
+            "mechanism": "share_shift",
+            "rationale": "Super Micro builds servers around Nvidia parts and trades closely with Nvidia news.",
+            "link_evidence_ids": [
+              "clm_70b8f55c6ec6e240"
+            ],
+            "passage_ids": [
+              "sp1",
+              "sp3"
+            ]
+          },
+          {
+            "edge_id": "nvda>tsmc:supplier",
+            "reach": "yes",
+            "direction": "same",
+            "strength": "weaker",
+            "timing": "gradual",
+            "confidence": "medium",
+            "mechanism": "demand_volume",
+            "rationale": "TSMC has many large customers, so a leadership change at Nvidia should move it less than the hub.",
+            "link_evidence_ids": [
+              "clm_f1eb577fb7c4eaf6"
+            ],
+            "passage_ids": [
+              "sp1",
+              "sp2"
+            ]
+          }
+        ],
+        "sector": {
+          "call": "with_hub",
+          "strength": "typical",
+          "confidence": "medium",
+          "rationale": "Chip stocks tend to move with Nvidia when its leadership is in doubt.",
+          "passage_ids": [
+            "sp1",
+            "sp3"
+          ]
+        }
+      }
     }
   ],
   "documents": [

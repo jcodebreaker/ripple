@@ -476,6 +476,264 @@
           }
         ]
       }
+    },
+    {
+      "key": "link_judge:0:0",
+      "role": "link_judge",
+      "model": "claude-opus-5-5",
+      "delay_ms": 9000,
+      "output": {
+        "links": [
+          {
+            "edge_id": "msft>amd:supplier",
+            "reach": "yes",
+            "direction": "same",
+            "strength": "typical",
+            "timing": "next_session",
+            "confidence": "medium",
+            "mechanism": "demand_volume",
+            "rationale": "Microsoft buys accelerators from AMD, so a spending cut would trim those orders.",
+            "link_evidence_ids": [
+              "clm_8b0c7a61735c88d7"
+            ],
+            "passage_ids": [
+              "sp1",
+              "sp4"
+            ]
+          },
+          {
+            "edge_id": "msft>anet:supplier",
+            "reach": "yes",
+            "direction": "same",
+            "strength": "much_stronger",
+            "timing": "same_session",
+            "confidence": "high",
+            "mechanism": "demand_volume",
+            "rationale": "Arista relies heavily on a few cloud buyers, so a cut at Microsoft would hit it hard.",
+            "link_evidence_ids": [],
+            "passage_ids": [
+              "sp1",
+              "sp4"
+            ]
+          },
+          {
+            "edge_id": "msft>nvda:supplier",
+            "reach": "yes",
+            "direction": "same",
+            "strength": "stronger",
+            "timing": "same_session",
+            "confidence": "high",
+            "mechanism": "demand_volume",
+            "rationale": "Microsoft is one of the largest buyers of Nvidia systems, so a spending cut lands directly on Nvidia.",
+            "link_evidence_ids": [
+              "clm_ad37d8b46d15fa51",
+              "clm_b8fa7c1ada6f8574"
+            ],
+            "passage_ids": [
+              "sp1",
+              "sp4"
+            ]
+          },
+          {
+            "edge_id": "msft>vrt:supplier",
+            "reach": "possible",
+            "direction": "same",
+            "strength": "typical",
+            "timing": "gradual",
+            "confidence": "low",
+            "mechanism": "demand_volume",
+            "rationale": "Vertiv sells power and cooling gear for data centers, so fewer new buildings at Microsoft would slow its orders.",
+            "link_evidence_ids": [
+              "clm_2e4a76e5d88a2573"
+            ],
+            "passage_ids": [
+              "sp1"
+            ]
+          }
+        ],
+        "sector": {
+          "call": "with_hub",
+          "strength": "stronger",
+          "confidence": "medium",
+          "rationale": "A spending cut at Microsoft would make investors doubt the whole data center build out.",
+          "passage_ids": [
+            "sp1",
+            "sp4"
+          ]
+        }
+      }
+    },
+    {
+      "key": "link_judge:0:1",
+      "role": "link_judge",
+      "model": "claude-opus-5-5",
+      "delay_ms": 10500,
+      "output": {
+        "links": [
+          {
+            "edge_id": "msft>amd:supplier",
+            "reach": "yes",
+            "direction": "same",
+            "strength": "typical",
+            "timing": "next_session",
+            "confidence": "medium",
+            "mechanism": "demand_volume",
+            "rationale": "Microsoft buys accelerators from AMD, so a spending cut would trim those orders.",
+            "link_evidence_ids": [
+              "clm_8b0c7a61735c88d7"
+            ],
+            "passage_ids": [
+              "sp1",
+              "sp4"
+            ]
+          },
+          {
+            "edge_id": "msft>anet:supplier",
+            "reach": "yes",
+            "direction": "same",
+            "strength": "much_stronger",
+            "timing": "same_session",
+            "confidence": "high",
+            "mechanism": "demand_volume",
+            "rationale": "Arista relies heavily on a few cloud buyers, so a cut at Microsoft would hit it hard.",
+            "link_evidence_ids": [],
+            "passage_ids": [
+              "sp1",
+              "sp4"
+            ]
+          },
+          {
+            "edge_id": "msft>nvda:supplier",
+            "reach": "yes",
+            "direction": "same",
+            "strength": "stronger",
+            "timing": "same_session",
+            "confidence": "high",
+            "mechanism": "demand_volume",
+            "rationale": "Microsoft is one of the largest buyers of Nvidia systems, so a spending cut lands directly on Nvidia.",
+            "link_evidence_ids": [
+              "clm_ad37d8b46d15fa51",
+              "clm_b8fa7c1ada6f8574"
+            ],
+            "passage_ids": [
+              "sp1",
+              "sp4"
+            ]
+          },
+          {
+            "edge_id": "msft>vrt:supplier",
+            "reach": "possible",
+            "direction": "unclear",
+            "strength": "typical",
+            "timing": "gradual",
+            "confidence": "low",
+            "mechanism": "demand_volume",
+            "rationale": "Vertiv sells power and cooling gear for data centers, so fewer new buildings at Microsoft would slow its orders.",
+            "link_evidence_ids": [
+              "clm_2e4a76e5d88a2573"
+            ],
+            "passage_ids": [
+              "sp1"
+            ]
+          }
+        ],
+        "sector": {
+          "call": "with_hub",
+          "strength": "stronger",
+          "confidence": "medium",
+          "rationale": "A spending cut at Microsoft would make investors doubt the whole data center build out.",
+          "passage_ids": [
+            "sp1",
+            "sp4"
+          ]
+        }
+      }
+    },
+    {
+      "key": "link_judge:0:2",
+      "role": "link_judge",
+      "model": "claude-opus-5-5",
+      "delay_ms": 12000,
+      "output": {
+        "links": [
+          {
+            "edge_id": "msft>amd:supplier",
+            "reach": "yes",
+            "direction": "same",
+            "strength": "typical",
+            "timing": "next_session",
+            "confidence": "medium",
+            "mechanism": "demand_volume",
+            "rationale": "Microsoft buys accelerators from AMD, so a spending cut would trim those orders.",
+            "link_evidence_ids": [
+              "clm_8b0c7a61735c88d7"
+            ],
+            "passage_ids": [
+              "sp1",
+              "sp4"
+            ]
+          },
+          {
+            "edge_id": "msft>anet:supplier",
+            "reach": "yes",
+            "direction": "same",
+            "strength": "much_stronger",
+            "timing": "same_session",
+            "confidence": "high",
+            "mechanism": "demand_volume",
+            "rationale": "Arista relies heavily on a few cloud buyers, so a cut at Microsoft would hit it hard.",
+            "link_evidence_ids": [],
+            "passage_ids": [
+              "sp1",
+              "sp4"
+            ]
+          },
+          {
+            "edge_id": "msft>nvda:supplier",
+            "reach": "yes",
+            "direction": "same",
+            "strength": "stronger",
+            "timing": "same_session",
+            "confidence": "high",
+            "mechanism": "demand_volume",
+            "rationale": "Microsoft is one of the largest buyers of Nvidia systems, so a spending cut lands directly on Nvidia.",
+            "link_evidence_ids": [
+              "clm_ad37d8b46d15fa51",
+              "clm_b8fa7c1ada6f8574"
+            ],
+            "passage_ids": [
+              "sp1",
+              "sp4"
+            ]
+          },
+          {
+            "edge_id": "msft>vrt:supplier",
+            "reach": "possible",
+            "direction": "opposite",
+            "strength": "typical",
+            "timing": "gradual",
+            "confidence": "low",
+            "mechanism": "demand_volume",
+            "rationale": "Vertiv sells power and cooling gear for data centers, so fewer new buildings at Microsoft would slow its orders.",
+            "link_evidence_ids": [
+              "clm_2e4a76e5d88a2573"
+            ],
+            "passage_ids": [
+              "sp1"
+            ]
+          }
+        ],
+        "sector": {
+          "call": "with_hub",
+          "strength": "stronger",
+          "confidence": "medium",
+          "rationale": "A spending cut at Microsoft would make investors doubt the whole data center build out.",
+          "passage_ids": [
+            "sp1",
+            "sp4"
+          ]
+        }
+      }
     }
   ],
   "documents": [

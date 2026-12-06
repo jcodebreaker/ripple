@@ -145,7 +145,7 @@ containers = ["ripple_research"]
 exhaustive = false
 layers = [
     "run",
-    "agents | profile | question",
+    "agents | judge | profile | question",
     "slots",
     "verify",
     "state",

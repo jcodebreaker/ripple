@@ -104,6 +104,7 @@ class LiveSession[T: BaseModel]:
         self.searches = 0
         self.stop: str | None = None
         self.model = request.model
+        self.served: str | None = None
 
 
 class LiveBackend:
@@ -177,6 +178,7 @@ class LiveBackend:
         session.cost += cost
         session.searches += web_searches(message)
         session.model = priced_model(message.model, request.model)
+        session.served = message.model
         session.budget.record_turn(output_tokens, cost)
         self._log.info("model_call", key=request.key, model=session.model, cost_usd=cost)
         if budget is not None:
@@ -245,4 +247,5 @@ class LiveBackend:
             cost_usd=session.cost,
             searches=session.searches,
             stop_reason=session.stop,
+            served_model=session.served,
         )

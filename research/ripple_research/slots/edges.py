@@ -2,7 +2,7 @@ from collections.abc import Iterable, Sequence
 from datetime import date
 
 from ripple_contracts.dists import Bernoulli, BernoulliParams, Beta, BetaParams, Dist
-from ripple_contracts.enums import DistKind, SlotKind, SlotStatus
+from ripple_contracts.enums import AgentRole, DistKind, SlotKind, SlotStatus
 from ripple_contracts.models import Edge, Slot
 from ripple_research.slotref import edge_ref
 
@@ -36,11 +36,22 @@ def derived_slot(slot: Slot, edge: Edge, as_of: date) -> Slot:
     )
 
 
+JUDGE_OWNER = AgentRole.LINK_JUDGE.value
+JUDGE_KINDS = frozenset({SlotKind.EDGE_REACH, SlotKind.EDGE_GAIN})
+
+
+def judge_owned(slot: Slot) -> bool:
+    return slot.owner == JUDGE_OWNER or slot.kind in JUDGE_KINDS
+
+
 def refresh_edge_slots(slots: Sequence[Slot], edges: Iterable[Edge], as_of: date) -> list[Slot]:
     by_edge = {e.edge_id: e for e in edges}
     refreshed: list[Slot] = []
     for slot in slots:
         ref = edge_ref(slot.slot_id)
         edge = by_edge.get(str(ref.edge)) if ref is not None else None
-        refreshed.append(slot if edge is None else derived_slot(slot, edge, as_of))
+        if edge is None or judge_owned(slot):
+            refreshed.append(slot)
+        else:
+            refreshed.append(derived_slot(slot, edge, as_of))
     return refreshed

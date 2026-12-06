@@ -18,12 +18,18 @@ from ripple_contracts.models import (
 from ripple_contracts.protocols import Engine, FilingSource, KnowledgeBase
 from ripple_contracts.settings import Settings
 from ripple_research.agents.planner import gap_slot
-from ripple_research.backends.budget import RunBudget
 from ripple_research.errors import error_code
 from ripple_research.profile import ProfileServices, refresh_if_stale
 from ripple_research.question.structurer import structure
 from ripple_research.roles import MAX_ROUNDS, ROUND_DEADLINE_S, max_agents
-from ripple_research.run.fork import run_fork
+from ripple_research.run.fork import finish_fork, fork_spec
+from ripple_research.run.judging import (
+    PendingJudgement,
+    join_judge,
+    mark_from_parent,
+    run_budgets,
+    start_judge,
+)
 from ripple_research.run.ledger import ledger_entry
 from ripple_research.run.mode import resolve_research_mode
 from ripple_research.run.round import research_round
@@ -31,7 +37,7 @@ from ripple_research.run.setup import ResearchSetup, SetupConfig, live_setup, of
 from ripple_research.run.simulate import RESEARCH_SKIPPED, Simulated, simulate
 from ripple_research.run.specs import commit_spec, save_first_spec
 from ripple_research.search.service import SearchService
-from ripple_research.state.context import RunContext
+from ripple_research.state.context import JudgeServices, RunContext
 from ripple_research.state.documents import DocumentStore
 from ripple_research.state.event_log import EventLog, slot_status
 from ripple_research.viewer import Viewer
@@ -49,6 +55,7 @@ class Services:
     settings: Settings
     setup: SetupConfig
     profiles: ProfileServices | None = None
+    judging: JudgeServices | None = None
 
 
 def budget_summary(settings: Settings) -> Budget:
@@ -89,11 +96,21 @@ def recoverable(context: RunContext, error: RippleError) -> None:
     context.log.emit(RunError(code=error_code(error), message=str(error), recoverable=True))
 
 
-async def research(context: RunContext, v0: Simulated) -> Simulated:
-    last = v0
+async def first_round(context: RunContext) -> tuple[bool, PendingJudgement | None]:
     try:
-        if not await research_round(context, 1):
-            return last
+        ran = await research_round(context, 1)
+    except RippleError as error:
+        recoverable(context, error)
+        return False, start_judge(context)
+    return ran, start_judge(context)
+
+
+async def research(context: RunContext, v0: Simulated) -> tuple[Simulated, PendingJudgement | None]:
+    last = v0
+    ran, pending = await first_round(context)
+    if not ran:
+        return last, pending
+    try:
         last = simulate(context, Stage.V1, 1, v0)
         apply_coverage(context)
         gaps = any(gap_slot(s) for s in context.working_spec().slots)
@@ -101,7 +118,11 @@ async def research(context: RunContext, v0: Simulated) -> Simulated:
             await research_round(context, 2)
     except RippleError as error:
         recoverable(context, error)
-    return last
+    except BaseException:
+        if pending is not None:
+            await pending.cancel()
+        raise
+    return last, pending
 
 
 def finish(context: RunContext, previous: Simulated, flags: list[str]) -> None:
@@ -114,7 +135,7 @@ def finish(context: RunContext, previous: Simulated, flags: list[str]) -> None:
         RunDone(
             final_version=final.version,
             ledger_id=entry.ledger_id,
-            cost_usd=context.budget.measured_usd,
+            cost_usd=context.measured_usd(),
             duration_s=context.clock.monotonic() - context.started,
             searches=context.searches,
             unfilled_slot_ids=unfilled,
@@ -129,6 +150,7 @@ class ResearchOrchestrator:
     def _context(self, request: RunRequest) -> RunContext:
         services = self._services
         clock = services.setup.clock
+        budget, judge_budget = run_budgets(services.settings, services.judging)
         return RunContext(
             request=request,
             settings=services.settings,
@@ -140,7 +162,9 @@ class ResearchOrchestrator:
             log=EventLog(request.run_id, clock),
             mode=resolve_research_mode(services.settings, services.setup.credentials),
             backend=None,
-            budget=RunBudget(services.settings.cost_cap_usd),
+            budget=budget,
+            judge_budget=judge_budget,
+            judging=services.judging,
             started=clock.monotonic(),
         )
 
@@ -204,6 +228,15 @@ class ResearchOrchestrator:
             message = f"could not write the recorded fixture: {error.strerror}"
             context.log.emit(RunError(code="record_failed", message=message, recoverable=True))
 
+    async def _fork(self, context: RunContext, parent_run_id: str) -> None:
+        latest = fork_spec(context, parent_run_id)
+        judged = context.judging is not None and context.settings.judge_enabled
+        if judged and self._live(context) is None:
+            self._offline(context)
+        pending = mark_from_parent(context, start_judge(context), latest)
+        await join_judge(context, pending)
+        finish_fork(context, parent_run_id, latest)
+
     async def _steps(self, context: RunContext) -> None:
         request = context.request
         context.log.emit(
@@ -215,7 +248,7 @@ class ResearchOrchestrator:
             )
         )
         if request.parent_run_id is not None:
-            await run_fork(context, request.parent_run_id)
+            await self._fork(context, request.parent_run_id)
             return
         live = self._live(context)
         shock, notes = await structure(context)
@@ -228,9 +261,11 @@ class ResearchOrchestrator:
         context.log.emit(slot_status(context.working_spec().slots))
         setup = live if live is not None else self._offline(context)
         if setup.backend is None:
+            await join_judge(context, start_judge(context))
             finish(context, v0, [RESEARCH_SKIPPED])
             return
-        last = await research(context, v0)
+        last, pending = await research(context, v0)
+        await join_judge(context, pending)
         self._record(context, setup)
         apply_coverage(context)
         finish(context, last, [])

@@ -64,7 +64,7 @@ def create_args[T: BaseModel](request: CallRequest[T], allow_tools: bool) -> Cre
     choice: BetaToolChoiceParam | None = None
     if tools:
         choice = {"type": "auto"} if allow_tools else {"type": "none"}
-    fallback = request.model in FALLBACK_MODELS
+    fallback = request.fallbacks and request.model in FALLBACK_MODELS
     return CreateArgs(
         model=request.model,
         max_tokens=request.max_tokens,

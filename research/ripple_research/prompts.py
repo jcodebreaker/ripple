@@ -1,6 +1,18 @@
 from importlib import resources
 
-PROMPT_NAMES = frozenset({"structurer", "planner", "link", "analogue", "player", "extractor"})
+PROMPT_NAMES = frozenset(
+    {
+        "structurer",
+        "planner",
+        "link",
+        "analogue",
+        "player",
+        "extractor",
+        "link_judge",
+        "link_judge_user",
+        "recall_probe",
+    }
+)
 
 
 def load_prompt(name: str) -> str:

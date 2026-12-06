@@ -10,6 +10,7 @@ from ripple_app.api.app import Builder, create_app
 from ripple_app.api.server import build_server
 from ripple_app.container import build_real_container
 from ripple_app.errors import ContainerError
+from ripple_app.judging import judge_gauge, judge_pilot
 from ripple_app.log import configure_logging, get_logger
 from ripple_app.profiles import profile_cli
 from ripple_contracts.models import RunRequest
@@ -74,6 +75,10 @@ def research(
 
 
 cli.add_typer(profile_cli, name="profile")
+cli.command(name="judge-pilot", help="Judge after-cutoff hub days and seal them.")(judge_pilot)
+cli.command(name="judge-gauge", help="One-time contamination gauge on before-cutoff days.")(
+    judge_gauge
+)
 
 
 def main() -> None:

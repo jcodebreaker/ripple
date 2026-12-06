@@ -2,6 +2,7 @@ from dataclasses import dataclass
 from typing import Literal
 
 from ripple_contracts.enums import AgentRole, SlotKind
+from ripple_contracts.judgement import JudgeEffort
 
 type Effort = Literal["low", "medium", "high"]
 
@@ -27,6 +28,12 @@ class RoleConfig:
 
 
 REQUEST_MAX_TOKENS = 16_000
+JUDGE_MAX_TOKENS = 12_000
+JUDGE_DEADLINE_S = 120.0
+JUDGE_CALL_BUDGET_USD = 0.40
+JUDGE_SAMPLES = 3
+JUDGE_BATCH_SIZE = 14
+JUDGE_EFFORT: JudgeEffort = "medium"
 ROLE_TABLE: dict[AgentRole, RoleConfig] = {
     AgentRole.STRUCTURER: RoleConfig(
         AgentRole.STRUCTURER, SONNET, "low", REQUEST_MAX_TOKENS, 16_000, 0, 30.0, 0.1, False
@@ -70,7 +77,19 @@ ROLE_TABLE: dict[AgentRole, RoleConfig] = {
     AgentRole.EXTRACTOR: RoleConfig(
         AgentRole.EXTRACTOR, HAIKU, "low", REQUEST_MAX_TOKENS, 16_000, 0, 30.0, 0.05, False
     ),
+    AgentRole.LINK_JUDGE: RoleConfig(
+        AgentRole.LINK_JUDGE,
+        OPUS,
+        JUDGE_EFFORT,
+        JUDGE_MAX_TOKENS,
+        JUDGE_MAX_TOKENS,
+        0,
+        JUDGE_DEADLINE_S,
+        JUDGE_CALL_BUDGET_USD,
+        False,
+    ),
 }
+JUDGE_ROLES = frozenset({AgentRole.LINK_JUDGE})
 
 GAP_LINK_DEADLINE_S = 45.0
 ROUND_DEADLINE_S = 90.0
@@ -98,8 +117,12 @@ def role_config(role: AgentRole) -> RoleConfig:
     return ROLE_TABLE[role]
 
 
-def model_ids() -> dict[str, str]:
-    return {str(role): config.model for role, config in ROLE_TABLE.items()}
+def model_ids(judged: bool = False) -> dict[str, str]:
+    return {
+        str(role): config.model
+        for role, config in ROLE_TABLE.items()
+        if judged or role not in JUDGE_ROLES
+    }
 
 
 def model_cutoffs() -> dict[str, str]:

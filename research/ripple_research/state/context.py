@@ -2,7 +2,13 @@ from dataclasses import dataclass, field
 
 from ripple_contracts.enums import ResearchMode
 from ripple_contracts.models import Entity, RunRequest, ScenarioSpec, Slot
-from ripple_contracts.protocols import Engine, FilingSource, KnowledgeBase
+from ripple_contracts.protocols import (
+    Engine,
+    FilingSource,
+    JudgementApplier,
+    JudgementStore,
+    KnowledgeBase,
+)
 from ripple_contracts.settings import Settings
 from ripple_research.backends.base import LLMBackend
 from ripple_research.backends.budget import RunBudget
@@ -13,6 +19,12 @@ from ripple_research.state.documents import DocumentStore
 from ripple_research.state.event_log import EventLog
 from ripple_research.state.queries import QueryLedger
 from ripple_research.viewer import Viewer
+
+
+@dataclass(frozen=True)
+class JudgeServices:
+    applier: JudgementApplier
+    store: JudgementStore
 
 
 @dataclass
@@ -37,6 +49,8 @@ class RunContext:
     entities: dict[str, Entity] = field(default_factory=dict)
     round_deadline_s: float = ROUND_DEADLINE_S
     round_started: float | None = None
+    judging: JudgeServices | None = None
+    judge_budget: RunBudget | None = None
 
     @property
     def run_id(self) -> str:
@@ -59,6 +73,10 @@ class RunContext:
         if entity_id not in self.entities:
             self.entities[entity_id] = self.kb.get_entity(entity_id)
         return self.entities[entity_id]
+
+    def measured_usd(self) -> float:
+        judge = self.judge_budget.measured_usd if self.judge_budget is not None else 0.0
+        return self.budget.measured_usd + judge
 
     def round_remaining_s(self) -> float | None:
         if self.round_started is None:

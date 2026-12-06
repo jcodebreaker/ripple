@@ -3,7 +3,6 @@ from datetime import UTC, date, datetime
 
 from ripple_contracts.enums import (
     Direction,
-    ExposureBasis,
     JudgeConfidence,
     JudgedTiming,
     JudgementFlag,
@@ -16,6 +15,8 @@ from ripple_contracts.enums import (
 )
 from ripple_contracts.judgement import (
     J_MAP_VERSION,
+    PACK_RULES_VERSION,
+    SCHEMA_VERSION,
     SEAL_GENESIS,
     FreezeManifest,
     JudgedLink,
@@ -32,11 +33,11 @@ from ripple_contracts.judgement import (
     SignRule,
     judgement_key,
     link_effect,
-    manifest_hash,
     neutral_link_effect,
     neutral_link_judgement,
     pack_hash,
     seal_judgement,
+    size_label,
     theme_effect,
 )
 from ripple_contracts.models import Edge, ScenarioSpec
@@ -47,8 +48,6 @@ FAKE_JUDGE_MODEL = "claude-opus-5-5"
 FAKE_CREATED_AT = datetime(2026, 12, 4, 21, 0, tzinfo=UTC)
 FAKE_COST_USD = 0.55
 MAX_EVIDENCE_PER_LINK = 3
-LARGE_SHARE = 0.25
-MEDIUM_SHARE = 0.10
 FAKE_MANIFEST = JudgeManifest(
     model=FAKE_JUDGE_MODEL,
     effort="medium",
@@ -56,9 +55,9 @@ FAKE_MANIFEST = JudgeManifest(
     batch_size=14,
     max_tokens=12000,
     prompt_sha256=hashlib.sha256(b"fake link judge prompt").hexdigest(),
-    schema_version="judge-1",
+    schema_version=SCHEMA_VERSION,
     map_version=J_MAP_VERSION,
-    pack_rules_version="pack-1",
+    pack_rules_version=PACK_RULES_VERSION,
 )
 FAKE_FREEZE = FreezeManifest(
     registration="fake registration",
@@ -109,20 +108,13 @@ READINGS: tuple[Reading, ...] = (
 )
 
 
-def _size_label(edge: Edge) -> str:
-    if edge.exposure_basis is ExposureBasis.CLASS_PRIOR:
-        return "size not disclosed"
-    if edge.exposure_mean >= LARGE_SHARE:
-        return "disclosed, large"
-    return "disclosed, medium" if edge.exposure_mean >= MEDIUM_SHARE else "disclosed, small"
-
-
 def first_hop_edges(spec: ScenarioSpec) -> list[Edge]:
     hub = spec.shock.target_id
     return sorted((e for e in spec.edges if e.src_id == hub), key=lambda e: e.edge_id)
 
 
 def _pack_edge(spec: ScenarioSpec, edge: Edge, kb: KnowledgeBase) -> PackEdge:
+    rules = {k.id: k.sign for k in spec.registry.link_kinds}
     entities = {n.entity.entity_id: n.entity for n in spec.nodes}
     found = [
         e
@@ -138,8 +130,9 @@ def _pack_edge(spec: ScenarioSpec, edge: Edge, kb: KnowledgeBase) -> PackEdge:
         src_name=src.name,
         dst_name=dst.name,
         type=edge.type,
+        sign_rule=rules[edge.type],
         exposure_basis=edge.exposure_basis,
-        size_label=_size_label(edge),
+        size_label=size_label(edge.exposure_basis, edge.exposure_mean),
         dst_role=dst.role,
         dst_calendar=dst.calendar,
         evidence=[
@@ -155,23 +148,28 @@ def _pack_edge(spec: ScenarioSpec, edge: Edge, kb: KnowledgeBase) -> PackEdge:
     )
 
 
-def fake_pack(spec: ScenarioSpec, kb: KnowledgeBase | None = None) -> JudgePack:
+def fake_pack(
+    spec: ScenarioSpec,
+    kb: KnowledgeBase | None = None,
+    day: date | None = None,
+) -> JudgePack:
     source = kb if kb is not None else InMemoryKB()
     hub = next(n.entity for n in spec.nodes if n.entity.entity_id == spec.shock.target_id)
     return JudgePack(
-        schema_version=FAKE_MANIFEST.schema_version,
+        schema_version=SCHEMA_VERSION,
         map_version=J_MAP_VERSION,
-        mode=PackMode.HYPOTHETICAL,
+        mode=PackMode.HYPOTHETICAL if day is None else PackMode.HUB_DAY,
         hub_id=hub.entity_id,
         hub_name=hub.name,
-        hub_direction=None,
+        hub_direction=None if day is None else "down",
         shock_class=spec.shock.shock_class,
+        baseline_sign=1,
         passages=[
             ShockPassage(passage_id="sp1", text=spec.shock.title),
             ShockPassage(passage_id="sp2", text=spec.shock.question),
         ],
         edges=[_pack_edge(spec, e, source) for e in first_hop_edges(spec)],
-        as_of=spec.shock.as_of,
+        as_of=spec.shock.as_of if day is None else day,
     )
 
 
@@ -185,14 +183,10 @@ def _reading(edge: PackEdge, reading: Reading) -> LinkJudgement:
         timing=timing,
         confidence=confidence,
         mechanism=mechanism,
-        rationale=f"The shock reaches {edge.dst_name} through this link.",
+        rationale="The shock reaches {dst} through this link.",
         link_evidence_ids=[e.evidence_id for e in edge.evidence],
         passage_ids=["sp1"],
     )
-
-
-def _sign_rules(spec: ScenarioSpec) -> dict[str, SignRule]:
-    return {k.id: k.sign for k in spec.registry.link_kinds}
 
 
 def _ungrounded(edge: PackEdge) -> JudgedLink:
@@ -232,11 +226,10 @@ def _agreed(edge: PackEdge, rule: SignRule, reading: Reading) -> JudgedLink:
     )
 
 
-def fake_links(spec: ScenarioSpec, pack: JudgePack) -> list[JudgedLink]:
-    rules = _sign_rules(spec)
+def fake_links(pack: JudgePack) -> list[JudgedLink]:
     links = []
     for i, edge in enumerate(pack.edges):
-        rule = rules[edge.type]
+        rule = edge.sign_rule
         if i == 0:
             links.append(_ungrounded(edge))
         elif i == 1:
@@ -251,7 +244,7 @@ def fake_sector() -> JudgedSector:
         call=SectorCall.WITH_HUB,
         strength=SectorStrength.WEAKER,
         confidence=JudgeConfidence.MEDIUM,
-        rationale="The wider group is likely to follow the hub, more mildly.",
+        rationale="The wider group is likely to follow {hub}, more mildly.",
         passage_ids=["sp1"],
     )
     return JudgedSector(
@@ -262,15 +255,18 @@ def fake_sector() -> JudgedSector:
 
 
 def fake_judgement_set(
-    spec: ScenarioSpec, kb: KnowledgeBase | None = None, manifest: JudgeManifest = FAKE_MANIFEST
+    spec: ScenarioSpec,
+    kb: KnowledgeBase | None = None,
+    manifest: JudgeManifest = FAKE_MANIFEST,
+    day: date | None = None,
 ) -> JudgementSet:
-    pack = fake_pack(spec, kb)
+    pack = fake_pack(spec, kb, day)
     digest = pack_hash(pack)
     return JudgementSet(
         key=judgement_key(digest, manifest),
         pack_hash=digest,
         manifest=manifest,
-        links=fake_links(spec, pack),
+        links=fake_links(pack),
         sector=fake_sector(),
         served_models=[manifest.model],
         created_at=FAKE_CREATED_AT,
@@ -282,10 +278,9 @@ def fake_seal(
     spec: ScenarioSpec, day: date, prev_hash: str = SEAL_GENESIS, kb: KnowledgeBase | None = None
 ) -> SealedJudgement:
     return seal_judgement(
-        pack=fake_pack(spec, kb),
-        judgement_set=fake_judgement_set(spec, kb),
-        day=day,
-        manifest_digest=manifest_hash(FAKE_FREEZE),
+        pack=fake_pack(spec, kb, day),
+        judgement_set=fake_judgement_set(spec, kb, day=day),
+        freeze=FAKE_FREEZE,
         model_created_at=FAKE_CREATED_AT,
         sealed_at=FAKE_CREATED_AT,
         prev_hash=prev_hash,

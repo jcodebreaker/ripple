@@ -1,6 +1,7 @@
 from ripple_contracts.models import PIPELINE_VERSION, LedgerEntry, LedgerNode, ScenarioSpec
 from ripple_contracts.results import SimResult
 from ripple_research.roles import model_cutoffs, model_ids
+from ripple_research.run.judging import is_judged
 from ripple_research.run.simulate import Simulated
 from ripple_research.state.context import RunContext
 
@@ -53,7 +54,7 @@ def ledger_entry(context: RunContext, final: Simulated) -> LedgerEntry:
         question=context.request.question,
         pipeline_version=PIPELINE_VERSION,
         engine_version=result.engine_version,
-        model_ids=model_ids(),
+        model_ids=model_ids(is_judged(spec)),
         model_cutoffs=model_cutoffs(),
         research_mode=context.mode,
         spec_hash=result.spec_hash,

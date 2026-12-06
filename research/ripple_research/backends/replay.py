@@ -44,7 +44,9 @@ class ReplayBackend:
             raise FixtureInvalidError(
                 f"recorded call {request.key} has an invalid output"
             ) from error
-        return CallResult(output=output, model=self.provenance(recorded))
+        return CallResult(
+            output=output, model=self.provenance(recorded), served_model=recorded.model
+        )
 
     async def aclose(self) -> None:
         return None
