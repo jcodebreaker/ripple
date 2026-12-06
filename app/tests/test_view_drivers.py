@@ -10,8 +10,8 @@ from ripple_app.view.drivers import (
 )
 from ripple_contracts.enums import Stage
 from ripple_contracts.models import ScenarioSpec
-from ripple_contracts.refs import MAGNITUDE, PRICED_IN, THEME_GAIN
-from ripple_contracts.results import Contribution, ThemeTerm
+from ripple_contracts.refs import MAGNITUDE, PRICED_IN, THEME_GAIN, EdgeId
+from ripple_contracts.results import Contribution, LinkTerm, ThemeTerm
 from ripple_engine import create_engine
 from ripple_testing.fake_judgement import fake_judgement_set
 
@@ -67,3 +67,27 @@ def test_the_theme_driver_cites_a_judged_theme_slot(key_spec: ScenarioSpec) -> N
     assert found.slot_id == THEME_GAIN
     assert found.label == THEME_LABEL
     assert (found.confidence, found.evidence_ids) == (slot.confidence, ("ev_theme",))
+
+
+def test_a_judged_link_driver_cites_the_judge_slot_and_both_evidence_sets(
+    key_spec: ScenarioSpec,
+) -> None:
+    judged = create_engine().apply_judgements(key_spec, fake_judgement_set(key_spec))
+    gain = next(s for s in judged.slots if s.slot_id == "edge:nvda>meta:customer:gain")
+    cited = gain.model_copy(update={"evidence_ids": ["ev_judge"]})
+    spec = judged.model_copy(
+        update={"slots": [cited if s.slot_id == gain.slot_id else s for s in judged.slots]}
+    )
+    edge = EdgeId("nvda", "meta", "customer")
+    plain = term(key_spec, "meta", LinkTerm(source="link", edge=edge, via_id="meta", value=1.0))
+    found = term(spec, "meta", LinkTerm(source="link", edge=edge, via_id="meta", value=1.0))
+    assert str(plain.slot_id) == "edge:nvda>meta:customer:exposure"
+    assert str(found.slot_id) == "edge:nvda>meta:customer:gain"
+    assert found.label == plain.label
+    assert found.evidence_ids == (*plain.evidence_ids, "ev_judge")
+    reach_only = term(
+        spec,
+        "tsmc",
+        LinkTerm(source="link", edge=EdgeId("nvda", "tsmc", "supplier"), via_id="tsmc", value=1.0),
+    )
+    assert str(reach_only.slot_id) == "edge:nvda>tsmc:supplier:reach"

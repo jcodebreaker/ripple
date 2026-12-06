@@ -126,3 +126,6 @@ class SqliteKB:
 
     def judgement_set_for_spec(self, spec_hash: str) -> JudgementSet | None:
         return self.judgements.judgement_set_for_spec(spec_hash)
+
+    def judgement_pack(self, key: str) -> JudgePack | None:
+        return self.judgements.judgement_pack(key)

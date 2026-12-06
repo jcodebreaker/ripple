@@ -1,6 +1,8 @@
+import json
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 from datetime import date, datetime
+from pathlib import Path
 from typing import Literal
 
 from ripple_contracts.enums import JudgementFlag
@@ -10,12 +12,19 @@ from ripple_contracts.judgement import (
     JudgedLink,
     SignRule,
     is_neutral_link,
+    manifest_hash,
 )
 from ripple_research.backends.base import LLMBackend
 from ripple_research.backends.budget import RunBudget
 from ripple_research.clock import Clock
 from ripple_research.judge.pack import HubDayFilings, HubDayGraph, JudgeInput, hub_day_input
-from ripple_research.judge.probe import clear_day, contaminated, recall_probe
+from ripple_research.judge.probe import (
+    CONTAMINATION_HITS,
+    PROBE_RUN_BUDGET_USD,
+    clear_day,
+    recall_hits,
+    recall_probe,
+)
 from ripple_research.judge.runner import (
     SCHEMA,
     SERVED_MODEL,
@@ -26,7 +35,7 @@ from ripple_research.judge.runner import (
     judge_manifest,
 )
 from ripple_research.judge.schemas import RecallAnswer
-from ripple_research.judge.seal import SealError, SealWriter
+from ripple_research.judge.seal import SealError, SealWriter, seal_name
 from ripple_research.judge.tickets import Ticket
 
 type DayMode = Literal["pilot", "gauge"]
@@ -36,6 +45,7 @@ MAX_GROUNDING_REJECTION = 0.30
 MAX_NEUTRAL_INFORMED = 0.90
 MIN_DIRECTION_AGREEMENT = 0.70
 PILOT_DAY_BUDGET_USD = 1.25
+RECALL_PROBE_FILE = "judge_recall_probe.json"
 GROUNDING_FLAGS = frozenset(
     {
         JudgementFlag.UNGROUNDED,
@@ -79,6 +89,8 @@ class DayReport:
     days: list[DayMetrics] = field(default_factory=list)
     contaminated: bool = False
     probed: int = 0
+    hits: int = 0
+    probe_cost_usd: float = 0.0
 
     def rate(self, part: int, whole: int) -> float:
         return part / whole if whole else 0.0
@@ -127,10 +139,19 @@ def day_metrics(name: str, judge_input: JudgeInput, outcome: JudgeOutcome) -> Da
 
 
 def check_days(
-    services: DayServices, tickets: Sequence[Ticket], writer: SealWriter, mode: DayMode
+    services: DayServices,
+    tickets: Sequence[Ticket],
+    writer: SealWriter,
+    mode: DayMode,
+    probe_record: Path | None = None,
 ) -> None:
     if judge_manifest(services.config) != services.freeze.judge:
         raise SealError("the judge as configured differs from the frozen manifest")
+    sealed = [t.name for t in tickets if writer.sealed(seal_name(t.date, t.hub))]
+    if sealed:
+        raise SealError("already sealed, never judged twice: " + ", ".join(sealed))
+    if probe_record is not None and probe_record.exists():
+        raise SealError(f"{probe_record.name} exists; the recall probe runs once")
     if mode == "pilot" and any(t.date <= LAST_PRE_CUTOFF_DAY for t in tickets):
         raise SealError("pilot days must fall after the model's knowledge cutoff")
     if mode == "gauge":
@@ -154,16 +175,43 @@ async def judge_day(services: DayServices, ticket: Ticket) -> tuple[JudgeInput, 
 
 
 async def probe_days(
-    services: DayServices, tickets: Sequence[Ticket]
+    services: DayServices, tickets: Sequence[Ticket], budget: RunBudget
 ) -> list[tuple[Ticket, RecallAnswer | None]]:
     if services.backend is None:
         return []
     found: list[tuple[Ticket, RecallAnswer | None]] = []
     for ticket in (t for t in tickets if clear_day(t)):
         hub = services.graph.get_entity(ticket.hub)
-        answer = await recall_probe(services.backend, ticket, hub.name, services.config)
+        answer = await recall_probe(services.backend, ticket, hub.name, services.config, budget)
         found.append((ticket, answer))
     return found
+
+
+def write_probe_record(path: Path, report: DayReport, services: DayServices) -> None:
+    record = {
+        "kind": "recall_probe",
+        "manifest_sha256": manifest_hash(services.freeze),
+        "probed": report.probed,
+        "hits": report.hits,
+        "contaminated": report.contaminated,
+        "probed_at": services.clock.now().isoformat(),
+    }
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("x", encoding="utf-8", newline="") as handle:
+        handle.write(json.dumps(record, indent=1, sort_keys=True) + "\n")
+
+
+async def probe_pilot(
+    services: DayServices, tickets: Sequence[Ticket], report: DayReport, record: Path | None
+) -> None:
+    budget = RunBudget(PROBE_RUN_BUDGET_USD)
+    answers = await probe_days(services, tickets, budget)
+    report.probed = len(answers)
+    report.hits = recall_hits(answers)
+    report.contaminated = report.hits >= CONTAMINATION_HITS
+    report.probe_cost_usd = budget.measured_usd
+    if record is not None and report.probed:
+        write_probe_record(record, report, services)
 
 
 async def run_days(
@@ -172,13 +220,13 @@ async def run_days(
     writer: SealWriter,
     mode: DayMode,
     probe: bool = True,
+    probe_record: Path | None = None,
 ) -> DayReport:
-    check_days(services, tickets, writer, mode)
+    probing = mode == "pilot" and probe
+    check_days(services, tickets, writer, mode, probe_record if probing else None)
     report = DayReport(mode)
-    if mode == "pilot" and probe:
-        answers = await probe_days(services, tickets)
-        report.probed = len(answers)
-        report.contaminated = contaminated(answers)
+    if probing:
+        await probe_pilot(services, tickets, report, probe_record)
         if report.contaminated:
             return report
     for ticket in tickets:

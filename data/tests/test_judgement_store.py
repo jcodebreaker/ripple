@@ -37,6 +37,8 @@ def test_judgement_sets_are_append_only_and_found_by_spec(store: JudgementStore)
     store.save_judgement_set(first, pack, "spec-a")
     store.save_judgement_set(other, other_pack, "spec-c")
     assert store.load_judgement_set(first.key) == first
+    assert store.judgement_pack(first.key) == pack
+    assert store.judgement_pack("jdg_missing") is None
     assert store.judgement_set_for_spec("spec-a") == first
     assert store.judgement_set_for_spec("spec-b") == first
     assert store.load_judgement_set(other.key) == other

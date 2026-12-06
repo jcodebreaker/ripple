@@ -13,7 +13,10 @@ if TYPE_CHECKING:
     from ripple_research.judge.pilot import DayMode
 
 TicketsOption = Annotated[Path, typer.Option("--tickets", help="Directory of day tickets.")]
-OutOption = Annotated[Path, typer.Option("--out", help="Directory for sealed judgements.")]
+OutOption = Annotated[
+    Path,
+    typer.Option("--out", help="Directory for sealed judgements; the probe record goes beside it."),
+]
 ManifestOption = Annotated[
     Path, typer.Option("--manifest", help="Frozen pre-registration manifest (JSON).")
 ]
@@ -34,7 +37,10 @@ def echo_report(report: "DayReport") -> None:
             f"{day.calls} calls, ${day.cost_usd:.2f}"
         )
     if report.probed:
-        typer.echo(f"recall probe: {report.probed} days asked")
+        typer.echo(
+            f"recall probe: {report.hits} of {report.probed} days remembered, "
+            f"${report.probe_cost_usd:.2f}"
+        )
 
 
 async def run(
@@ -44,7 +50,7 @@ async def run(
     from ripple_engine import SHIPPED_REGISTRY
     from ripple_research.backends.live import LiveBackend
     from ripple_research.clock import SystemClock
-    from ripple_research.judge import DayServices, SealWriter, run_days
+    from ripple_research.judge import RECALL_PROBE_FILE, DayServices, SealWriter, run_days
     from ripple_research.judge.pack import phi_sign
     from ripple_research.run.mode import anthropic_credentials_present
     from ripple_research.run.setup import default_client
@@ -73,7 +79,8 @@ async def run(
             freeze=freeze,
             model_created_at=created,
         )
-        return await run_days(services, tickets, SealWriter(out), mode, probe)
+        record = out.parent / RECALL_PROBE_FILE
+        return await run_days(services, tickets, SealWriter(out), mode, probe, record)
     finally:
         await backend.aclose()
 

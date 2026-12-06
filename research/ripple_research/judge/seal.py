@@ -1,4 +1,9 @@
+import contextlib
+import fcntl
 import json
+import os
+import tempfile
+from collections.abc import Iterator
 from datetime import date, datetime
 from pathlib import Path
 
@@ -16,6 +21,8 @@ from ripple_contracts.judgement import (
 )
 
 SEAL_GLOB = "*.json"
+LOCK_NAME = ".seal.lock"
+PARTIAL_SUFFIX = ".partial"
 
 
 class SealError(ValidationFailed):
@@ -60,9 +67,46 @@ class SealWriter:
             return []
         return chain(self._directory)
 
+    def sealed(self, name: str) -> bool:
+        return (self._directory / name).exists()
+
     def head(self) -> str:
         records = self.records()
         return records[-1].seal_hash if records else SEAL_GENESIS
+
+    @contextlib.contextmanager
+    def _locked(self) -> Iterator[None]:
+        self._directory.mkdir(parents=True, exist_ok=True)
+        with (self._directory / LOCK_NAME).open("a") as lock:
+            try:
+                fcntl.flock(lock.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError as error:
+                raise SealError("another sealer is writing to this folder") from error
+            try:
+                yield
+            finally:
+                fcntl.flock(lock.fileno(), fcntl.LOCK_UN)
+
+    def _publish(self, path: Path, payload: str) -> None:
+        handle, staged = tempfile.mkstemp(
+            dir=self._directory, prefix=f".{path.stem}.", suffix=PARTIAL_SUFFIX
+        )
+        try:
+            with os.fdopen(handle, "w", encoding="utf-8", newline="") as stream:
+                stream.write(payload)
+                stream.flush()
+                os.fsync(stream.fileno())
+            try:
+                os.link(staged, path)
+            except FileExistsError as error:
+                raise SealError(f"{path.name} is already sealed") from error
+        finally:
+            Path(staged).unlink(missing_ok=True)
+        folder = os.open(self._directory, os.O_RDONLY)
+        try:
+            os.fsync(folder)
+        finally:
+            os.close(folder)
 
     def write(
         self,
@@ -73,16 +117,14 @@ class SealWriter:
         sealed_at: datetime,
     ) -> SealedJudgement:
         path = self._directory / seal_name(pack.as_of, pack.hub_id)
-        if path.exists():
-            raise SealError(f"{path.name} is already sealed; sealed records are never rewritten")
-        record = seal_judgement(
-            pack, judgement_set, freeze, model_created_at, sealed_at, self.head()
-        )
-        self._directory.mkdir(parents=True, exist_ok=True)
-        payload = json.dumps(record.model_dump(mode="json"), indent=1, sort_keys=True) + "\n"
-        try:
-            with path.open("x", encoding="utf-8", newline="") as handle:
-                handle.write(payload)
-        except FileExistsError as error:
-            raise SealError(f"{path.name} is already sealed") from error
+        with self._locked():
+            if path.exists():
+                raise SealError(
+                    f"{path.name} is already sealed; sealed records are never rewritten"
+                )
+            record = seal_judgement(
+                pack, judgement_set, freeze, model_created_at, sealed_at, self.head()
+            )
+            payload = json.dumps(record.model_dump(mode="json"), indent=1, sort_keys=True) + "\n"
+            self._publish(path, payload)
         return record

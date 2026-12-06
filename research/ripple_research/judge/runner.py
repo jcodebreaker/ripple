@@ -61,6 +61,7 @@ SERVED_MODEL = "served_model"
 BUDGET = "budget"
 NO_RECORDING = "no_recording"
 FAILED = "failed"
+BACKTICK_ESCAPE = "\\u0060"
 
 
 @dataclass(frozen=True)
@@ -138,6 +139,7 @@ def batches(edges: Sequence[PackEdge], size: int) -> list[list[PackEdge]]:
 def render_user(judge_input: JudgeInput, edges: list[PackEdge], index: int, total: int) -> str:
     pack = judge_input.pack.model_copy(update={"edges": edges})
     body = json.dumps(pack.model_dump(mode="json"), indent=1, ensure_ascii=False)
+    body = body.replace("`", BACKTICK_ESCAPE)
     sector = SECTOR_WANTED if index == 0 else SECTOR_NOT_WANTED
     return (
         load_prompt("link_judge_user")
@@ -230,6 +232,8 @@ def _batch_flag(result: BatchResult) -> JudgementFlag | None:
         return None
     if any(s.failure == BUDGET for s in result.samples):
         return JudgementFlag.JUDGE_BUDGET
+    if result.samples and all(s.failure == NO_RECORDING for s in result.samples):
+        return JudgementFlag.NO_RECORDING
     return JudgementFlag.JUDGE_FAILED
 
 

@@ -1,3 +1,5 @@
+import itertools
+
 import pytest
 
 from ripple_contracts.enums import (
@@ -217,6 +219,21 @@ def test_two_links_between_one_pair_must_agree_on_direction(
     assert all((JudgementFlag.PAIR_CONFLICT in r.flags) is flagged for r in results)
     if flagged:
         assert {r.judgement.direction for r in results} == {Direction.UNCLEAR}
+
+
+def test_the_order_of_the_samples_does_not_change_the_reading() -> None:
+    source = judge_input()
+    samples = [
+        reading(META, source, strength=Strength.STRONGER, confidence=JudgeConfidence.HIGH),
+        reading(META, source, direction=Direction.UNCLEAR, timing=JudgedTiming.GRADUAL),
+        reading(META, source, reach=Reach.POSSIBLE, mechanism=Mechanism.PRICING),
+    ]
+    found: set[str] = set()
+    for order in itertools.permutations(samples):
+        result = finish_links([check_link(edge(META, source), list(order), source)])[0]
+        shown = result.model_copy(update={"samples": []})
+        found.add(shown.model_dump_json())
+    assert len(found) == 1
 
 
 def test_recentring_moves_a_lopsided_set_and_reclamps_after() -> None:

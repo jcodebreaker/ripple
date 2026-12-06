@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 
 from ripple_contracts.models import Driver, ScenarioSpec, Slot
-from ripple_contracts.refs import ANALOGUES, THEME_GAIN, EdgeSlot, PolicySlot, SlotRef
+from ripple_contracts.refs import ANALOGUES, THEME_GAIN, EdgeField, EdgeSlot, PolicySlot, SlotRef
 from ripple_contracts.results import AnalogueTerm, Contribution, LinkTerm, PlayerTerm, ThemeTerm
 from ripple_engine import round_one
 
@@ -9,6 +9,7 @@ THEME_LABEL = "The whole AI-chip trade moving together"
 THEME_CONFIDENCE = 0.6
 MAX_DRIVERS = 4
 ANALOGUE_LABEL = "Past comparable events"
+JUDGED_FIELDS: tuple[EdgeField, ...] = ("gain", "reach")
 
 
 @dataclass(frozen=True)
@@ -39,6 +40,19 @@ def _link_label(spec: ScenarioSpec, slot: Slot, entity_id: str, via_id: str) -> 
     return f"Through {names[via_id]}: {slot.label[:1].lower()}{slot.label[1:]}"
 
 
+def _link_term(spec: ScenarioSpec, slots: dict[str, Slot], found: LinkTerm, entity_id: str) -> Term:
+    exposure = slots[str(EdgeSlot(found.edge, "exposure"))]
+    label = _link_label(spec, exposure, entity_id, found.via_id)
+    judged = [
+        EdgeSlot(found.edge, f) for f in JUDGED_FIELDS if str(EdgeSlot(found.edge, f)) in slots
+    ]
+    if not judged:
+        return _slot_term(EdgeSlot(found.edge, "exposure"), exposure, label, found.value)
+    cited = slots[str(judged[0])]
+    evidence = tuple(dict.fromkeys([*exposure.evidence_ids, *cited.evidence_ids]))
+    return Term(judged[0], label, found.value, exposure.confidence, evidence)
+
+
 def term(spec: ScenarioSpec, entity_id: str, found: Contribution) -> Term:
     slots = {s.slot_id: s for s in spec.slots}
     ref: SlotRef
@@ -56,10 +70,8 @@ def term(spec: ScenarioSpec, entity_id: str, found: Contribution) -> Term:
             ref = PolicySlot(player.player_id)
             slot = slots.get(str(ref))
             label = slot.label if slot is not None else player.name
-        case LinkTerm(edge=edge, via_id=via_id):
-            ref = EdgeSlot(edge, "exposure")
-            slot = slots[str(ref)]
-            label = _link_label(spec, slot, entity_id, via_id)
+        case LinkTerm():
+            return _link_term(spec, slots, found, entity_id)
     return _slot_term(ref, slot, label, found.value)
 
 

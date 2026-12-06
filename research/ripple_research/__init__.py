@@ -31,7 +31,7 @@ from ripple_research.run.round import (
     research_step,
 )
 from ripple_research.run.setup import ClientFactory, SetupConfig, default_client
-from ripple_research.search.service import SearchFactory, choose_providers
+from ripple_research.search.service import SearchFactory, choose_providers, provider_order
 from ripple_research.viewer import Viewer
 
 
@@ -82,6 +82,7 @@ __all__ = [
     "Viewer",
     "create_orchestrator",
     "merge_claims",
+    "provider_order",
     "research_step",
     "resolve_research_mode",
 ]

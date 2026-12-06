@@ -13,11 +13,25 @@ from ripple_research.backends.fixtures import (
     FixtureDocument,
     FixtureStep,
     Manifest,
+    load_manifest,
 )
 from ripple_research.clock import Clock
 
 MS_PER_S = 1000.0
 RECORDED_WITH = "live recording"
+
+
+def merged(kept: Manifest, new: Manifest) -> Manifest:
+    calls = {c.key: c for c in kept.calls} | {c.key: c for c in new.calls}
+    documents = {d.url: d for d in kept.documents} | {d.url: d for d in new.documents}
+    questions = list(dict.fromkeys([*kept.example_questions, *new.example_questions]))
+    return new.model_copy(
+        update={
+            "calls": list(calls.values()),
+            "documents": list(documents.values()),
+            "example_questions": questions,
+        }
+    )
 
 
 class FixtureRecorder:
@@ -52,9 +66,18 @@ class FixtureRecorder:
             ],
         )
 
-    def write(self, root: Path, shock_class: ShockClass, target_id: str, question: str) -> Path:
+    def write(
+        self,
+        root: Path,
+        shock_class: ShockClass,
+        target_id: str,
+        question: str,
+        merge: bool = False,
+    ) -> Path:
         manifest = self.manifest(shock_class, target_id, question)
         directory = root / manifest.scenario_id
+        if merge and (directory / MANIFEST).is_file():
+            manifest = merged(load_manifest(directory), manifest)
         (directory / "docs").mkdir(parents=True, exist_ok=True)
         for meta, text in self.documents.values():
             path = directory / "docs" / f"{meta.sha256}.txt"

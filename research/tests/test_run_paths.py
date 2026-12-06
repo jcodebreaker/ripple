@@ -68,15 +68,16 @@ async def test_unknown_fixture_takes_the_no_research_path(run_question: Runner) 
         "shock.parsed",
         "sim.snapshot",
         "slot.status",
+        "agent.status",
         "judgement.added",
         "sim.snapshot",
         "sim.diff",
         "run.done",
     ]
-    judged = events[4].event
+    judged = events[5].event
     assert isinstance(judged, JudgementAdded)
     assert judged.flags == [JudgementFlag.NO_RECORDING]
-    final = events[5].event
+    final = events[6].event
     assert isinstance(final, SimSnapshot)
     assert final.snapshot.stage == Stage.FINAL
     assert RESEARCH_SKIPPED in final.snapshot.meta.flags
@@ -116,13 +117,14 @@ async def test_forked_run_reuses_research(
     assert [e.event.type for e in events] == [
         "run.started",
         "shock.parsed",
+        "agent.status",
         "judgement.added",
         "sim.snapshot",
         "sim.diff",
         "run.done",
     ]
     parent_final = kb.load_snapshot("run_00000000000a")
-    diff = events[4].event
+    diff = events[5].event
     assert isinstance(diff, SimDiff)
     assert diff.from_version == parent_final.version
     assert diff.to_version == 0

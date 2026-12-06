@@ -52,3 +52,8 @@ class JudgementSetStore:
         row = self._db.execute("SELECT key FROM judgement_spec WHERE spec_hash = ?", (spec_hash,))
         found = row.fetchone()
         return None if found is None else self.load_judgement_set(str(found[0]))
+
+    def judgement_pack(self, key: str) -> JudgePack | None:
+        row = self._db.execute("SELECT pack_json FROM judgement_set WHERE key = ?", (key,))
+        found = row.fetchone()
+        return None if found is None else JudgePack.model_validate_json(str(found[0]))

@@ -4,7 +4,7 @@ from datetime import date
 from ripple_contracts.enums import AgentRole, AgentState
 from ripple_contracts.errors import BudgetExceeded
 from ripple_research.backends.base import CallRequest, LLMBackend
-from ripple_research.backends.budget import AgentLimits
+from ripple_research.backends.budget import AgentLimits, RunBudget
 from ripple_research.errors import AgentFailedError, FixtureInvalidError, FixtureKeyMissingError
 from ripple_research.judge.runner import JudgeConfig
 from ripple_research.judge.schemas import RecallAnswer
@@ -13,6 +13,7 @@ from ripple_research.prompts import load_prompt
 
 PROBE_MAX_TOKENS = 4_000
 PROBE_BUDGET_USD = 0.10
+PROBE_RUN_BUDGET_USD = 0.50
 CONTAMINATION_HITS = 3
 CLEAR_DAYS: dict[date, str] = {
     date(2026, 8, 27): "nvda",
@@ -37,7 +38,11 @@ async def _quiet(state: AgentState, detail: str) -> None:
 
 
 async def recall_probe(
-    backend: LLMBackend, ticket: Ticket, hub_name: str, config: JudgeConfig
+    backend: LLMBackend,
+    ticket: Ticket,
+    hub_name: str,
+    config: JudgeConfig,
+    budget: RunBudget | None = None,
 ) -> RecallAnswer | None:
     request = CallRequest(
         key=f"recall_probe:{ticket.name}",
@@ -49,6 +54,7 @@ async def recall_probe(
         output_type=RecallAnswer,
         limits=AgentLimits(0, config.deadline_s, PROBE_MAX_TOKENS, PROBE_BUDGET_USD),
         max_tokens=PROBE_MAX_TOKENS,
+        run_budget=budget,
         fallbacks=False,
     )
     try:
@@ -66,6 +72,5 @@ def clear_day(ticket: Ticket) -> bool:
     return CLEAR_DAYS.get(ticket.date) == ticket.hub
 
 
-def contaminated(results: Sequence[tuple[Ticket, RecallAnswer | None]]) -> bool:
-    hits = sum(recalled(answer, ticket) for ticket, answer in results if clear_day(ticket))
-    return hits >= CONTAMINATION_HITS
+def recall_hits(results: Sequence[tuple[Ticket, RecallAnswer | None]]) -> int:
+    return sum(recalled(answer, ticket) for ticket, answer in results if clear_day(ticket))

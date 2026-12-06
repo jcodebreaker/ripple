@@ -191,6 +191,10 @@ class InMemoryKB:
         key = self._judged_specs.get(spec_hash)
         return None if key is None else self.load_judgement_set(key)
 
+    def judgement_pack(self, key: str) -> JudgePack | None:
+        found = self._judgements.get(key)
+        return None if found is None else found[1]
+
     def _visible_edges(self, as_of: date | None) -> list[Edge]:
         return sorted(
             (e for e in self._edges if is_visible(e, as_of)),

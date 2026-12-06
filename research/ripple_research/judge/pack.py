@@ -39,7 +39,7 @@ from ripple_research.judge.passages import (
     passage_id,
 )
 from ripple_research.judge.tickets import Ticket
-from ripple_research.verify.sessions import CLOSE, NEW_YORK, is_session
+from ripple_research.verify.sessions import NEW_YORK, closing_time, is_session
 
 MAX_EVIDENCE_PER_LINK = 3
 HUB_DAY_FORMS = ("8-K", "6-K", "10-Q", "10-K", "20-F")
@@ -181,8 +181,11 @@ def spec_sign_rules(spec: ScenarioSpec) -> dict[str, SignRule]:
     return {k.id: k.sign for k in spec.registry.link_kinds}
 
 
-def hypothetical_input(spec: ScenarioSpec, reader: EvidenceReader) -> JudgeInput:
+def hypothetical_input(
+    spec: ScenarioSpec, reader: EvidenceReader, run_day: date | None = None
+) -> JudgeInput:
     shock = spec.shock
+    strict = run_day is not None and shock.as_of < run_day
     entities = {n.entity.entity_id: n.entity for n in spec.nodes}
     hub = entities[shock.target_id]
     rules = spec_sign_rules(spec)
@@ -192,7 +195,7 @@ def hypothetical_input(spec: ScenarioSpec, reader: EvidenceReader) -> JudgeInput
             entities[e.src_id],
             entities[e.dst_id],
             sign_rule(rules, e),
-            link_evidence(reader, _edge_slot_evidence(spec, e), shock.as_of, False),
+            link_evidence(reader, _edge_slot_evidence(spec, e), shock.as_of, strict),
         )
         for e in first_hop(spec.edges, hub.entity_id)
         if e.dst_id in entities
@@ -222,8 +225,9 @@ def previous_session(day: date) -> date:
 
 
 def hub_day_window(day: date) -> tuple[datetime, datetime]:
-    start = datetime.combine(previous_session(day), CLOSE, NEW_YORK)
-    return start, datetime.combine(day, CLOSE, NEW_YORK)
+    before = previous_session(day)
+    start = datetime.combine(before, closing_time(before), NEW_YORK)
+    return start, datetime.combine(day, closing_time(day), NEW_YORK)
 
 
 def _ordered_hits(

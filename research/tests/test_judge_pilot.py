@@ -5,10 +5,11 @@ from typing import Literal
 import pytest
 from pydantic import BaseModel
 
-from ripple_contracts.judgement import seal_matches_freeze
+from ripple_contracts.judgement import manifest_hash, seal_matches_freeze
+from ripple_data.killtest.judged_offline import RecallProbe
 from ripple_research.backends.base import CallRequest, CallResult, ProgressSink
 from ripple_research.judge.pack import hub_day_window
-from ripple_research.judge.pilot import DayMode, DayServices, run_days
+from ripple_research.judge.pilot import RECALL_PROBE_FILE, DayMode, DayServices, run_days
 from ripple_research.judge.runner import default_config, judge_manifest
 from ripple_research.judge.schemas import JudgeBatchOutput, RecallAnswer
 from ripple_research.judge.seal import SealError, SealWriter, chain
@@ -63,7 +64,7 @@ def services(backend: Scripted, days: list[date]) -> DayServices:
 
 
 async def test_pilot_days_are_sealed_once_in_one_chain(tmp_path: Path) -> None:
-    days = [date(2026, 9, 9), date(2026, 9, 10)]
+    days = [date(2026, 8, 27), date(2026, 9, 10)]
     tickets = [ticket(d) for d in days]
     writer = SealWriter(tmp_path)
     report = await run_days(services(Scripted("no"), days), tickets, writer, "pilot", False)
@@ -71,8 +72,12 @@ async def test_pilot_days_are_sealed_once_in_one_chain(tmp_path: Path) -> None:
     assert [r.day for r in records] == days
     assert all(seal_matches_freeze(r, FREEZE) for r in records)
     assert [d.informed for d in report.days] == [True, True]
-    with pytest.raises(SealError):
-        await run_days(services(Scripted("no"), days), tickets, writer, "pilot", False)
+    again = Scripted("no")
+    later = [ticket(date(2026, 9, 11)), tickets[0]]
+    with pytest.raises(SealError, match="2026-08-27"):
+        await run_days(services(again, days), later, writer, "pilot")
+    assert again.keys == []
+    assert [r.day for r in chain(tmp_path)] == days
 
 
 @pytest.mark.parametrize(
@@ -97,12 +102,25 @@ async def test_days_on_the_wrong_side_of_the_cutoff_are_refused(
     assert backend.keys == []
 
 
-async def test_a_model_that_remembers_the_days_judges_nothing(tmp_path: Path) -> None:
+@pytest.mark.parametrize(("knows", "hits"), [("yes", 3), ("no", 0)])
+async def test_the_recall_probe_leaves_a_record_the_scorer_accepts(
+    tmp_path: Path, knows: Literal["yes", "no"], hits: int
+) -> None:
     tickets = [ticket(d) for d in CLEAR] + [ticket(date(2026, 9, 9), "meta")]
-    backend = Scripted("yes")
+    backend = Scripted(knows)
     days = [t.date for t in tickets]
-    report = await run_days(services(backend, days), tickets, SealWriter(tmp_path), "pilot")
-    assert report.contaminated
-    assert report.probed == 3
-    assert all(k.startswith("recall_probe:") for k in backend.keys)
-    assert not list(tmp_path.glob("*.json"))
+    seals, record = tmp_path / "pilot_judgements", tmp_path / RECALL_PROBE_FILE
+    writer = SealWriter(seals)
+    report = await run_days(services(backend, days), tickets, writer, "pilot", True, record)
+    probe = RecallProbe.model_validate_json(record.read_text("utf-8"))
+    assert (probe.probed, probe.hits, probe.contaminated) == (3, hits, hits == 3)
+    assert probe.manifest_sha256 == manifest_hash(FREEZE)
+    assert (report.contaminated, report.hits) == (hits == 3, hits)
+    assert [r.day for r in writer.records()] == ([] if hits == 3 else days)
+    assert len([k for k in backend.keys if k.startswith("recall_probe:")]) == 3
+    repeat = Scripted(knows)
+    with pytest.raises(SealError, match="runs once"):
+        await run_days(
+            services(repeat, days), [ticket(date(2026, 9, 11))], writer, "pilot", True, record
+        )
+    assert repeat.keys == []

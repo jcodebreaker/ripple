@@ -87,6 +87,7 @@ def recorder(monkeypatch: pytest.MonkeyPatch) -> Recorder:
         create_orchestrator=fake.create_orchestrator,
         ProfileServices=object,
         resolve_research_mode=lambda s: ResearchMode.LIVE,
+        provider_order=lambda settings, parallel, anthropic: ["anthropic"],
     )
     return fake
 

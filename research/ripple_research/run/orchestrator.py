@@ -26,7 +26,7 @@ from ripple_research.run.fork import finish_fork, fork_spec
 from ripple_research.run.judging import (
     PendingJudgement,
     join_judge,
-    mark_from_parent,
+    parent_judgement,
     run_budgets,
     start_judge,
 )
@@ -104,8 +104,8 @@ async def first_round(
         ran = await research_round(context, 1, steps)
     except RippleError as error:
         recoverable(context, error)
-        return False, start_judge(context)
-    return ran, start_judge(context)
+        return False, start_judge(context, 1)
+    return ran, start_judge(context, 1)
 
 
 async def research(
@@ -222,14 +222,16 @@ class ResearchOrchestrator:
         setup = offline_setup(self._services.setup, shock, self._services.filings)
         return self._attach(context, setup)
 
-    def _record(self, context: RunContext, setup: ResearchSetup) -> None:
+    def _record(self, context: RunContext, setup: ResearchSetup, merge: bool = False) -> None:
         directory = self._services.setup.record_dir
         if setup.recorder is None or directory is None:
+            return
+        if merge and not setup.recorder.calls:
             return
         shock = context.working_spec().shock
         try:
             setup.recorder.write(
-                directory, ShockClass(shock.shock_class), shock.target_id, shock.question
+                directory, ShockClass(shock.shock_class), shock.target_id, shock.question, merge
             )
         except OSError as error:
             message = f"could not write the recorded fixture: {error.strerror}"
@@ -237,11 +239,14 @@ class ResearchOrchestrator:
 
     async def _fork(self, context: RunContext, parent_run_id: str) -> None:
         latest = fork_spec(context, parent_run_id)
-        judged = context.judging is not None and context.settings.judge_enabled
-        if judged and self._live(context) is None:
-            self._offline(context)
-        pending = mark_from_parent(context, start_judge(context), latest)
+        pending = parent_judgement(context, latest)
+        setup = None
+        if pending is None and context.judging is not None and context.settings.judge_enabled:
+            setup = self._live(context) or self._offline(context)
+            pending = start_judge(context)
         await join_judge(context, pending)
+        if setup is not None:
+            self._record(context, setup, merge=True)
         finish_fork(context, parent_run_id, latest)
 
     async def _steps(self, context: RunContext) -> None:

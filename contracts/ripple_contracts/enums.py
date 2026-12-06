@@ -344,6 +344,7 @@ class JudgementFlag(StrEnum):
     SAMPLES_DISAGREE = "samples_disagree"
     FROM_PARENT_RUN = "from_parent_run"
     CACHED = "cached"
+    NOT_APPLIED = "not_applied"
 
 
 class PackMode(StrEnum):

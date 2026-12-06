@@ -49,7 +49,7 @@ type ProviderName = Literal["parallel", "anthropic", "off"]
 def search_provider(settings: Settings, mode: ResearchMode) -> ProviderName:
     if mode is ResearchMode.OFFLINE:
         return "off"
-    from ripple_research.search.service import provider_order
+    from ripple_research import provider_order
 
     key = settings.parallel_api_key
     ready = key is not None and bool(key.get_secret_value().strip())
