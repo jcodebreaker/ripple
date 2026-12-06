@@ -38,6 +38,9 @@ class Draws:
     exposure: FloatArray
     exists: FloatArray
     sign: FloatArray
+    reach: FloatArray
+    gain: FloatArray
+    theme_gain: FloatArray
     priced_in: FloatArray
     magnitude: FloatArray
     z: dict[Window, FloatArray]

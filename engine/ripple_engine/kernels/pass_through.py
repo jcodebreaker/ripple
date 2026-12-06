@@ -36,11 +36,13 @@ def link_weights(
 def edge_weights(layout: Layout, draws: Draws) -> FloatArray:
     alpha = draws.params.network.alpha[:, None]
     kappa = kappa_matrix(layout, draws)
-    return link_weights(draws.sign, kappa, draws.exposure, alpha, draws.exists)
+    weights = link_weights(draws.sign, kappa, draws.exposure, alpha, draws.exists)
+    return weights * draws.reach * draws.gain
 
 
 def revenue_base(draws: Draws) -> FloatArray:
-    return draws.params.network.kappa_rev[:, None] * draws.exposure * draws.exists * PERCENT
+    network = draws.params.network
+    return network.kappa_rev[:, None] * draws.exposure * draws.exists * draws.reach * PERCENT
 
 
 def masked(values: FloatArray, mask: BoolArray) -> FloatArray:
