@@ -8,7 +8,6 @@ import anthropic
 import httpx2
 import pytest
 
-from ripple_app.view.viewer import SnapshotViewer
 from ripple_contracts.models import RunError, RunRequest
 from ripple_contracts.profile import FilingDocumentRef, Registrant
 from ripple_contracts.settings import Settings
@@ -20,7 +19,7 @@ from ripple_research.profile.xbrl import instance_facts
 from ripple_testing import FakeFilingSource, InMemoryKB
 from ripple_testing.fake_profiles import InMemoryProfileStore
 from ripple_testing.mini_kb import load_mini_kb
-from ripple_testing.research import FIXTURES, FakeClock
+from ripple_testing.research import FIXTURES, FakeClock, make_viewer
 
 INSTANCE = Path(__file__).parent / "profile_fixtures" / "anet_instance.xml"
 YEAR_END = date(2026, 12, 31)
@@ -161,7 +160,7 @@ async def test_runs_refresh_the_target_only_when_live_and_never_wait_on_it(
     orchestrator = create_orchestrator(
         services.kb,
         create_engine(),
-        SnapshotViewer(),
+        make_viewer(),
         FakeFilingSource(tmp_path),
         settings,
         clock=FakeClock(),

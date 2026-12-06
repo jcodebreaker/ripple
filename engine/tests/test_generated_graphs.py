@@ -1,4 +1,5 @@
 import numpy as np
+from engine_support import simulate_raw
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
@@ -15,7 +16,6 @@ from ripple_testing.engine import (
     ordered,
     point,
     set_slot,
-    simulate_raw,
     without_rivals,
 )
 

@@ -3,9 +3,7 @@ from pydantic import ValidationError
 
 from ripple_app.view.viewer import SnapshotViewer
 from ripple_contracts.enums import ShockClass, Stage
-from ripple_engine import create_engine
-from ripple_engine.params.registry import SHIPPED_REGISTRY, Registry
-from ripple_engine.params.wording import RoleName, Wording
+from ripple_engine import SHIPPED_REGISTRY, Registry, RoleName, Wording, create_engine
 from ripple_testing import InMemoryKB, make_shock
 
 OUTAGE = "supplier_outage"
@@ -36,12 +34,13 @@ def test_a_shock_type_defined_only_in_data_runs_end_to_end() -> None:
     registry = _with_outage(_wording())
     shock = make_shock().model_copy(update={"shock_class": OUTAGE, "title": "What if a fab shut?"})
     engine = create_engine(registry)
-    spec = engine.build_spec(shock, InMemoryKB(), "outage-run")
+    viewer = SnapshotViewer(registry)
+    spec = viewer.label(engine.build_spec(shock, InMemoryKB(), "outage-run"))
     assert spec.registry.template.id == OUTAGE
     assert [p.name for p in spec.players] == ["Chip buyers"]
     spec = spec.model_copy(update={"slots": engine.coverage(spec)})
     result = engine.simulate(spec, Stage.V0, 400)
-    snapshot = SnapshotViewer().snapshot(spec, result, 1, None)
+    snapshot = viewer.snapshot(spec, result, 1, None)
     hub = next(n for n in result.nodes if n.entity_id == shock.target_id)
     assert any(abs(v) > 0.0 for v in hub.effect.p50)
     assert {n.entity_id for n in snapshot.nodes} == {n.entity.entity_id for n in spec.nodes}

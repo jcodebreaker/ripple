@@ -14,7 +14,7 @@ from ripple_data.killtest.graph import permutations
 from ripple_data.killtest.models import DayObs, Fit, FloatArray, HubDay, Options
 from ripple_data.killtest.scenario import check_day, hub_scenario, point_set, predict
 from ripple_data.killtest.table import param_table
-from ripple_engine.backtest import compile_scenario
+from ripple_engine import compile_scenario
 from ripple_testing.data import make_edge
 from ripple_testing.goldens.core import Json, differences
 

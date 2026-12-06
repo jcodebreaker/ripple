@@ -67,7 +67,7 @@ def build_spec(
     run_id: Annotated[str, typer.Option(help="Run id for the spec.")] = DEFAULT_RUN_ID,
 ) -> None:
     shock = make_shock(question_class, target, magnitude)
-    spec = create_engine().build_spec(shock, InMemoryKB(), run_id)
+    spec = SnapshotViewer().label(create_engine().build_spec(shock, InMemoryKB(), run_id))
     out.write_text(spec.model_dump_json(indent=2) + "\n", encoding="utf-8")
     typer.echo(f"Wrote a spec with {len(spec.nodes)} nodes to {out}")
 

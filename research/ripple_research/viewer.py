@@ -5,6 +5,8 @@ from ripple_contracts.results import SimResult
 
 
 class Viewer(Protocol):
+    def label(self, spec: ScenarioSpec) -> ScenarioSpec: ...
+
     def snapshot(
         self,
         spec: ScenarioSpec,

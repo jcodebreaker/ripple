@@ -121,7 +121,7 @@ def test_missing_hub_state_is_an_error() -> None:
         build_spec(make_shock(), kb, RUN_ID, SHIPPED_REGISTRY)
 
 
-def test_committed_fixtures_match_the_builder(
+def test_the_builder_matches_the_committed_fixtures_and_leaves_wording_blank(
     any_spec: ScenarioSpec,
 ) -> None:
     rebuilt = build_spec(
@@ -130,7 +130,12 @@ def test_committed_fixtures_match_the_builder(
         any_spec.run_id,
         SHIPPED_REGISTRY,
     )
-    assert rebuilt == any_spec
+    assert rebuilt.input_hash == any_spec.input_hash
+    assert [s.slot_id for s in rebuilt.slots] == [s.slot_id for s in any_spec.slots]
+    assert not [s.slot_id for s in rebuilt.slots if s.label]
+    texts = [(p.name, p.who, p.sees) for p in rebuilt.players]
+    texts += [(a.label, a.description, "") for p in rebuilt.players for a in p.actions]
+    assert set(texts) == {("", "", "")}
 
 
 def test_player_needs_members() -> None:

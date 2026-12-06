@@ -1,3 +1,4 @@
+from dataclasses import replace
 from pathlib import Path
 
 from ripple_contracts.protocols import (
@@ -17,6 +18,15 @@ from ripple_research.run.mode import (
     resolve_research_mode,
 )
 from ripple_research.run.orchestrator import ResearchOrchestrator, Services
+from ripple_research.run.round import (
+    MergeClaims,
+    Merged,
+    ResearchStep,
+    RoundState,
+    RoundSteps,
+    merge_claims,
+    research_step,
+)
 from ripple_research.run.setup import ClientFactory, SetupConfig, default_client
 from ripple_research.search.service import SearchFactory, choose_providers
 from ripple_research.viewer import Viewer
@@ -35,6 +45,7 @@ def create_orchestrator(
     client_factory: ClientFactory = default_client,
     search: SearchFactory | None = None,
     profiles: ProfileServices | None = None,
+    round_steps: RoundSteps | None = None,
 ) -> Orchestrator:
     def providers() -> list[SearchProvider]:
         return choose_providers(settings, credentials, client_factory)
@@ -48,13 +59,23 @@ def create_orchestrator(
         clock=clock or SystemClock(),
         search=search or providers,
     )
-    return ResearchOrchestrator(Services(kb, engine, viewer, filings, settings, setup, profiles))
+    services = Services(kb, engine, viewer, filings, settings, setup, profiles)
+    if round_steps is not None:
+        services = replace(services, steps=round_steps)
+    return ResearchOrchestrator(services)
 
 
 __all__ = [
+    "MergeClaims",
+    "Merged",
     "ProfileServices",
     "ResearchOrchestrator",
+    "ResearchStep",
+    "RoundState",
+    "RoundSteps",
     "Viewer",
     "create_orchestrator",
+    "merge_claims",
+    "research_step",
     "resolve_research_mode",
 ]
