@@ -147,7 +147,7 @@ containers = ["ripple_data"]
 exhaustive = false
 layers = [
     "cli",
-    "build | killtest",
+    "build | killtest | world",
     "factory",
     "sources",
     "market",

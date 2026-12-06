@@ -1,0 +1,4302 @@
+{
+ "catalogue_version": "catalogue-1",
+ "roster_url": "https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv",
+ "roster_fetched": "2026-12-06",
+ "sec_url": "https://www.sec.gov/files/company_tickers.json",
+ "sec_fetched": "2026-12-06",
+ "names": [
+  {
+   "target_id": "stk_a",
+   "symbol": "A",
+   "ticker": "A",
+   "name": "Agilent Technologies",
+   "cik": "0001090872",
+   "gics_sector": "Health Care",
+   "sector": "sec_health_care"
+  },
+  {
+   "target_id": "stk_abbv",
+   "symbol": "ABBV",
+   "ticker": "ABBV",
+   "name": "AbbVie",
+   "cik": "0001551152",
+   "gics_sector": "Health Care",
+   "sector": "sec_health_care"
+  },
+  {
+   "target_id": "stk_abnb",
+   "symbol": "ABNB",
+   "ticker": "ABNB",
+   "name": "Airbnb",
+   "cik": "0001559720",
+   "gics_sector": "Consumer Discretionary",
+   "sector": "sec_consumer_discretionary"
+  },
+  {
+   "target_id": "stk_abt",
+   "symbol": "ABT",
+   "ticker": "ABT",
+   "name": "Abbott Laboratories",
+   "cik": "0000001800",
+   "gics_sector": "Health Care",
+   "sector": "sec_health_care"
+  },
+  {
+   "target_id": "stk_acgl",
+   "symbol": "ACGL",
+   "ticker": "ACGL",
+   "name": "Arch Capital Group",
+   "cik": "0000947484",
+   "gics_sector": "Financials",
+   "sector": "sec_financials"
+  },
+  {
+   "target_id": "stk_acn",
+   "symbol": "ACN",
+   "ticker": "ACN",
+   "name": "Accenture",
+   "cik": "0001467373",
+   "gics_sector": "Information Technology",
+   "sector": "sec_technology"
+  },
+  {
+   "target_id": "stk_adbe",
+   "symbol": "ADBE",
+   "ticker": "ADBE",
+   "name": "Adobe Inc.",
+   "cik": "0000796343",
+   "gics_sector": "Information Technology",
+   "sector": "sec_technology"
+  },
+  {
+   "target_id": "stk_adi",
+   "symbol": "ADI",
+   "ticker": "ADI",
+   "name": "Analog Devices",
+   "cik": "0000006281",
+   "gics_sector": "Information Technology",
+   "sector": "sec_technology"
+  },
+  {
+   "target_id": "stk_adm",
+   "symbol": "ADM",
+   "ticker": "ADM",
+   "name": "Archer Daniels Midland",
+   "cik": "0000007084",
+   "gics_sector": "Consumer Staples",
+   "sector": "sec_consumer_staples"
+  },
+  {
+   "target_id": "stk_adp",
+   "symbol": "ADP",
+   "ticker": "ADP",
+   "name": "Automatic Data Processing",
+   "cik": "0000008670",
+   "gics_sector": "Industrials",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "stk_adsk",
+   "symbol": "ADSK",
+   "ticker": "ADSK",
+   "name": "Autodesk",
+   "cik": "0000769397",
+   "gics_sector": "Information Technology",
+   "sector": "sec_technology"
+  },
+  {
+   "target_id": "stk_aee",
+   "symbol": "AEE",
+   "ticker": "AEE",
+   "name": "Ameren",
+   "cik": "0001002910",
+   "gics_sector": "Utilities",
+   "sector": "sec_utilities"
+  },
+  {
+   "target_id": "stk_aep",
+   "symbol": "AEP",
+   "ticker": "AEP",
+   "name": "American Electric Power",
+   "cik": "0000004904",
+   "gics_sector": "Utilities",
+   "sector": "sec_utilities"
+  },
+  {
+   "target_id": "stk_aes",
+   "symbol": "AES",
+   "ticker": "AES",
+   "name": "AES Corporation",
+   "cik": "0000874761",
+   "gics_sector": "Utilities",
+   "sector": "sec_utilities"
+  },
+  {
+   "target_id": "stk_afl",
+   "symbol": "AFL",
+   "ticker": "AFL",
+   "name": "Aflac",
+   "cik": "0000004977",
+   "gics_sector": "Financials",
+   "sector": "sec_financials"
+  },
+  {
+   "target_id": "stk_aig",
+   "symbol": "AIG",
+   "ticker": "AIG",
+   "name": "American International Group",
+   "cik": "0000005272",
+   "gics_sector": "Financials",
+   "sector": "sec_financials"
+  },
+  {
+   "target_id": "stk_aiz",
+   "symbol": "AIZ",
+   "ticker": "AIZ",
+   "name": "Assurant",
+   "cik": "0001267238",
+   "gics_sector": "Financials",
+   "sector": "sec_financials"
+  },
+  {
+   "target_id": "stk_ajg",
+   "symbol": "AJG",
+   "ticker": "AJG",
+   "name": "Arthur J. Gallagher & Co.",
+   "cik": "0000354190",
+   "gics_sector": "Financials",
+   "sector": "sec_financials"
+  },
+  {
+   "target_id": "stk_akam",
+   "symbol": "AKAM",
+   "ticker": "AKAM",
+   "name": "Akamai Technologies",
+   "cik": "0001086222",
+   "gics_sector": "Information Technology",
+   "sector": "sec_technology"
+  },
+  {
+   "target_id": "stk_alb",
+   "symbol": "ALB",
+   "ticker": "ALB",
+   "name": "Albemarle Corporation",
+   "cik": "0000915913",
+   "gics_sector": "Materials",
+   "sector": "sec_materials"
+  },
+  {
+   "target_id": "stk_algn",
+   "symbol": "ALGN",
+   "ticker": "ALGN",
+   "name": "Align Technology",
+   "cik": "0001097149",
+   "gics_sector": "Health Care",
+   "sector": "sec_health_care"
+  },
+  {
+   "target_id": "stk_all",
+   "symbol": "ALL",
+   "ticker": "ALL",
+   "name": "Allstate",
+   "cik": "0000899051",
+   "gics_sector": "Financials",
+   "sector": "sec_financials"
+  },
+  {
+   "target_id": "stk_alle",
+   "symbol": "ALLE",
+   "ticker": "ALLE",
+   "name": "Allegion",
+   "cik": "0001579241",
+   "gics_sector": "Industrials",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "stk_amcr",
+   "symbol": "AMCR",
+   "ticker": "AMCR",
+   "name": "Amcor",
+   "cik": "0001748790",
+   "gics_sector": "Materials",
+   "sector": "sec_materials"
+  },
+  {
+   "target_id": "stk_ame",
+   "symbol": "AME",
+   "ticker": "AME",
+   "name": "Ametek",
+   "cik": "0001037868",
+   "gics_sector": "Industrials",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "stk_amgn",
+   "symbol": "AMGN",
+   "ticker": "AMGN",
+   "name": "Amgen",
+   "cik": "0000318154",
+   "gics_sector": "Health Care",
+   "sector": "sec_health_care"
+  },
+  {
+   "target_id": "stk_amp",
+   "symbol": "AMP",
+   "ticker": "AMP",
+   "name": "Ameriprise Financial",
+   "cik": "0000820027",
+   "gics_sector": "Financials",
+   "sector": "sec_financials"
+  },
+  {
+   "target_id": "stk_amt",
+   "symbol": "AMT",
+   "ticker": "AMT",
+   "name": "American Tower",
+   "cik": "0001053507",
+   "gics_sector": "Real Estate",
+   "sector": "sec_real_estate"
+  },
+  {
+   "target_id": "stk_aon",
+   "symbol": "AON",
+   "ticker": "AON",
+   "name": "Aon plc",
+   "cik": "0000315293",
+   "gics_sector": "Financials",
+   "sector": "sec_financials"
+  },
+  {
+   "target_id": "stk_aos",
+   "symbol": "AOS",
+   "ticker": "AOS",
+   "name": "A. O. Smith",
+   "cik": "0000091142",
+   "gics_sector": "Industrials",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "stk_apa",
+   "symbol": "APA",
+   "ticker": "APA",
+   "name": "APA Corporation",
+   "cik": "0001841666",
+   "gics_sector": "Energy",
+   "sector": "sec_energy"
+  },
+  {
+   "target_id": "stk_apd",
+   "symbol": "APD",
+   "ticker": "APD",
+   "name": "Air Products",
+   "cik": "0000002969",
+   "gics_sector": "Materials",
+   "sector": "sec_materials"
+  },
+  {
+   "target_id": "stk_aph",
+   "symbol": "APH",
+   "ticker": "APH",
+   "name": "Amphenol",
+   "cik": "0000820313",
+   "gics_sector": "Information Technology",
+   "sector": "sec_technology"
+  },
+  {
+   "target_id": "stk_apo",
+   "symbol": "APO",
+   "ticker": "APO",
+   "name": "Apollo Global Management",
+   "cik": "0001858681",
+   "gics_sector": "Financials",
+   "sector": "sec_financials"
+  },
+  {
+   "target_id": "stk_app",
+   "symbol": "APP",
+   "ticker": "APP",
+   "name": "AppLovin",
+   "cik": "0001751008",
+   "gics_sector": "Communication Services",
+   "sector": "sec_communication"
+  },
+  {
+   "target_id": "stk_aptv",
+   "symbol": "APTV",
+   "ticker": "APTV",
+   "name": "Aptiv",
+   "cik": "0001521332",
+   "gics_sector": "Consumer Discretionary",
+   "sector": "sec_consumer_discretionary"
+  },
+  {
+   "target_id": "stk_are",
+   "symbol": "ARE",
+   "ticker": "ARE",
+   "name": "Alexandria Real Estate Equities",
+   "cik": "0001035443",
+   "gics_sector": "Real Estate",
+   "sector": "sec_real_estate"
+  },
+  {
+   "target_id": "stk_ares",
+   "symbol": "ARES",
+   "ticker": "ARES",
+   "name": "Ares Management",
+   "cik": "0001176948",
+   "gics_sector": "Financials",
+   "sector": "sec_financials"
+  },
+  {
+   "target_id": "stk_ato",
+   "symbol": "ATO",
+   "ticker": "ATO",
+   "name": "Atmos Energy",
+   "cik": "0000731802",
+   "gics_sector": "Utilities",
+   "sector": "sec_utilities"
+  },
+  {
+   "target_id": "stk_avy",
+   "symbol": "AVY",
+   "ticker": "AVY",
+   "name": "Avery Dennison",
+   "cik": "0000008818",
+   "gics_sector": "Materials",
+   "sector": "sec_materials"
+  },
+  {
+   "target_id": "stk_awk",
+   "symbol": "AWK",
+   "ticker": "AWK",
+   "name": "American Water Works",
+   "cik": "0001410636",
+   "gics_sector": "Utilities",
+   "sector": "sec_utilities"
+  },
+  {
+   "target_id": "stk_axon",
+   "symbol": "AXON",
+   "ticker": "AXON",
+   "name": "Axon Enterprise",
+   "cik": "0001069183",
+   "gics_sector": "Industrials",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "stk_axp",
+   "symbol": "AXP",
+   "ticker": "AXP",
+   "name": "American Express",
+   "cik": "0000004962",
+   "gics_sector": "Financials",
+   "sector": "sec_financials"
+  },
+  {
+   "target_id": "stk_azo",
+   "symbol": "AZO",
+   "ticker": "AZO",
+   "name": "AutoZone",
+   "cik": "0000866787",
+   "gics_sector": "Consumer Discretionary",
+   "sector": "sec_consumer_discretionary"
+  },
+  {
+   "target_id": "stk_ba",
+   "symbol": "BA",
+   "ticker": "BA",
+   "name": "Boeing",
+   "cik": "0000012927",
+   "gics_sector": "Industrials",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "stk_bac",
+   "symbol": "BAC",
+   "ticker": "BAC",
+   "name": "Bank of America",
+   "cik": "0000070858",
+   "gics_sector": "Financials",
+   "sector": "sec_financials"
+  },
+  {
+   "target_id": "stk_ball",
+   "symbol": "BALL",
+   "ticker": "BALL",
+   "name": "Ball Corporation",
+   "cik": "0000009389",
+   "gics_sector": "Materials",
+   "sector": "sec_materials"
+  },
+  {
+   "target_id": "stk_bax",
+   "symbol": "BAX",
+   "ticker": "BAX",
+   "name": "Baxter International",
+   "cik": "0000010456",
+   "gics_sector": "Health Care",
+   "sector": "sec_health_care"
+  },
+  {
+   "target_id": "stk_bby",
+   "symbol": "BBY",
+   "ticker": "BBY",
+   "name": "Best Buy",
+   "cik": "0000764478",
+   "gics_sector": "Consumer Discretionary",
+   "sector": "sec_consumer_discretionary"
+  },
+  {
+   "target_id": "stk_bdx",
+   "symbol": "BDX",
+   "ticker": "BDX",
+   "name": "Becton Dickinson",
+   "cik": "0000010795",
+   "gics_sector": "Health Care",
+   "sector": "sec_health_care"
+  },
+  {
+   "target_id": "stk_be",
+   "symbol": "BE",
+   "ticker": "BE",
+   "name": "Bloom Energy",
+   "cik": "0001664703",
+   "gics_sector": "Industrials",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "stk_ben",
+   "symbol": "BEN",
+   "ticker": "BEN",
+   "name": "Franklin Resources",
+   "cik": "0000038777",
+   "gics_sector": "Financials",
+   "sector": "sec_financials"
+  },
+  {
+   "target_id": "stk_bf-b",
+   "symbol": "BF-B",
+   "ticker": "BF.B",
+   "name": "Brown–Forman",
+   "cik": "0000014693",
+   "gics_sector": "Consumer Staples",
+   "sector": "sec_consumer_staples"
+  },
+  {
+   "target_id": "stk_bg",
+   "symbol": "BG",
+   "ticker": "BG",
+   "name": "Bunge Global",
+   "cik": "0001996862",
+   "gics_sector": "Consumer Staples",
+   "sector": "sec_consumer_staples"
+  },
+  {
+   "target_id": "stk_biib",
+   "symbol": "BIIB",
+   "ticker": "BIIB",
+   "name": "Biogen",
+   "cik": "0000875045",
+   "gics_sector": "Health Care",
+   "sector": "sec_health_care"
+  },
+  {
+   "target_id": "stk_bkng",
+   "symbol": "BKNG",
+   "ticker": "BKNG",
+   "name": "Booking Holdings",
+   "cik": "0001075531",
+   "gics_sector": "Consumer Discretionary",
+   "sector": "sec_consumer_discretionary"
+  },
+  {
+   "target_id": "stk_bkr",
+   "symbol": "BKR",
+   "ticker": "BKR",
+   "name": "Baker Hughes",
+   "cik": "0001701605",
+   "gics_sector": "Energy",
+   "sector": "sec_energy"
+  },
+  {
+   "target_id": "stk_blk",
+   "symbol": "BLK",
+   "ticker": "BLK",
+   "name": "BlackRock",
+   "cik": "0002012383",
+   "gics_sector": "Financials",
+   "sector": "sec_financials"
+  },
+  {
+   "target_id": "stk_bmy",
+   "symbol": "BMY",
+   "ticker": "BMY",
+   "name": "Bristol Myers Squibb",
+   "cik": "0000014272",
+   "gics_sector": "Health Care",
+   "sector": "sec_health_care"
+  },
+  {
+   "target_id": "stk_bny",
+   "symbol": "BNY",
+   "ticker": "BNY",
+   "name": "BNY Mellon",
+   "cik": "0001390777",
+   "gics_sector": "Financials",
+   "sector": "sec_financials"
+  },
+  {
+   "target_id": "stk_br",
+   "symbol": "BR",
+   "ticker": "BR",
+   "name": "Broadridge Financial Solutions",
+   "cik": "0001383312",
+   "gics_sector": "Industrials",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "stk_brk-b",
+   "symbol": "BRK-B",
+   "ticker": "BRK.B",
+   "name": "Berkshire Hathaway",
+   "cik": "0001067983",
+   "gics_sector": "Financials",
+   "sector": "sec_financials"
+  },
+  {
+   "target_id": "stk_bro",
+   "symbol": "BRO",
+   "ticker": "BRO",
+   "name": "Brown & Brown",
+   "cik": "0000079282",
+   "gics_sector": "Financials",
+   "sector": "sec_financials"
+  },
+  {
+   "target_id": "stk_bsx",
+   "symbol": "BSX",
+   "ticker": "BSX",
+   "name": "Boston Scientific",
+   "cik": "0000885725",
+   "gics_sector": "Health Care",
+   "sector": "sec_health_care"
+  },
+  {
+   "target_id": "stk_bx",
+   "symbol": "BX",
+   "ticker": "BX",
+   "name": "Blackstone Inc.",
+   "cik": "0001393818",
+   "gics_sector": "Financials",
+   "sector": "sec_financials"
+  },
+  {
+   "target_id": "stk_bxp",
+   "symbol": "BXP",
+   "ticker": "BXP",
+   "name": "BXP, Inc.",
+   "cik": "0001037540",
+   "gics_sector": "Real Estate",
+   "sector": "sec_real_estate"
+  },
+  {
+   "target_id": "stk_c",
+   "symbol": "C",
+   "ticker": "C",
+   "name": "Citigroup",
+   "cik": "0000831001",
+   "gics_sector": "Financials",
+   "sector": "sec_financials"
+  },
+  {
+   "target_id": "stk_cah",
+   "symbol": "CAH",
+   "ticker": "CAH",
+   "name": "Cardinal Health",
+   "cik": "0000721371",
+   "gics_sector": "Health Care",
+   "sector": "sec_health_care"
+  },
+  {
+   "target_id": "stk_carr",
+   "symbol": "CARR",
+   "ticker": "CARR",
+   "name": "Carrier Global",
+   "cik": "0001783180",
+   "gics_sector": "Industrials",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "stk_casy",
+   "symbol": "CASY",
+   "ticker": "CASY",
+   "name": "Casey's",
+   "cik": "0000726958",
+   "gics_sector": "Consumer Staples",
+   "sector": "sec_consumer_staples"
+  },
+  {
+   "target_id": "stk_cat",
+   "symbol": "CAT",
+   "ticker": "CAT",
+   "name": "Caterpillar Inc.",
+   "cik": "0000018230",
+   "gics_sector": "Industrials",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "stk_cb",
+   "symbol": "CB",
+   "ticker": "CB",
+   "name": "Chubb Limited",
+   "cik": "0000896159",
+   "gics_sector": "Financials",
+   "sector": "sec_financials"
+  },
+  {
+   "target_id": "stk_cboe",
+   "symbol": "CBOE",
+   "ticker": "CBOE",
+   "name": "Cboe Global Markets",
+   "cik": "0001374310",
+   "gics_sector": "Financials",
+   "sector": "sec_financials"
+  },
+  {
+   "target_id": "stk_cbre",
+   "symbol": "CBRE",
+   "ticker": "CBRE",
+   "name": "CBRE Group",
+   "cik": "0001138118",
+   "gics_sector": "Real Estate",
+   "sector": "sec_real_estate"
+  },
+  {
+   "target_id": "stk_cci",
+   "symbol": "CCI",
+   "ticker": "CCI",
+   "name": "Crown Castle",
+   "cik": "0001051470",
+   "gics_sector": "Real Estate",
+   "sector": "sec_real_estate"
+  },
+  {
+   "target_id": "stk_ccl",
+   "symbol": "CCL",
+   "ticker": "CCL",
+   "name": "Carnival Corporation",
+   "cik": "0000815097",
+   "gics_sector": "Consumer Discretionary",
+   "sector": "sec_consumer_discretionary"
+  },
+  {
+   "target_id": "stk_cdns",
+   "symbol": "CDNS",
+   "ticker": "CDNS",
+   "name": "Cadence Design Systems",
+   "cik": "0000813672",
+   "gics_sector": "Information Technology",
+   "sector": "sec_technology"
+  },
+  {
+   "target_id": "stk_cdw",
+   "symbol": "CDW",
+   "ticker": "CDW",
+   "name": "CDW Corporation",
+   "cik": "0001402057",
+   "gics_sector": "Information Technology",
+   "sector": "sec_technology"
+  },
+  {
+   "target_id": "stk_ceg",
+   "symbol": "CEG",
+   "ticker": "CEG",
+   "name": "Constellation Energy",
+   "cik": "0001868275",
+   "gics_sector": "Utilities",
+   "sector": "sec_utilities"
+  },
+  {
+   "target_id": "stk_cf",
+   "symbol": "CF",
+   "ticker": "CF",
+   "name": "CF Industries",
+   "cik": "0001324404",
+   "gics_sector": "Materials",
+   "sector": "sec_materials"
+  },
+  {
+   "target_id": "stk_cfg",
+   "symbol": "CFG",
+   "ticker": "CFG",
+   "name": "Citizens Financial Group",
+   "cik": "0000759944",
+   "gics_sector": "Financials",
+   "sector": "sec_financials"
+  },
+  {
+   "target_id": "stk_chd",
+   "symbol": "CHD",
+   "ticker": "CHD",
+   "name": "Church & Dwight",
+   "cik": "0000313927",
+   "gics_sector": "Consumer Staples",
+   "sector": "sec_consumer_staples"
+  },
+  {
+   "target_id": "stk_chrw",
+   "symbol": "CHRW",
+   "ticker": "CHRW",
+   "name": "C.H. Robinson",
+   "cik": "0001043277",
+   "gics_sector": "Industrials",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "stk_chtr",
+   "symbol": "CHTR",
+   "ticker": "CHTR",
+   "name": "Charter Communications",
+   "cik": "0001091667",
+   "gics_sector": "Communication Services",
+   "sector": "sec_communication"
+  },
+  {
+   "target_id": "stk_ci",
+   "symbol": "CI",
+   "ticker": "CI",
+   "name": "Cigna",
+   "cik": "0001739940",
+   "gics_sector": "Health Care",
+   "sector": "sec_health_care"
+  },
+  {
+   "target_id": "stk_cien",
+   "symbol": "CIEN",
+   "ticker": "CIEN",
+   "name": "Ciena",
+   "cik": "0000936395",
+   "gics_sector": "Information Technology",
+   "sector": "sec_technology"
+  },
+  {
+   "target_id": "stk_cinf",
+   "symbol": "CINF",
+   "ticker": "CINF",
+   "name": "Cincinnati Financial",
+   "cik": "0000020286",
+   "gics_sector": "Financials",
+   "sector": "sec_financials"
+  },
+  {
+   "target_id": "stk_cl",
+   "symbol": "CL",
+   "ticker": "CL",
+   "name": "Colgate-Palmolive",
+   "cik": "0000021665",
+   "gics_sector": "Consumer Staples",
+   "sector": "sec_consumer_staples"
+  },
+  {
+   "target_id": "stk_clx",
+   "symbol": "CLX",
+   "ticker": "CLX",
+   "name": "Clorox",
+   "cik": "0000021076",
+   "gics_sector": "Consumer Staples",
+   "sector": "sec_consumer_staples"
+  },
+  {
+   "target_id": "stk_cmcsa",
+   "symbol": "CMCSA",
+   "ticker": "CMCSA",
+   "name": "Comcast",
+   "cik": "0001166691",
+   "gics_sector": "Communication Services",
+   "sector": "sec_communication"
+  },
+  {
+   "target_id": "stk_cme",
+   "symbol": "CME",
+   "ticker": "CME",
+   "name": "CME Group",
+   "cik": "0001156375",
+   "gics_sector": "Financials",
+   "sector": "sec_financials"
+  },
+  {
+   "target_id": "stk_cmg",
+   "symbol": "CMG",
+   "ticker": "CMG",
+   "name": "Chipotle Mexican Grill",
+   "cik": "0001058090",
+   "gics_sector": "Consumer Discretionary",
+   "sector": "sec_consumer_discretionary"
+  },
+  {
+   "target_id": "stk_cmi",
+   "symbol": "CMI",
+   "ticker": "CMI",
+   "name": "Cummins",
+   "cik": "0000026172",
+   "gics_sector": "Industrials",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "stk_cms",
+   "symbol": "CMS",
+   "ticker": "CMS",
+   "name": "CMS Energy",
+   "cik": "0000811156",
+   "gics_sector": "Utilities",
+   "sector": "sec_utilities"
+  },
+  {
+   "target_id": "stk_cnc",
+   "symbol": "CNC",
+   "ticker": "CNC",
+   "name": "Centene Corporation",
+   "cik": "0001071739",
+   "gics_sector": "Health Care",
+   "sector": "sec_health_care"
+  },
+  {
+   "target_id": "stk_cnp",
+   "symbol": "CNP",
+   "ticker": "CNP",
+   "name": "CenterPoint Energy",
+   "cik": "0001130310",
+   "gics_sector": "Utilities",
+   "sector": "sec_utilities"
+  },
+  {
+   "target_id": "stk_cof",
+   "symbol": "COF",
+   "ticker": "COF",
+   "name": "Capital One",
+   "cik": "0000927628",
+   "gics_sector": "Financials",
+   "sector": "sec_financials"
+  },
+  {
+   "target_id": "stk_coin",
+   "symbol": "COIN",
+   "ticker": "COIN",
+   "name": "Coinbase",
+   "cik": "0001679788",
+   "gics_sector": "Financials",
+   "sector": "sec_financials"
+  },
+  {
+   "target_id": "stk_coo",
+   "symbol": "COO",
+   "ticker": "COO",
+   "name": "Cooper Companies (The)",
+   "cik": "0000711404",
+   "gics_sector": "Health Care",
+   "sector": "sec_health_care"
+  },
+  {
+   "target_id": "stk_cop",
+   "symbol": "COP",
+   "ticker": "COP",
+   "name": "ConocoPhillips",
+   "cik": "0001163165",
+   "gics_sector": "Energy",
+   "sector": "sec_energy"
+  },
+  {
+   "target_id": "stk_cor",
+   "symbol": "COR",
+   "ticker": "COR",
+   "name": "Cencora",
+   "cik": "0001140859",
+   "gics_sector": "Health Care",
+   "sector": "sec_health_care"
+  },
+  {
+   "target_id": "stk_cost",
+   "symbol": "COST",
+   "ticker": "COST",
+   "name": "Costco",
+   "cik": "0000909832",
+   "gics_sector": "Consumer Staples",
+   "sector": "sec_consumer_staples"
+  },
+  {
+   "target_id": "stk_cpay",
+   "symbol": "CPAY",
+   "ticker": "CPAY",
+   "name": "Corpay",
+   "cik": "0001175454",
+   "gics_sector": "Financials",
+   "sector": "sec_financials"
+  },
+  {
+   "target_id": "stk_cprt",
+   "symbol": "CPRT",
+   "ticker": "CPRT",
+   "name": "Copart",
+   "cik": "0000900075",
+   "gics_sector": "Industrials",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "stk_cpt",
+   "symbol": "CPT",
+   "ticker": "CPT",
+   "name": "Camden Property Trust",
+   "cik": "0000906345",
+   "gics_sector": "Real Estate",
+   "sector": "sec_real_estate"
+  },
+  {
+   "target_id": "stk_crh",
+   "symbol": "CRH",
+   "ticker": "CRH",
+   "name": "CRH plc",
+   "cik": "0000849395",
+   "gics_sector": "Materials",
+   "sector": "sec_materials"
+  },
+  {
+   "target_id": "stk_crl",
+   "symbol": "CRL",
+   "ticker": "CRL",
+   "name": "Charles River Laboratories",
+   "cik": "0001100682",
+   "gics_sector": "Health Care",
+   "sector": "sec_health_care"
+  },
+  {
+   "target_id": "stk_crm",
+   "symbol": "CRM",
+   "ticker": "CRM",
+   "name": "Salesforce",
+   "cik": "0001108524",
+   "gics_sector": "Information Technology",
+   "sector": "sec_technology"
+  },
+  {
+   "target_id": "stk_crwd",
+   "symbol": "CRWD",
+   "ticker": "CRWD",
+   "name": "CrowdStrike",
+   "cik": "0001535527",
+   "gics_sector": "Information Technology",
+   "sector": "sec_technology"
+  },
+  {
+   "target_id": "stk_csco",
+   "symbol": "CSCO",
+   "ticker": "CSCO",
+   "name": "Cisco",
+   "cik": "0000858877",
+   "gics_sector": "Information Technology",
+   "sector": "sec_technology"
+  },
+  {
+   "target_id": "stk_csgp",
+   "symbol": "CSGP",
+   "ticker": "CSGP",
+   "name": "CoStar Group",
+   "cik": "0001057352",
+   "gics_sector": "Real Estate",
+   "sector": "sec_real_estate"
+  },
+  {
+   "target_id": "stk_csx",
+   "symbol": "CSX",
+   "ticker": "CSX",
+   "name": "CSX Corporation",
+   "cik": "0000277948",
+   "gics_sector": "Industrials",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "stk_ctas",
+   "symbol": "CTAS",
+   "ticker": "CTAS",
+   "name": "Cintas",
+   "cik": "0000723254",
+   "gics_sector": "Industrials",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "stk_ctsh",
+   "symbol": "CTSH",
+   "ticker": "CTSH",
+   "name": "Cognizant",
+   "cik": "0001058290",
+   "gics_sector": "Information Technology",
+   "sector": "sec_technology"
+  },
+  {
+   "target_id": "stk_cvna",
+   "symbol": "CVNA",
+   "ticker": "CVNA",
+   "name": "Carvana",
+   "cik": "0001690820",
+   "gics_sector": "Consumer Discretionary",
+   "sector": "sec_consumer_discretionary"
+  },
+  {
+   "target_id": "stk_cvs",
+   "symbol": "CVS",
+   "ticker": "CVS",
+   "name": "CVS Health",
+   "cik": "0000064803",
+   "gics_sector": "Health Care",
+   "sector": "sec_health_care"
+  },
+  {
+   "target_id": "stk_cvx",
+   "symbol": "CVX",
+   "ticker": "CVX",
+   "name": "Chevron Corporation",
+   "cik": "0000093410",
+   "gics_sector": "Energy",
+   "sector": "sec_energy"
+  },
+  {
+   "target_id": "stk_d",
+   "symbol": "D",
+   "ticker": "D",
+   "name": "Dominion Energy",
+   "cik": "0000715957",
+   "gics_sector": "Utilities",
+   "sector": "sec_utilities"
+  },
+  {
+   "target_id": "stk_dal",
+   "symbol": "DAL",
+   "ticker": "DAL",
+   "name": "Delta Air Lines",
+   "cik": "0000027904",
+   "gics_sector": "Industrials",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "stk_dash",
+   "symbol": "DASH",
+   "ticker": "DASH",
+   "name": "DoorDash",
+   "cik": "0001792789",
+   "gics_sector": "Consumer Discretionary",
+   "sector": "sec_consumer_discretionary"
+  },
+  {
+   "target_id": "stk_dd",
+   "symbol": "DD",
+   "ticker": "DD",
+   "name": "DuPont",
+   "cik": "0001666700",
+   "gics_sector": "Industrials",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "stk_ddog",
+   "symbol": "DDOG",
+   "ticker": "DDOG",
+   "name": "Datadog",
+   "cik": "0001561550",
+   "gics_sector": "Information Technology",
+   "sector": "sec_technology"
+  },
+  {
+   "target_id": "stk_de",
+   "symbol": "DE",
+   "ticker": "DE",
+   "name": "Deere & Company",
+   "cik": "0000315189",
+   "gics_sector": "Industrials",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "stk_deck",
+   "symbol": "DECK",
+   "ticker": "DECK",
+   "name": "Deckers Brands",
+   "cik": "0000910521",
+   "gics_sector": "Consumer Discretionary",
+   "sector": "sec_consumer_discretionary"
+  },
+  {
+   "target_id": "stk_dg",
+   "symbol": "DG",
+   "ticker": "DG",
+   "name": "Dollar General",
+   "cik": "0000029534",
+   "gics_sector": "Consumer Staples",
+   "sector": "sec_consumer_staples"
+  },
+  {
+   "target_id": "stk_dgx",
+   "symbol": "DGX",
+   "ticker": "DGX",
+   "name": "Quest Diagnostics",
+   "cik": "0001022079",
+   "gics_sector": "Health Care",
+   "sector": "sec_health_care"
+  },
+  {
+   "target_id": "stk_dhi",
+   "symbol": "DHI",
+   "ticker": "DHI",
+   "name": "D. R. Horton",
+   "cik": "0000882184",
+   "gics_sector": "Consumer Discretionary",
+   "sector": "sec_consumer_discretionary"
+  },
+  {
+   "target_id": "stk_dhr",
+   "symbol": "DHR",
+   "ticker": "DHR",
+   "name": "Danaher Corporation",
+   "cik": "0000313616",
+   "gics_sector": "Health Care",
+   "sector": "sec_health_care"
+  },
+  {
+   "target_id": "stk_dis",
+   "symbol": "DIS",
+   "ticker": "DIS",
+   "name": "Walt Disney Company (The)",
+   "cik": "0001744489",
+   "gics_sector": "Communication Services",
+   "sector": "sec_communication"
+  },
+  {
+   "target_id": "stk_dlr",
+   "symbol": "DLR",
+   "ticker": "DLR",
+   "name": "Digital Realty",
+   "cik": "0001297996",
+   "gics_sector": "Real Estate",
+   "sector": "sec_real_estate"
+  },
+  {
+   "target_id": "stk_dltr",
+   "symbol": "DLTR",
+   "ticker": "DLTR",
+   "name": "Dollar Tree",
+   "cik": "0000935703",
+   "gics_sector": "Consumer Staples",
+   "sector": "sec_consumer_staples"
+  },
+  {
+   "target_id": "stk_doc",
+   "symbol": "DOC",
+   "ticker": "DOC",
+   "name": "Healthpeak Properties",
+   "cik": "0000765880",
+   "gics_sector": "Real Estate",
+   "sector": "sec_real_estate"
+  },
+  {
+   "target_id": "stk_dov",
+   "symbol": "DOV",
+   "ticker": "DOV",
+   "name": "Dover Corporation",
+   "cik": "0000029905",
+   "gics_sector": "Industrials",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "stk_dow",
+   "symbol": "DOW",
+   "ticker": "DOW",
+   "name": "Dow Inc.",
+   "cik": "0001751788",
+   "gics_sector": "Materials",
+   "sector": "sec_materials"
+  },
+  {
+   "target_id": "stk_dpz",
+   "symbol": "DPZ",
+   "ticker": "DPZ",
+   "name": "Domino's",
+   "cik": "0001286681",
+   "gics_sector": "Consumer Discretionary",
+   "sector": "sec_consumer_discretionary"
+  },
+  {
+   "target_id": "stk_dri",
+   "symbol": "DRI",
+   "ticker": "DRI",
+   "name": "Darden Restaurants",
+   "cik": "0000940944",
+   "gics_sector": "Consumer Discretionary",
+   "sector": "sec_consumer_discretionary"
+  },
+  {
+   "target_id": "stk_dte",
+   "symbol": "DTE",
+   "ticker": "DTE",
+   "name": "DTE Energy",
+   "cik": "0000936340",
+   "gics_sector": "Utilities",
+   "sector": "sec_utilities"
+  },
+  {
+   "target_id": "stk_duk",
+   "symbol": "DUK",
+   "ticker": "DUK",
+   "name": "Duke Energy",
+   "cik": "0001326160",
+   "gics_sector": "Utilities",
+   "sector": "sec_utilities"
+  },
+  {
+   "target_id": "stk_dva",
+   "symbol": "DVA",
+   "ticker": "DVA",
+   "name": "DaVita",
+   "cik": "0000927066",
+   "gics_sector": "Health Care",
+   "sector": "sec_health_care"
+  },
+  {
+   "target_id": "stk_dvn",
+   "symbol": "DVN",
+   "ticker": "DVN",
+   "name": "Devon Energy",
+   "cik": "0001090012",
+   "gics_sector": "Energy",
+   "sector": "sec_energy"
+  },
+  {
+   "target_id": "stk_dxcm",
+   "symbol": "DXCM",
+   "ticker": "DXCM",
+   "name": "Dexcom",
+   "cik": "0001093557",
+   "gics_sector": "Health Care",
+   "sector": "sec_health_care"
+  },
+  {
+   "target_id": "stk_ebay",
+   "symbol": "EBAY",
+   "ticker": "EBAY",
+   "name": "eBay Inc.",
+   "cik": "0001065088",
+   "gics_sector": "Consumer Discretionary",
+   "sector": "sec_consumer_discretionary"
+  },
+  {
+   "target_id": "stk_echo",
+   "symbol": "ECHO",
+   "ticker": "ECHO",
+   "name": "EchoStar",
+   "cik": "0001415404",
+   "gics_sector": "Communication Services",
+   "sector": "sec_communication"
+  },
+  {
+   "target_id": "stk_ecl",
+   "symbol": "ECL",
+   "ticker": "ECL",
+   "name": "Ecolab",
+   "cik": "0000031462",
+   "gics_sector": "Materials",
+   "sector": "sec_materials"
+  },
+  {
+   "target_id": "stk_ed",
+   "symbol": "ED",
+   "ticker": "ED",
+   "name": "Consolidated Edison",
+   "cik": "0001047862",
+   "gics_sector": "Utilities",
+   "sector": "sec_utilities"
+  },
+  {
+   "target_id": "stk_efx",
+   "symbol": "EFX",
+   "ticker": "EFX",
+   "name": "Equifax",
+   "cik": "0000033185",
+   "gics_sector": "Industrials",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "stk_eg",
+   "symbol": "EG",
+   "ticker": "EG",
+   "name": "Everest Group",
+   "cik": "0001095073",
+   "gics_sector": "Financials",
+   "sector": "sec_financials"
+  },
+  {
+   "target_id": "stk_eix",
+   "symbol": "EIX",
+   "ticker": "EIX",
+   "name": "Edison International",
+   "cik": "0000827052",
+   "gics_sector": "Utilities",
+   "sector": "sec_utilities"
+  },
+  {
+   "target_id": "stk_el",
+   "symbol": "EL",
+   "ticker": "EL",
+   "name": "Estée Lauder Companies (The)",
+   "cik": "0001001250",
+   "gics_sector": "Consumer Staples",
+   "sector": "sec_consumer_staples"
+  },
+  {
+   "target_id": "stk_elv",
+   "symbol": "ELV",
+   "ticker": "ELV",
+   "name": "Elevance Health",
+   "cik": "0001156039",
+   "gics_sector": "Health Care",
+   "sector": "sec_health_care"
+  },
+  {
+   "target_id": "stk_eme",
+   "symbol": "EME",
+   "ticker": "EME",
+   "name": "Emcor",
+   "cik": "0000105634",
+   "gics_sector": "Industrials",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "stk_emr",
+   "symbol": "EMR",
+   "ticker": "EMR",
+   "name": "Emerson Electric",
+   "cik": "0000032604",
+   "gics_sector": "Industrials",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "stk_eog",
+   "symbol": "EOG",
+   "ticker": "EOG",
+   "name": "EOG Resources",
+   "cik": "0000821189",
+   "gics_sector": "Energy",
+   "sector": "sec_energy"
+  },
+  {
+   "target_id": "stk_eqix",
+   "symbol": "EQIX",
+   "ticker": "EQIX",
+   "name": "Equinix",
+   "cik": "0001101239",
+   "gics_sector": "Real Estate",
+   "sector": "sec_real_estate"
+  },
+  {
+   "target_id": "stk_eqt",
+   "symbol": "EQT",
+   "ticker": "EQT",
+   "name": "EQT Corporation",
+   "cik": "0000033213",
+   "gics_sector": "Energy",
+   "sector": "sec_energy"
+  },
+  {
+   "target_id": "stk_erie",
+   "symbol": "ERIE",
+   "ticker": "ERIE",
+   "name": "Erie Indemnity",
+   "cik": "0000922621",
+   "gics_sector": "Financials",
+   "sector": "sec_financials"
+  },
+  {
+   "target_id": "stk_es",
+   "symbol": "ES",
+   "ticker": "ES",
+   "name": "Eversource Energy",
+   "cik": "0000072741",
+   "gics_sector": "Utilities",
+   "sector": "sec_utilities"
+  },
+  {
+   "target_id": "stk_ess",
+   "symbol": "ESS",
+   "ticker": "ESS",
+   "name": "Essex Property Trust",
+   "cik": "0000920522",
+   "gics_sector": "Real Estate",
+   "sector": "sec_real_estate"
+  },
+  {
+   "target_id": "stk_etn",
+   "symbol": "ETN",
+   "ticker": "ETN",
+   "name": "Eaton Corporation",
+   "cik": "0001551182",
+   "gics_sector": "Industrials",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "stk_etr",
+   "symbol": "ETR",
+   "ticker": "ETR",
+   "name": "Entergy",
+   "cik": "0000065984",
+   "gics_sector": "Utilities",
+   "sector": "sec_utilities"
+  },
+  {
+   "target_id": "stk_evrg",
+   "symbol": "EVRG",
+   "ticker": "EVRG",
+   "name": "Evergy",
+   "cik": "0001711269",
+   "gics_sector": "Utilities",
+   "sector": "sec_utilities"
+  },
+  {
+   "target_id": "stk_ew",
+   "symbol": "EW",
+   "ticker": "EW",
+   "name": "Edwards Lifesciences",
+   "cik": "0001099800",
+   "gics_sector": "Health Care",
+   "sector": "sec_health_care"
+  },
+  {
+   "target_id": "stk_exc",
+   "symbol": "EXC",
+   "ticker": "EXC",
+   "name": "Exelon",
+   "cik": "0001109357",
+   "gics_sector": "Utilities",
+   "sector": "sec_utilities"
+  },
+  {
+   "target_id": "stk_exe",
+   "symbol": "EXE",
+   "ticker": "EXE",
+   "name": "Expand Energy",
+   "cik": "0000895126",
+   "gics_sector": "Energy",
+   "sector": "sec_energy"
+  },
+  {
+   "target_id": "stk_expd",
+   "symbol": "EXPD",
+   "ticker": "EXPD",
+   "name": "Expeditors International",
+   "cik": "0000746515",
+   "gics_sector": "Industrials",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "stk_expe",
+   "symbol": "EXPE",
+   "ticker": "EXPE",
+   "name": "Expedia Group",
+   "cik": "0001324424",
+   "gics_sector": "Consumer Discretionary",
+   "sector": "sec_consumer_discretionary"
+  },
+  {
+   "target_id": "stk_exr",
+   "symbol": "EXR",
+   "ticker": "EXR",
+   "name": "Extra Space Storage",
+   "cik": "0001289490",
+   "gics_sector": "Real Estate",
+   "sector": "sec_real_estate"
+  },
+  {
+   "target_id": "stk_f",
+   "symbol": "F",
+   "ticker": "F",
+   "name": "Ford Motor Company",
+   "cik": "0000037996",
+   "gics_sector": "Consumer Discretionary",
+   "sector": "sec_consumer_discretionary"
+  },
+  {
+   "target_id": "stk_fang",
+   "symbol": "FANG",
+   "ticker": "FANG",
+   "name": "Diamondback Energy",
+   "cik": "0001539838",
+   "gics_sector": "Energy",
+   "sector": "sec_energy"
+  },
+  {
+   "target_id": "stk_fast",
+   "symbol": "FAST",
+   "ticker": "FAST",
+   "name": "Fastenal",
+   "cik": "0000815556",
+   "gics_sector": "Industrials",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "stk_fcx",
+   "symbol": "FCX",
+   "ticker": "FCX",
+   "name": "Freeport-McMoRan",
+   "cik": "0000831259",
+   "gics_sector": "Materials",
+   "sector": "sec_materials"
+  },
+  {
+   "target_id": "stk_fds",
+   "symbol": "FDS",
+   "ticker": "FDS",
+   "name": "FactSet",
+   "cik": "0001013237",
+   "gics_sector": "Financials",
+   "sector": "sec_financials"
+  },
+  {
+   "target_id": "stk_fdx",
+   "symbol": "FDX",
+   "ticker": "FDX",
+   "name": "FedEx",
+   "cik": "0001048911",
+   "gics_sector": "Industrials",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "stk_fdxf",
+   "symbol": "FDXF",
+   "ticker": "FDXF",
+   "name": "FedEx Freight",
+   "cik": "0002082247",
+   "gics_sector": "Industrials",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "stk_fe",
+   "symbol": "FE",
+   "ticker": "FE",
+   "name": "FirstEnergy",
+   "cik": "0001031296",
+   "gics_sector": "Utilities",
+   "sector": "sec_utilities"
+  },
+  {
+   "target_id": "stk_ferg",
+   "symbol": "FERG",
+   "ticker": "FERG",
+   "name": "Ferguson Enterprises",
+   "cik": "0002011641",
+   "gics_sector": "Industrials",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "stk_ffiv",
+   "symbol": "FFIV",
+   "ticker": "FFIV",
+   "name": "F5, Inc.",
+   "cik": "0001048695",
+   "gics_sector": "Information Technology",
+   "sector": "sec_technology"
+  },
+  {
+   "target_id": "stk_fico",
+   "symbol": "FICO",
+   "ticker": "FICO",
+   "name": "Fair Isaac",
+   "cik": "0000814547",
+   "gics_sector": "Information Technology",
+   "sector": "sec_technology"
+  },
+  {
+   "target_id": "stk_fis",
+   "symbol": "FIS",
+   "ticker": "FIS",
+   "name": "Fidelity National Information Services",
+   "cik": "0001136893",
+   "gics_sector": "Financials",
+   "sector": "sec_financials"
+  },
+  {
+   "target_id": "stk_fisv",
+   "symbol": "FISV",
+   "ticker": "FISV",
+   "name": "Fiserv",
+   "cik": "0000798354",
+   "gics_sector": "Financials",
+   "sector": "sec_financials"
+  },
+  {
+   "target_id": "stk_fitb",
+   "symbol": "FITB",
+   "ticker": "FITB",
+   "name": "Fifth Third Bancorp",
+   "cik": "0000035527",
+   "gics_sector": "Financials",
+   "sector": "sec_financials"
+  },
+  {
+   "target_id": "stk_fix",
+   "symbol": "FIX",
+   "ticker": "FIX",
+   "name": "Comfort Systems USA",
+   "cik": "0001035983",
+   "gics_sector": "Industrials",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "stk_flex",
+   "symbol": "FLEX",
+   "ticker": "FLEX",
+   "name": "Flex Ltd.",
+   "cik": "0000866374",
+   "gics_sector": "Information Technology",
+   "sector": "sec_technology"
+  },
+  {
+   "target_id": "stk_fox",
+   "symbol": "FOX",
+   "ticker": "FOX",
+   "name": "Fox Corporation (Class B)",
+   "cik": "0001754301",
+   "gics_sector": "Communication Services",
+   "sector": "sec_communication"
+  },
+  {
+   "target_id": "stk_foxa",
+   "symbol": "FOXA",
+   "ticker": "FOXA",
+   "name": "Fox Corporation (Class A)",
+   "cik": "0001754301",
+   "gics_sector": "Communication Services",
+   "sector": "sec_communication"
+  },
+  {
+   "target_id": "stk_frt",
+   "symbol": "FRT",
+   "ticker": "FRT",
+   "name": "Federal Realty Investment Trust",
+   "cik": "0000034903",
+   "gics_sector": "Real Estate",
+   "sector": "sec_real_estate"
+  },
+  {
+   "target_id": "stk_fslr",
+   "symbol": "FSLR",
+   "ticker": "FSLR",
+   "name": "First Solar",
+   "cik": "0001274494",
+   "gics_sector": "Information Technology",
+   "sector": "sec_technology"
+  },
+  {
+   "target_id": "stk_ftnt",
+   "symbol": "FTNT",
+   "ticker": "FTNT",
+   "name": "Fortinet",
+   "cik": "0001262039",
+   "gics_sector": "Information Technology",
+   "sector": "sec_technology"
+  },
+  {
+   "target_id": "stk_ftv",
+   "symbol": "FTV",
+   "ticker": "FTV",
+   "name": "Fortive",
+   "cik": "0001659166",
+   "gics_sector": "Industrials",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "stk_gd",
+   "symbol": "GD",
+   "ticker": "GD",
+   "name": "General Dynamics",
+   "cik": "0000040533",
+   "gics_sector": "Industrials",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "stk_gddy",
+   "symbol": "GDDY",
+   "ticker": "GDDY",
+   "name": "GoDaddy",
+   "cik": "0001609711",
+   "gics_sector": "Information Technology",
+   "sector": "sec_technology"
+  },
+  {
+   "target_id": "stk_ge",
+   "symbol": "GE",
+   "ticker": "GE",
+   "name": "GE Aerospace",
+   "cik": "0000040545",
+   "gics_sector": "Industrials",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "stk_gehc",
+   "symbol": "GEHC",
+   "ticker": "GEHC",
+   "name": "GE HealthCare",
+   "cik": "0001932393",
+   "gics_sector": "Health Care",
+   "sector": "sec_health_care"
+  },
+  {
+   "target_id": "stk_gen",
+   "symbol": "GEN",
+   "ticker": "GEN",
+   "name": "Gen Digital",
+   "cik": "0000849399",
+   "gics_sector": "Information Technology",
+   "sector": "sec_technology"
+  },
+  {
+   "target_id": "stk_gev",
+   "symbol": "GEV",
+   "ticker": "GEV",
+   "name": "GE Vernova",
+   "cik": "0001996810",
+   "gics_sector": "Industrials",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "stk_gild",
+   "symbol": "GILD",
+   "ticker": "GILD",
+   "name": "Gilead Sciences",
+   "cik": "0000882095",
+   "gics_sector": "Health Care",
+   "sector": "sec_health_care"
+  },
+  {
+   "target_id": "stk_gis",
+   "symbol": "GIS",
+   "ticker": "GIS",
+   "name": "General Mills",
+   "cik": "0000040704",
+   "gics_sector": "Consumer Staples",
+   "sector": "sec_consumer_staples"
+  },
+  {
+   "target_id": "stk_gl",
+   "symbol": "GL",
+   "ticker": "GL",
+   "name": "Globe Life",
+   "cik": "0000320335",
+   "gics_sector": "Financials",
+   "sector": "sec_financials"
+  },
+  {
+   "target_id": "stk_glw",
+   "symbol": "GLW",
+   "ticker": "GLW",
+   "name": "Corning Inc.",
+   "cik": "0000024741",
+   "gics_sector": "Information Technology",
+   "sector": "sec_technology"
+  },
+  {
+   "target_id": "stk_gm",
+   "symbol": "GM",
+   "ticker": "GM",
+   "name": "General Motors",
+   "cik": "0001467858",
+   "gics_sector": "Consumer Discretionary",
+   "sector": "sec_consumer_discretionary"
+  },
+  {
+   "target_id": "stk_gnrc",
+   "symbol": "GNRC",
+   "ticker": "GNRC",
+   "name": "Generac",
+   "cik": "0001474735",
+   "gics_sector": "Industrials",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "stk_gpc",
+   "symbol": "GPC",
+   "ticker": "GPC",
+   "name": "Genuine Parts Company",
+   "cik": "0000040987",
+   "gics_sector": "Consumer Discretionary",
+   "sector": "sec_consumer_discretionary"
+  },
+  {
+   "target_id": "stk_gpn",
+   "symbol": "GPN",
+   "ticker": "GPN",
+   "name": "Global Payments",
+   "cik": "0001123360",
+   "gics_sector": "Financials",
+   "sector": "sec_financials"
+  },
+  {
+   "target_id": "stk_grmn",
+   "symbol": "GRMN",
+   "ticker": "GRMN",
+   "name": "Garmin",
+   "cik": "0001121788",
+   "gics_sector": "Consumer Discretionary",
+   "sector": "sec_consumer_discretionary"
+  },
+  {
+   "target_id": "stk_gs",
+   "symbol": "GS",
+   "ticker": "GS",
+   "name": "Goldman Sachs",
+   "cik": "0000886982",
+   "gics_sector": "Financials",
+   "sector": "sec_financials"
+  },
+  {
+   "target_id": "stk_gww",
+   "symbol": "GWW",
+   "ticker": "GWW",
+   "name": "W. W. Grainger",
+   "cik": "0000277135",
+   "gics_sector": "Industrials",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "stk_hal",
+   "symbol": "HAL",
+   "ticker": "HAL",
+   "name": "Halliburton",
+   "cik": "0000045012",
+   "gics_sector": "Energy",
+   "sector": "sec_energy"
+  },
+  {
+   "target_id": "stk_has",
+   "symbol": "HAS",
+   "ticker": "HAS",
+   "name": "Hasbro",
+   "cik": "0000046080",
+   "gics_sector": "Consumer Discretionary",
+   "sector": "sec_consumer_discretionary"
+  },
+  {
+   "target_id": "stk_hban",
+   "symbol": "HBAN",
+   "ticker": "HBAN",
+   "name": "Huntington Bancshares",
+   "cik": "0000049196",
+   "gics_sector": "Financials",
+   "sector": "sec_financials"
+  },
+  {
+   "target_id": "stk_hca",
+   "symbol": "HCA",
+   "ticker": "HCA",
+   "name": "HCA Healthcare",
+   "cik": "0000860730",
+   "gics_sector": "Health Care",
+   "sector": "sec_health_care"
+  },
+  {
+   "target_id": "stk_hd",
+   "symbol": "HD",
+   "ticker": "HD",
+   "name": "Home Depot (The)",
+   "cik": "0000354950",
+   "gics_sector": "Consumer Discretionary",
+   "sector": "sec_consumer_discretionary"
+  },
+  {
+   "target_id": "stk_hig",
+   "symbol": "HIG",
+   "ticker": "HIG",
+   "name": "Hartford (The)",
+   "cik": "0000874766",
+   "gics_sector": "Financials",
+   "sector": "sec_financials"
+  },
+  {
+   "target_id": "stk_hii",
+   "symbol": "HII",
+   "ticker": "HII",
+   "name": "Huntington Ingalls Industries",
+   "cik": "0001501585",
+   "gics_sector": "Industrials",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "stk_hlt",
+   "symbol": "HLT",
+   "ticker": "HLT",
+   "name": "Hilton Worldwide",
+   "cik": "0001585689",
+   "gics_sector": "Consumer Discretionary",
+   "sector": "sec_consumer_discretionary"
+  },
+  {
+   "target_id": "stk_hon",
+   "symbol": "HON",
+   "ticker": "HON",
+   "name": "Honeywell Technologies",
+   "cik": "0000773840",
+   "gics_sector": "Industrials",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "stk_hona",
+   "symbol": "HONA",
+   "ticker": "HONA",
+   "name": "Honeywell Aerospace",
+   "cik": "0002089271",
+   "gics_sector": "Industrials",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "stk_hood",
+   "symbol": "HOOD",
+   "ticker": "HOOD",
+   "name": "Robinhood Markets",
+   "cik": "0001783879",
+   "gics_sector": "Financials",
+   "sector": "sec_financials"
+  },
+  {
+   "target_id": "stk_hpq",
+   "symbol": "HPQ",
+   "ticker": "HPQ",
+   "name": "HP Inc.",
+   "cik": "0000047217",
+   "gics_sector": "Information Technology",
+   "sector": "sec_technology"
+  },
+  {
+   "target_id": "stk_hrl",
+   "symbol": "HRL",
+   "ticker": "HRL",
+   "name": "Hormel Foods",
+   "cik": "0000048465",
+   "gics_sector": "Consumer Staples",
+   "sector": "sec_consumer_staples"
+  },
+  {
+   "target_id": "stk_hsic",
+   "symbol": "HSIC",
+   "ticker": "HSIC",
+   "name": "Henry Schein",
+   "cik": "0001000228",
+   "gics_sector": "Health Care",
+   "sector": "sec_health_care"
+  },
+  {
+   "target_id": "stk_hst",
+   "symbol": "HST",
+   "ticker": "HST",
+   "name": "Host Hotels & Resorts",
+   "cik": "0001070750",
+   "gics_sector": "Real Estate",
+   "sector": "sec_real_estate"
+  },
+  {
+   "target_id": "stk_hsy",
+   "symbol": "HSY",
+   "ticker": "HSY",
+   "name": "Hershey Company (The)",
+   "cik": "0000047111",
+   "gics_sector": "Consumer Staples",
+   "sector": "sec_consumer_staples"
+  },
+  {
+   "target_id": "stk_hubb",
+   "symbol": "HUBB",
+   "ticker": "HUBB",
+   "name": "Hubbell Incorporated",
+   "cik": "0000048898",
+   "gics_sector": "Industrials",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "stk_hum",
+   "symbol": "HUM",
+   "ticker": "HUM",
+   "name": "Humana",
+   "cik": "0000049071",
+   "gics_sector": "Health Care",
+   "sector": "sec_health_care"
+  },
+  {
+   "target_id": "stk_hwm",
+   "symbol": "HWM",
+   "ticker": "HWM",
+   "name": "Howmet Aerospace",
+   "cik": "0000004281",
+   "gics_sector": "Industrials",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "stk_ibkr",
+   "symbol": "IBKR",
+   "ticker": "IBKR",
+   "name": "Interactive Brokers",
+   "cik": "0001381197",
+   "gics_sector": "Financials",
+   "sector": "sec_financials"
+  },
+  {
+   "target_id": "stk_ibm",
+   "symbol": "IBM",
+   "ticker": "IBM",
+   "name": "IBM",
+   "cik": "0000051143",
+   "gics_sector": "Information Technology",
+   "sector": "sec_technology"
+  },
+  {
+   "target_id": "stk_ice",
+   "symbol": "ICE",
+   "ticker": "ICE",
+   "name": "Intercontinental Exchange",
+   "cik": "0001571949",
+   "gics_sector": "Financials",
+   "sector": "sec_financials"
+  },
+  {
+   "target_id": "stk_idxx",
+   "symbol": "IDXX",
+   "ticker": "IDXX",
+   "name": "Idexx Laboratories",
+   "cik": "0000874716",
+   "gics_sector": "Health Care",
+   "sector": "sec_health_care"
+  },
+  {
+   "target_id": "stk_iex",
+   "symbol": "IEX",
+   "ticker": "IEX",
+   "name": "IDEX Corporation",
+   "cik": "0000832101",
+   "gics_sector": "Industrials",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "stk_iff",
+   "symbol": "IFF",
+   "ticker": "IFF",
+   "name": "International Flavors & Fragrances",
+   "cik": "0000051253",
+   "gics_sector": "Materials",
+   "sector": "sec_materials"
+  },
+  {
+   "target_id": "stk_ilmn",
+   "symbol": "ILMN",
+   "ticker": "ILMN",
+   "name": "Illumina, Inc.",
+   "cik": "0001110803",
+   "gics_sector": "Health Care",
+   "sector": "sec_health_care"
+  },
+  {
+   "target_id": "stk_incy",
+   "symbol": "INCY",
+   "ticker": "INCY",
+   "name": "Incyte",
+   "cik": "0000879169",
+   "gics_sector": "Health Care",
+   "sector": "sec_health_care"
+  },
+  {
+   "target_id": "stk_intu",
+   "symbol": "INTU",
+   "ticker": "INTU",
+   "name": "Intuit",
+   "cik": "0000896878",
+   "gics_sector": "Information Technology",
+   "sector": "sec_technology"
+  },
+  {
+   "target_id": "stk_invh",
+   "symbol": "INVH",
+   "ticker": "INVH",
+   "name": "Invitation Homes",
+   "cik": "0001687229",
+   "gics_sector": "Real Estate",
+   "sector": "sec_real_estate"
+  },
+  {
+   "target_id": "stk_ip",
+   "symbol": "IP",
+   "ticker": "IP",
+   "name": "International Paper",
+   "cik": "0000051434",
+   "gics_sector": "Materials",
+   "sector": "sec_materials"
+  },
+  {
+   "target_id": "stk_iqv",
+   "symbol": "IQV",
+   "ticker": "IQV",
+   "name": "IQVIA",
+   "cik": "0001478242",
+   "gics_sector": "Health Care",
+   "sector": "sec_health_care"
+  },
+  {
+   "target_id": "stk_ir",
+   "symbol": "IR",
+   "ticker": "IR",
+   "name": "Ingersoll Rand",
+   "cik": "0001699150",
+   "gics_sector": "Industrials",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "stk_irm",
+   "symbol": "IRM",
+   "ticker": "IRM",
+   "name": "Iron Mountain",
+   "cik": "0001020569",
+   "gics_sector": "Real Estate",
+   "sector": "sec_real_estate"
+  },
+  {
+   "target_id": "stk_isrg",
+   "symbol": "ISRG",
+   "ticker": "ISRG",
+   "name": "Intuitive Surgical",
+   "cik": "0001035267",
+   "gics_sector": "Health Care",
+   "sector": "sec_health_care"
+  },
+  {
+   "target_id": "stk_it",
+   "symbol": "IT",
+   "ticker": "IT",
+   "name": "Gartner",
+   "cik": "0000749251",
+   "gics_sector": "Information Technology",
+   "sector": "sec_technology"
+  },
+  {
+   "target_id": "stk_itw",
+   "symbol": "ITW",
+   "ticker": "ITW",
+   "name": "Illinois Tool Works",
+   "cik": "0000049826",
+   "gics_sector": "Industrials",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "stk_ivz",
+   "symbol": "IVZ",
+   "ticker": "IVZ",
+   "name": "Invesco",
+   "cik": "0000914208",
+   "gics_sector": "Financials",
+   "sector": "sec_financials"
+  },
+  {
+   "target_id": "stk_j",
+   "symbol": "J",
+   "ticker": "J",
+   "name": "Jacobs Solutions",
+   "cik": "0000052988",
+   "gics_sector": "Industrials",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "stk_jbht",
+   "symbol": "JBHT",
+   "ticker": "JBHT",
+   "name": "J.B. Hunt",
+   "cik": "0000728535",
+   "gics_sector": "Industrials",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "stk_jbl",
+   "symbol": "JBL",
+   "ticker": "JBL",
+   "name": "Jabil",
+   "cik": "0000898293",
+   "gics_sector": "Information Technology",
+   "sector": "sec_technology"
+  },
+  {
+   "target_id": "stk_jci",
+   "symbol": "JCI",
+   "ticker": "JCI",
+   "name": "Johnson Controls",
+   "cik": "0000833444",
+   "gics_sector": "Industrials",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "stk_jkhy",
+   "symbol": "JKHY",
+   "ticker": "JKHY",
+   "name": "Jack Henry & Associates",
+   "cik": "0000779152",
+   "gics_sector": "Financials",
+   "sector": "sec_financials"
+  },
+  {
+   "target_id": "stk_jnj",
+   "symbol": "JNJ",
+   "ticker": "JNJ",
+   "name": "Johnson & Johnson",
+   "cik": "0000200406",
+   "gics_sector": "Health Care",
+   "sector": "sec_health_care"
+  },
+  {
+   "target_id": "stk_jpm",
+   "symbol": "JPM",
+   "ticker": "JPM",
+   "name": "JPMorgan Chase",
+   "cik": "0000019617",
+   "gics_sector": "Financials",
+   "sector": "sec_financials"
+  },
+  {
+   "target_id": "stk_kdp",
+   "symbol": "KDP",
+   "ticker": "KDP",
+   "name": "Keurig Dr Pepper",
+   "cik": "0001418135",
+   "gics_sector": "Consumer Staples",
+   "sector": "sec_consumer_staples"
+  },
+  {
+   "target_id": "stk_key",
+   "symbol": "KEY",
+   "ticker": "KEY",
+   "name": "KeyCorp",
+   "cik": "0000091576",
+   "gics_sector": "Financials",
+   "sector": "sec_financials"
+  },
+  {
+   "target_id": "stk_keys",
+   "symbol": "KEYS",
+   "ticker": "KEYS",
+   "name": "Keysight Technologies",
+   "cik": "0001601046",
+   "gics_sector": "Information Technology",
+   "sector": "sec_technology"
+  },
+  {
+   "target_id": "stk_khc",
+   "symbol": "KHC",
+   "ticker": "KHC",
+   "name": "Kraft Heinz",
+   "cik": "0001637459",
+   "gics_sector": "Consumer Staples",
+   "sector": "sec_consumer_staples"
+  },
+  {
+   "target_id": "stk_kim",
+   "symbol": "KIM",
+   "ticker": "KIM",
+   "name": "Kimco Realty",
+   "cik": "0000879101",
+   "gics_sector": "Real Estate",
+   "sector": "sec_real_estate"
+  },
+  {
+   "target_id": "stk_kkr",
+   "symbol": "KKR",
+   "ticker": "KKR",
+   "name": "KKR & Co.",
+   "cik": "0001404912",
+   "gics_sector": "Financials",
+   "sector": "sec_financials"
+  },
+  {
+   "target_id": "stk_kmb",
+   "symbol": "KMB",
+   "ticker": "KMB",
+   "name": "Kimberly-Clark",
+   "cik": "0000055785",
+   "gics_sector": "Consumer Staples",
+   "sector": "sec_consumer_staples"
+  },
+  {
+   "target_id": "stk_kmi",
+   "symbol": "KMI",
+   "ticker": "KMI",
+   "name": "Kinder Morgan",
+   "cik": "0001506307",
+   "gics_sector": "Energy",
+   "sector": "sec_energy"
+  },
+  {
+   "target_id": "stk_ko",
+   "symbol": "KO",
+   "ticker": "KO",
+   "name": "Coca-Cola Company (The)",
+   "cik": "0000021344",
+   "gics_sector": "Consumer Staples",
+   "sector": "sec_consumer_staples"
+  },
+  {
+   "target_id": "stk_kr",
+   "symbol": "KR",
+   "ticker": "KR",
+   "name": "Kroger",
+   "cik": "0000056873",
+   "gics_sector": "Consumer Staples",
+   "sector": "sec_consumer_staples"
+  },
+  {
+   "target_id": "stk_l",
+   "symbol": "L",
+   "ticker": "L",
+   "name": "Loews Corporation",
+   "cik": "0000060086",
+   "gics_sector": "Financials",
+   "sector": "sec_financials"
+  },
+  {
+   "target_id": "stk_ldos",
+   "symbol": "LDOS",
+   "ticker": "LDOS",
+   "name": "Leidos",
+   "cik": "0001336920",
+   "gics_sector": "Industrials",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "stk_len",
+   "symbol": "LEN",
+   "ticker": "LEN",
+   "name": "Lennar",
+   "cik": "0000920760",
+   "gics_sector": "Consumer Discretionary",
+   "sector": "sec_consumer_discretionary"
+  },
+  {
+   "target_id": "stk_lh",
+   "symbol": "LH",
+   "ticker": "LH",
+   "name": "Labcorp",
+   "cik": "0000920148",
+   "gics_sector": "Health Care",
+   "sector": "sec_health_care"
+  },
+  {
+   "target_id": "stk_lhx",
+   "symbol": "LHX",
+   "ticker": "LHX",
+   "name": "L3Harris",
+   "cik": "0000202058",
+   "gics_sector": "Industrials",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "stk_lii",
+   "symbol": "LII",
+   "ticker": "LII",
+   "name": "Lennox International",
+   "cik": "0001069202",
+   "gics_sector": "Industrials",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "stk_lin",
+   "symbol": "LIN",
+   "ticker": "LIN",
+   "name": "Linde plc",
+   "cik": "0001707925",
+   "gics_sector": "Materials",
+   "sector": "sec_materials"
+  },
+  {
+   "target_id": "stk_lly",
+   "symbol": "LLY",
+   "ticker": "LLY",
+   "name": "Lilly (Eli)",
+   "cik": "0000059478",
+   "gics_sector": "Health Care",
+   "sector": "sec_health_care"
+  },
+  {
+   "target_id": "stk_lmt",
+   "symbol": "LMT",
+   "ticker": "LMT",
+   "name": "Lockheed Martin",
+   "cik": "0000936468",
+   "gics_sector": "Industrials",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "stk_lnt",
+   "symbol": "LNT",
+   "ticker": "LNT",
+   "name": "Alliant Energy",
+   "cik": "0000352541",
+   "gics_sector": "Utilities",
+   "sector": "sec_utilities"
+  },
+  {
+   "target_id": "stk_low",
+   "symbol": "LOW",
+   "ticker": "LOW",
+   "name": "Lowe's",
+   "cik": "0000060667",
+   "gics_sector": "Consumer Discretionary",
+   "sector": "sec_consumer_discretionary"
+  },
+  {
+   "target_id": "stk_lulu",
+   "symbol": "LULU",
+   "ticker": "LULU",
+   "name": "Lululemon Athletica",
+   "cik": "0001397187",
+   "gics_sector": "Consumer Discretionary",
+   "sector": "sec_consumer_discretionary"
+  },
+  {
+   "target_id": "stk_luv",
+   "symbol": "LUV",
+   "ticker": "LUV",
+   "name": "Southwest Airlines",
+   "cik": "0000092380",
+   "gics_sector": "Industrials",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "stk_lvs",
+   "symbol": "LVS",
+   "ticker": "LVS",
+   "name": "Las Vegas Sands",
+   "cik": "0001300514",
+   "gics_sector": "Consumer Discretionary",
+   "sector": "sec_consumer_discretionary"
+  },
+  {
+   "target_id": "stk_lyb",
+   "symbol": "LYB",
+   "ticker": "LYB",
+   "name": "LyondellBasell",
+   "cik": "0001489393",
+   "gics_sector": "Materials",
+   "sector": "sec_materials"
+  },
+  {
+   "target_id": "stk_lyv",
+   "symbol": "LYV",
+   "ticker": "LYV",
+   "name": "Live Nation Entertainment",
+   "cik": "0001335258",
+   "gics_sector": "Communication Services",
+   "sector": "sec_communication"
+  },
+  {
+   "target_id": "stk_ma",
+   "symbol": "MA",
+   "ticker": "MA",
+   "name": "Mastercard",
+   "cik": "0001141391",
+   "gics_sector": "Financials",
+   "sector": "sec_financials"
+  },
+  {
+   "target_id": "stk_maa",
+   "symbol": "MAA",
+   "ticker": "MAA",
+   "name": "Mid-America Apartment Communities",
+   "cik": "0000912595",
+   "gics_sector": "Real Estate",
+   "sector": "sec_real_estate"
+  },
+  {
+   "target_id": "stk_mar",
+   "symbol": "MAR",
+   "ticker": "MAR",
+   "name": "Marriott International",
+   "cik": "0001048286",
+   "gics_sector": "Consumer Discretionary",
+   "sector": "sec_consumer_discretionary"
+  },
+  {
+   "target_id": "stk_mas",
+   "symbol": "MAS",
+   "ticker": "MAS",
+   "name": "Masco",
+   "cik": "0000062996",
+   "gics_sector": "Industrials",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "stk_mcd",
+   "symbol": "MCD",
+   "ticker": "MCD",
+   "name": "McDonald's",
+   "cik": "0000063908",
+   "gics_sector": "Consumer Discretionary",
+   "sector": "sec_consumer_discretionary"
+  },
+  {
+   "target_id": "stk_mchp",
+   "symbol": "MCHP",
+   "ticker": "MCHP",
+   "name": "Microchip Technology",
+   "cik": "0000827054",
+   "gics_sector": "Information Technology",
+   "sector": "sec_technology"
+  },
+  {
+   "target_id": "stk_mck",
+   "symbol": "MCK",
+   "ticker": "MCK",
+   "name": "McKesson",
+   "cik": "0000927653",
+   "gics_sector": "Health Care",
+   "sector": "sec_health_care"
+  },
+  {
+   "target_id": "stk_mco",
+   "symbol": "MCO",
+   "ticker": "MCO",
+   "name": "Moody's Corporation",
+   "cik": "0001059556",
+   "gics_sector": "Financials",
+   "sector": "sec_financials"
+  },
+  {
+   "target_id": "stk_mdlz",
+   "symbol": "MDLZ",
+   "ticker": "MDLZ",
+   "name": "Mondelez International",
+   "cik": "0001103982",
+   "gics_sector": "Consumer Staples",
+   "sector": "sec_consumer_staples"
+  },
+  {
+   "target_id": "stk_mdt",
+   "symbol": "MDT",
+   "ticker": "MDT",
+   "name": "Medtronic",
+   "cik": "0001613103",
+   "gics_sector": "Health Care",
+   "sector": "sec_health_care"
+  },
+  {
+   "target_id": "stk_met",
+   "symbol": "MET",
+   "ticker": "MET",
+   "name": "MetLife",
+   "cik": "0001099219",
+   "gics_sector": "Financials",
+   "sector": "sec_financials"
+  },
+  {
+   "target_id": "stk_mgm",
+   "symbol": "MGM",
+   "ticker": "MGM",
+   "name": "MGM Resorts",
+   "cik": "0000789570",
+   "gics_sector": "Consumer Discretionary",
+   "sector": "sec_consumer_discretionary"
+  },
+  {
+   "target_id": "stk_mkc",
+   "symbol": "MKC",
+   "ticker": "MKC",
+   "name": "McCormick & Company",
+   "cik": "0000063754",
+   "gics_sector": "Consumer Staples",
+   "sector": "sec_consumer_staples"
+  },
+  {
+   "target_id": "stk_mlm",
+   "symbol": "MLM",
+   "ticker": "MLM",
+   "name": "Martin Marietta Materials",
+   "cik": "0000916076",
+   "gics_sector": "Materials",
+   "sector": "sec_materials"
+  },
+  {
+   "target_id": "stk_mmm",
+   "symbol": "MMM",
+   "ticker": "MMM",
+   "name": "3M",
+   "cik": "0000066740",
+   "gics_sector": "Industrials",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "stk_mnst",
+   "symbol": "MNST",
+   "ticker": "MNST",
+   "name": "Monster Beverage",
+   "cik": "0000865752",
+   "gics_sector": "Consumer Staples",
+   "sector": "sec_consumer_staples"
+  },
+  {
+   "target_id": "stk_mo",
+   "symbol": "MO",
+   "ticker": "MO",
+   "name": "Altria",
+   "cik": "0000764180",
+   "gics_sector": "Consumer Staples",
+   "sector": "sec_consumer_staples"
+  },
+  {
+   "target_id": "stk_mos",
+   "symbol": "MOS",
+   "ticker": "MOS",
+   "name": "Mosaic Company (The)",
+   "cik": "0001285785",
+   "gics_sector": "Materials",
+   "sector": "sec_materials"
+  },
+  {
+   "target_id": "stk_mpc",
+   "symbol": "MPC",
+   "ticker": "MPC",
+   "name": "Marathon Petroleum",
+   "cik": "0001510295",
+   "gics_sector": "Energy",
+   "sector": "sec_energy"
+  },
+  {
+   "target_id": "stk_mrk",
+   "symbol": "MRK",
+   "ticker": "MRK",
+   "name": "Merck & Co.",
+   "cik": "0000310158",
+   "gics_sector": "Health Care",
+   "sector": "sec_health_care"
+  },
+  {
+   "target_id": "stk_mrna",
+   "symbol": "MRNA",
+   "ticker": "MRNA",
+   "name": "Moderna",
+   "cik": "0001682852",
+   "gics_sector": "Health Care",
+   "sector": "sec_health_care"
+  },
+  {
+   "target_id": "stk_mrsh",
+   "symbol": "MRSH",
+   "ticker": "MRSH",
+   "name": "Marsh McLennan",
+   "cik": "0000062709",
+   "gics_sector": "Financials",
+   "sector": "sec_financials"
+  },
+  {
+   "target_id": "stk_ms",
+   "symbol": "MS",
+   "ticker": "MS",
+   "name": "Morgan Stanley",
+   "cik": "0000895421",
+   "gics_sector": "Financials",
+   "sector": "sec_financials"
+  },
+  {
+   "target_id": "stk_msci",
+   "symbol": "MSCI",
+   "ticker": "MSCI",
+   "name": "MSCI",
+   "cik": "0001408198",
+   "gics_sector": "Financials",
+   "sector": "sec_financials"
+  },
+  {
+   "target_id": "stk_msi",
+   "symbol": "MSI",
+   "ticker": "MSI",
+   "name": "Motorola Solutions",
+   "cik": "0000068505",
+   "gics_sector": "Information Technology",
+   "sector": "sec_technology"
+  },
+  {
+   "target_id": "stk_mtb",
+   "symbol": "MTB",
+   "ticker": "MTB",
+   "name": "M&T Bank",
+   "cik": "0000036270",
+   "gics_sector": "Financials",
+   "sector": "sec_financials"
+  },
+  {
+   "target_id": "stk_mtd",
+   "symbol": "MTD",
+   "ticker": "MTD",
+   "name": "Mettler Toledo",
+   "cik": "0001037646",
+   "gics_sector": "Health Care",
+   "sector": "sec_health_care"
+  },
+  {
+   "target_id": "stk_nclh",
+   "symbol": "NCLH",
+   "ticker": "NCLH",
+   "name": "Norwegian Cruise Line Holdings",
+   "cik": "0001513761",
+   "gics_sector": "Consumer Discretionary",
+   "sector": "sec_consumer_discretionary"
+  },
+  {
+   "target_id": "stk_ndaq",
+   "symbol": "NDAQ",
+   "ticker": "NDAQ",
+   "name": "Nasdaq, Inc.",
+   "cik": "0001120193",
+   "gics_sector": "Financials",
+   "sector": "sec_financials"
+  },
+  {
+   "target_id": "stk_ndsn",
+   "symbol": "NDSN",
+   "ticker": "NDSN",
+   "name": "Nordson Corporation",
+   "cik": "0000072331",
+   "gics_sector": "Industrials",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "stk_nee",
+   "symbol": "NEE",
+   "ticker": "NEE",
+   "name": "NextEra Energy",
+   "cik": "0000753308",
+   "gics_sector": "Utilities",
+   "sector": "sec_utilities"
+  },
+  {
+   "target_id": "stk_nem",
+   "symbol": "NEM",
+   "ticker": "NEM",
+   "name": "Newmont",
+   "cik": "0001164727",
+   "gics_sector": "Materials",
+   "sector": "sec_materials"
+  },
+  {
+   "target_id": "stk_nflx",
+   "symbol": "NFLX",
+   "ticker": "NFLX",
+   "name": "Netflix",
+   "cik": "0001065280",
+   "gics_sector": "Communication Services",
+   "sector": "sec_communication"
+  },
+  {
+   "target_id": "stk_ni",
+   "symbol": "NI",
+   "ticker": "NI",
+   "name": "NiSource",
+   "cik": "0001111711",
+   "gics_sector": "Utilities",
+   "sector": "sec_utilities"
+  },
+  {
+   "target_id": "stk_nke",
+   "symbol": "NKE",
+   "ticker": "NKE",
+   "name": "Nike, Inc.",
+   "cik": "0000320187",
+   "gics_sector": "Consumer Discretionary",
+   "sector": "sec_consumer_discretionary"
+  },
+  {
+   "target_id": "stk_noc",
+   "symbol": "NOC",
+   "ticker": "NOC",
+   "name": "Northrop Grumman",
+   "cik": "0001133421",
+   "gics_sector": "Industrials",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "stk_now",
+   "symbol": "NOW",
+   "ticker": "NOW",
+   "name": "ServiceNow",
+   "cik": "0001373715",
+   "gics_sector": "Information Technology",
+   "sector": "sec_technology"
+  },
+  {
+   "target_id": "stk_nrg",
+   "symbol": "NRG",
+   "ticker": "NRG",
+   "name": "NRG Energy",
+   "cik": "0001013871",
+   "gics_sector": "Utilities",
+   "sector": "sec_utilities"
+  },
+  {
+   "target_id": "stk_nsc",
+   "symbol": "NSC",
+   "ticker": "NSC",
+   "name": "Norfolk Southern",
+   "cik": "0000702165",
+   "gics_sector": "Industrials",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "stk_ntap",
+   "symbol": "NTAP",
+   "ticker": "NTAP",
+   "name": "NetApp",
+   "cik": "0001002047",
+   "gics_sector": "Information Technology",
+   "sector": "sec_technology"
+  },
+  {
+   "target_id": "stk_ntrs",
+   "symbol": "NTRS",
+   "ticker": "NTRS",
+   "name": "Northern Trust",
+   "cik": "0000073124",
+   "gics_sector": "Financials",
+   "sector": "sec_financials"
+  },
+  {
+   "target_id": "stk_nue",
+   "symbol": "NUE",
+   "ticker": "NUE",
+   "name": "Nucor",
+   "cik": "0000073309",
+   "gics_sector": "Materials",
+   "sector": "sec_materials"
+  },
+  {
+   "target_id": "stk_nvr",
+   "symbol": "NVR",
+   "ticker": "NVR",
+   "name": "NVR, Inc.",
+   "cik": "0000906163",
+   "gics_sector": "Consumer Discretionary",
+   "sector": "sec_consumer_discretionary"
+  },
+  {
+   "target_id": "stk_nws",
+   "symbol": "NWS",
+   "ticker": "NWS",
+   "name": "News Corp (Class B)",
+   "cik": "0001564708",
+   "gics_sector": "Communication Services",
+   "sector": "sec_communication"
+  },
+  {
+   "target_id": "stk_nwsa",
+   "symbol": "NWSA",
+   "ticker": "NWSA",
+   "name": "News Corp (Class A)",
+   "cik": "0001564708",
+   "gics_sector": "Communication Services",
+   "sector": "sec_communication"
+  },
+  {
+   "target_id": "stk_nxpi",
+   "symbol": "NXPI",
+   "ticker": "NXPI",
+   "name": "NXP Semiconductors",
+   "cik": "0001413447",
+   "gics_sector": "Information Technology",
+   "sector": "sec_technology"
+  },
+  {
+   "target_id": "stk_o",
+   "symbol": "O",
+   "ticker": "O",
+   "name": "Realty Income",
+   "cik": "0000726728",
+   "gics_sector": "Real Estate",
+   "sector": "sec_real_estate"
+  },
+  {
+   "target_id": "stk_odfl",
+   "symbol": "ODFL",
+   "ticker": "ODFL",
+   "name": "Old Dominion",
+   "cik": "0000878927",
+   "gics_sector": "Industrials",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "stk_oke",
+   "symbol": "OKE",
+   "ticker": "OKE",
+   "name": "Oneok",
+   "cik": "0001039684",
+   "gics_sector": "Energy",
+   "sector": "sec_energy"
+  },
+  {
+   "target_id": "stk_okta",
+   "symbol": "OKTA",
+   "ticker": "OKTA",
+   "name": "Okta, Inc.",
+   "cik": "0001660134",
+   "gics_sector": "Information Technology",
+   "sector": "sec_technology"
+  },
+  {
+   "target_id": "stk_omc",
+   "symbol": "OMC",
+   "ticker": "OMC",
+   "name": "Omnicom Group",
+   "cik": "0000029989",
+   "gics_sector": "Communication Services",
+   "sector": "sec_communication"
+  },
+  {
+   "target_id": "stk_on",
+   "symbol": "ON",
+   "ticker": "ON",
+   "name": "ON Semiconductor",
+   "cik": "0001097864",
+   "gics_sector": "Information Technology",
+   "sector": "sec_technology"
+  },
+  {
+   "target_id": "stk_orly",
+   "symbol": "ORLY",
+   "ticker": "ORLY",
+   "name": "O'Reilly Automotive",
+   "cik": "0000898173",
+   "gics_sector": "Consumer Discretionary",
+   "sector": "sec_consumer_discretionary"
+  },
+  {
+   "target_id": "stk_otis",
+   "symbol": "OTIS",
+   "ticker": "OTIS",
+   "name": "Otis Worldwide",
+   "cik": "0001781335",
+   "gics_sector": "Industrials",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "stk_oxy",
+   "symbol": "OXY",
+   "ticker": "OXY",
+   "name": "Occidental Petroleum",
+   "cik": "0000797468",
+   "gics_sector": "Energy",
+   "sector": "sec_energy"
+  },
+  {
+   "target_id": "stk_p",
+   "symbol": "P",
+   "ticker": "P",
+   "name": "Everpure",
+   "cik": "0001474432",
+   "gics_sector": "Information Technology",
+   "sector": "sec_technology"
+  },
+  {
+   "target_id": "stk_panw",
+   "symbol": "PANW",
+   "ticker": "PANW",
+   "name": "Palo Alto Networks",
+   "cik": "0001327567",
+   "gics_sector": "Information Technology",
+   "sector": "sec_technology"
+  },
+  {
+   "target_id": "stk_payx",
+   "symbol": "PAYX",
+   "ticker": "PAYX",
+   "name": "Paychex",
+   "cik": "0000723531",
+   "gics_sector": "Industrials",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "stk_pcar",
+   "symbol": "PCAR",
+   "ticker": "PCAR",
+   "name": "Paccar",
+   "cik": "0000075362",
+   "gics_sector": "Industrials",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "stk_pcg",
+   "symbol": "PCG",
+   "ticker": "PCG",
+   "name": "PG&E Corporation",
+   "cik": "0001004980",
+   "gics_sector": "Utilities",
+   "sector": "sec_utilities"
+  },
+  {
+   "target_id": "stk_peg",
+   "symbol": "PEG",
+   "ticker": "PEG",
+   "name": "Public Service Enterprise Group",
+   "cik": "0000788784",
+   "gics_sector": "Utilities",
+   "sector": "sec_utilities"
+  },
+  {
+   "target_id": "stk_pep",
+   "symbol": "PEP",
+   "ticker": "PEP",
+   "name": "PepsiCo",
+   "cik": "0000077476",
+   "gics_sector": "Consumer Staples",
+   "sector": "sec_consumer_staples"
+  },
+  {
+   "target_id": "stk_pfe",
+   "symbol": "PFE",
+   "ticker": "PFE",
+   "name": "Pfizer",
+   "cik": "0000078003",
+   "gics_sector": "Health Care",
+   "sector": "sec_health_care"
+  },
+  {
+   "target_id": "stk_pfg",
+   "symbol": "PFG",
+   "ticker": "PFG",
+   "name": "Principal Financial Group",
+   "cik": "0001126328",
+   "gics_sector": "Financials",
+   "sector": "sec_financials"
+  },
+  {
+   "target_id": "stk_pg",
+   "symbol": "PG",
+   "ticker": "PG",
+   "name": "Procter & Gamble",
+   "cik": "0000080424",
+   "gics_sector": "Consumer Staples",
+   "sector": "sec_consumer_staples"
+  },
+  {
+   "target_id": "stk_pgr",
+   "symbol": "PGR",
+   "ticker": "PGR",
+   "name": "Progressive Corporation",
+   "cik": "0000080661",
+   "gics_sector": "Financials",
+   "sector": "sec_financials"
+  },
+  {
+   "target_id": "stk_ph",
+   "symbol": "PH",
+   "ticker": "PH",
+   "name": "Parker Hannifin",
+   "cik": "0000076334",
+   "gics_sector": "Industrials",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "stk_phm",
+   "symbol": "PHM",
+   "ticker": "PHM",
+   "name": "PulteGroup",
+   "cik": "0000822416",
+   "gics_sector": "Consumer Discretionary",
+   "sector": "sec_consumer_discretionary"
+  },
+  {
+   "target_id": "stk_pkg",
+   "symbol": "PKG",
+   "ticker": "PKG",
+   "name": "Packaging Corporation of America",
+   "cik": "0000075677",
+   "gics_sector": "Materials",
+   "sector": "sec_materials"
+  },
+  {
+   "target_id": "stk_pld",
+   "symbol": "PLD",
+   "ticker": "PLD",
+   "name": "Prologis",
+   "cik": "0001045609",
+   "gics_sector": "Real Estate",
+   "sector": "sec_real_estate"
+  },
+  {
+   "target_id": "stk_pltr",
+   "symbol": "PLTR",
+   "ticker": "PLTR",
+   "name": "Palantir Technologies",
+   "cik": "0001321655",
+   "gics_sector": "Information Technology",
+   "sector": "sec_technology"
+  },
+  {
+   "target_id": "stk_pm",
+   "symbol": "PM",
+   "ticker": "PM",
+   "name": "Philip Morris International",
+   "cik": "0001413329",
+   "gics_sector": "Consumer Staples",
+   "sector": "sec_consumer_staples"
+  },
+  {
+   "target_id": "stk_pnc",
+   "symbol": "PNC",
+   "ticker": "PNC",
+   "name": "PNC Financial Services",
+   "cik": "0000713676",
+   "gics_sector": "Financials",
+   "sector": "sec_financials"
+  },
+  {
+   "target_id": "stk_pnr",
+   "symbol": "PNR",
+   "ticker": "PNR",
+   "name": "Pentair",
+   "cik": "0000077360",
+   "gics_sector": "Industrials",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "stk_pnw",
+   "symbol": "PNW",
+   "ticker": "PNW",
+   "name": "Pinnacle West Capital",
+   "cik": "0000764622",
+   "gics_sector": "Utilities",
+   "sector": "sec_utilities"
+  },
+  {
+   "target_id": "stk_podd",
+   "symbol": "PODD",
+   "ticker": "PODD",
+   "name": "Insulet Corporation",
+   "cik": "0001145197",
+   "gics_sector": "Health Care",
+   "sector": "sec_health_care"
+  },
+  {
+   "target_id": "stk_ppg",
+   "symbol": "PPG",
+   "ticker": "PPG",
+   "name": "PPG Industries",
+   "cik": "0000079879",
+   "gics_sector": "Materials",
+   "sector": "sec_materials"
+  },
+  {
+   "target_id": "stk_ppl",
+   "symbol": "PPL",
+   "ticker": "PPL",
+   "name": "PPL Corporation",
+   "cik": "0000922224",
+   "gics_sector": "Utilities",
+   "sector": "sec_utilities"
+  },
+  {
+   "target_id": "stk_pru",
+   "symbol": "PRU",
+   "ticker": "PRU",
+   "name": "Prudential Financial",
+   "cik": "0001137774",
+   "gics_sector": "Financials",
+   "sector": "sec_financials"
+  },
+  {
+   "target_id": "stk_psa",
+   "symbol": "PSA",
+   "ticker": "PSA",
+   "name": "Public Storage",
+   "cik": "0001393311",
+   "gics_sector": "Real Estate",
+   "sector": "sec_real_estate"
+  },
+  {
+   "target_id": "stk_psx",
+   "symbol": "PSX",
+   "ticker": "PSX",
+   "name": "Phillips 66",
+   "cik": "0001534701",
+   "gics_sector": "Energy",
+   "sector": "sec_energy"
+  },
+  {
+   "target_id": "stk_ptc",
+   "symbol": "PTC",
+   "ticker": "PTC",
+   "name": "PTC Inc.",
+   "cik": "0000857005",
+   "gics_sector": "Information Technology",
+   "sector": "sec_technology"
+  },
+  {
+   "target_id": "stk_pwr",
+   "symbol": "PWR",
+   "ticker": "PWR",
+   "name": "Quanta Services",
+   "cik": "0001050915",
+   "gics_sector": "Industrials",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "stk_pypl",
+   "symbol": "PYPL",
+   "ticker": "PYPL",
+   "name": "PayPal",
+   "cik": "0001633917",
+   "gics_sector": "Financials",
+   "sector": "sec_financials"
+  },
+  {
+   "target_id": "stk_q",
+   "symbol": "Q",
+   "ticker": "Q",
+   "name": "Qnity Electronics",
+   "cik": "0002058873",
+   "gics_sector": "Information Technology",
+   "sector": "sec_technology"
+  },
+  {
+   "target_id": "stk_rcl",
+   "symbol": "RCL",
+   "ticker": "RCL",
+   "name": "Royal Caribbean Group",
+   "cik": "0000884887",
+   "gics_sector": "Consumer Discretionary",
+   "sector": "sec_consumer_discretionary"
+  },
+  {
+   "target_id": "stk_rddt",
+   "symbol": "RDDT",
+   "ticker": "RDDT",
+   "name": "Reddit",
+   "cik": "0001713445",
+   "gics_sector": "Communication Services",
+   "sector": "sec_communication"
+  },
+  {
+   "target_id": "stk_reg",
+   "symbol": "REG",
+   "ticker": "REG",
+   "name": "Regency Centers",
+   "cik": "0000910606",
+   "gics_sector": "Real Estate",
+   "sector": "sec_real_estate"
+  },
+  {
+   "target_id": "stk_regn",
+   "symbol": "REGN",
+   "ticker": "REGN",
+   "name": "Regeneron Pharmaceuticals",
+   "cik": "0000872589",
+   "gics_sector": "Health Care",
+   "sector": "sec_health_care"
+  },
+  {
+   "target_id": "stk_rf",
+   "symbol": "RF",
+   "ticker": "RF",
+   "name": "Regions Financial Corporation",
+   "cik": "0001281761",
+   "gics_sector": "Financials",
+   "sector": "sec_financials"
+  },
+  {
+   "target_id": "stk_rjf",
+   "symbol": "RJF",
+   "ticker": "RJF",
+   "name": "Raymond James Financial",
+   "cik": "0000720005",
+   "gics_sector": "Financials",
+   "sector": "sec_financials"
+  },
+  {
+   "target_id": "stk_rl",
+   "symbol": "RL",
+   "ticker": "RL",
+   "name": "Ralph Lauren Corporation",
+   "cik": "0001037038",
+   "gics_sector": "Consumer Discretionary",
+   "sector": "sec_consumer_discretionary"
+  },
+  {
+   "target_id": "stk_rmd",
+   "symbol": "RMD",
+   "ticker": "RMD",
+   "name": "ResMed",
+   "cik": "0000943819",
+   "gics_sector": "Health Care",
+   "sector": "sec_health_care"
+  },
+  {
+   "target_id": "stk_rok",
+   "symbol": "ROK",
+   "ticker": "ROK",
+   "name": "Rockwell Automation",
+   "cik": "0001024478",
+   "gics_sector": "Industrials",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "stk_rol",
+   "symbol": "ROL",
+   "ticker": "ROL",
+   "name": "Rollins, Inc.",
+   "cik": "0000084839",
+   "gics_sector": "Industrials",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "stk_rop",
+   "symbol": "ROP",
+   "ticker": "ROP",
+   "name": "Roper Technologies",
+   "cik": "0000882835",
+   "gics_sector": "Information Technology",
+   "sector": "sec_technology"
+  },
+  {
+   "target_id": "stk_rost",
+   "symbol": "ROST",
+   "ticker": "ROST",
+   "name": "Ross Stores",
+   "cik": "0000745732",
+   "gics_sector": "Consumer Discretionary",
+   "sector": "sec_consumer_discretionary"
+  },
+  {
+   "target_id": "stk_rsg",
+   "symbol": "RSG",
+   "ticker": "RSG",
+   "name": "Republic Services",
+   "cik": "0001060391",
+   "gics_sector": "Industrials",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "stk_rtx",
+   "symbol": "RTX",
+   "ticker": "RTX",
+   "name": "RTX Corporation",
+   "cik": "0000101829",
+   "gics_sector": "Industrials",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "stk_rvty",
+   "symbol": "RVTY",
+   "ticker": "RVTY",
+   "name": "Revvity",
+   "cik": "0000031791",
+   "gics_sector": "Health Care",
+   "sector": "sec_health_care"
+  },
+  {
+   "target_id": "stk_sbac",
+   "symbol": "SBAC",
+   "ticker": "SBAC",
+   "name": "SBA Communications",
+   "cik": "0001034054",
+   "gics_sector": "Real Estate",
+   "sector": "sec_real_estate"
+  },
+  {
+   "target_id": "stk_sbux",
+   "symbol": "SBUX",
+   "ticker": "SBUX",
+   "name": "Starbucks",
+   "cik": "0000829224",
+   "gics_sector": "Consumer Discretionary",
+   "sector": "sec_consumer_discretionary"
+  },
+  {
+   "target_id": "stk_schw",
+   "symbol": "SCHW",
+   "ticker": "SCHW",
+   "name": "Charles Schwab Corporation",
+   "cik": "0000316709",
+   "gics_sector": "Financials",
+   "sector": "sec_financials"
+  },
+  {
+   "target_id": "stk_shw",
+   "symbol": "SHW",
+   "ticker": "SHW",
+   "name": "Sherwin-Williams",
+   "cik": "0000089800",
+   "gics_sector": "Materials",
+   "sector": "sec_materials"
+  },
+  {
+   "target_id": "stk_sjm",
+   "symbol": "SJM",
+   "ticker": "SJM",
+   "name": "J.M. Smucker Company (The)",
+   "cik": "0000091419",
+   "gics_sector": "Consumer Staples",
+   "sector": "sec_consumer_staples"
+  },
+  {
+   "target_id": "stk_skyd",
+   "symbol": "SKYD",
+   "ticker": "SKYD",
+   "name": "Skydance",
+   "cik": "0002041610",
+   "gics_sector": "Communication Services",
+   "sector": "sec_communication"
+  },
+  {
+   "target_id": "stk_slb",
+   "symbol": "SLB",
+   "ticker": "SLB",
+   "name": "Schlumberger",
+   "cik": "0000087347",
+   "gics_sector": "Energy",
+   "sector": "sec_energy"
+  },
+  {
+   "target_id": "stk_sna",
+   "symbol": "SNA",
+   "ticker": "SNA",
+   "name": "Snap-on",
+   "cik": "0000091440",
+   "gics_sector": "Industrials",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "stk_sndk",
+   "symbol": "SNDK",
+   "ticker": "SNDK",
+   "name": "Sandisk",
+   "cik": "0002023554",
+   "gics_sector": "Information Technology",
+   "sector": "sec_technology"
+  },
+  {
+   "target_id": "stk_snps",
+   "symbol": "SNPS",
+   "ticker": "SNPS",
+   "name": "Synopsys",
+   "cik": "0000883241",
+   "gics_sector": "Information Technology",
+   "sector": "sec_technology"
+  },
+  {
+   "target_id": "stk_so",
+   "symbol": "SO",
+   "ticker": "SO",
+   "name": "Southern Company",
+   "cik": "0000092122",
+   "gics_sector": "Utilities",
+   "sector": "sec_utilities"
+  },
+  {
+   "target_id": "stk_solv",
+   "symbol": "SOLV",
+   "ticker": "SOLV",
+   "name": "Solventum",
+   "cik": "0001964738",
+   "gics_sector": "Health Care",
+   "sector": "sec_health_care"
+  },
+  {
+   "target_id": "stk_spg",
+   "symbol": "SPG",
+   "ticker": "SPG",
+   "name": "Simon Property Group",
+   "cik": "0001063761",
+   "gics_sector": "Real Estate",
+   "sector": "sec_real_estate"
+  },
+  {
+   "target_id": "stk_spgi",
+   "symbol": "SPGI",
+   "ticker": "SPGI",
+   "name": "S&P Global",
+   "cik": "0000064040",
+   "gics_sector": "Financials",
+   "sector": "sec_financials"
+  },
+  {
+   "target_id": "stk_sre",
+   "symbol": "SRE",
+   "ticker": "SRE",
+   "name": "Sempra",
+   "cik": "0001032208",
+   "gics_sector": "Utilities",
+   "sector": "sec_utilities"
+  },
+  {
+   "target_id": "stk_ste",
+   "symbol": "STE",
+   "ticker": "STE",
+   "name": "Steris",
+   "cik": "0001757898",
+   "gics_sector": "Health Care",
+   "sector": "sec_health_care"
+  },
+  {
+   "target_id": "stk_stld",
+   "symbol": "STLD",
+   "ticker": "STLD",
+   "name": "Steel Dynamics",
+   "cik": "0001022671",
+   "gics_sector": "Materials",
+   "sector": "sec_materials"
+  },
+  {
+   "target_id": "stk_stt",
+   "symbol": "STT",
+   "ticker": "STT",
+   "name": "State Street Corporation",
+   "cik": "0000093751",
+   "gics_sector": "Financials",
+   "sector": "sec_financials"
+  },
+  {
+   "target_id": "stk_stx",
+   "symbol": "STX",
+   "ticker": "STX",
+   "name": "Seagate Technology",
+   "cik": "0001137789",
+   "gics_sector": "Information Technology",
+   "sector": "sec_technology"
+  },
+  {
+   "target_id": "stk_stz",
+   "symbol": "STZ",
+   "ticker": "STZ",
+   "name": "Constellation Brands",
+   "cik": "0000016918",
+   "gics_sector": "Consumer Staples",
+   "sector": "sec_consumer_staples"
+  },
+  {
+   "target_id": "stk_sw",
+   "symbol": "SW",
+   "ticker": "SW",
+   "name": "Smurfit Westrock",
+   "cik": "0002005951",
+   "gics_sector": "Materials",
+   "sector": "sec_materials"
+  },
+  {
+   "target_id": "stk_swk",
+   "symbol": "SWK",
+   "ticker": "SWK",
+   "name": "Stanley Black & Decker",
+   "cik": "0000093556",
+   "gics_sector": "Industrials",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "stk_syf",
+   "symbol": "SYF",
+   "ticker": "SYF",
+   "name": "Synchrony Financial",
+   "cik": "0001601712",
+   "gics_sector": "Financials",
+   "sector": "sec_financials"
+  },
+  {
+   "target_id": "stk_syk",
+   "symbol": "SYK",
+   "ticker": "SYK",
+   "name": "Stryker Corporation",
+   "cik": "0000310764",
+   "gics_sector": "Health Care",
+   "sector": "sec_health_care"
+  },
+  {
+   "target_id": "stk_syy",
+   "symbol": "SYY",
+   "ticker": "SYY",
+   "name": "Sysco",
+   "cik": "0000096021",
+   "gics_sector": "Consumer Staples",
+   "sector": "sec_consumer_staples"
+  },
+  {
+   "target_id": "stk_t",
+   "symbol": "T",
+   "ticker": "T",
+   "name": "AT&T",
+   "cik": "0000732717",
+   "gics_sector": "Communication Services",
+   "sector": "sec_communication"
+  },
+  {
+   "target_id": "stk_tdg",
+   "symbol": "TDG",
+   "ticker": "TDG",
+   "name": "TransDigm Group",
+   "cik": "0001260221",
+   "gics_sector": "Industrials",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "stk_tdy",
+   "symbol": "TDY",
+   "ticker": "TDY",
+   "name": "Teledyne Technologies",
+   "cik": "0001094285",
+   "gics_sector": "Information Technology",
+   "sector": "sec_technology"
+  },
+  {
+   "target_id": "stk_tech",
+   "symbol": "TECH",
+   "ticker": "TECH",
+   "name": "Bio-Techne",
+   "cik": "0000842023",
+   "gics_sector": "Health Care",
+   "sector": "sec_health_care"
+  },
+  {
+   "target_id": "stk_tel",
+   "symbol": "TEL",
+   "ticker": "TEL",
+   "name": "TE Connectivity",
+   "cik": "0001385157",
+   "gics_sector": "Information Technology",
+   "sector": "sec_technology"
+  },
+  {
+   "target_id": "stk_ter",
+   "symbol": "TER",
+   "ticker": "TER",
+   "name": "Teradyne",
+   "cik": "0000097210",
+   "gics_sector": "Information Technology",
+   "sector": "sec_technology"
+  },
+  {
+   "target_id": "stk_tfc",
+   "symbol": "TFC",
+   "ticker": "TFC",
+   "name": "Truist Financial",
+   "cik": "0000092230",
+   "gics_sector": "Financials",
+   "sector": "sec_financials"
+  },
+  {
+   "target_id": "stk_tgt",
+   "symbol": "TGT",
+   "ticker": "TGT",
+   "name": "Target Corporation",
+   "cik": "0000027419",
+   "gics_sector": "Consumer Staples",
+   "sector": "sec_consumer_staples"
+  },
+  {
+   "target_id": "stk_tjx",
+   "symbol": "TJX",
+   "ticker": "TJX",
+   "name": "TJX Companies",
+   "cik": "0000109198",
+   "gics_sector": "Consumer Discretionary",
+   "sector": "sec_consumer_discretionary"
+  },
+  {
+   "target_id": "stk_tko",
+   "symbol": "TKO",
+   "ticker": "TKO",
+   "name": "TKO Group Holdings",
+   "cik": "0001973266",
+   "gics_sector": "Communication Services",
+   "sector": "sec_communication"
+  },
+  {
+   "target_id": "stk_tmo",
+   "symbol": "TMO",
+   "ticker": "TMO",
+   "name": "Thermo Fisher Scientific",
+   "cik": "0000097745",
+   "gics_sector": "Health Care",
+   "sector": "sec_health_care"
+  },
+  {
+   "target_id": "stk_tmus",
+   "symbol": "TMUS",
+   "ticker": "TMUS",
+   "name": "T-Mobile US",
+   "cik": "0001283699",
+   "gics_sector": "Communication Services",
+   "sector": "sec_communication"
+  },
+  {
+   "target_id": "stk_tpl",
+   "symbol": "TPL",
+   "ticker": "TPL",
+   "name": "Texas Pacific Land Corporation",
+   "cik": "0001811074",
+   "gics_sector": "Energy",
+   "sector": "sec_energy"
+  },
+  {
+   "target_id": "stk_tpr",
+   "symbol": "TPR",
+   "ticker": "TPR",
+   "name": "Tapestry, Inc.",
+   "cik": "0001116132",
+   "gics_sector": "Consumer Discretionary",
+   "sector": "sec_consumer_discretionary"
+  },
+  {
+   "target_id": "stk_trgp",
+   "symbol": "TRGP",
+   "ticker": "TRGP",
+   "name": "Targa Resources",
+   "cik": "0001389170",
+   "gics_sector": "Energy",
+   "sector": "sec_energy"
+  },
+  {
+   "target_id": "stk_trmb",
+   "symbol": "TRMB",
+   "ticker": "TRMB",
+   "name": "Trimble Inc.",
+   "cik": "0000864749",
+   "gics_sector": "Information Technology",
+   "sector": "sec_technology"
+  },
+  {
+   "target_id": "stk_trow",
+   "symbol": "TROW",
+   "ticker": "TROW",
+   "name": "T. Rowe Price",
+   "cik": "0001113169",
+   "gics_sector": "Financials",
+   "sector": "sec_financials"
+  },
+  {
+   "target_id": "stk_trv",
+   "symbol": "TRV",
+   "ticker": "TRV",
+   "name": "Travelers Companies (The)",
+   "cik": "0000086312",
+   "gics_sector": "Financials",
+   "sector": "sec_financials"
+  },
+  {
+   "target_id": "stk_tsco",
+   "symbol": "TSCO",
+   "ticker": "TSCO",
+   "name": "Tractor Supply",
+   "cik": "0000916365",
+   "gics_sector": "Consumer Discretionary",
+   "sector": "sec_consumer_discretionary"
+  },
+  {
+   "target_id": "stk_tsla",
+   "symbol": "TSLA",
+   "ticker": "TSLA",
+   "name": "Tesla, Inc.",
+   "cik": "0001318605",
+   "gics_sector": "Consumer Discretionary",
+   "sector": "sec_consumer_discretionary"
+  },
+  {
+   "target_id": "stk_tsn",
+   "symbol": "TSN",
+   "ticker": "TSN",
+   "name": "Tyson Foods",
+   "cik": "0000100493",
+   "gics_sector": "Consumer Staples",
+   "sector": "sec_consumer_staples"
+  },
+  {
+   "target_id": "stk_tt",
+   "symbol": "TT",
+   "ticker": "TT",
+   "name": "Trane Technologies",
+   "cik": "0001466258",
+   "gics_sector": "Industrials",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "stk_ttwo",
+   "symbol": "TTWO",
+   "ticker": "TTWO",
+   "name": "Take-Two Interactive",
+   "cik": "0000946581",
+   "gics_sector": "Communication Services",
+   "sector": "sec_communication"
+  },
+  {
+   "target_id": "stk_twlo",
+   "symbol": "TWLO",
+   "ticker": "TWLO",
+   "name": "Twilio",
+   "cik": "0001447669",
+   "gics_sector": "Information Technology",
+   "sector": "sec_technology"
+  },
+  {
+   "target_id": "stk_txn",
+   "symbol": "TXN",
+   "ticker": "TXN",
+   "name": "Texas Instruments",
+   "cik": "0000097476",
+   "gics_sector": "Information Technology",
+   "sector": "sec_technology"
+  },
+  {
+   "target_id": "stk_txt",
+   "symbol": "TXT",
+   "ticker": "TXT",
+   "name": "Textron",
+   "cik": "0000217346",
+   "gics_sector": "Industrials",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "stk_tyl",
+   "symbol": "TYL",
+   "ticker": "TYL",
+   "name": "Tyler Technologies",
+   "cik": "0000860731",
+   "gics_sector": "Information Technology",
+   "sector": "sec_technology"
+  },
+  {
+   "target_id": "stk_ual",
+   "symbol": "UAL",
+   "ticker": "UAL",
+   "name": "United Airlines Holdings",
+   "cik": "0000100517",
+   "gics_sector": "Industrials",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "stk_uber",
+   "symbol": "UBER",
+   "ticker": "UBER",
+   "name": "Uber",
+   "cik": "0001543151",
+   "gics_sector": "Industrials",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "stk_udr",
+   "symbol": "UDR",
+   "ticker": "UDR",
+   "name": "UDR, Inc.",
+   "cik": "0000074208",
+   "gics_sector": "Real Estate",
+   "sector": "sec_real_estate"
+  },
+  {
+   "target_id": "stk_uhs",
+   "symbol": "UHS",
+   "ticker": "UHS",
+   "name": "Universal Health Services",
+   "cik": "0000352915",
+   "gics_sector": "Health Care",
+   "sector": "sec_health_care"
+  },
+  {
+   "target_id": "stk_ulta",
+   "symbol": "ULTA",
+   "ticker": "ULTA",
+   "name": "Ulta Beauty",
+   "cik": "0001403568",
+   "gics_sector": "Consumer Discretionary",
+   "sector": "sec_consumer_discretionary"
+  },
+  {
+   "target_id": "stk_unh",
+   "symbol": "UNH",
+   "ticker": "UNH",
+   "name": "UnitedHealth Group",
+   "cik": "0000731766",
+   "gics_sector": "Health Care",
+   "sector": "sec_health_care"
+  },
+  {
+   "target_id": "stk_unp",
+   "symbol": "UNP",
+   "ticker": "UNP",
+   "name": "Union Pacific Corporation",
+   "cik": "0000100885",
+   "gics_sector": "Industrials",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "stk_ups",
+   "symbol": "UPS",
+   "ticker": "UPS",
+   "name": "United Parcel Service",
+   "cik": "0001090727",
+   "gics_sector": "Industrials",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "stk_uri",
+   "symbol": "URI",
+   "ticker": "URI",
+   "name": "United Rentals",
+   "cik": "0001067701",
+   "gics_sector": "Industrials",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "stk_usb",
+   "symbol": "USB",
+   "ticker": "USB",
+   "name": "U.S. Bancorp",
+   "cik": "0000036104",
+   "gics_sector": "Financials",
+   "sector": "sec_financials"
+  },
+  {
+   "target_id": "stk_v",
+   "symbol": "V",
+   "ticker": "V",
+   "name": "Visa Inc.",
+   "cik": "0001403161",
+   "gics_sector": "Financials",
+   "sector": "sec_financials"
+  },
+  {
+   "target_id": "stk_veev",
+   "symbol": "VEEV",
+   "ticker": "VEEV",
+   "name": "Veeva Systems",
+   "cik": "0001393052",
+   "gics_sector": "Health Care",
+   "sector": "sec_health_care"
+  },
+  {
+   "target_id": "stk_vici",
+   "symbol": "VICI",
+   "ticker": "VICI",
+   "name": "Vici Properties",
+   "cik": "0001705696",
+   "gics_sector": "Real Estate",
+   "sector": "sec_real_estate"
+  },
+  {
+   "target_id": "stk_vlo",
+   "symbol": "VLO",
+   "ticker": "VLO",
+   "name": "Valero Energy",
+   "cik": "0001035002",
+   "gics_sector": "Energy",
+   "sector": "sec_energy"
+  },
+  {
+   "target_id": "stk_vlto",
+   "symbol": "VLTO",
+   "ticker": "VLTO",
+   "name": "Veralto",
+   "cik": "0001967680",
+   "gics_sector": "Industrials",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "stk_vmc",
+   "symbol": "VMC",
+   "ticker": "VMC",
+   "name": "Vulcan Materials Company",
+   "cik": "0001396009",
+   "gics_sector": "Materials",
+   "sector": "sec_materials"
+  },
+  {
+   "target_id": "stk_vmrk",
+   "symbol": "VMRK",
+   "ticker": "VMRK",
+   "name": "Vivmark Residential",
+   "cik": "0000906107",
+   "gics_sector": "Real Estate",
+   "sector": "sec_real_estate"
+  },
+  {
+   "target_id": "stk_vrsk",
+   "symbol": "VRSK",
+   "ticker": "VRSK",
+   "name": "Verisk Analytics",
+   "cik": "0001442145",
+   "gics_sector": "Industrials",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "stk_vrsn",
+   "symbol": "VRSN",
+   "ticker": "VRSN",
+   "name": "Verisign",
+   "cik": "0001014473",
+   "gics_sector": "Information Technology",
+   "sector": "sec_technology"
+  },
+  {
+   "target_id": "stk_vrtx",
+   "symbol": "VRTX",
+   "ticker": "VRTX",
+   "name": "Vertex Pharmaceuticals",
+   "cik": "0000875320",
+   "gics_sector": "Health Care",
+   "sector": "sec_health_care"
+  },
+  {
+   "target_id": "stk_vst",
+   "symbol": "VST",
+   "ticker": "VST",
+   "name": "Vistra Corp.",
+   "cik": "0001692819",
+   "gics_sector": "Utilities",
+   "sector": "sec_utilities"
+  },
+  {
+   "target_id": "stk_vtr",
+   "symbol": "VTR",
+   "ticker": "VTR",
+   "name": "Ventas",
+   "cik": "0000740260",
+   "gics_sector": "Real Estate",
+   "sector": "sec_real_estate"
+  },
+  {
+   "target_id": "stk_vtrs",
+   "symbol": "VTRS",
+   "ticker": "VTRS",
+   "name": "Viatris",
+   "cik": "0001792044",
+   "gics_sector": "Health Care",
+   "sector": "sec_health_care"
+  },
+  {
+   "target_id": "stk_vylr",
+   "symbol": "VYLR",
+   "ticker": "VYLR",
+   "name": "Vylor",
+   "cik": "0002128626",
+   "gics_sector": "Consumer Staples",
+   "sector": "sec_consumer_staples"
+  },
+  {
+   "target_id": "stk_vz",
+   "symbol": "VZ",
+   "ticker": "VZ",
+   "name": "Verizon",
+   "cik": "0000732712",
+   "gics_sector": "Communication Services",
+   "sector": "sec_communication"
+  },
+  {
+   "target_id": "stk_wab",
+   "symbol": "WAB",
+   "ticker": "WAB",
+   "name": "Wabtec",
+   "cik": "0000943452",
+   "gics_sector": "Industrials",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "stk_wat",
+   "symbol": "WAT",
+   "ticker": "WAT",
+   "name": "Waters Corporation",
+   "cik": "0001000697",
+   "gics_sector": "Health Care",
+   "sector": "sec_health_care"
+  },
+  {
+   "target_id": "stk_wday",
+   "symbol": "WDAY",
+   "ticker": "WDAY",
+   "name": "Workday, Inc.",
+   "cik": "0001327811",
+   "gics_sector": "Information Technology",
+   "sector": "sec_technology"
+  },
+  {
+   "target_id": "stk_wdc",
+   "symbol": "WDC",
+   "ticker": "WDC",
+   "name": "Western Digital",
+   "cik": "0000106040",
+   "gics_sector": "Information Technology",
+   "sector": "sec_technology"
+  },
+  {
+   "target_id": "stk_wec",
+   "symbol": "WEC",
+   "ticker": "WEC",
+   "name": "WEC Energy Group",
+   "cik": "0000783325",
+   "gics_sector": "Utilities",
+   "sector": "sec_utilities"
+  },
+  {
+   "target_id": "stk_well",
+   "symbol": "WELL",
+   "ticker": "WELL",
+   "name": "Welltower",
+   "cik": "0000766704",
+   "gics_sector": "Real Estate",
+   "sector": "sec_real_estate"
+  },
+  {
+   "target_id": "stk_wfc",
+   "symbol": "WFC",
+   "ticker": "WFC",
+   "name": "Wells Fargo",
+   "cik": "0000072971",
+   "gics_sector": "Financials",
+   "sector": "sec_financials"
+  },
+  {
+   "target_id": "stk_wm",
+   "symbol": "WM",
+   "ticker": "WM",
+   "name": "Waste Management",
+   "cik": "0000823768",
+   "gics_sector": "Industrials",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "stk_wmb",
+   "symbol": "WMB",
+   "ticker": "WMB",
+   "name": "Williams Companies",
+   "cik": "0000107263",
+   "gics_sector": "Energy",
+   "sector": "sec_energy"
+  },
+  {
+   "target_id": "stk_wmt",
+   "symbol": "WMT",
+   "ticker": "WMT",
+   "name": "Walmart",
+   "cik": "0000104169",
+   "gics_sector": "Consumer Staples",
+   "sector": "sec_consumer_staples"
+  },
+  {
+   "target_id": "stk_wrb",
+   "symbol": "WRB",
+   "ticker": "WRB",
+   "name": "W. R. Berkley Corporation",
+   "cik": "0000011544",
+   "gics_sector": "Financials",
+   "sector": "sec_financials"
+  },
+  {
+   "target_id": "stk_wsm",
+   "symbol": "WSM",
+   "ticker": "WSM",
+   "name": "Williams-Sonoma, Inc.",
+   "cik": "0000719955",
+   "gics_sector": "Consumer Discretionary",
+   "sector": "sec_consumer_discretionary"
+  },
+  {
+   "target_id": "stk_wst",
+   "symbol": "WST",
+   "ticker": "WST",
+   "name": "West Pharmaceutical Services",
+   "cik": "0000105770",
+   "gics_sector": "Health Care",
+   "sector": "sec_health_care"
+  },
+  {
+   "target_id": "stk_wtw",
+   "symbol": "WTW",
+   "ticker": "WTW",
+   "name": "Willis Towers Watson",
+   "cik": "0001140536",
+   "gics_sector": "Financials",
+   "sector": "sec_financials"
+  },
+  {
+   "target_id": "stk_wy",
+   "symbol": "WY",
+   "ticker": "WY",
+   "name": "Weyerhaeuser",
+   "cik": "0000106535",
+   "gics_sector": "Real Estate",
+   "sector": "sec_real_estate"
+  },
+  {
+   "target_id": "stk_wynn",
+   "symbol": "WYNN",
+   "ticker": "WYNN",
+   "name": "Wynn Resorts",
+   "cik": "0001174922",
+   "gics_sector": "Consumer Discretionary",
+   "sector": "sec_consumer_discretionary"
+  },
+  {
+   "target_id": "stk_xel",
+   "symbol": "XEL",
+   "ticker": "XEL",
+   "name": "Xcel Energy",
+   "cik": "0000072903",
+   "gics_sector": "Utilities",
+   "sector": "sec_utilities"
+  },
+  {
+   "target_id": "stk_xom",
+   "symbol": "XOM",
+   "ticker": "XOM",
+   "name": "ExxonMobil",
+   "cik": "0002115436",
+   "gics_sector": "Energy",
+   "sector": "sec_energy"
+  },
+  {
+   "target_id": "stk_xyl",
+   "symbol": "XYL",
+   "ticker": "XYL",
+   "name": "Xylem Inc.",
+   "cik": "0001524472",
+   "gics_sector": "Industrials",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "stk_xyz",
+   "symbol": "XYZ",
+   "ticker": "XYZ",
+   "name": "Block, Inc.",
+   "cik": "0001512673",
+   "gics_sector": "Financials",
+   "sector": "sec_financials"
+  },
+  {
+   "target_id": "stk_yum",
+   "symbol": "YUM",
+   "ticker": "YUM",
+   "name": "Yum! Brands",
+   "cik": "0001041061",
+   "gics_sector": "Consumer Discretionary",
+   "sector": "sec_consumer_discretionary"
+  },
+  {
+   "target_id": "stk_zbh",
+   "symbol": "ZBH",
+   "ticker": "ZBH",
+   "name": "Zimmer Biomet",
+   "cik": "0001136869",
+   "gics_sector": "Health Care",
+   "sector": "sec_health_care"
+  },
+  {
+   "target_id": "stk_zbra",
+   "symbol": "ZBRA",
+   "ticker": "ZBRA",
+   "name": "Zebra Technologies",
+   "cik": "0000877212",
+   "gics_sector": "Information Technology",
+   "sector": "sec_technology"
+  },
+  {
+   "target_id": "stk_zts",
+   "symbol": "ZTS",
+   "ticker": "ZTS",
+   "name": "Zoetis",
+   "cik": "0001555280",
+   "gics_sector": "Health Care",
+   "sector": "sec_health_care"
+  }
+ ]
+}
