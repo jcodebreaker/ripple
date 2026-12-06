@@ -19,6 +19,7 @@ TIER_WEIGHTS: dict[SourceTier, float] = {
     SourceTier.NEWS: 0.60,
     SourceTier.INFERENCE: 0.30,
     SourceTier.HUMAN: 0.98,
+    SourceTier.OFFICIAL: 0.90,
 }
 MATCH_WEIGHTS: dict[VerifierResult, float] = {
     VerifierResult.EXACT: 1.0,

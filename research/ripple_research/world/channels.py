@@ -8,7 +8,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field, ValidationError, model_validator
 
-from ripple_contracts.enums import AgentRole, AliasKind, SlotKind
+from ripple_contracts.enums import AgentRole, AliasKind, SlotKind, SourceTier
 from ripple_contracts.evidence import normalise
 from ripple_contracts.names import AliasEntry, resolve_mentions
 from ripple_contracts.protocols import ProfileStore
@@ -44,10 +44,10 @@ from ripple_research.verify.quotes import locate_quote
 from ripple_research.world.sources import (
     PageReader,
     WorldSearchService,
-    WorldTier,
     search_domains,
     url_echoes,
     world_tier,
+    world_tier_problem,
 )
 
 EVIDENCE_PREFIX = "wclm_"
@@ -65,8 +65,9 @@ MAX_NOW_ITEMS = 4
 SCOUT_LOOKBACK_DAYS = 30
 LARGE_SHARE = 0.25
 MEDIUM_SHARE = 0.10
-STAND_IN_ROLE = AgentRole.ANALOGUE_RESEARCHER
-PROMPTS = frozenset({"world_scout", "world_channel"})
+PROMPTS = frozenset(
+    {"world_scout", "world_channel", "world_channel_judge", "world_channel_judge_user"}
+)
 
 type Applies = Literal["yes", "no", "unclear"]
 type Move = Literal["up", "down", "unclear"]
@@ -112,7 +113,7 @@ class WorldRoleConfig:
     role: WorldRole
     focus: str
     channels: tuple[Channel, ...]
-    tiers: tuple[WorldTier, ...]
+    tiers: tuple[SourceTier, ...]
     prompt: str
     lookback_days: int | None
     model: str = SONNET
@@ -124,13 +125,13 @@ class WorldRoleConfig:
     cost_budget_usd: float = 0.40
 
 
-SOURCED = (WorldTier.FILING, WorldTier.OFFICIAL)
+SOURCED = (SourceTier.FILING, SourceTier.OFFICIAL)
 WORLD_ROLES: Mapping[WorldRole, WorldRoleConfig] = {
     WorldRole.EVENT_SCOUT: WorldRoleConfig(
         WorldRole.EVENT_SCOUT,
         "the current state of the situation: what has happened and what officials have said",
         (),
-        (WorldTier.OFFICIAL, WorldTier.NEWS),
+        (SourceTier.OFFICIAL, SourceTier.NEWS),
         "world_scout",
         SCOUT_LOOKBACK_DAYS,
     ),
@@ -299,10 +300,17 @@ class ScoutOutput(Output):
 class WorldEvidence(WorldModel):
     evidence_id: str
     url: str
-    tier: WorldTier
+    tier: SourceTier
     published_at: date | None
     quote: str
     passage: str
+
+    @model_validator(mode="after")
+    def _tier(self) -> "WorldEvidence":
+        problem = world_tier_problem(self.tier)
+        if problem is not None:
+            raise ValueError(problem)
+        return self
 
 
 class ChannelFinding(WorldModel):
@@ -406,11 +414,11 @@ class FactSubject:
     def named_in(self, text: str) -> bool:
         return any(m.entity_id == self.target_id for m in resolve_mentions(text, self.aliases()))
 
-    def problem(self, text: str, span: tuple[int, int], tier: WorldTier) -> str | None:
-        if tier is WorldTier.FILING and not self.named_in(text[:HEADER_CHARS]):
+    def problem(self, text: str, span: tuple[int, int], tier: SourceTier) -> str | None:
+        if tier is SourceTier.FILING and not self.named_in(text[:HEADER_CHARS]):
             return f"{self.name} is not the filer named in the filing's cover"
         start, end = context_window(text, span, NEAR_CHARS)
-        if (self.near or tier is not WorldTier.FILING) and not self.named_in(text[start:end]):
+        if (self.near or tier is not SourceTier.FILING) and not self.named_in(text[start:end]):
             return f"{self.name} is not named near the quote"
         return None
 
@@ -422,7 +430,7 @@ class WorldVerifier:
         self._left = max_pages
         self._pages: dict[str, tuple[str, date | None] | None] = {}
 
-    async def _page(self, url: str, tier: WorldTier) -> tuple[str, date | None] | str:
+    async def _page(self, url: str, tier: SourceTier) -> tuple[str, date | None] | str:
         if url not in self._pages:
             if self._left <= 0:
                 return "the run's page-read limit is reached"
@@ -456,7 +464,7 @@ class WorldVerifier:
         self,
         url: str,
         quote: str,
-        tiers: Collection[WorldTier],
+        tiers: Collection[SourceTier],
         *,
         subject: FactSubject | None = None,
         oldest: date | None = None,
@@ -578,6 +586,12 @@ class RoleResult:
     searches: int
 
 
+def agent_role(role: WorldRole) -> AgentRole:
+    if role is WorldRole.EVENT_SCOUT:
+        return AgentRole.EVENT_SCOUT
+    return AgentRole.CHANNEL_RESEARCHER
+
+
 def _scope(config: WorldRoleConfig, event: WorldEvent, cut: AsOfCut) -> SearchScope:
     lookback = config.lookback_days
     return SearchScope(
@@ -605,7 +619,7 @@ async def run_role(
     output_type: type[BaseModel] = (
         ScoutOutput if role is WorldRole.EVENT_SCOUT else ResearcherOutput
     )
-    task = AgentTask(STAND_IN_ROLE, 1, role.value, ())
+    task = AgentTask(agent_role(role), 1, role.value, ())
     request: CallRequest[BaseModel] = CallRequest(
         key=task.key,
         role=task.role,

@@ -1,11 +1,11 @@
 import re
 from collections.abc import Iterable
-from enum import StrEnum
 from typing import Protocol
 from urllib.parse import unquote_plus, urlsplit, urlunsplit
 
 import structlog
 
+from ripple_contracts.enums import SourceTier
 from ripple_contracts.evidence import (
     FILING_DOMAINS,
     HOST_PATTERN,
@@ -27,12 +27,6 @@ from ripple_research.search.service import SearchOutcome, SearchService
 log = structlog.get_logger("ripple_research.search")
 
 
-class WorldTier(StrEnum):
-    FILING = "filing"
-    OFFICIAL = "official"
-    NEWS = "news"
-
-
 OFFICIAL_DOMAINS: tuple[str, ...] = (
     "bis.doc.gov",
     "eia.gov",
@@ -45,12 +39,13 @@ OFFICIAL_DOMAINS: tuple[str, ...] = (
     "ustr.gov",
 )
 WIRE_DOMAINS: tuple[str, ...] = ("apnews.com", "bloomberg.com", "reuters.com")
-TIER_DOMAINS: dict[WorldTier, tuple[str, ...]] = {
-    WorldTier.FILING: tuple(sorted(FILING_DOMAINS)),
-    WorldTier.OFFICIAL: OFFICIAL_DOMAINS,
-    WorldTier.NEWS: WIRE_DOMAINS,
+TIER_DOMAINS: dict[SourceTier, tuple[str, ...]] = {
+    SourceTier.FILING: tuple(sorted(FILING_DOMAINS)),
+    SourceTier.OFFICIAL: OFFICIAL_DOMAINS,
+    SourceTier.NEWS: WIRE_DOMAINS,
 }
-FIGURE_TIERS = frozenset({WorldTier.FILING, WorldTier.OFFICIAL})
+FIGURE_TIERS = frozenset({SourceTier.FILING, SourceTier.OFFICIAL})
+WORLD_TIERS = frozenset(TIER_DOMAINS)
 FILING_HOST = "www.sec.gov"
 FILING_PATH = "/archives/edgar/data/"
 OFFICIAL_PARAMS = frozenset({"id", "option", "sdid", "series", "view"})
@@ -106,17 +101,17 @@ def _official_query_ok(url: str) -> bool:
     return all(n in OFFICIAL_PARAMS for n in names) and all(_value_ok(v) for _, _, v in pairs)
 
 
-def world_tier(url: str) -> WorldTier | None:
+def world_tier(url: str) -> SourceTier | None:
     if fetch_allowed(url) and filing_host(url):
-        return WorldTier.FILING if _archive_filing(url) else None
+        return SourceTier.FILING if _archive_filing(url) else None
     if not _clean_https(url):
         return None
     host = host_of(url)
     if _on(host, OFFICIAL_DOMAINS):
         clean_path = not user_content_path(_path_only(url))
-        return WorldTier.OFFICIAL if clean_path and _official_query_ok(url) else None
+        return SourceTier.OFFICIAL if clean_path and _official_query_ok(url) else None
     if _on(host, WIRE_DOMAINS) and not user_content_path(url):
-        return WorldTier.NEWS
+        return SourceTier.NEWS
     return None
 
 
@@ -124,11 +119,15 @@ def world_fetch_allowed(url: str) -> bool:
     return world_tier(url) is not None
 
 
-def figures_allowed(tier: WorldTier) -> bool:
+def world_tier_problem(tier: SourceTier) -> str | None:
+    return None if tier in WORLD_TIERS else f"tier {tier} is not a world source tier"
+
+
+def figures_allowed(tier: SourceTier) -> bool:
     return tier in FIGURE_TIERS
 
 
-def search_domains(tiers: Iterable[WorldTier]) -> tuple[str, ...]:
+def search_domains(tiers: Iterable[SourceTier]) -> tuple[str, ...]:
     return tuple(sorted({d for t in tiers for d in TIER_DOMAINS[t]}))
 
 

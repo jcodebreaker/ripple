@@ -4,6 +4,7 @@ from collections import deque
 from dataclasses import dataclass
 
 from ripple_contracts.errors import BudgetExceeded
+from ripple_contracts.settings import Settings
 from ripple_research.clock import Clock
 from ripple_research.errors import CallOverBudgetError
 
@@ -14,6 +15,11 @@ MICRO = 1_000_000
 
 def micro_usd(amount: float) -> int:
     return max(0, math.ceil(round(amount * MICRO, 6)))
+
+
+def judge_reserve_active(settings: Settings, active: bool) -> bool:
+    reserve = settings.judge_reserve_usd
+    return active and settings.judge_enabled and 0.0 < reserve < settings.cost_cap_usd
 
 
 class RunBudget:

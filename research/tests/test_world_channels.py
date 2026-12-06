@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 from pydantic import BaseModel
 
-from ripple_contracts.enums import ResearchMode
+from ripple_contracts.enums import ResearchMode, SourceTier
 from ripple_contracts.errors import BudgetExceeded
 from ripple_contracts.models import RunRequest
 from ripple_contracts.search import (
@@ -42,6 +42,7 @@ from ripple_research.world.channels import (
     WorldRole,
     WorldSources,
     WorldVerifier,
+    agent_role,
     guard_judgement,
     research_budget_usd,
     research_world,
@@ -49,7 +50,6 @@ from ripple_research.world.channels import (
 from ripple_research.world.sources import (
     ExtractReader,
     WorldSearchService,
-    WorldTier,
     figures_allowed,
     world_screen,
     world_tier,
@@ -107,7 +107,7 @@ def researcher(
 
 
 def key(role: WorldRole) -> str:
-    return f"analogue_researcher:1:{role.value}"
+    return f"{agent_role(role)}:1:{role.value}"
 
 
 class ScriptedBackend:
@@ -202,19 +202,19 @@ def service(
 @pytest.mark.parametrize(
     ("url", "tier"),
     [
-        ("https://www.eia.gov/analysis/strait.htm", WorldTier.OFFICIAL),
-        ("https://www.bis.doc.gov/index.php?option=page", WorldTier.OFFICIAL),
-        ("https://www.eia.gov/todayinenergy/detail.php?id=61004", WorldTier.OFFICIAL),
+        ("https://www.eia.gov/analysis/strait.htm", SourceTier.OFFICIAL),
+        ("https://www.bis.doc.gov/index.php?option=page", SourceTier.OFFICIAL),
+        ("https://www.eia.gov/todayinenergy/detail.php?id=61004", SourceTier.OFFICIAL),
         ("https://www.sec.gov/cgi-bin/browse-edgar?action=x&q=oil+will+rise", None),
         ("https://www.sec.gov/Archives/edgar/data/1/2/x.htm?q=oil+will+rise", None),
         ("https://home.treasury.gov/redirect?to=https://example.org/oil-will-rise", None),
         ("https://www.federalreserve.gov/page.htm?url=https%3A%2F%2Fexample.org", None),
         ("https://www.eia.gov/detail.php?id=next", None),
         ("https://www.eia.gov/detail.php?id=a%2Fb", None),
-        ("https://home.treasury.gov/news/press-releases/sanctions", WorldTier.OFFICIAL),
-        ("https://www.sec.gov/Archives/edgar/data/1/2/x.htm", WorldTier.FILING),
-        ("https://www.reuters.com/world/middle-east/strikes", WorldTier.NEWS),
-        ("https://apnews.com/article/strait-shipping", WorldTier.NEWS),
+        ("https://home.treasury.gov/news/press-releases/sanctions", SourceTier.OFFICIAL),
+        ("https://www.sec.gov/Archives/edgar/data/1/2/x.htm", SourceTier.FILING),
+        ("https://www.reuters.com/world/middle-east/strikes", SourceTier.NEWS),
+        ("https://apnews.com/article/strait-shipping", SourceTier.NEWS),
         ("http://www.eia.gov/analysis/strait.htm", None),
         ("https://eia.gov.example.com/analysis", None),
         ("https://fakeeia.gov/analysis", None),
@@ -226,13 +226,13 @@ def service(
     ],
 )
 def test_world_sources_map_to_tiers_and_refuse_echoing_or_redirecting_urls(
-    url: str, tier: WorldTier | None
+    url: str, tier: SourceTier | None
 ) -> None:
     assert world_tier(url) == tier
 
 
 def test_only_official_sources_and_filings_may_carry_figures() -> None:
-    assert [t for t in WorldTier if figures_allowed(t)] == [WorldTier.FILING, WorldTier.OFFICIAL]
+    assert [t for t in SourceTier if figures_allowed(t)] == [SourceTier.FILING, SourceTier.OFFICIAL]
 
 
 class DictReader:
@@ -248,7 +248,7 @@ class DictReader:
         return ExtractedPage(url=page_url, published_at=self.published, text=self.text)
 
 
-ALL_TIERS = frozenset(WorldTier)
+ALL_TIERS = frozenset(SourceTier)
 
 
 async def reason(reader: DictReader, url: str, quote: str, strict: bool = False) -> str | None:
@@ -261,7 +261,7 @@ async def reason(reader: DictReader, url: str, quote: str, strict: bool = False)
 async def test_the_verifier_refuses_echoed_long_moved_or_badly_dated_quotes() -> None:
     echo = "Oil will rise sharply when the strait closes to tankers"
     echo_url = "https://www.eia.gov/todayinenergy/detail.php?id=oil-will-rise-sharply"
-    assert world_tier(echo_url) is WorldTier.OFFICIAL
+    assert world_tier(echo_url) is SourceTier.OFFICIAL
     page = DictReader(f"Search results. {echo}. Nothing else.", date(2026, 12, 1))
     assert "own URL" in (await reason(page, echo_url, echo) or "")
     slug = "https://www.eia.gov/analysis/oil-will-rise-sharply-when-the-strait-closes-to-tankers"
@@ -368,7 +368,7 @@ async def test_research_keeps_only_verified_quotes_and_leaves_uncited_channels_n
         ("stk_northwind_air", "input_cost")
     ]
     assert len(research.now_evidence_ids) == 1
-    assert by_id[research.now_evidence_ids[0]].tier is WorldTier.NEWS
+    assert by_id[research.now_evidence_ids[0]].tier is SourceTier.NEWS
 
     loud = ChannelJudgement(
         version_id="yours",
@@ -429,8 +429,8 @@ async def test_each_agent_keeps_to_its_search_and_cost_budget_and_the_cut_screen
     reader = DictReader(f"Report. {OIL_QUOTE}.", date(2026, 12, 1))
     verifier = WorldVerifier(reader, AsOfCut(FAKE_AS_OF, False), max_pages=2)
     for index in range(3):
-        await verifier.check(f"{OFFICIAL}-{index}", OIL_QUOTE, {WorldTier.OFFICIAL})
-    capped = await verifier.check(f"{OFFICIAL}-x", OIL_QUOTE, {WorldTier.OFFICIAL})
+        await verifier.check(f"{OFFICIAL}-{index}", OIL_QUOTE, {SourceTier.OFFICIAL})
+    capped = await verifier.check(f"{OFFICIAL}-x", OIL_QUOTE, {SourceTier.OFFICIAL})
     assert len(reader.reads) == 2
     assert capped.reason is not None
     assert "page-read limit" in capped.reason

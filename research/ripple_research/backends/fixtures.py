@@ -51,6 +51,18 @@ class Manifest(Model):
     documents: list[FixtureDocument]
 
 
+class Recording(Model):
+    recorded_with: str
+    calls: list[FixtureCall]
+
+
+def load_recording(path: Path) -> Recording:
+    try:
+        return Recording.model_validate_json(path.read_text("utf-8"))
+    except (OSError, ValidationError) as error:
+        raise FixtureInvalidError(f"cannot load recording {path.name}: {error}") from error
+
+
 def default_fixture_root() -> Path:
     return Path(str(resources.files("ripple_research"))).parent / "fixtures"
 
