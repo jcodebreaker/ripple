@@ -38,6 +38,7 @@ from ripple_engine import (
     LEFT_OUT_SHOWN,
     SHIPPED_WORLD_REGISTRY,
     InvalidSpecError,
+    NoAnalogueError,
     WorldAssembly,
     assemble_world,
     expected_channel_moves,
@@ -435,8 +436,18 @@ def refused_cases() -> list[tuple[Callable[[], WorldAssembly], str]]:
 def test_mismatched_or_leaky_inputs_are_refused(
     call: Callable[[], WorldAssembly], message: str
 ) -> None:
-    with pytest.raises(InvalidSpecError, match=message):
+    with pytest.raises(InvalidSpecError, match=message) as refused:
         call()
+    assert not isinstance(refused.value, NoAnalogueError)
+
+
+def test_no_analogue_left_is_its_own_decline() -> None:
+    library = fake_library()
+    alone = library.model_copy(update={"events": library.events[:1]})
+    with pytest.raises(NoAnalogueError, match="no analogue"):
+        assemble(
+            library=alone, tables=fixture_tables(alone), exclude_event=alone.events[0].event_id
+        )
 
 
 def test_targets_without_prices_or_sensitivity_are_left_out_and_reported() -> None:

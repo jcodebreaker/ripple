@@ -6,11 +6,10 @@ from pathlib import Path
 
 import structlog
 
-from ripple_contracts.world import Catalogue, EventLibrary
+from ripple_contracts.world import Catalogue, EventLibrary, library_sha256
 from ripple_data.errors import DataError
 from ripple_data.killtest.forward_store import store_lock
 from ripple_data.world.files import write_atomic
-from ripple_data.world.tables import library_sha256
 from ripple_data.worldreplay.registration import (
     PRIOR_EVENTS,
     RECORD_RULE,

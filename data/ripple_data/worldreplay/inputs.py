@@ -9,12 +9,13 @@ from ripple_contracts.world import (
     VersionKind,
     VersionRef,
     WorldEvent,
+    WorldTables,
     with_event_id,
 )
 from ripple_data.market.frames import FloatSeries
 from ripple_data.world.moves import event_start
 from ripple_data.world.panel import WorldPanel, WorldPrices, session_day, start_position
-from ripple_data.world.tables import WorldTables, build_tables
+from ripple_data.world.tables import build_tables
 from ripple_data.worldreplay.registration import REGION, SCOPE, VERSION_ID, Reading
 
 

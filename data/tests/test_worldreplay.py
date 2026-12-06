@@ -59,10 +59,11 @@ from ripple_data.worldreplay import (
 )
 from ripple_data.worldreplay import cli as replay_cli
 from ripple_data.worldreplay.arms import Bands, realised_moves
+from ripple_data.worldreplay.assembler import Assembler
 from ripple_data.worldreplay.inputs import replay_event
 from ripple_data.worldreplay.metrics import EventCase, event_values, not_worse
 from ripple_data.worldreplay.report import Forecast, same_type
-from ripple_engine import SHIPPED_WORLD_REGISTRY, InvalidSpecError
+from ripple_engine import SHIPPED_WORLD_REGISTRY, NoAnalogueError
 from ripple_testing.world_fakes import FAKE_AS_OF, fake_catalogue, fake_library
 from ripple_testing.world_fixture import FIXTURE_CREATED_AT, FIXTURE_RUN_ID, KEPT_IDS, fixture_panel
 from ripple_testing.world_prices import LEVEL_SYMBOLS
@@ -84,7 +85,7 @@ def assemble(
     keep = inputs.exclude_event if honour_exclusion else None
     analogues = [a for a in inputs.library.events if a.event_id != keep]
     if not analogues:
-        raise InvalidSpecError("no analogue is left")
+        raise NoAnalogueError("no analogue is left")
     matches = {
         a.event_id: match_weight(
             feature_mismatches(event.event_type, version.features, a.event_type, a.features),
@@ -212,11 +213,12 @@ def test_the_registration_text_is_pinned() -> None:
     assert frozen["record_rule"] == registry.record_rule.model_dump()
 
 
-def test_the_left_out_event_never_reaches_its_own_estimate() -> None:
+@pytest.mark.parametrize("assembler", [fake_assembler, replay_cli.assemble_replay])
+def test_the_left_out_event_never_reaches_its_own_estimate(assembler: Assembler) -> None:
     catalogue, library = fake_catalogue(), fake_library()
     k, later = _event(SENTINEL), _event(LATER)
-    clean = Replay(_prices(), catalogue, library, FAKE_AS_OF, fake_assembler)
-    planted = Replay(_prices(k), catalogue, library, FAKE_AS_OF, fake_assembler)
+    clean = Replay(_prices(), catalogue, library, FAKE_AS_OF, assembler)
+    planted = Replay(_prices(k), catalogue, library, FAKE_AS_OF, assembler)
     main = Reading.STRICTLY_BEFORE
     a, b = _forecast(clean, k, main), _forecast(planted, k, main)
     assert a.inputs.tables == b.inputs.tables

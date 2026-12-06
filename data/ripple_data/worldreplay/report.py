@@ -55,7 +55,7 @@ from ripple_data.worldreplay.registration import (
     Arm,
     Reading,
 )
-from ripple_engine import ENGINE_VERSION, InvalidSpecError
+from ripple_engine import ENGINE_VERSION, NoAnalogueError
 
 type Json = dict[str, object]
 
@@ -143,7 +143,7 @@ class Replay:
             return inputs
         try:
             specs = self.assembler(inputs)
-        except InvalidSpecError as error:
+        except NoAnalogueError as error:
             return Skipped(event.event_id, reading, f"assembler: {_first_line(error)}")
         spec = chosen_spec(specs, inputs)
         outcome = self.outcomes(event)

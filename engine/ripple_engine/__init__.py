@@ -8,7 +8,7 @@ from ripple_engine.backtest import (
     compile_scenario,
 )
 from ripple_engine.engine import MonteCarloEngine, create_engine
-from ripple_engine.errors import EngineError, InvalidSpecError
+from ripple_engine.errors import EngineError, InvalidSpecError, NoAnalogueError
 from ripple_engine.kernels.factor import RecordPath
 from ripple_engine.kernels.timing import FIRST_CLOSE_HOURS, grid_index
 from ripple_engine.params.dists import mean as dist_mean
@@ -97,6 +97,7 @@ __all__ = [
     "InvalidSpecError",
     "JudgementMismatchError",
     "MonteCarloEngine",
+    "NoAnalogueError",
     "PlayerWording",
     "Points",
     "RecordPath",

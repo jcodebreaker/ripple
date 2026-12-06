@@ -29,7 +29,7 @@ from ripple_contracts.world import (
     neutral_judgement,
     with_world_hash,
 )
-from ripple_engine.errors import InvalidSpecError
+from ripple_engine.errors import InvalidSpecError, NoAnalogueError
 from ripple_engine.world.registry import SHIPPED_WORLD_REGISTRY, WorldRegistry
 from ripple_engine.world.select import (
     RowScore,
@@ -102,7 +102,7 @@ def _history(
         e for e in events if e.event_id in moved and cut.keeps(analogue_window_end(e.first_session))
     ]
     if not analogues:
-        raise InvalidSpecError("no analogue event's whole window ended before the as-of day")
+        raise NoAnalogueError("no analogue event's whole window ended before the as-of day")
     kept = {a.event_id for a in analogues}
     return analogues, [m for m in moves if m.event_id in kept]
 

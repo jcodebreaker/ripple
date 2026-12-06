@@ -15,7 +15,7 @@ type Json = dict[str, object]
 
 REGISTRATION = "7.5 R-1"
 REGISTERED_ON = "2026-12-06"
-REGISTRATION_SHA256 = "8198c2c164329597c840b4ee66cce60a5c6924b628305aa53cd24753c3dc5eb9"
+REGISTRATION_SHA256 = "69b4af4f927280c4fcc5418b49f313bef1eadd56a42e57618c2886e0c07d2469"
 
 
 class Arm(StrEnum):
@@ -158,7 +158,8 @@ def registration_rules() -> Json:
             "judgements": "neutral for every channel with the registry's offline default reach "
             "for the event type; no judge",
             "declined": "an event whose inputs lack a channel prior, or that assembly declines "
-            "with InvalidSpecError, is listed as not scored with its reason; any other error, "
+            "because no analogue window ended before its as-of (NoAnalogueError), is listed "
+            "as not scored with its reason; any other error, "
             "and any spec the leak guard refuses, stops the replay",
         },
         "horizons": [h.value for h in HORIZONS],

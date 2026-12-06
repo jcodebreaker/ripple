@@ -7,3 +7,7 @@ class EngineError(RippleError):
 
 class InvalidSpecError(EngineError, ValidationFailed):
     pass
+
+
+class NoAnalogueError(InvalidSpecError):
+    pass

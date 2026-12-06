@@ -1,11 +1,13 @@
 import json
-from datetime import UTC, date, datetime
+from collections.abc import Sequence
+from datetime import UTC, date, datetime, time
 from pathlib import Path
 from typing import Annotated
 
 import typer
 
 from ripple_contracts.errors import RippleError
+from ripple_contracts.world import WorldSpec
 from ripple_data.world.files import REPO_ROOT, WORLD_DIR, load_catalogue, load_library, write_atomic
 from ripple_data.world.prices import StorePrices, open_world_store
 from ripple_data.worldreplay.assembler import Assembler
@@ -16,14 +18,32 @@ from ripple_data.worldreplay.freeze import (
     freeze_registration,
     load_registration,
 )
+from ripple_data.worldreplay.inputs import ReplayInputs
 from ripple_data.worldreplay.report import REPORT_STEM, run_replay, write_report
+from ripple_engine import assemble_world
 
 REPORT_DIR = REPO_ROOT / "data" / "reports"
-NOT_WIRED = "the world assembler (WP5a assemble_world) is not wired on this branch"
+NOT_WIRED = "no world assembler is wired"
+REPLAY_RUN_ID = "world-replay"
+REPLAY_PIPELINE_VERSION = "world-replay-7.5-r1"
+
+
+def assemble_replay(inputs: ReplayInputs) -> Sequence[WorldSpec]:
+    return assemble_world(
+        inputs.event,
+        inputs.catalogue,
+        inputs.library,
+        inputs.tables,
+        run_id=REPLAY_RUN_ID,
+        created_at=datetime.combine(inputs.as_of, time(), UTC),
+        pipeline_version=REPLAY_PIPELINE_VERSION,
+        exclude_event=inputs.exclude_event,
+        strictly_before=inputs.strictly_before,
+    ).specs
 
 
 def default_assembler() -> Assembler | None:
-    return None
+    return assemble_replay
 
 
 def _fail(message: str) -> typer.Exit:
