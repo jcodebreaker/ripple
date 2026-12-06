@@ -11,12 +11,13 @@ from ripple_contracts.world import (
     Channel,
     ChannelUnit,
     Horizon,
+    Name,
+    Sha256,
     WorldModel,
     WorldMove,
     sorted_unique,
     spread_category,
 )
-from ripple_contracts.world.base import Name, Sha256
 from ripple_engine.arrays import FloatArray
 from ripple_engine.errors import InvalidSpecError
 from ripple_engine.simulate.quantiles import band, band_quantiles

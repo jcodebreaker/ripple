@@ -5,6 +5,7 @@ import pytest
 
 from ripple_contracts.errors import ValidationFailed
 from ripple_contracts.world import FEATURES, Contrasts, EventType, VersionKind, WorldEvent
+from ripple_engine import contrast_shifts
 from ripple_research.world import (
     Shifts,
     WorldReading,
@@ -28,7 +29,7 @@ def _set() -> QuestionSet:
 
 
 def _shifts() -> Shifts:
-    return parse_shifts(_set().shifts)
+    return parse_shifts(contrast_shifts())
 
 
 def _read(question: str) -> WorldEvent | None:
@@ -167,7 +168,8 @@ def test_overrides_outside_the_offered_options_are_refused(overrides: dict[str, 
 
 
 def _table() -> Table:
-    return {t: {k: dict(v) for k, v in kinds.items()} for t, kinds in _set().shifts.items()}
+    shifts = contrast_shifts().items()
+    return {t.value: {k.value: dict(v) for k, v in kinds.items()} for t, kinds in shifts}
 
 
 @pytest.mark.parametrize(

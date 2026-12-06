@@ -9,11 +9,11 @@ from ripple_contracts.world import (
     ChannelModifier,
     Horizon,
     WorldSpec,
+    analogue_match,
     analogue_probabilities,
     channel_modifier,
     neutral_modifier,
 )
-from ripple_contracts.world.spec import analogue_match
 from ripple_engine.arrays import BoolArray, FloatArray
 from ripple_engine.errors import InvalidSpecError
 from ripple_engine.kernels.factor import ChannelGate, FactorModel

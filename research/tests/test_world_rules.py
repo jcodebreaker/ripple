@@ -5,6 +5,7 @@ from pathlib import Path
 import pytest
 
 from ripple_contracts.world import FEATURES, EventType, Region, VersionKind
+from ripple_engine import contrast_shifts
 from ripple_research.world import (
     RefusalReason,
     Shifts,
@@ -60,7 +61,7 @@ def _set() -> QuestionSet:
 
 
 def _shifts() -> Shifts:
-    return parse_shifts(_set().shifts)
+    return parse_shifts(contrast_shifts())
 
 
 def _read(question: str) -> WorldRead:

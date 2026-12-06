@@ -32,7 +32,6 @@ class QuestionCase(_Strict):
 
 class QuestionSet(_Strict):
     as_of: date
-    shifts: dict[str, dict[str, dict[str, int]]]
     questions: list[QuestionCase]
 
     def case(self, case_id: str) -> QuestionCase:
