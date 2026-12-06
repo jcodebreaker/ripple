@@ -4,7 +4,6 @@ from pathlib import Path
 import anthropic
 import httpx2
 
-from ripple_app.view.viewer import SnapshotViewer
 from ripple_contracts.enums import ResearchMode
 from ripple_contracts.models import RunRequest, RunStarted
 from ripple_contracts.settings import Settings
@@ -12,7 +11,7 @@ from ripple_engine import create_engine
 from ripple_research import create_orchestrator
 from ripple_research.backends.fixtures import load_manifest
 from ripple_testing import FakeFilingSource, InMemoryKB
-from ripple_testing.research import FakeClock
+from ripple_testing.research import FakeClock, make_viewer
 
 SHOCK = {
     "shock_class": "key_person_departure",
@@ -68,7 +67,7 @@ async def test_live_run_with_stub_transport_records_a_fixture(tmp_path: Path) ->
     orchestrator = create_orchestrator(
         InMemoryKB(),
         create_engine(),
-        SnapshotViewer(),
+        make_viewer(),
         FakeFilingSource(tmp_path),
         live_settings(tmp_path),
         clock=FakeClock(),

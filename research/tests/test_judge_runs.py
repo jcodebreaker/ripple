@@ -3,7 +3,6 @@ from pathlib import Path
 import pytest
 
 import ripple_research.run.judging as judging
-from ripple_app.view.viewer import SnapshotViewer
 from ripple_contracts.enums import JudgementFlag, SlotKind, SlotStatus
 from ripple_contracts.models import (
     JUDGED_PIPELINE_VERSION,
@@ -26,6 +25,7 @@ from ripple_testing.research import (
     MSFT_QUESTION,
     NVDA_QUESTION,
     FakeClock,
+    make_viewer,
     research_kb,
 )
 
@@ -44,7 +44,7 @@ async def run(
     orchestrator = create_orchestrator(
         kb,
         create_engine(),
-        SnapshotViewer(),
+        make_viewer(),
         FakeFilingSource(tmp_path),
         settings,
         clock=FakeClock(),

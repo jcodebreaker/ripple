@@ -42,7 +42,7 @@ async def run(
     tickets: list["Ticket"], out: Path, freeze: FreezeManifest, mode: "DayMode", probe: bool
 ) -> "DayReport":
     from ripple_data import open_filing_source, open_kb
-    from ripple_engine.params.registry import SHIPPED_REGISTRY
+    from ripple_engine import SHIPPED_REGISTRY
     from ripple_research.backends.live import LiveBackend
     from ripple_research.clock import SystemClock
     from ripple_research.judge import DayServices, SealWriter, run_days

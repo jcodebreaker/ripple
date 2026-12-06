@@ -1,15 +1,22 @@
-import numpy as np
-
 from ripple_app.view.players import histogram, scenario_label, scenarios
 from ripple_contracts.models import ScenarioSpec
-from ripple_engine.simulate.outcomes import player_outcome
+from ripple_contracts.results import ActionGroup, PlayerOutcome
 
 
 def test_histogram_and_scenarios(key_spec: ScenarioSpec) -> None:
     player = key_spec.players[0]
-    action = np.array([0, 0, 0, 1])
-    final = np.array([[-1.0, 0.0], [-3.0, 1.0], [-2.0, 2.0], [-9.0, 5.0]])
-    outcome = player_outcome(player, action, final, ("nvda", "tsmc"))
+    outcome = PlayerOutcome(
+        player_id=player.player_id,
+        shares=(("hold", 0.75), ("trim", 0.25), ("counter", 0.0)),
+        groups=[
+            ActionGroup(
+                action_id="hold", probability=0.75, node_p50_final=(("nvda", -2.0), ("tsmc", 1.0))
+            ),
+            ActionGroup(
+                action_id="trim", probability=0.25, node_p50_final=(("nvda", -9.0), ("tsmc", 5.0))
+            ),
+        ],
+    )
     assert [s.share for s in histogram(player, outcome)] == [0.75, 0.25, 0.0]
     groups = scenarios(player, outcome, "nvda")
     assert [g.scenario_id for g in groups] == ["hold", "trim"]

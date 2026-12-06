@@ -13,9 +13,7 @@ from ripple_contracts.dists import Beta
 from ripple_contracts.enums import DiffField, Stage
 from ripple_contracts.models import ScenarioSpec, Snapshot
 from ripple_contracts.refs import PRICED_IN
-from ripple_engine.errors import InvalidSpecError
-from ripple_engine.sensitivity.diff import replay
-from ripple_engine.spec.build import with_hash
+from ripple_engine import InvalidSpecError, replay, with_hash
 from ripple_testing import make_snapshot
 from ripple_testing.engine import beta, point, set_slot
 

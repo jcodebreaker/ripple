@@ -1,14 +1,15 @@
-from collections.abc import Callable, Sequence
+from collections.abc import Awaitable, Callable, Sequence
 from dataclasses import dataclass
 
 import anthropic
 import structlog
 
+from ripple_contracts.errors import BudgetExceeded
 from ripple_contracts.protocols import SearchProvider
-from ripple_contracts.search import SearchRequest, SearchResponse, screen
+from ripple_contracts.search import ExtractedPage, SearchRequest, SearchResponse, screen
 from ripple_contracts.settings import Settings
 from ripple_research.backends.budget import RunBudget
-from ripple_research.errors import SearchFailedError
+from ripple_research.errors import CallOverBudgetError, SearchFailedError
 from ripple_research.search.anthropic_server import AnthropicServerSearch
 from ripple_research.search.parallel import ParallelSearch
 
@@ -23,6 +24,13 @@ type Probe = Callable[[], bool]
 class SearchOutcome:
     response: SearchResponse
     fell_back: bool
+    cost_usd: float
+
+
+@dataclass(frozen=True)
+class PageRead:
+    page: ExtractedPage | None
+    provider: str
     cost_usd: float
 
 
@@ -57,6 +65,7 @@ class SearchService:
     def __init__(self, providers: Sequence[SearchProvider], budget: RunBudget) -> None:
         self._providers = list(providers)[:MAX_ATTEMPTS]
         self._budget = budget
+        self._reader = next((p for p in self._providers if p.extract_ceiling_usd(1) > 0), None)
 
     @property
     def available(self) -> bool:
@@ -67,7 +76,7 @@ class SearchService:
         failures: list[str] = []
         for index, provider in enumerate(self._providers):
             try:
-                response = await self._attempt(provider, request)
+                response = await self.attempt(provider, request)
             except SearchFailedError as error:
                 measured += error.measured_usd
                 held += error.held_usd
@@ -90,19 +99,47 @@ class SearchService:
         reason = "; ".join(failures) or "no provider is set up"
         raise SearchFailedError("every", reason, measured, held)
 
-    async def _attempt(self, provider: SearchProvider, request: SearchRequest) -> SearchResponse:
-        ceiling = provider.search_ceiling_usd(request)
+    async def attempt(self, provider: SearchProvider, request: SearchRequest) -> SearchResponse:
+        return await self._booked(
+            provider.search_ceiling_usd(request),
+            lambda: provider.search(request),
+            lambda response: response.usage.cost_usd,
+        )
+
+    async def extract_page(self, url: str) -> PageRead | None:
+        provider = self._reader
+        if provider is None:
+            return None
+        try:
+            response = await self._booked(
+                provider.extract_ceiling_usd(1),
+                lambda: provider.extract([url]),
+                lambda response: response.usage.cost_usd,
+            )
+        except SearchFailedError as error:
+            log.warning("extract_failed", provider=provider.name, reason=str(error))
+            return PageRead(None, provider.name, error.spent_usd)
+        except (BudgetExceeded, CallOverBudgetError) as error:
+            log.info("extract_skipped", provider=provider.name, reason=str(error))
+            return None
+        page = next((p for p in response.pages if p.url == url and p.text.strip()), None)
+        log.info("extract", provider=provider.name, read=page is not None)
+        return PageRead(page, provider.name, response.usage.cost_usd)
+
+    async def _booked[T](
+        self, ceiling: float, call: Callable[[], Awaitable[T]], cost: Callable[[T], float]
+    ) -> T:
         await self._budget.reserve(ceiling)
         try:
-            response = await provider.search(request)
+            result = await call()
         except SearchFailedError as error:
             self._budget.release(ceiling, error.measured_usd, held=error.held_usd)
             raise
         except BaseException:
             self._budget.release(ceiling, held=ceiling)
             raise
-        self._budget.release(ceiling, response.usage.cost_usd)
-        return response
+        self._budget.release(ceiling, cost(result))
+        return result
 
     async def aclose(self) -> None:
         await close_all(self._providers)

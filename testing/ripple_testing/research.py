@@ -17,8 +17,8 @@ from ripple_contracts.models import (
 )
 from ripple_contracts.protocols import KnowledgeBase
 from ripple_contracts.settings import Settings
-from ripple_engine import create_engine
-from ripple_research import create_orchestrator
+from ripple_engine import SHIPPED_REGISTRY, Registry, create_engine
+from ripple_research import RoundSteps, Viewer, create_orchestrator
 from ripple_research.backends.fixtures import default_fixture_root
 from ripple_testing import FakeFilingSource, InMemoryKB
 from ripple_testing.mini_kb import MiniKBData, load_mini_kb
@@ -134,8 +134,13 @@ class FakeClock:
         await asyncio.sleep(0)
 
 
+def make_viewer(registry: Registry = SHIPPED_REGISTRY) -> Viewer:
+    return SnapshotViewer(registry)
+
+
 class RecordingViewer(SnapshotViewer):
     def __init__(self) -> None:
+        super().__init__()
         self.diffs: list[tuple[str, str]] = []
 
     def diff(
@@ -151,11 +156,12 @@ class RecordingViewer(SnapshotViewer):
 
 async def run_request(
     kb: KnowledgeBase,
-    viewer: SnapshotViewer,
+    viewer: Viewer,
     settings: Settings,
     directory: Path,
     request: RunRequest,
     clock: FakeClock | None = None,
+    steps: RoundSteps | None = None,
 ) -> list[RunEvent]:
     orchestrator = create_orchestrator(
         kb,
@@ -166,17 +172,19 @@ async def run_request(
         clock=clock or FakeClock(),
         fixture_root=FIXTURES,
         credentials=lambda: False,
+        round_steps=steps,
     )
     return [event async for event in orchestrator.run(request)]
 
 
 async def run_with(
     kb: KnowledgeBase,
-    viewer: SnapshotViewer,
+    viewer: Viewer,
     settings: Settings,
     directory: Path,
     question: str,
     run_id: str,
+    steps: RoundSteps | None = None,
 ) -> list[RunEvent]:
     request = RunRequest(run_id=run_id, question=question)
-    return await run_request(kb, viewer, settings, directory, request)
+    return await run_request(kb, viewer, settings, directory, request, steps=steps)

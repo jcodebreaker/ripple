@@ -13,6 +13,7 @@ from ripple_research.search.agent_search import AgentSearch
 from ripple_research.state.documents import DocumentStore
 from ripple_research.state.queries import QueryLedger, query_key
 from ripple_research.text.names import resolve_name
+from ripple_research.verify.as_of import AsOfCut
 
 FETCH_WINDOW_CHARS = 3000
 FETCH_WINDOWS = 3
@@ -87,10 +88,12 @@ class ResearchTools:
         documents: DocumentStore,
         ledger: QueryLedger,
         web: AgentSearch | None = None,
+        cut: AsOfCut | None = None,
     ) -> None:
         offered = [n for n in names if n in SPECS]
         self._names = [n for n in offered if n != "web_search" or web is not None]
         self._web = web
+        self._cut = cut
         self._filings = filings
         self._kb = kb
         self._documents = documents
@@ -144,15 +147,21 @@ class ResearchTools:
         return ToolOutcome(json.dumps(payload), any(fresh))
 
     async def _fetch(self, args: EdgarFetchInput) -> ToolOutcome:
-        document, text = await self._documents.fetch(args.url)
+        cut = self._cut
+        page = await self._documents.read(args.url, as_of=cut.as_of if cut else None)
+        document = page.document
+        if cut is not None:
+            late = cut.refusal(document, await self._documents.filing_meta(document))
+            if late is not None:
+                return ToolOutcome(f"edgar_fetch refused: {late}.", False, True, page.cost_usd)
         fresh = self._lead(args.url)
         payload = {
             "url": document.url,
             "title": document.title,
             "published_at": str(document.published_at),
-            "passages": windows_around(text, args.find),
+            "passages": windows_around(page.text, args.find),
         }
-        return ToolOutcome(json.dumps(payload), fresh)
+        return ToolOutcome(json.dumps(payload), fresh, cost_usd=page.cost_usd)
 
     def _resolve(self, text: str) -> list[Entity]:
         return resolve_name(text, self._kb.list_entities())
@@ -163,7 +172,8 @@ class ResearchTools:
         edges = self._kb.edges_between(ids) if len(ids) > 1 else []
         rows = []
         for edge in edges:
-            quotes = [e.claim.quote for e in self._kb.evidence(edge.evidence_ids)]
+            known = self._kb.evidence(edge.evidence_ids)
+            quotes = [e.claim.quote for e in known if self._cut is None or self._cut.admits(e)]
             rows.append({"edge_id": edge.edge_id, "basis": edge.exposure_basis, "quotes": quotes})
         return ToolOutcome(json.dumps(rows), self._lead("kb:" + ",".join(ids)))
 

@@ -3,7 +3,7 @@ from collections.abc import AsyncIterator, Awaitable, Callable
 
 from ripple_app.runs.clock import Clock, utc_now
 from ripple_contracts.enums import ResearchMode, Stage
-from ripple_contracts.errors import NotFoundError
+from ripple_contracts.errors import NotFoundError, ValidationFailed
 from ripple_contracts.models import (
     Budget,
     EdgeUpdated,
@@ -181,7 +181,12 @@ class FixtureOrchestrator:
             yield await out.emit(NO_PARENT, 0.2)
             return
         target = self._kb.get_entity(parent.shock.target_id)
-        shock = apply_overrides(parent.shock, request.assumption_overrides, target)
+        try:
+            shock = apply_overrides(parent.shock, request.assumption_overrides, target)
+        except ValidationFailed as error:
+            invalid = RunError(code="validation_failed", message=str(error), recoverable=False)
+            yield await out.emit(invalid, 0.2)
+            return
         yield await out.emit(ShockParsed(shock=shock, notes=[]), 0.2)
         forked = with_assumptions(parent, shock)
         spec = restamp(forked, request.run_id, parent.spec_version + 1, parent.created_at)

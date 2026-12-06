@@ -3,14 +3,13 @@ from pathlib import Path
 
 import pytest
 
-from ripple_app.view.viewer import SnapshotViewer
 from ripple_contracts.models import RunEvent, RunRequest
 from ripple_contracts.protocols import KnowledgeBase
 from ripple_contracts.settings import Settings
 from ripple_engine import create_engine
 from ripple_research import create_orchestrator
 from ripple_testing import FakeFilingSource
-from ripple_testing.research import FIXTURES, FakeClock, Runner, research_kb
+from ripple_testing.research import FIXTURES, FakeClock, Runner, make_viewer, research_kb
 
 
 @pytest.fixture
@@ -42,7 +41,7 @@ def run_question(offline_settings: Settings, clock: FakeClock, tmp_path: Path) -
         orchestrator = create_orchestrator(
             kb or research_kb(),
             create_engine(),
-            SnapshotViewer(),
+            make_viewer(),
             FakeFilingSource(tmp_path),
             settings or offline_settings,
             clock=clock,

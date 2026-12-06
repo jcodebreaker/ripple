@@ -1,4 +1,5 @@
 from dataclasses import dataclass, field
+from datetime import date
 
 from ripple_contracts.enums import ResearchMode
 from ripple_contracts.models import Entity, RunRequest, ScenarioSpec, Slot
@@ -51,6 +52,7 @@ class RunContext:
     round_started: float | None = None
     judging: JudgeServices | None = None
     judge_budget: RunBudget | None = None
+    opened_on: date | None = None
 
     @property
     def run_id(self) -> str:
@@ -77,6 +79,9 @@ class RunContext:
     def measured_usd(self) -> float:
         judge = self.judge_budget.measured_usd if self.judge_budget is not None else 0.0
         return self.budget.measured_usd + judge
+
+    def run_day(self) -> date:
+        return self.opened_on or self.clock.now().date()
 
     def round_remaining_s(self) -> float | None:
         if self.round_started is None:

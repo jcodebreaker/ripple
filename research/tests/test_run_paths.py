@@ -3,8 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from ripple_app.view.viewer import SnapshotViewer
-from ripple_contracts.enums import ResearchMode, SlotKind, SlotStatus, Stage
+from ripple_contracts.enums import ResearchMode, ShockClass, SlotKind, SlotStatus, Stage
 from ripple_contracts.errors import ValidationFailed
 from ripple_contracts.models import (
     Edge,
@@ -18,8 +17,7 @@ from ripple_contracts.models import (
 )
 from ripple_contracts.results import SimResult
 from ripple_contracts.settings import Settings
-from ripple_engine import create_engine
-from ripple_engine.engine import MonteCarloEngine
+from ripple_engine import SHIPPED_REGISTRY, MonteCarloEngine, Registry, create_engine
 from ripple_research import create_orchestrator
 from ripple_research.backends.budget import RunBudget
 from ripple_research.run.fork import parent_result
@@ -35,6 +33,7 @@ from ripple_testing.research import (
     FakeClock,
     RecordingViewer,
     Runner,
+    make_viewer,
     research_kb,
     research_kb_data,
     run_request,
@@ -166,7 +165,7 @@ async def test_missing_fixture_key_is_a_recoverable_agent_error(
     orchestrator = create_orchestrator(
         InMemoryKB(),
         create_engine(),
-        SnapshotViewer(),
+        make_viewer(),
         FakeFilingSource(tmp_path),
         offline_settings,
         clock=FakeClock(),
@@ -231,7 +230,7 @@ async def test_internal_errors_are_reported_then_raised(
     orchestrator = create_orchestrator(
         research_kb(),
         BrokenEngine(),
-        SnapshotViewer(),
+        make_viewer(),
         FakeFilingSource(tmp_path),
         offline_settings,
         clock=FakeClock(),
@@ -262,7 +261,7 @@ async def test_ripple_errors_during_research_are_recoverable(
 ) -> None:
     kb = RefusingKB(research_kb_data())
     events = await run_with(
-        kb, SnapshotViewer(), offline_settings, tmp_path, NVDA_QUESTION, "run_0000000000c3"
+        kb, make_viewer(), offline_settings, tmp_path, NVDA_QUESTION, "run_0000000000c3"
     )
     errors = [(e.event.code, e.event.recoverable) for e in events if isinstance(e.event, RunError)]
     assert len(errors) > 1
@@ -274,3 +273,28 @@ async def test_ripple_errors_during_research_are_recoverable(
     assert (saved.spec_id, saved.input_hash) == (final.spec_id, final.spec_hash)
     assert rehash(saved).input_hash == saved.input_hash
     assert all(s.status != SlotStatus.RESEARCHING for s in saved.slots)
+
+
+def cut_only_registry() -> Registry:
+    cut = SHIPPED_REGISTRY.template(ShockClass.CUSTOMER_SPEND_CUT)
+    words = SHIPPED_REGISTRY.words()
+    wording = words.model_copy(update={"templates": {cut.id: words.templates[cut.id]}})
+    return Registry(
+        link_kinds=SHIPPED_REGISTRY.link_kinds,
+        templates=(cut,),
+        hops=SHIPPED_REGISTRY.hops,
+        wording=wording,
+    )
+
+
+async def test_a_viewer_without_wording_for_the_shock_ends_the_run_with_an_error(
+    tmp_path: Path, offline_settings: Settings
+) -> None:
+    viewer = make_viewer(cut_only_registry())
+    events = await run_with(
+        research_kb(), viewer, offline_settings, tmp_path, NVDA_QUESTION, "run_0000000000c8"
+    )
+    last = events[-1].event
+    assert isinstance(last, RunError)
+    assert (last.code, last.recoverable) == ("validation_failed", False)
+    assert ShockClass.KEY_PERSON_DEPARTURE in last.message

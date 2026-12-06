@@ -6,7 +6,6 @@ import anthropic
 import httpx2
 import pytest
 
-from ripple_app.view.viewer import SnapshotViewer
 from ripple_contracts.enums import AgentState
 from ripple_contracts.models import AgentStatus, RunDone, RunRequest
 from ripple_contracts.search import SearchHit
@@ -23,7 +22,7 @@ from ripple_research.state.documents import DocumentStore
 from ripple_research.state.queries import QueryLedger
 from ripple_testing import FakeFilingSource, InMemoryKB
 from ripple_testing.fake_search import FakeSearchProvider
-from ripple_testing.research import FIXTURES, NVDA_QUESTION, FakeClock, research_kb
+from ripple_testing.research import FIXTURES, NVDA_QUESTION, FakeClock, make_viewer, research_kb
 
 type Json = dict[str, object]
 FILING = "https://www.sec.gov/Archives/edgar/data/1045810/ceo.htm"
@@ -193,7 +192,7 @@ async def test_a_live_run_searches_through_the_fallback_and_keeps_results_as_lea
     orchestrator = create_orchestrator(
         research_kb(),
         create_engine(),
-        SnapshotViewer(),
+        make_viewer(),
         FakeFilingSource(tmp_path),
         settings,
         clock=FakeClock(),

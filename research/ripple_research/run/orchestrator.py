@@ -32,7 +32,7 @@ from ripple_research.run.judging import (
 )
 from ripple_research.run.ledger import ledger_entry
 from ripple_research.run.mode import resolve_research_mode
-from ripple_research.run.round import research_round
+from ripple_research.run.round import DEFAULT, RoundSteps, research_round
 from ripple_research.run.setup import ResearchSetup, SetupConfig, live_setup, offline_setup
 from ripple_research.run.simulate import RESEARCH_SKIPPED, Simulated, simulate
 from ripple_research.run.specs import commit_spec, save_first_spec
@@ -56,6 +56,7 @@ class Services:
     setup: SetupConfig
     profiles: ProfileServices | None = None
     judging: JudgeServices | None = None
+    steps: RoundSteps = DEFAULT
 
 
 def budget_summary(settings: Settings) -> Budget:
@@ -96,18 +97,22 @@ def recoverable(context: RunContext, error: RippleError) -> None:
     context.log.emit(RunError(code=error_code(error), message=str(error), recoverable=True))
 
 
-async def first_round(context: RunContext) -> tuple[bool, PendingJudgement | None]:
+async def first_round(
+    context: RunContext, steps: RoundSteps
+) -> tuple[bool, PendingJudgement | None]:
     try:
-        ran = await research_round(context, 1)
+        ran = await research_round(context, 1, steps)
     except RippleError as error:
         recoverable(context, error)
         return False, start_judge(context)
     return ran, start_judge(context)
 
 
-async def research(context: RunContext, v0: Simulated) -> tuple[Simulated, PendingJudgement | None]:
+async def research(
+    context: RunContext, v0: Simulated, steps: RoundSteps
+) -> tuple[Simulated, PendingJudgement | None]:
     last = v0
-    ran, pending = await first_round(context)
+    ran, pending = await first_round(context, steps)
     if not ran:
         return last, pending
     try:
@@ -115,7 +120,7 @@ async def research(context: RunContext, v0: Simulated) -> tuple[Simulated, Pendi
         apply_coverage(context)
         gaps = any(gap_slot(s) for s in context.working_spec().slots)
         if gaps and not context.budget.exhausted:
-            await research_round(context, 2)
+            await research_round(context, 2, steps)
     except RippleError as error:
         recoverable(context, error)
     except BaseException:
@@ -166,6 +171,7 @@ class ResearchOrchestrator:
             judge_budget=judge_budget,
             judging=services.judging,
             started=clock.monotonic(),
+            opened_on=clock.now().date(),
         )
 
     async def run(self, request: RunRequest) -> AsyncIterator[RunEvent]:
@@ -199,7 +205,8 @@ class ResearchOrchestrator:
     def _attach(self, context: RunContext, setup: ResearchSetup) -> ResearchSetup:
         context.backend = setup.backend
         context.filings = setup.filings
-        context.documents = DocumentStore(setup.filings, context.kb)
+        reader = context.search if setup.recorder is None else None
+        context.documents = DocumentStore(setup.filings, context.kb, reader)
         return setup
 
     def _live(self, context: RunContext) -> ResearchSetup | None:
@@ -255,7 +262,8 @@ class ResearchOrchestrator:
         context.log.emit(ShockParsed(shock=shock, notes=notes))
         if live is not None and self._services.profiles is not None:
             await refresh_target(context, self._services.profiles, shock.target_id)
-        save_first_spec(context, context.engine.build_spec(shock, context.kb, context.run_id))
+        built = context.engine.build_spec(shock, context.kb, context.run_id)
+        save_first_spec(context, context.viewer.label(built))
         v0 = simulate(context, Stage.V0, 0, None)
         apply_coverage(context)
         context.log.emit(slot_status(context.working_spec().slots))
@@ -264,7 +272,7 @@ class ResearchOrchestrator:
             await join_judge(context, start_judge(context))
             finish(context, v0, [RESEARCH_SKIPPED])
             return
-        last, pending = await research(context, v0)
+        last, pending = await research(context, v0, self._services.steps)
         await join_judge(context, pending)
         self._record(context, setup)
         apply_coverage(context)

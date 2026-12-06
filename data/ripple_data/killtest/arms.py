@@ -4,8 +4,9 @@ import numpy as np
 
 from ripple_contracts.enums import EdgeType
 from ripple_contracts.models import Edge
+from ripple_contracts.registry import LinkKind
 from ripple_data.killtest.models import Options
-from ripple_engine.backtest import Arm, Channel, LinkKind, Points, Registry
+from ripple_engine import Arm, Channel, Points, Registry
 
 DIRECT_KAPPA = "kappa_supplier_direct"
 

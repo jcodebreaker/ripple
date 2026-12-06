@@ -33,7 +33,7 @@ from ripple_data.killtest.models import DayObs, FloatArray, HubDay, Options, Pla
 from ripple_data.killtest.params import fitted_params
 from ripple_data.killtest.placebo import run_placebo
 from ripple_data.killtest.table import fitted_table
-from ripple_engine.backtest import HubScenario, Points, compile_scenario
+from ripple_engine import HubScenario, Points, compile_scenario
 from ripple_testing.data import make_edge
 
 TRUE_KAPPA = {"supplier": 0.8, "customer": 0.4, "rival": 0.3}
