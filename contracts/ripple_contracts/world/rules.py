@@ -7,6 +7,7 @@ from ripple_contracts.world.base import Name, WorldModel, require, sorted_unique
 from ripple_contracts.world.vocab import CONFIDENCE_ORDER, Confidence, EventType, NewsCall, Spread
 
 SPREAD_SIZE_RATIO = 2.0
+SPREAD_ZERO = 1e-6
 NEWS_MIN_CONFIDENCE = Confidence.MEDIUM
 RECORD_STREAM_PREFIX = "record"
 
@@ -27,10 +28,9 @@ def feature_mismatches(
     event_type: EventType,
     event_features: Mapping[str, str],
 ) -> int:
-    differ = sum(
-        1 for k in sorted(version_features) if event_features.get(k) != version_features[k]
-    )
-    return differ + (0 if version_type is event_type else 1)
+    if version_type is not event_type:
+        return len(version_features) + 1
+    return sum(1 for k in sorted(version_features) if event_features.get(k) != version_features[k])
 
 
 def match_weight(mismatches: int, gamma: float) -> float:
@@ -64,9 +64,10 @@ def takes_record_path(has_entry: bool, weight: float, u: float) -> bool:
 
 
 def spread_category(p50s: Sequence[float]) -> Spread:
-    if any(v > 0.0 for v in p50s) and any(v < 0.0 for v in p50s):
+    values = [0.0 if abs(v) < SPREAD_ZERO else v for v in p50s]
+    if any(v > 0.0 for v in values) and any(v < 0.0 for v in values):
         return Spread.DIFFER_IN_DIRECTION
-    sizes = [abs(v) for v in p50s]
+    sizes = [abs(v) for v in values]
     if sizes and max(sizes) > SPREAD_SIZE_RATIO * min(sizes):
         return Spread.DIFFER_IN_SIZE
     return Spread.AGREE

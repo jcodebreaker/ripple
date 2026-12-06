@@ -58,7 +58,13 @@ from ripple_testing.world_fakes import (
     fake_library,
     fake_planted,
 )
-from ripple_testing.world_prices import TARGET_VOL, SyntheticPanel, business_days, synthetic_panel
+from ripple_testing.world_prices import (
+    TARGET_VOL,
+    FloatArray,
+    SyntheticPanel,
+    business_days,
+    synthetic_panel,
+)
 
 FIXTURE_EVENT = "us_iran_conflict"
 FIXTURE_SEED = 20261204
@@ -69,6 +75,7 @@ SENSITIVITY_SESSIONS = 500
 RIDGE_LAMBDA = 0.5
 RESIDUAL_DF = 5.0
 NEWS_SD = 1.5
+SIGNIFICANT = 12
 KEPT_IDS = (
     "idx_nasdaq100",
     "idx_nyse",
@@ -185,27 +192,46 @@ def us_iran_event() -> WorldEvent:
     return with_event_id(event)
 
 
+def _r(value: float) -> float:
+    return float(f"{value:.{SIGNIFICANT}g}")
+
+
 def _horizons(values: dict[Horizon, float]) -> Horizons:
-    return Horizons(h1=values[Horizon.H1], h5=values[Horizon.H5], h20=values[Horizon.H20])
+    return Horizons(
+        h1=_r(values[Horizon.H1]), h5=_r(values[Horizon.H5]), h20=_r(values[Horizon.H20])
+    )
 
 
-def _swing(panel: SyntheticPanel, symbol: str, end: date) -> PositiveHorizons:
-    swings = {
-        h: panel.swing(symbol, end, n, SENSITIVITY_SESSIONS) for h, n in HORIZON_SESSIONS.items()
-    }
-    return PositiveHorizons(h1=swings[Horizon.H1], h5=swings[Horizon.H5], h20=swings[Horizon.H20])
+def _positive(values: dict[Horizon, float]) -> PositiveHorizons:
+    h1, h5, h20 = (_r(values[h]) for h in (Horizon.H1, Horizon.H5, Horizon.H20))
+    return PositiveHorizons(h1=h1, h5=h5, h20=h20)
 
 
-def _returns(panel: SyntheticPanel, symbol: str, first: date) -> dict[Horizon, float]:
-    return {h: panel.window_return(symbol, first, n) for h, n in HORIZON_SESSIONS.items()}
+def _swing(panel: SyntheticPanel, series: FloatArray, end: date) -> PositiveHorizons:
+    return _positive(
+        {h: panel.swing(series, end, n, SENSITIVITY_SESSIONS) for h, n in HORIZON_SESSIONS.items()}
+    )
+
+
+def _sums(panel: SyntheticPanel, series: FloatArray, first: date) -> dict[Horizon, float]:
+    return {h: panel.window_sum(series, first, n) for h, n in HORIZON_SESSIONS.items()}
 
 
 def _window_end(panel: SyntheticPanel, first: date) -> date:
     return panel.sessions[panel.position(first) + HORIZON_SESSIONS[Horizon.H20] - 1]
 
 
+def prior_symbol(channel: Channel) -> str:
+    return CHANNEL_YARDSTICKS[channel][0]
+
+
 def _yardstick(channel: Channel, event: AnalogueEvent) -> str | None:
-    return next((s for s in CHANNEL_YARDSTICKS[channel] if s in event.yardsticks_available), None)
+    symbol = prior_symbol(channel)
+    return symbol if symbol in event.yardsticks_available else None
+
+
+def channel_series(panel: SyntheticPanel, channel: Channel, end: date) -> FloatArray:
+    return panel.orthogonal(prior_symbol(channel), end, SENSITIVITY_SESSIONS)
 
 
 def channel_moves(panel: SyntheticPanel, library: EventLibrary) -> list[ChannelMove]:
@@ -217,15 +243,15 @@ def channel_moves(panel: SyntheticPanel, library: EventLibrary) -> list[ChannelM
             symbol = _yardstick(channel, event)
             if symbol is None:
                 continue
-            swing = _swing(panel, symbol, before)
-            raw = _returns(panel, symbol, first)
-            z = {h: raw[h] / swing.at(h) for h in Horizon}
+            series = channel_series(panel, channel, before)
+            swing = _swing(panel, series, before)
+            raw = _sums(panel, series, first)
             moves.append(
                 ChannelMove(
                     event_id=event.event_id,
                     channel=channel,
                     symbol=symbol,
-                    move=_horizons(z),
+                    move=_horizons({h: raw[h] / swing.at(h) for h in Horizon}),
                     end_session=_window_end(panel, first),
                 )
             )
@@ -238,8 +264,8 @@ def channel_priors(panel: SyntheticPanel, as_of: date) -> list[ChannelPrior]:
     return [
         ChannelPrior(
             channel=channel,
-            symbol=CHANNEL_YARDSTICKS[channel][0],
-            swing=_swing(panel, CHANNEL_YARDSTICKS[channel][0], as_of),
+            symbol=prior_symbol(channel),
+            swing=_swing(panel, channel_series(panel, channel, as_of), as_of),
             news_mean=zero,
             news_sd=spread,
             n_days=len(panel.sessions),
@@ -270,26 +296,26 @@ def fake_sensitivity(panel: SyntheticPanel, row: CatalogueRow, as_of: date) -> S
         n_sessions=SENSITIVITY_SESSIONS,
         shrinkage=Shrinkage(toward=row.sector, ridge_lambda=RIDGE_LAMBDA),
         residual=Residual(scale=TARGET_VOL, df=RESIDUAL_DF),
-        swing=_swing(panel, row.symbol, as_of),
+        swing=_swing(panel, panel.changes(row.symbol), as_of),
     )
 
 
 def entity_record(panel: SyntheticPanel, row: CatalogueRow, library: EventLibrary) -> EntityRecord:
     plain = row.ring is Ring.MARKET
+    market = panel.changes(MARKET_SYMBOL)
     entries = []
     for event in library.events:
         first = event.first_session
-        own = _returns(panel, row.symbol, first)
-        market = _returns(panel, MARKET_SYMBOL, first)
-        move = {h: own[h] if plain else own[h] - market[h] for h in Horizon}
+        own = _sums(panel, panel.changes(row.symbol), first)
+        base = _sums(panel, market, first)
+        move = {h: own[h] if plain else own[h] - base[h] for h in Horizon}
         entries.append(
             RecordEntry(
                 event_id=event.event_id, move=_horizons(move), end_session=_window_end(panel, first)
             )
         )
-    return EntityRecord(
-        target_id=row.target_id, market_id=None if plain else "idx_sp500", entries=entries
-    )
+    market_id = None if plain else "idx_sp500"
+    return EntityRecord(target_id=row.target_id, market_id=market_id, entries=entries)
 
 
 def _matches(
@@ -365,7 +391,7 @@ def make_world_spec(
     for target_id in KEPT_IDS:
         row = catalogue.row(target_id)
         record = entity_record(panel, row, library)
-        weight = record_weight([matches[e.event_id] for e in record.entries], rule)
+        weight = _r(record_weight([matches[e.event_id] for e in record.entries], rule))
         sensitivity = fake_sensitivity(panel, row, event.as_of)
         targets.append(
             WorldTarget(row=row, sensitivity=sensitivity, record=record, record_weight=weight)
@@ -402,3 +428,25 @@ def us_iran_conflict_specs() -> tuple[WorldSpec, ...]:
     event = us_iran_event()
     catalogue, library = fake_catalogue(), fake_library()
     return tuple(make_world_spec(event, v.version_id, catalogue, library) for v in event.versions)
+
+
+def _move(spec: WorldSpec, channel: Channel, event_id: str, horizon: Horizon) -> float:
+    found = next(
+        (m for m in spec.channel_moves if m.event_id == event_id and m.channel is channel), None
+    )
+    if found is None:
+        return 0.0
+    prior = next(p for p in spec.channel_priors if p.channel is channel)
+    return found.move.at(horizon) * prior.swing.at(horizon)
+
+
+def channel_estimate(spec: WorldSpec, target_id: str, event_id: str, horizon: Horizon) -> float:
+    target = next(t for t in spec.targets if t.target_id == target_id)
+    coefficients = target.sensitivity.coefficients
+    return math.fsum(c * _move(spec, ch, event_id, horizon) for ch, c in coefficients.items())
+
+
+def market_part(spec: WorldSpec, target_id: str, event_id: str, horizon: Horizon) -> float:
+    target = next(t for t in spec.targets if t.target_id == target_id)
+    beta = target.sensitivity.coefficients[Channel.EQUITY_RISK]
+    return beta * _move(spec, Channel.EQUITY_RISK, event_id, horizon)

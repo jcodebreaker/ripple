@@ -1,3 +1,4 @@
+import copy
 import hashlib
 import math
 from collections.abc import Sequence
@@ -6,7 +7,7 @@ from datetime import date, datetime
 from pydantic import Field, model_validator
 
 from ripple_contracts.enums import Stage
-from ripple_contracts.hashing import SHORT_ID_LENGTH, canonical_text, content_hash
+from ripple_contracts.hashing import SHORT_ID_LENGTH, _drop, canonical_text, content_hash
 from ripple_contracts.models import Assumption
 from ripple_contracts.world.base import (
     Label,
@@ -33,7 +34,6 @@ from ripple_contracts.world.rules import (
 )
 from ripple_contracts.world.vocab import (
     ACTOR,
-    CatalogueKind,
     Channel,
     EventType,
     Region,
@@ -46,6 +46,7 @@ from ripple_contracts.world.vocab import (
 from ripple_contracts.world.wmap import W_MAP_SHA256, ChannelJudgement, WMapVersion
 
 WORLD_EVENT_PREFIX = "wev_"
+WORLD_EVENT_ID_PATTERN = r"^(wev_[0-9a-f]{16})?$"
 WORLD_EVENT_ID_EXCLUDED = frozenset({"event_id"})
 WEIGHT_TOLERANCE = 1e-12
 WORLD_SPEC_HASH_EXCLUDED = (
@@ -83,7 +84,7 @@ class VersionRef(WorldModel):
 
 
 class WorldEvent(WorldModel):
-    event_id: str
+    event_id: str = Field(pattern=WORLD_EVENT_ID_PATTERN)
     event_type: EventType
     actors: list[str]
     region: Region
@@ -134,15 +135,6 @@ def with_event_id(event: WorldEvent) -> WorldEvent:
     return event.model_copy(update={"event_id": world_event_id(event)})
 
 
-class TargetRef(WorldModel):
-    target_id: Name
-    name: Label
-    ring: Ring
-    kind: CatalogueKind
-    named: bool = False
-    newly_added: bool = False
-
-
 class SelectionKept(WorldModel):
     target_id: Name
     reason: SelectionReason
@@ -185,6 +177,8 @@ class WorldTarget(WorldModel):
     def _same_target(self) -> "WorldTarget":
         ids = {self.row.target_id, self.sensitivity.target_id, self.record.target_id}
         require(len(ids) == 1, "row, sensitivity and record must name one target")
+        market = self.row.ring is Ring.MARKET
+        require(market == (self.record.market_id is None), "only ring zero has no market_id")
         return self
 
     @property
@@ -238,13 +232,21 @@ class WorldSpec(WorldModel):
         require(not late, f"analogue events must start before the as-of day: {late}")
         keys = [(m.event_id, m.channel.value) for m in self.channel_moves]
         require(sorted_unique(keys), "channel moves must be sorted by event and channel, unique")
-        starts = {a.event_id: a.first_session for a in self.analogues}
-        stray = [m.event_id for m in self.channel_moves if m.event_id not in starts]
-        require(not stray, f"channel moves must belong to analogue events: {stray}")
-        early = [m.event_id for m in self.channel_moves if m.end_session <= starts[m.event_id]]
-        require(not early, f"a move window must end after its first session: {early}")
         priors = [p.channel.value for p in self.channel_priors]
         require(priors == sorted(c.value for c in Channel), "one channel prior per channel, sorted")
+        events = {a.event_id: a for a in self.analogues}
+        stray = [m.event_id for m in self.channel_moves if m.event_id not in events]
+        require(not stray, f"channel moves must belong to analogue events: {stray}")
+        prior_symbol = {p.channel: p.symbol for p in self.channel_priors}
+        for move in self.channel_moves:
+            event = events[move.event_id]
+            where = f"{move.event_id} {move.channel}"
+            ok = move.end_session > event.first_session
+            require(ok, f"a move window must end after its first session: {where}")
+            same = move.symbol == prior_symbol[move.channel]
+            require(same, f"a move must use its channel prior's yardstick: {where}")
+            listed = move.symbol in event.yardsticks_available
+            require(listed, f"a move's yardstick must be available at the event: {where}")
 
     def _check_judgements(self) -> None:
         channels = [j.channel.value for j in self.judgements]
@@ -257,13 +259,21 @@ class WorldSpec(WorldModel):
         require(sorted_unique(ids), "targets must be sorted by target id and unique")
         kept = [k.target_id for k in self.selection.kept]
         require(kept == ids, "the selection report keeps exactly the spec's targets")
-        known = {a.event_id for a in self.analogues}
-        for target in self.targets:
-            stray = [e.event_id for e in target.record.entries if e.event_id not in known]
-            require(not stray, f"record entries must belong to analogue events: {stray}")
-            expected = record_weight(version_matches(self, target), self.record_rule)
-            ok = math.isclose(target.record_weight, expected, rel_tol=0.0, abs_tol=WEIGHT_TOLERANCE)
-            require(ok, f"record weight of {target.target_id} does not follow the record rule")
+        for target, row in zip(self.targets, self.selection.kept, strict=True):
+            self._check_target(target)
+            same = row.record_weight == target.record_weight
+            require(same, f"selection and spec disagree on {target.target_id}'s record weight")
+
+    def _check_target(self, target: "WorldTarget") -> None:
+        starts = {a.event_id: a.first_session for a in self.analogues}
+        entries = target.record.entries
+        stray = [e.event_id for e in entries if e.event_id not in starts]
+        require(not stray, f"record entries must belong to analogue events: {stray}")
+        early = [e.event_id for e in entries if e.end_session <= starts[e.event_id]]
+        require(not early, f"a record window must end after its first session: {early}")
+        expected = record_weight(version_matches(self, target), self.record_rule)
+        ok = math.isclose(target.record_weight, expected, rel_tol=0.0, abs_tol=WEIGHT_TOLERANCE)
+        require(ok, f"record weight of {target.target_id} does not follow the record rule")
 
 
 def analogue_match(spec: WorldSpec, event: AnalogueEvent) -> float:
@@ -279,23 +289,25 @@ def version_matches(spec: WorldSpec, target: WorldTarget) -> list[float]:
     return [analogue_match(spec, by_id[e.event_id]) for e in target.record.entries]
 
 
-def _drop(node: object, path: tuple[str, ...]) -> None:
-    head, rest = path[0], path[1:]
-    if head == "*" and isinstance(node, list):
-        for item in node:
-            _drop(item, rest)
-    elif isinstance(node, dict) and head in node:
-        if rest:
-            _drop(node[head], rest)
-        else:
-            del node[head]
+def _signed_zero(node: object) -> object:
+    if isinstance(node, float):
+        return 0.0 if node == 0.0 else node
+    if isinstance(node, dict):
+        return {key: _signed_zero(value) for key, value in node.items()}
+    if isinstance(node, list):
+        return [_signed_zero(value) for value in node]
+    return node
+
+
+def world_data_hash(data: dict[str, object]) -> str:
+    plain = _signed_zero(copy.deepcopy(data))
+    for path in WORLD_SPEC_HASH_EXCLUDED:
+        _drop(plain, tuple(path.split(".")))
+    return hashlib.sha256(canonical_text(plain).encode("utf-8")).hexdigest()
 
 
 def world_spec_hash(spec: WorldSpec) -> str:
-    data = spec.model_dump(mode="json")
-    for path in WORLD_SPEC_HASH_EXCLUDED:
-        _drop(data, tuple(path.split(".")))
-    return hashlib.sha256(canonical_text(data).encode("utf-8")).hexdigest()
+    return world_data_hash(spec.model_dump(mode="json"))
 
 
 def with_world_hash(spec: WorldSpec) -> WorldSpec:

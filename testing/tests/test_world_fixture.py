@@ -3,7 +3,7 @@ from datetime import date
 import numpy as np
 import pytest
 
-from ripple_contracts.world import MARKET_SYMBOL, Channel, WorldSpec, world_spec_hash
+from ripple_contracts.world import MARKET_SYMBOL, Channel, Horizon, WorldSpec, world_spec_hash
 from ripple_testing.world_fakes import (
     FAKE_AS_OF,
     FAKE_SOURCE,
@@ -12,8 +12,18 @@ from ripple_testing.world_fakes import (
     fake_library,
     fake_planted,
 )
-from ripple_testing.world_fixture import make_world_spec, us_iran_conflict_specs, us_iran_event
+from ripple_testing.world_fixture import (
+    SENSITIVITY_SESSIONS,
+    channel_estimate,
+    channel_series,
+    fixture_panel,
+    make_world_spec,
+    market_part,
+    us_iran_conflict_specs,
+    us_iran_event,
+)
 from ripple_testing.world_prices import (
+    START_LEVEL,
     Planted,
     PlantedEvent,
     business_days,
@@ -21,9 +31,9 @@ from ripple_testing.world_prices import (
 )
 
 FIXTURE_HASHES = {
-    "de_escalation": "c62582f2e93061f2c80b4fe340cf72aff248ebfe86973e62cedccbe5c26f080c",
-    "escalation": "eea22d122ec8da0f817c65d676fd9499e727b211ab92dba9999aaa635106423d",
-    "yours": "fc4b721a446bcc1b71e6e30e862d66208a25f1142824578d3a4924371cfcc7bb",
+    "de_escalation": "9e9db2e52778bf542d6c651b65d04bdb2da16218bc10673372df5459843db227",
+    "escalation": "dc1899910a2ee7259cfd9cd7364daf19168ea5dc82b4e03809b49cf35c5070e6",
+    "yours": "a99b084c400ab3337412c2bc3b32199c1815ebb063f465742ef165bfd7fb9dd9",
 }
 DAY = date(2020, 3, 4)
 
@@ -38,21 +48,63 @@ def test_synthetic_panel_is_seeded() -> None:
 
 
 def test_synthetic_panel_plants_market_channel_and_event_responses() -> None:
-    shocks = {Channel.EQUITY_RISK: -0.02, Channel.OIL: 0.05}
+    paths = {
+        Channel.EQUITY_RISK: (-0.02, -0.03, -0.01),
+        Channel.OIL: (0.05, 0.08, 0.02),
+        Channel.RATES: (-0.10, -0.15, -0.05),
+    }
     planted = Planted(
-        yardstick_betas={"BZ=F": 0.3},
+        yardstick_betas={"BZ=F": 0.3, "^TNX": 3.0},
         exposures={"ZZNA": {Channel.EQUITY_RISK: 1.2, Channel.OIL: -0.7}},
-        events=[PlantedEvent("planted", DAY, shocks, {"ZZNA": -0.03})],
+        events=[PlantedEvent("planted", DAY, paths, {"ZZNA": -0.03})],
     )
-    panel = synthetic_panel(planted, business_days(date(2020, 3, 2), date(2020, 3, 6)), 1, 0.0)
-    at = panel.position(DAY)
-    market = panel.log_returns(MARKET_SYMBOL)[at]
-    oil = panel.log_returns("BZ=F")[at]
-    stock = panel.log_returns("ZZNA")[at]
-    assert market == pytest.approx(-0.02)
-    assert oil == pytest.approx(0.3 * -0.02 + 0.05)
-    assert stock == pytest.approx(1.2 * -0.02 - 0.7 * 0.05 - 0.03)
-    assert panel.log_returns("ZZNA")[at + 1] == 0.0
+    panel = synthetic_panel(planted, business_days(date(2020, 3, 2), date(2020, 4, 30)), 1, 0.0)
+    sums = {
+        s: [panel.window_sum(panel.changes(s), DAY, n) for n in (1, 5, 20)]
+        for s in (MARKET_SYMBOL, "BZ=F", "^TNX", "ZZNA")
+    }
+    assert sums[MARKET_SYMBOL] == pytest.approx([-0.02, -0.03, -0.01])
+    assert sums["BZ=F"] == pytest.approx(
+        [0.3 * m + o for m, o in zip(sums[MARKET_SYMBOL], paths[Channel.OIL], strict=True)]
+    )
+    assert sums["^TNX"] == pytest.approx(
+        [3.0 * m + r for m, r in zip(sums[MARKET_SYMBOL], paths[Channel.RATES], strict=True)]
+    )
+    stock = [
+        1.2 * m - 0.7 * o - 0.03
+        for m, o in zip(sums[MARKET_SYMBOL], paths[Channel.OIL], strict=True)
+    ]
+    assert sums["ZZNA"] == pytest.approx(stock)
+    assert panel.closes["^TNX"][-1] == pytest.approx(START_LEVEL + 3.0 * -0.01 - 0.05)
+
+
+def test_fixture_channel_series_are_uncorrelated_with_the_market() -> None:
+    panel = fixture_panel()
+    end = FAKE_AS_OF
+    stop = panel.position(end) + 1
+    market = panel.changes(MARKET_SYMBOL)[stop - SENSITIVITY_SESSIONS : stop]
+    for channel in Channel:
+        if channel is Channel.EQUITY_RISK:
+            continue
+        series = channel_series(panel, channel, end)[stop - SENSITIVITY_SESSIONS : stop]
+        assert abs(np.corrcoef(series, market)[0, 1]) < 1e-9
+    raw = panel.changes("BZ=F")[stop - SENSITIVITY_SESSIONS : stop]
+    assert np.corrcoef(raw, market)[0, 1] > 0.2
+
+
+def test_pure_beta_target_is_its_market_part_and_oil_does_not_leak_market() -> None:
+    spec = next(s for s in us_iran_conflict_specs() if s.version.version_id == "yours")
+    for event in spec.analogues:
+        for horizon in Horizon:
+            args = (spec, "stk_meridian_bank", event.event_id, horizon)
+            assert channel_estimate(*args) == market_part(*args)
+            oil = (spec, "stk_harbor_petroleum", event.event_id, horizon)
+            extra = channel_estimate(*oil) - market_part(*oil)
+            move = next(
+                m for m in spec.channel_moves if m.event_id == event.event_id and m.channel == "oil"
+            )
+            prior = next(p for p in spec.channel_priors if p.channel == "oil")
+            assert extra == pytest.approx(0.8 * move.move.at(horizon) * prior.swing.at(horizon))
 
 
 def test_us_iran_fixture_is_synthetic_deterministic_and_one_spec_per_version() -> None:

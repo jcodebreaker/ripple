@@ -1,5 +1,7 @@
 from datetime import date
 
+import numpy as np
+
 from ripple_contracts.world import (
     CHANNEL_YARDSTICKS,
     MARKET_SYMBOL,
@@ -13,7 +15,7 @@ from ripple_contracts.world import (
     EventType,
     Ring,
 )
-from ripple_testing.world_prices import Planted, PlantedEvent
+from ripple_testing.world_prices import Path, Planted, PlantedEvent
 
 FAKE_AS_OF = date(2026, 12, 4)
 PANEL_START = date(2016, 1, 4)
@@ -163,16 +165,16 @@ _WITH_SHIPPING = sorted([*_ALL_BUT_SHIPPING, "BDRY"])
 
 _EVENTS: list[tuple[str, str, EventType, dict[str, str], date, str, list[str]]] = [
     (
-        "amber_gate_clash_2018_05",
+        "amber_gate_clash_2018_07",
         "Amber Gate border clash",
         EventType.ARMED_CONFLICT,
         {"intensity": "limited", "duration": "days", "chokepoint": "none", "us_role": "none"},
-        date(2018, 5, 14),
+        date(2018, 7, 18),
         "Invented officials described a brief exchange of fire along the invented Amber Gate line.",
         _ALL_BUT_SHIPPING,
     ),
     (
-        "cobalt_strait_standoff_2019_09",
+        "cobalt_strait_standoff_2018_11",
         "Cobalt Strait standoff",
         EventType.ARMED_CONFLICT,
         {
@@ -181,21 +183,21 @@ _EVENTS: list[tuple[str, str, EventType, dict[str, str], date, str, list[str]]] 
             "chokepoint": "threatened",
             "us_role": "support",
         },
-        date(2019, 9, 16),
+        date(2018, 11, 14),
         "An invented navy said patrols in the invented Cobalt Strait would continue for weeks.",
         _WITH_SHIPPING,
     ),
     (
-        "ember_ridge_war_2022_02",
+        "ember_ridge_war_2019_03",
         "Ember Ridge war",
         EventType.ARMED_CONFLICT,
         {"intensity": "wide", "duration": "months", "chokepoint": "none", "us_role": "support"},
-        date(2022, 2, 24),
+        date(2019, 3, 13),
         "An invented ministry announced a wide campaign across the invented Ember Ridge region.",
         _WITH_SHIPPING,
     ),
     (
-        "falcon_pier_strike_2020_01",
+        "falcon_pier_strike_2019_07",
         "Falcon Pier strike",
         EventType.STRIKE_OR_ATTACK,
         {
@@ -204,39 +206,39 @@ _EVENTS: list[tuple[str, str, EventType, dict[str, str], date, str, list[str]]] 
             "chokepoint": "threatened",
             "us_role": "direct",
         },
-        date(2020, 1, 3),
+        date(2019, 7, 24),
         "An invented command confirmed a strike on a military site at the invented Falcon Pier.",
         _WITH_SHIPPING,
     ),
     (
-        "granite_refinery_strike_2023_10",
+        "granite_refinery_strike_2021_08",
         "Granite refinery strike",
         EventType.STRIKE_OR_ATTACK,
         {"target": "energy", "retaliation": "none", "chokepoint": "none", "us_role": "none"},
-        date(2023, 10, 9),
+        date(2021, 8, 11),
         "An invented operator said output at the invented Granite refinery was halted.",
         _WITH_SHIPPING,
     ),
     (
-        "harbor_lane_closure_2024_01",
+        "harbor_lane_closure_2022_08",
         "Harbor Lane closure",
         EventType.CHOKEPOINT_DISRUPTION,
         {"severity": "partial", "duration": "weeks", "cargo": "containers"},
-        date(2024, 1, 12),
+        date(2022, 8, 17),
         "Invented carriers rerouted container ships away from the invented Harbor Lane.",
         _WITH_SHIPPING,
     ),
     (
-        "iron_levy_round_2025_04",
+        "iron_levy_round_2023_05",
         "Iron Levy tariff round",
         EventType.TARIFF,
         {"level": "high", "breadth": "broad", "partners": "all", "retaliation": "limited"},
-        date(2025, 4, 3),
+        date(2023, 5, 17),
         "An invented trade office set broad duties on imports from every invented partner.",
         _WITH_SHIPPING,
     ),
     (
-        "jade_channel_conflict_2025_06",
+        "jade_channel_conflict_2024_08",
         "Jade Channel conflict",
         EventType.ARMED_CONFLICT,
         {
@@ -245,7 +247,7 @@ _EVENTS: list[tuple[str, str, EventType, dict[str, str], date, str, list[str]]] 
             "chokepoint": "threatened",
             "us_role": "direct",
         },
-        date(2025, 6, 13),
+        date(2024, 8, 21),
         "Invented forces exchanged strikes for several days near the invented Jade Channel.",
         _WITH_SHIPPING,
     ),
@@ -270,35 +272,37 @@ def fake_library() -> EventLibrary:
     return EventLibrary(library_version=FAKE_LIBRARY_VERSION, events=events)
 
 
-_CONFLICT_SHOCKS = {
-    Channel.OIL: 0.045,
-    Channel.GOLD_HAVEN: 0.015,
-    Channel.EQUITY_RISK: -0.018,
-    Channel.DEFENCE: 0.025,
+PATH_SEED = 4242
+_BASE_PATHS: dict[Channel, float] = {
+    Channel.OIL: 0.040,
+    Channel.GOLD_HAVEN: 0.012,
+    Channel.EQUITY_RISK: -0.015,
+    Channel.DEFENCE: 0.020,
     Channel.SHIPPING: 0.030,
-    Channel.CREDIT: -0.008,
+    Channel.CREDIT: -0.006,
+    Channel.RATES: -0.080,
+    Channel.DOLLAR: 0.004,
+    Channel.CHIPS: -0.010,
 }
 _EXTRAS = {"ZZNA": -0.030, "ZZAG": 0.020, "ZZHP": 0.015}
 
 
-def _scaled(scale: float) -> dict[Channel, float]:
-    return {c: v * scale for c, v in _CONFLICT_SHOCKS.items()}
+def _paths(index: int) -> dict[Channel, Path]:
+    rng = np.random.default_rng(PATH_SEED + index)
+    paths: dict[Channel, Path] = {}
+    for channel, base in _BASE_PATHS.items():
+        h1 = base * float(rng.uniform(-0.5, 2.0))
+        h5 = h1 * float(rng.uniform(0.3, 1.8))
+        h20 = h5 * float(rng.uniform(-0.5, 1.5))
+        paths[channel] = (h1, h5, h20)
+    return paths
 
 
 def fake_planted() -> Planted:
-    scales = {
-        "amber_gate_clash_2018_05": 0.6,
-        "cobalt_strait_standoff_2019_09": 1.0,
-        "ember_ridge_war_2022_02": 1.8,
-        "falcon_pier_strike_2020_01": 1.2,
-        "granite_refinery_strike_2023_10": 0.9,
-        "harbor_lane_closure_2024_01": 0.7,
-        "iron_levy_round_2025_04": -0.8,
-        "jade_channel_conflict_2025_06": 1.4,
-    }
-    events = [PlantedEvent(row[0], row[4], _scaled(scales[row[0]]), _EXTRAS) for row in _EVENTS]
-    yardstick_betas = {symbol: 0.2 for symbols in CHANNEL_YARDSTICKS.values() for symbol in symbols}
+    events = [PlantedEvent(row[0], row[4], _paths(i), _EXTRAS) for i, row in enumerate(_EVENTS)]
+    yardstick_betas = {symbol: 0.5 for symbols in CHANNEL_YARDSTICKS.values() for symbol in symbols}
     yardstick_betas["^VIX"] = -4.0
+    yardstick_betas["^TNX"] = 3.0
     yardstick_betas[MARKET_SYMBOL] = 1.0
     market_like = {Channel.EQUITY_RISK: 1.0}
     exposures: dict[str, dict[Channel, float]] = {
@@ -308,12 +312,12 @@ def fake_planted() -> Planted:
         "XLE": {Channel.EQUITY_RISK: 0.8, Channel.OIL: 0.6},
         "XLI": {Channel.EQUITY_RISK: 1.0, Channel.DEFENCE: 0.3},
         "XLK": {Channel.EQUITY_RISK: 1.2, Channel.CHIPS: 0.5},
-        "XLF": {Channel.EQUITY_RISK: 1.1, Channel.CREDIT: 0.4},
+        "XLF": {Channel.EQUITY_RISK: 1.1, Channel.CREDIT: 0.4, Channel.RATES: 0.05},
         "JETS": {Channel.EQUITY_RISK: 1.1, Channel.OIL: -0.5},
         "ZZNA": {Channel.EQUITY_RISK: 1.2, Channel.OIL: -0.7},
         "ZZHP": {Channel.EQUITY_RISK: 0.9, Channel.OIL: 0.8},
         "ZZAG": {Channel.EQUITY_RISK: 0.8, Channel.DEFENCE: 0.9},
         "ZZSL": {Channel.EQUITY_RISK: 1.3, Channel.CHIPS: 0.9},
-        "ZZMB": {Channel.EQUITY_RISK: 1.1, Channel.CREDIT: 0.5},
+        "ZZMB": {Channel.EQUITY_RISK: 1.0},
     }
     return Planted(yardstick_betas=yardstick_betas, exposures=exposures, events=events)
