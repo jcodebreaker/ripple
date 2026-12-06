@@ -12,7 +12,6 @@ if TYPE_CHECKING:
     from ripple_research.judge.pack import HubDayFilings
     from ripple_research.judge.pilot import DayMode
 
-FILING_METHODS = ("filings_between", "fetch")
 TicketsOption = Annotated[Path, typer.Option("--tickets", help="Directory of day tickets.")]
 OutOption = Annotated[Path, typer.Option("--out", help="Directory for sealed judgements.")]
 ManifestOption = Annotated[
@@ -41,7 +40,7 @@ def echo_report(report: "DayReport") -> None:
 async def run(
     tickets: list["Ticket"], out: Path, freeze: FreezeManifest, mode: "DayMode", probe: bool
 ) -> "DayReport":
-    from ripple_data import open_filing_source, open_kb
+    from ripple_data import filing_window, open_filing_source, open_kb
     from ripple_engine import SHIPPED_REGISTRY
     from ripple_research.backends.live import LiveBackend
     from ripple_research.clock import SystemClock
@@ -55,7 +54,7 @@ async def run(
         typer.echo("The link judge needs Anthropic credentials.", err=True)
         raise typer.Exit(2)
     filings = open_filing_source(settings)
-    if not all(callable(getattr(filings, n, None)) for n in FILING_METHODS):
+    if filing_window(filings) is None:
         typer.echo("The filing source cannot list filings by acceptance time yet.", err=True)
         raise typer.Exit(2)
     kb = open_kb(settings)

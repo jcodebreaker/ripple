@@ -50,7 +50,13 @@ def resolve_mode(settings: Settings) -> ResearchMode:
 def build_real_container(settings: Settings) -> Container:
     try:
         from ripple_app.view.viewer import SnapshotViewer
-        from ripple_data import filing_index, open_filing_source, open_kb, profile_store
+        from ripple_data import (
+            filing_index,
+            judgement_store,
+            open_filing_source,
+            open_kb,
+            profile_store,
+        )
         from ripple_engine import create_engine
         from ripple_research import ProfileServices, create_orchestrator
     except ImportError as error:
@@ -63,7 +69,16 @@ def build_real_container(settings: Settings) -> Container:
         profiles = ProfileServices(kb, store, filings, index, utc_now)
     engine = create_engine()
     viewer = SnapshotViewer(engine.registry)
-    orchestrator = create_orchestrator(kb, engine, viewer, filings, settings, profiles=profiles)
+    orchestrator = create_orchestrator(
+        kb,
+        engine,
+        viewer,
+        filings,
+        settings,
+        profiles=profiles,
+        judge_applier=engine,
+        judgements=judgement_store(kb),
+    )
     return Container(
         settings=settings,
         kb=kb,

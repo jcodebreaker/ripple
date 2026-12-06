@@ -146,7 +146,7 @@ async def paused_analogue_reply(system: str, payload: Json) -> httpx2.Response:
 
 async def test_a_call_the_cap_cannot_cover_stops_only_that_agent(tmp_path: Path) -> None:
     events = await LiveRun(tmp_path, paused_analogue_reply, cap=0.8).events()
-    assert errors(events) == []
+    assert [e.code for e in errors(events)] == ["judge_budget"]
     forced = "Done (the cost cap cannot cover another tool turn)"
     assert agent_details(events, "analogue_researcher") == [forced]
     assert agent_details(events, "link_researcher:1") == ["Done", "Done"]

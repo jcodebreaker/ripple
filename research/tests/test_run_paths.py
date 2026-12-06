@@ -3,10 +3,19 @@ from pathlib import Path
 
 import pytest
 
-from ripple_contracts.enums import ResearchMode, ShockClass, SlotKind, SlotStatus, Stage
+from ripple_contracts.enums import (
+    JudgementFlag,
+    ResearchMode,
+    ShockClass,
+    SlotKind,
+    SlotStatus,
+    Stage,
+)
 from ripple_contracts.errors import ValidationFailed
 from ripple_contracts.models import (
+    JUDGED_PIPELINE_VERSION,
     Edge,
+    JudgementAdded,
     RunDone,
     RunError,
     RunEvent,
@@ -21,6 +30,7 @@ from ripple_engine import SHIPPED_REGISTRY, MonteCarloEngine, Registry, create_e
 from ripple_research import create_orchestrator
 from ripple_research.backends.budget import RunBudget
 from ripple_research.run.fork import parent_result
+from ripple_research.run.judging import is_judged
 from ripple_research.run.simulate import RESEARCH_SKIPPED
 from ripple_research.run.specs import rehash
 from ripple_research.state.context import RunContext
@@ -58,11 +68,15 @@ async def test_unknown_fixture_takes_the_no_research_path(run_question: Runner) 
         "shock.parsed",
         "sim.snapshot",
         "slot.status",
+        "judgement.added",
         "sim.snapshot",
         "sim.diff",
         "run.done",
     ]
-    final = events[4].event
+    judged = events[4].event
+    assert isinstance(judged, JudgementAdded)
+    assert judged.flags == [JudgementFlag.NO_RECORDING]
+    final = events[5].event
     assert isinstance(final, SimSnapshot)
     assert final.snapshot.stage == Stage.FINAL
     assert RESEARCH_SKIPPED in final.snapshot.meta.flags
@@ -102,12 +116,13 @@ async def test_forked_run_reuses_research(
     assert [e.event.type for e in events] == [
         "run.started",
         "shock.parsed",
+        "judgement.added",
         "sim.snapshot",
         "sim.diff",
         "run.done",
     ]
     parent_final = kb.load_snapshot("run_00000000000a")
-    diff = events[3].event
+    diff = events[4].event
     assert isinstance(diff, SimDiff)
     assert diff.from_version == parent_final.version
     assert diff.to_version == 0
@@ -115,9 +130,16 @@ async def test_forked_run_reuses_research(
         (parent_final.spec_hash, kb.load_snapshot("run_00000000000b").spec_hash)
     ]
     child = kb.load_spec("run_00000000000b")
-    assert child.spec_version == parent.spec_version + 1
-    research = [s for s in parent.slots if s.kind in RESEARCH_KINDS]
-    assert [s for s in child.slots if s.kind in RESEARCH_KINDS] == research
+    assert child.pipeline_version == parent.pipeline_version == JUDGED_PIPELINE_VERSION
+    source = next(
+        spec
+        for v in range(parent.spec_version, -1, -1)
+        if not is_judged(spec := kb.load_spec("run_00000000000a", v))
+    )
+    judged = {s.slot_id for s in child.slots if s.owner == "link_judge"}
+    research = [s for s in source.slots if s.kind in RESEARCH_KINDS and s.slot_id not in judged]
+    found = [s for s in child.slots if s.kind in RESEARCH_KINDS and s.slot_id not in judged]
+    assert found == research
     for key, value in overrides.items():
         assert next(a.value for a in child.shock.assumptions if a.key == key) == value
 

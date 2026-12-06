@@ -22,16 +22,18 @@ SHOCK = {
     "notes": ["Assumed a sudden exit."],
 }
 PLAN: dict[str, list[object]] = {"assignments": []}
+JUDGE_SYSTEM = "You are the link judge"
+NO_READINGS: dict[str, object] = {"links": [], "sector": None}
 
 
-def reply(payload: object) -> httpx2.Response:
+def reply(payload: object, model: str = "stub") -> httpx2.Response:
     return httpx2.Response(
         200,
         json={
             "id": "msg_live",
             "type": "message",
             "role": "assistant",
-            "model": "stub",
+            "model": model,
             "content": [{"type": "text", "text": json.dumps(payload)}],
             "stop_reason": "end_turn",
             "stop_sequence": None,
@@ -55,7 +57,10 @@ async def test_live_run_with_stub_transport_records_a_fixture(tmp_path: Path) ->
     models: list[str] = []
 
     def handler(request: httpx2.Request) -> httpx2.Response:
-        models.append(json.loads(request.content)["model"])
+        body = json.loads(request.content)
+        models.append(body["model"])
+        if str(body["system"][0]["text"]).startswith(JUDGE_SYSTEM):
+            return reply(NO_READINGS, body["model"])
         return reply(replies.pop(0))
 
     def client() -> anthropic.AsyncAnthropic:
@@ -79,8 +84,14 @@ async def test_live_run_with_stub_transport_records_a_fixture(tmp_path: Path) ->
     started = events[0].event
     assert isinstance(started, RunStarted)
     assert started.mode == ResearchMode.LIVE
-    assert models == ["claude-sonnet-5-5", "claude-opus-5-5"]
+    assert models == ["claude-sonnet-5-5", "claude-opus-5-5", *["claude-opus-5-5"] * 3]
     assert events[-1].event.type == "run.done"
     manifest = load_manifest(tmp_path / "recorded" / "amd_key_person_departure")
-    assert [c.key for c in manifest.calls] == ["structurer:0:0", "planner:1:0"]
+    assert [c.key for c in manifest.calls] == [
+        "structurer:0:0",
+        "planner:1:0",
+        "link_judge:0:0",
+        "link_judge:0:1",
+        "link_judge:0:2",
+    ]
     assert manifest.recorded_with == "live recording"

@@ -7,24 +7,300 @@
    "type": "sim.diff"
   },
   {
-   "changes": [],
+   "changes": [
+    {
+     "after": -14.920541,
+     "before": -12.846513,
+     "cause": {
+      "refs": [],
+      "text": "Nvidia expected move deepened: model inputs were updated."
+     },
+     "cause_slot_id": null,
+     "entity_id": "nvda",
+     "field": "median"
+    },
+    {
+     "after": 32.099470999999994,
+     "before": 24.778647999999997,
+     "cause": {
+      "refs": [],
+      "text": "Nvidia range widened: model inputs were updated."
+     },
+     "cause_slot_id": null,
+     "entity_id": "nvda",
+     "field": "range"
+    },
+    {
+     "after": -12.435494,
+     "before": -10.908203,
+     "cause": {
+      "refs": [],
+      "text": "Arista expected move deepened: model inputs were updated."
+     },
+     "cause_slot_id": null,
+     "entity_id": "anet",
+     "field": "median"
+    },
+    {
+     "after": 22.393702,
+     "before": 17.87009,
+     "cause": {
+      "refs": [],
+      "text": "Arista range widened: model inputs were updated."
+     },
+     "cause_slot_id": null,
+     "entity_id": "anet",
+     "field": "range"
+    },
+    {
+     "after": -11.27422,
+     "before": -9.291793,
+     "cause": {
+      "refs": [],
+      "text": "AMD expected move deepened: model inputs were updated."
+     },
+     "cause_slot_id": null,
+     "entity_id": "amd",
+     "field": "median"
+    },
+    {
+     "after": 28.590607,
+     "before": 21.117645,
+     "cause": {
+      "refs": [],
+      "text": "AMD range widened: model inputs were updated."
+     },
+     "cause_slot_id": null,
+     "entity_id": "amd",
+     "field": "range"
+    },
+    {
+     "after": -10.869182,
+     "before": -8.727637,
+     "cause": {
+      "refs": [],
+      "text": "Super Micro expected move deepened: model inputs were updated."
+     },
+     "cause_slot_id": null,
+     "entity_id": "smci",
+     "field": "median"
+    },
+    {
+     "after": 32.385486,
+     "before": 23.437049,
+     "cause": {
+      "refs": [],
+      "text": "Super Micro range widened: model inputs were updated."
+     },
+     "cause_slot_id": null,
+     "entity_id": "smci",
+     "field": "range"
+    },
+    {
+     "after": -8.651035,
+     "before": -6.863111,
+     "cause": {
+      "refs": [],
+      "text": "Micron expected move deepened: model inputs were updated."
+     },
+     "cause_slot_id": null,
+     "entity_id": "mu",
+     "field": "median"
+    },
+    {
+     "after": 25.975603999999997,
+     "before": 18.824171,
+     "cause": {
+      "refs": [],
+      "text": "Micron range widened: model inputs were updated."
+     },
+     "cause_slot_id": null,
+     "entity_id": "mu",
+     "field": "range"
+    },
+    {
+     "after": 5.0,
+     "before": 6.0,
+     "cause": {
+      "refs": [],
+      "text": "Micron moved up the ranking: model inputs were updated."
+     },
+     "cause_slot_id": null,
+     "entity_id": "mu",
+     "field": "rank"
+    },
+    {
+     "after": -8.391506,
+     "before": -6.702706,
+     "cause": {
+      "refs": [],
+      "text": "SK Hynix expected move deepened: model inputs were updated."
+     },
+     "cause_slot_id": null,
+     "entity_id": "skhynix",
+     "field": "median"
+    },
+    {
+     "after": 23.889132,
+     "before": 17.487379,
+     "cause": {
+      "refs": [],
+      "text": "SK Hynix range widened: model inputs were updated."
+     },
+     "cause_slot_id": null,
+     "entity_id": "skhynix",
+     "field": "range"
+    },
+    {
+     "after": 6.0,
+     "before": 7.0,
+     "cause": {
+      "refs": [],
+      "text": "SK Hynix moved up the ranking: model inputs were updated."
+     },
+     "cause_slot_id": null,
+     "entity_id": "skhynix",
+     "field": "rank"
+    },
+    {
+     "after": -8.046063,
+     "before": -6.871394,
+     "cause": {
+      "refs": [],
+      "text": "Vertiv expected move deepened: model inputs were updated."
+     },
+     "cause_slot_id": null,
+     "entity_id": "vrt",
+     "field": "median"
+    },
+    {
+     "after": 20.122531,
+     "before": 15.068914,
+     "cause": {
+      "refs": [],
+      "text": "Vertiv range widened: model inputs were updated."
+     },
+     "cause_slot_id": null,
+     "entity_id": "vrt",
+     "field": "range"
+    },
+    {
+     "after": 7.0,
+     "before": 5.0,
+     "cause": {
+      "refs": [],
+      "text": "Vertiv moved down the ranking: model inputs were updated."
+     },
+     "cause_slot_id": null,
+     "entity_id": "vrt",
+     "field": "rank"
+    },
+    {
+     "after": -7.43949,
+     "before": -5.692572,
+     "cause": {
+      "refs": [],
+      "text": "Broadcom expected move deepened: model inputs were updated."
+     },
+     "cause_slot_id": null,
+     "entity_id": "avgo",
+     "field": "median"
+    },
+    {
+     "after": 24.145412,
+     "before": 17.244296,
+     "cause": {
+      "refs": [],
+      "text": "Broadcom range widened: model inputs were updated."
+     },
+     "cause_slot_id": null,
+     "entity_id": "avgo",
+     "field": "range"
+    },
+    {
+     "after": 8.0,
+     "before": 9.0,
+     "cause": {
+      "refs": [],
+      "text": "Broadcom moved up the ranking: model inputs were updated."
+     },
+     "cause_slot_id": null,
+     "entity_id": "avgo",
+     "field": "rank"
+    },
+    {
+     "after": -7.396652,
+     "before": -5.911694,
+     "cause": {
+      "refs": [],
+      "text": "TSMC expected move deepened: model inputs were updated."
+     },
+     "cause_slot_id": null,
+     "entity_id": "tsmc",
+     "field": "median"
+    },
+    {
+     "after": 21.642646,
+     "before": 15.783615,
+     "cause": {
+      "refs": [],
+      "text": "TSMC range widened: model inputs were updated."
+     },
+     "cause_slot_id": null,
+     "entity_id": "tsmc",
+     "field": "range"
+    },
+    {
+     "after": 9.0,
+     "before": 8.0,
+     "cause": {
+      "refs": [],
+      "text": "TSMC moved down the ranking: model inputs were updated."
+     },
+     "cause_slot_id": null,
+     "entity_id": "tsmc",
+     "field": "rank"
+    },
+    {
+     "after": -3.545265,
+     "before": -2.829547,
+     "cause": {
+      "refs": [],
+      "text": "Meta expected move deepened: model inputs were updated."
+     },
+     "cause_slot_id": null,
+     "entity_id": "meta",
+     "field": "median"
+    },
+    {
+     "after": 10.824636,
+     "before": 7.752594,
+     "cause": {
+      "refs": [],
+      "text": "Meta range widened: model inputs were updated."
+     },
+     "cause_slot_id": null,
+     "entity_id": "meta",
+     "field": "range"
+    }
+   ],
    "from_version": 1,
    "to_version": 2,
    "type": "sim.diff"
   }
  ],
- "events": ["run.started", "shock.parsed", "sim.snapshot", "slot.status", "agent.status", "agent.status", "slot.status", "agent.status", "agent.status", "agent.status", "agent.status", "agent.status", "agent.status", "agent.status", "agent.status", "agent.status", "agent.status", "agent.status", "agent.status", "agent.status", "agent.status", "agent.status", "agent.status", "agent.status", "agent.status", "agent.status", "evidence.added", "evidence.added", "agent.status", "agent.status", "agent.status", "agent.status", "agent.status", "agent.status", "agent.status", "evidence.added", "evidence.added", "agent.status", "evidence.added", "agent.status", "evidence.added", "agent.status", "agent.status", "evidence.added", "agent.status", "evidence.added", "evidence.added", "agent.status", "agent.status", "evidence.added", "player.policy", "edge.updated", "edge.updated", "edge.updated", "edge.updated", "slot.status", "sim.snapshot", "sim.diff", "agent.status", "agent.status", "sim.snapshot", "sim.diff", "run.done"],
+ "events": ["run.started", "shock.parsed", "sim.snapshot", "slot.status", "agent.status", "agent.status", "slot.status", "agent.status", "agent.status", "agent.status", "agent.status", "agent.status", "agent.status", "agent.status", "agent.status", "agent.status", "agent.status", "agent.status", "agent.status", "agent.status", "agent.status", "agent.status", "agent.status", "agent.status", "agent.status", "agent.status", "evidence.added", "evidence.added", "agent.status", "agent.status", "agent.status", "agent.status", "agent.status", "agent.status", "agent.status", "evidence.added", "evidence.added", "agent.status", "evidence.added", "agent.status", "evidence.added", "agent.status", "agent.status", "evidence.added", "agent.status", "evidence.added", "evidence.added", "agent.status", "agent.status", "evidence.added", "player.policy", "edge.updated", "edge.updated", "edge.updated", "edge.updated", "slot.status", "sim.snapshot", "sim.diff", "agent.status", "agent.status", "judgement.added", "sim.snapshot", "sim.diff", "run.done"],
  "ledger": [
   {
    "branch_probs": {
-    "counter": 0.0882,
-    "hold": 0.6732,
-    "trim": 0.2386
+    "counter": 0.0887,
+    "hold": 0.6687,
+    "trim": 0.2426
    },
    "created_at": "2026-12-04T14:00:00Z",
    "engine_version": "0.1.0",
-   "entry_hash": "a44c36b7388589df8cd1886fe58fe80ee97804b02afe4c38f8adc94cbc8dea7c",
-   "ledger_id": "led_a44c36b73885",
+   "entry_hash": "e570d3c98ad3ba459a78aafb156b84fc597d10e8b8fd70dcc6a300c54bb4f494",
+   "ledger_id": "led_e570d3c98ad3",
    "model_cutoffs": {
     "claude-haiku-5-5": "unknown",
     "claude-opus-5-5": "2026-06",
@@ -33,6 +309,7 @@
    "model_ids": {
     "analogue_researcher": "claude-sonnet-5-5",
     "extractor": "claude-haiku-5-5",
+    "link_judge": "claude-opus-5-5",
     "link_researcher": "claude-sonnet-5-5",
     "planner": "claude-opus-5-5",
     "player_profiler": "claude-sonnet-5-5",
@@ -40,333 +317,333 @@
    },
    "nodes": [
     {
-     "effect_p50": -2.18988,
+     "effect_p50": -2.197461,
      "entity_id": "msft",
-     "total_p05": -5.126025,
-     "total_p10": -4.389159,
-     "total_p50": -2.173269,
-     "total_p90": 0.0063,
-     "total_p95": 0.755729,
+     "total_p05": -5.12806,
+     "total_p10": -4.378178,
+     "total_p50": -2.167453,
+     "total_p90": -0.036953,
+     "total_p95": 0.713258,
      "us_sessions": 1
     },
     {
-     "effect_p50": -4.907767,
+     "effect_p50": -5.732857,
      "entity_id": "amd",
-     "total_p05": -11.61562,
-     "total_p10": -9.97134,
-     "total_p50": -5.003198,
-     "total_p90": -0.594056,
-     "total_p95": 0.722849,
+     "total_p05": -13.406495,
+     "total_p10": -11.466358,
+     "total_p50": -5.833289,
+     "total_p90": -0.994195,
+     "total_p95": 0.52544,
      "us_sessions": 1
     },
     {
-     "effect_p50": -7.668567,
+     "effect_p50": -8.386765,
      "entity_id": "anet",
-     "total_p05": -17.121782,
-     "total_p10": -14.618966,
-     "total_p50": -7.86274,
-     "total_p90": -3.195344,
-     "total_p95": -2.020914,
+     "total_p05": -18.581048,
+     "total_p10": -15.620239,
+     "total_p50": -8.467172,
+     "total_p90": -3.608555,
+     "total_p95": -2.360701,
      "us_sessions": 1
     },
     {
-     "effect_p50": -7.654877,
+     "effect_p50": -8.7396,
      "entity_id": "nvda",
-     "total_p05": -16.449401,
-     "total_p10": -13.995462,
-     "total_p50": -7.807369,
-     "total_p90": -2.8768,
-     "total_p95": -1.511052,
+     "total_p05": -18.225211,
+     "total_p10": -15.591346,
+     "total_p50": -8.81649,
+     "total_p90": -3.496375,
+     "total_p95": -1.922634,
      "us_sessions": 1
     },
     {
-     "effect_p50": -3.856505,
+     "effect_p50": -0.227373,
      "entity_id": "vrt",
-     "total_p05": -9.695855,
-     "total_p10": -8.382266,
-     "total_p50": -4.018677,
-     "total_p90": -0.046828,
-     "total_p95": 1.121055,
+     "total_p05": -4.471707,
+     "total_p10": -3.515207,
+     "total_p50": -0.301555,
+     "total_p90": 3.001611,
+     "total_p95": 3.892908,
      "us_sessions": 1
     },
     {
-     "effect_p50": -0.113558,
+     "effect_p50": -0.152963,
      "entity_id": "avgo",
-     "total_p05": -3.053876,
-     "total_p10": -2.426336,
-     "total_p50": -0.123478,
-     "total_p90": 2.186265,
-     "total_p95": 2.82525,
+     "total_p05": -3.055984,
+     "total_p10": -2.438417,
+     "total_p50": -0.143438,
+     "total_p90": 2.166117,
+     "total_p95": 2.79455,
      "us_sessions": 1
     },
     {
-     "effect_p50": -0.062346,
+     "effect_p50": -0.08041,
      "entity_id": "meta",
-     "total_p05": -2.745694,
-     "total_p10": -2.159741,
-     "total_p50": -0.053035,
-     "total_p90": 2.008726,
-     "total_p95": 2.54731,
+     "total_p05": -2.724807,
+     "total_p10": -2.146472,
+     "total_p50": -0.088564,
+     "total_p90": 1.978548,
+     "total_p95": 2.546213,
      "us_sessions": 1
     },
     {
-     "effect_p50": -0.159307,
+     "effect_p50": -0.200108,
      "entity_id": "mu",
-     "total_p05": -3.969184,
-     "total_p10": -3.057915,
-     "total_p50": -0.227683,
-     "total_p90": 2.590926,
-     "total_p95": 3.355286,
+     "total_p05": -3.880794,
+     "total_p10": -3.079012,
+     "total_p50": -0.207625,
+     "total_p90": 2.63681,
+     "total_p95": 3.377173,
      "us_sessions": 1
     },
     {
      "effect_p50": 0.0,
      "entity_id": "skhynix",
-     "total_p05": -3.328072,
-     "total_p10": -2.599959,
-     "total_p50": 0.005156,
-     "total_p90": 2.513648,
-     "total_p95": 3.292939,
+     "total_p05": -3.29021,
+     "total_p10": -2.56843,
+     "total_p50": -0.000889,
+     "total_p90": 2.642553,
+     "total_p95": 3.296303,
      "us_sessions": 1
     },
     {
-     "effect_p50": -0.201406,
+     "effect_p50": -0.254077,
      "entity_id": "smci",
-     "total_p05": -6.714579,
-     "total_p10": -5.395324,
-     "total_p50": -0.223657,
-     "total_p90": 4.826298,
-     "total_p95": 6.336192,
+     "total_p05": -6.746322,
+     "total_p10": -5.293669,
+     "total_p50": -0.244808,
+     "total_p90": 4.886095,
+     "total_p95": 6.389367,
      "us_sessions": 1
     },
     {
-     "effect_p50": -0.140524,
+     "effect_p50": -0.175585,
      "entity_id": "tsmc",
-     "total_p05": -2.497638,
-     "total_p10": -1.957438,
-     "total_p50": -0.183058,
-     "total_p90": 1.607296,
-     "total_p95": 2.13989,
+     "total_p05": -2.540807,
+     "total_p10": -1.989423,
+     "total_p50": -0.170098,
+     "total_p90": 1.613896,
+     "total_p95": 2.126323,
      "us_sessions": 1
     },
     {
-     "effect_p50": -3.70965,
+     "effect_p50": -3.742766,
      "entity_id": "msft",
-     "total_p05": -10.272516,
-     "total_p10": -8.681459,
-     "total_p50": -3.699516,
-     "total_p90": 1.152296,
-     "total_p95": 2.676014,
+     "total_p05": -10.204639,
+     "total_p10": -8.613869,
+     "total_p50": -3.703355,
+     "total_p90": 1.156133,
+     "total_p95": 2.799549,
      "us_sessions": 5
     },
     {
-     "effect_p50": -6.892417,
+     "effect_p50": -8.359198,
      "entity_id": "amd",
-     "total_p05": -19.194127,
-     "total_p10": -16.253348,
-     "total_p50": -6.934311,
-     "total_p90": 2.253009,
-     "total_p95": 5.191751,
+     "total_p05": -23.218457,
+     "total_p10": -19.557083,
+     "total_p50": -8.499926,
+     "total_p90": 1.954975,
+     "total_p95": 5.100921,
      "us_sessions": 5
     },
     {
-     "effect_p50": -9.111685,
+     "effect_p50": -10.340041,
      "entity_id": "anet",
-     "total_p05": -21.604563,
-     "total_p10": -18.575581,
-     "total_p50": -9.335474,
-     "total_p90": -1.622013,
-     "total_p95": 0.741723,
+     "total_p05": -23.883855,
+     "total_p10": -20.419513,
+     "total_p50": -10.451521,
+     "total_p90": -1.861855,
+     "total_p95": 0.678187,
      "us_sessions": 5
     },
     {
-     "effect_p50": -10.025451,
+     "effect_p50": -11.694982,
      "entity_id": "nvda",
-     "total_p05": -23.631714,
-     "total_p10": -20.168218,
-     "total_p50": -10.224771,
-     "total_p90": -0.846747,
-     "total_p95": 1.797495,
+     "total_p05": -27.724294,
+     "total_p10": -23.794338,
+     "total_p50": -11.961995,
+     "total_p90": -1.205409,
+     "total_p95": 2.403366,
      "us_sessions": 5
     },
     {
-     "effect_p50": -5.266139,
+     "effect_p50": -5.584506,
      "entity_id": "vrt",
-     "total_p05": -16.412158,
-     "total_p10": -14.025249,
-     "total_p50": -5.386673,
-     "total_p90": 3.100448,
-     "total_p95": 5.626443,
+     "total_p05": -18.054373,
+     "total_p10": -15.143264,
+     "total_p50": -5.834789,
+     "total_p90": 3.444856,
+     "total_p95": 6.323241,
      "us_sessions": 5
     },
     {
-     "effect_p50": -3.566478,
+     "effect_p50": -4.725578,
      "entity_id": "avgo",
-     "total_p05": -13.161898,
-     "total_p10": -10.863035,
-     "total_p50": -3.560978,
-     "total_p90": 3.374214,
-     "total_p95": 5.589823,
+     "total_p05": -16.460347,
+     "total_p10": -13.453562,
+     "total_p50": -4.781348,
+     "total_p90": 3.139036,
+     "total_p95": 5.776197,
      "us_sessions": 5
     },
     {
-     "effect_p50": -1.774777,
+     "effect_p50": -2.297931,
      "entity_id": "meta",
-     "total_p05": -8.284443,
-     "total_p10": -6.840282,
-     "total_p50": -1.735209,
-     "total_p90": 3.277031,
-     "total_p95": 4.771831,
+     "total_p05": -9.645972,
+     "total_p10": -7.930885,
+     "total_p50": -2.342392,
+     "total_p90": 3.181433,
+     "total_p95": 4.911479,
      "us_sessions": 5
     },
     {
-     "effect_p50": -4.395773,
+     "effect_p50": -5.626293,
      "entity_id": "mu",
-     "total_p05": -15.204052,
-     "total_p10": -12.624639,
-     "total_p50": -4.504138,
-     "total_p90": 3.706893,
-     "total_p95": 6.274494,
+     "total_p05": -18.772516,
+     "total_p10": -15.58279,
+     "total_p50": -5.82769,
+     "total_p90": 3.593351,
+     "total_p95": 6.527452,
      "us_sessions": 5
     },
     {
-     "effect_p50": -4.353282,
+     "effect_p50": -5.458923,
      "entity_id": "skhynix",
-     "total_p05": -14.097979,
-     "total_p10": -11.798417,
-     "total_p50": -4.344179,
-     "total_p90": 3.093701,
-     "total_p95": 5.181999,
+     "total_p05": -17.426272,
+     "total_p10": -14.407469,
+     "total_p50": -5.694144,
+     "total_p90": 2.799918,
+     "total_p95": 5.4932,
      "us_sessions": 5
     },
     {
-     "effect_p50": -5.564378,
+     "effect_p50": -7.078723,
      "entity_id": "smci",
-     "total_p05": -23.150123,
-     "total_p10": -19.137865,
-     "total_p50": -5.51152,
-     "total_p90": 7.5517,
-     "total_p95": 11.66324,
+     "total_p05": -26.31094,
+     "total_p10": -22.065893,
+     "total_p50": -7.342716,
+     "total_p90": 7.153381,
+     "total_p95": 11.274145,
      "us_sessions": 5
     },
     {
-     "effect_p50": -3.812294,
+     "effect_p50": -4.829085,
      "entity_id": "tsmc",
-     "total_p05": -11.576995,
-     "total_p10": -9.71799,
-     "total_p50": -3.883606,
-     "total_p90": 1.826984,
-     "total_p95": 3.723579,
+     "total_p05": -14.800523,
+     "total_p10": -12.167539,
+     "total_p50": -4.978134,
+     "total_p90": 1.810854,
+     "total_p95": 4.097318,
      "us_sessions": 5
     },
     {
-     "effect_p50": -5.559017,
+     "effect_p50": -5.543047,
      "entity_id": "msft",
-     "total_p05": -18.746325,
-     "total_p10": -15.418643,
-     "total_p50": -5.469062,
-     "total_p90": 4.090028,
-     "total_p95": 7.307394,
+     "total_p05": -18.647727,
+     "total_p10": -15.249861,
+     "total_p50": -5.478427,
+     "total_p90": 4.212842,
+     "total_p95": 7.701706,
      "us_sessions": 21
     },
     {
-     "effect_p50": -9.146715,
+     "effect_p50": -11.27422,
      "entity_id": "amd",
-     "total_p05": -32.745481,
-     "total_p10": -27.292059,
-     "total_p50": -9.233156,
-     "total_p90": 8.974428,
-     "total_p95": 14.752627,
+     "total_p05": -39.587811,
+     "total_p10": -32.643147,
+     "total_p50": -11.726988,
+     "total_p90": 8.949234,
+     "total_p95": 15.629308,
      "us_sessions": 21
     },
     {
-     "effect_p50": -10.862921,
+     "effect_p50": -12.435494,
      "entity_id": "anet",
-     "total_p05": -31.378735,
-     "total_p10": -26.484097,
-     "total_p50": -11.159727,
-     "total_p90": 3.34361,
-     "total_p95": 7.558854,
+     "total_p05": -35.132475,
+     "total_p10": -29.514504,
+     "total_p50": -12.786621,
+     "total_p90": 3.079588,
+     "total_p95": 7.760699,
      "us_sessions": 21
     },
     {
-     "effect_p50": -12.65244,
+     "effect_p50": -14.920541,
      "entity_id": "nvda",
-     "total_p05": -36.806716,
-     "total_p10": -31.040934,
-     "total_p50": -12.824751,
-     "total_p90": 4.724406,
-     "total_p95": 10.139096,
+     "total_p05": -44.529868,
+     "total_p10": -36.740432,
+     "total_p50": -15.179425,
+     "total_p90": 4.643395,
+     "total_p95": 11.535032,
      "us_sessions": 21
     },
     {
-     "effect_p50": -6.867456,
+     "effect_p50": -8.046063,
      "entity_id": "vrt",
-     "total_p05": -29.014698,
-     "total_p10": -23.848129,
-     "total_p50": -6.979554,
-     "total_p90": 10.042492,
-     "total_p95": 15.037932,
+     "total_p05": -32.427235,
+     "total_p10": -26.839735,
+     "total_p50": -8.332025,
+     "total_p90": 9.854053,
+     "total_p95": 15.446153,
      "us_sessions": 21
     },
     {
-     "effect_p50": -5.693516,
+     "effect_p50": -7.43949,
      "entity_id": "avgo",
-     "total_p05": -24.62182,
-     "total_p10": -19.99526,
-     "total_p50": -5.651224,
-     "total_p90": 8.458129,
-     "total_p95": 12.832088,
+     "total_p05": -30.572447,
+     "total_p10": -24.626545,
+     "total_p50": -7.568193,
+     "total_p90": 8.493361,
+     "total_p95": 14.156993,
      "us_sessions": 21
     },
     {
-     "effect_p50": -2.749385,
+     "effect_p50": -3.545265,
      "entity_id": "meta",
-     "total_p05": -16.03754,
-     "total_p10": -13.010168,
-     "total_p50": -2.724665,
-     "total_p90": 7.663262,
-     "total_p95": 10.642928,
+     "total_p05": -18.327524,
+     "total_p10": -15.029279,
+     "total_p50": -3.811654,
+     "total_p90": 7.380909,
+     "total_p95": 10.907177,
      "us_sessions": 21
     },
     {
-     "effect_p50": -6.790999,
+     "effect_p50": -8.651035,
      "entity_id": "mu",
-     "total_p05": -28.237042,
-     "total_p10": -23.260375,
-     "total_p50": -6.795241,
-     "total_p90": 9.378443,
-     "total_p95": 14.645998,
+     "total_p05": -34.444919,
+     "total_p10": -28.237274,
+     "total_p50": -9.008532,
+     "total_p90": 9.99641,
+     "total_p95": 16.045884,
      "us_sessions": 21
     },
     {
-     "effect_p50": -6.624772,
+     "effect_p50": -8.391506,
      "entity_id": "skhynix",
-     "total_p05": -26.553264,
-     "total_p10": -22.074061,
-     "total_p50": -6.512846,
-     "total_p90": 8.293631,
-     "total_p95": 13.112051,
+     "total_p05": -32.230349,
+     "total_p10": -26.128687,
+     "total_p50": -8.58264,
+     "total_p90": 8.441003,
+     "total_p95": 14.310347,
      "us_sessions": 21
     },
     {
-     "effect_p50": -8.504625,
+     "effect_p50": -10.869182,
      "entity_id": "smci",
-     "total_p05": -44.044622,
-     "total_p10": -35.665436,
-     "total_p50": -8.660708,
-     "total_p90": 17.996594,
-     "total_p95": 26.576726,
+     "total_p05": -51.205279,
+     "total_p10": -42.029632,
+     "total_p50": -11.036799,
+     "total_p90": 18.336573,
+     "total_p95": 26.629163,
      "us_sessions": 21
     },
     {
-     "effect_p50": -5.811878,
+     "effect_p50": -7.396652,
      "entity_id": "tsmc",
-     "total_p05": -21.790004,
-     "total_p10": -17.586342,
-     "total_p50": -5.855674,
-     "total_p90": 5.733351,
-     "total_p95": 9.430498,
+     "total_p05": -27.095746,
+     "total_p10": -21.700342,
+     "total_p50": -7.620559,
+     "total_p90": 5.92132,
+     "total_p95": 10.798045,
      "us_sessions": 21
     }
    ],
@@ -376,10 +653,10 @@
    "research_mode": "offline",
    "resolution_rule": "hub_move_day:msft:3sigma",
    "run_id": "run_0000000000b1",
-   "seed": 45493169972079520,
+   "seed": 881069118914810052,
    "seq": 1,
    "snapshot_id": "run_0000000000b1:v2",
-   "spec_hash": "5c77b9bf7ab8691664020e9eb68fbb1d96f458cb2096674f8531f2a881527dcc"
+   "spec_hash": "a15969304c0f06d142a29fa506bc0631b599470b81e708deaa967b7e17814a6b"
   }
  ],
  "ledger_nodes": [
@@ -400,8 +677,8 @@
   },
   {
    "n_runs": 10000,
-   "seed": 45493169972079520,
-   "spec_hash": "5c77b9bf7ab8691664020e9eb68fbb1d96f458cb2096674f8531f2a881527dcc",
+   "seed": 881069118914810052,
+   "spec_hash": "a15969304c0f06d142a29fa506bc0631b599470b81e708deaa967b7e17814a6b",
    "stage": "final"
   }
  ]

@@ -42,6 +42,12 @@ def commit_spec(context: RunContext, spec: ScenarioSpec) -> ScenarioSpec:
     return committed
 
 
+def adopt_spec(context: RunContext, spec: ScenarioSpec) -> ScenarioSpec:
+    if spec.spec_version > context.working_spec().spec_version:
+        return save_first_spec(context, spec)
+    return commit_spec(context, spec)
+
+
 def save_first_spec(context: RunContext, spec: ScenarioSpec) -> ScenarioSpec:
     saved = rehash(spec)
     context.kb.save_spec(saved)

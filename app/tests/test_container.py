@@ -26,6 +26,7 @@ class Recorder:
         self.filings = FakeFilingSource(FAKE_FILINGS_DIR)
         self.calls: list[str] = []
         self.orchestrator_args: tuple[object, ...] = ()
+        self.judging: tuple[object, object] = (None, None)
 
     def open_kb(self, settings: Settings) -> KnowledgeBase:
         self.calls.append("open_kb")
@@ -47,9 +48,12 @@ class Recorder:
         filings: FilingSource,
         settings: Settings,
         profiles: object = None,
+        judge_applier: object = None,
+        judgements: object = None,
     ) -> "Recorder":
         self.calls.append("create_orchestrator")
         self.orchestrator_args = (kb, engine, viewer, filings, settings)
+        self.judging = (judge_applier, judgements)
         return self
 
     def run(self, request: RunRequest) -> None:
@@ -74,6 +78,7 @@ def recorder(monkeypatch: pytest.MonkeyPatch) -> Recorder:
         open_filing_source=fake.open_filing_source,
         profile_store=lambda kb: None,
         filing_index=lambda filings: None,
+        judgement_store=lambda kb: kb,
     )
     stub_package(monkeypatch, "ripple_engine", create_engine=fake.create_engine)
     stub_package(
@@ -110,6 +115,7 @@ def test_create_app_wires_the_four_factories(recorder: Recorder, tmp_path: Path)
         settings,
     )
     assert isinstance(viewer, SnapshotViewer)
+    assert recorder.judging == (recorder.engine, recorder.kb)
 
 
 def test_explicit_mode_wins_and_auto_needs_a_resolver(

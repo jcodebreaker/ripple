@@ -14,7 +14,9 @@ from ripple_contracts.judgement import (
 from ripple_contracts.models import JUDGED_PIPELINE_VERSION, JudgementAdded, RunError, ScenarioSpec
 from ripple_contracts.protocols import JudgementApplier, JudgementStore
 from ripple_contracts.settings import Settings
+from ripple_engine import JudgementMismatchError
 from ripple_research.backends.budget import RunBudget
+from ripple_research.errors import error_code
 from ripple_research.judge.pack import JudgeInput, hypothetical_input
 from ripple_research.judge.runner import (
     JudgeOutcome,
@@ -23,7 +25,7 @@ from ripple_research.judge.runner import (
     judge_manifest,
     unread_set,
 )
-from ripple_research.run.specs import commit_spec
+from ripple_research.run.specs import adopt_spec
 from ripple_research.state.context import JudgeServices, RunContext
 
 JUDGE_BUDGET_CODE = "judge_budget"
@@ -163,10 +165,15 @@ async def join_judge(context: RunContext, pending: PendingJudgement | None) -> N
             flags=shown.flags,
         )
     )
-    if has_effect(shown) and not is_judged(context.working_spec()):
-        commit_spec(
-            context, context.judging.applier.apply_judgements(context.working_spec(), shown)
-        )
+    spec = context.working_spec()
+    if has_effect(shown) and not is_judged(spec):
+        try:
+            applied = context.judging.applier.apply_judgements(spec, shown)
+        except JudgementMismatchError as error:
+            context.log.emit(RunError(code=error_code(error), message=str(error), recoverable=True))
+        else:
+            if applied is not spec:
+                adopt_spec(context, context.viewer.label(applied))
     saved = pending.stored if pending.stored is not None else shown
     context.judging.store.save_judgement_set(
         saved, pending.judge_input.pack, context.working_spec().input_hash
