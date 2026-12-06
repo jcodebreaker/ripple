@@ -32,7 +32,8 @@ MATERIAL_FIELDS = (
     "valid_to",
     "review_status",
 )
-FISCAL_PERIOD = re.compile(r"^(?:FY)?((?:19|20)\d{2})(?:-\d{2})?$")
+FISCAL_PERIOD = re.compile(r"^(?:FY)?((?:19|20)\d{2})(?:-\d{2}|-Q([1-3]))?$")
+ANNUAL_RANK = 4
 
 
 def name_key(text: str) -> str:
@@ -92,6 +93,7 @@ class ProfileStatus(Model):
     latest_annual_period: str | None = None
     latest_accession: str | None = None
     pending_filings: int = 0
+    failed_filings: dict[str, int] = Field(default_factory=dict)
     note: str | None = None
 
 
@@ -206,6 +208,18 @@ def version_key(item: Edge | ProfileFact) -> str:
 def period_year(period: str | None) -> int | None:
     found = FISCAL_PERIOD.match(period or "")
     return int(found[1]) if found else None
+
+
+def period_order(period: str | None) -> tuple[int, int] | None:
+    found = FISCAL_PERIOD.match(period or "")
+    if found is None:
+        return None
+    return int(found[1]), int(found[2]) if found[2] else ANNUAL_RANK
+
+
+def is_quarter(period: str | None) -> bool:
+    order = period_order(period)
+    return order is not None and order[1] < ANNUAL_RANK
 
 
 def freshness(period: str | None, as_of: date) -> Freshness:

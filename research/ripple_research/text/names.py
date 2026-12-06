@@ -3,12 +3,11 @@ from collections.abc import Iterable
 
 from ripple_contracts.evidence import normalise, normalise_with_map
 from ripple_contracts.models import Document, Entity
-from ripple_contracts.names import COMMON_WORD_NAMES
+from ripple_contracts.names import COMMON_WORD_NAMES, resolve_mentions, seed_aliases
 
 MIN_TICKER_CHARS = 3
 MAX_UPPER_NAME_CHARS = 5
 EDGAR_CIK = re.compile(r"/edgar/data/0*(\d+)/")
-SENTENCE_LEAD = re.compile(r"(?:^|[.!?:;\n\u2022]|\n\s*[-*])[\s\"'(\u201c\u2018]*$")
 
 
 def entity_names(entity: Entity) -> list[str]:
@@ -32,16 +31,10 @@ def _loose(name: str) -> re.Pattern[str]:
     return re.compile(r"(?<![\w-])" + re.escape(normalise(name)) + r"(?![\w])(?!-\w)")
 
 
-def _exact(name: str) -> re.Pattern[str]:
-    return re.compile(r"(?<![\w-])" + re.escape(name) + r"(?![\w])(?!-\w)")
-
-
 CORPORATE_SUFFIX = re.compile(
     r"^(?:inc|corp|corporation|co|company|ltd|limited|llc|plc|incorporated)\b\.?$"
 )
 NEXT_WORD = re.compile(r"^[\s,]*([A-Za-z][\w.&-]*)")
-PREVIOUS_WORD = re.compile(r"([A-Za-z][\w&-]*)[\s\"'\u201c\u2018]+$")
-ARTICLES = frozenset({"a", "an"})
 
 
 def _loose_spans(text: str, names: Iterable[str]) -> set[tuple[int, int]]:
@@ -54,8 +47,9 @@ def _loose_spans(text: str, names: Iterable[str]) -> set[tuple[int, int]]:
     }
 
 
-def _at_sentence_start(text: str, position: int) -> bool:
-    return SENTENCE_LEAD.search(text[max(0, position - 12) : position]) is not None
+def _single_word_before_name(text: str, span: tuple[int, int]) -> bool:
+    single = re.search(r"\s", text[span[0] : span[1]]) is None
+    return single and _capitalised_next(text, span[1])
 
 
 def _capitalised_next(text: str, end: int) -> bool:
@@ -66,52 +60,8 @@ def _capitalised_next(text: str, end: int) -> bool:
     return word[:1].isupper() and CORPORATE_SUFFIX.match(word.lower()) is None
 
 
-def _part_of_other_name(text: str, span: tuple[int, int]) -> bool:
-    if _capitalised_next(text, span[1]):
-        return True
-    previous = PREVIOUS_WORD.search(text[max(0, span[0] - 40) : span[0]])
-    if previous is None or _at_sentence_start(text, span[0]):
-        return False
-    return previous[1].lower() in ARTICLES or previous[1][:1].isupper()
-
-
-def _common_spans(text: str, names: Iterable[str], others: bool) -> set[tuple[int, int]]:
-    found: set[tuple[int, int]] = set()
-    for name in names:
-        for match in _exact(name.title() if name.islower() else name).finditer(text):
-            span = (match.start(), match.end())
-            if _part_of_other_name(text, span):
-                continue
-            if others or not _at_sentence_start(text, match.start()):
-                found.add(span)
-    return found
-
-
-def _single_word_before_name(text: str, span: tuple[int, int]) -> bool:
-    single = re.search(r"\s", text[span[0] : span[1]]) is None
-    return single and _capitalised_next(text, span[1])
-
-
-def _outermost(spans: Iterable[tuple[int, int]]) -> list[tuple[int, int]]:
-    ordered = sorted(spans, key=lambda s: (s[0], -s[1]))
-    kept: list[tuple[int, int]] = []
-    for span in ordered:
-        if kept and span[0] < kept[-1][1]:
-            continue
-        kept.append(span)
-    return kept
-
-
 def mention_spans(text: str, entity: Entity) -> list[tuple[int, int]]:
-    names = entity_names(entity)
-    plain = [n for n in names if not is_upper_name(n) and not is_common_word(n)]
-    found = _loose_spans(text, plain)
-    for name in names:
-        if is_upper_name(name):
-            found.update((m.start(), m.end()) for m in _exact(name).finditer(text))
-    common = [n for n in names if is_common_word(n) and not is_upper_name(n)]
-    found.update(_common_spans(text, common, bool(found)))
-    return [s for s in _outermost(found) if not _single_word_before_name(text, s)]
+    return [m.span for m in resolve_mentions(text, seed_aliases([entity]))]
 
 
 def mention_positions(text: str, entity: Entity) -> list[int]:

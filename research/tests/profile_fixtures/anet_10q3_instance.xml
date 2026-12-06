@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xbrli:xbrl xmlns:xbrli="http://www.xbrl.org/2003/instance" xmlns:xbrldi="http://xbrl.org/2006/xbrldi" xmlns:us-gaap="http://fasb.org/us-gaap/2027" xmlns:srt="http://fasb.org/srt/2027" xmlns:anet="http://www.arista.com/20270930">
+  <xbrli:context id="q-1">
+    <xbrli:entity><xbrli:identifier scheme="http://www.sec.gov/CIK">0001596532</xbrli:identifier>
+      <xbrli:segment>
+        <xbrldi:explicitMember dimension="us-gaap:ConcentrationRiskByBenchmarkAxis">us-gaap:RevenueFromContractWithCustomerMember</xbrldi:explicitMember>
+        <xbrldi:explicitMember dimension="us-gaap:ConcentrationRiskByTypeAxis">us-gaap:CustomerConcentrationRiskMember</xbrldi:explicitMember>
+        <xbrldi:explicitMember dimension="srt:MajorCustomersAxis">anet:SuperMicroComputerMember</xbrldi:explicitMember>
+      </xbrli:segment>
+    </xbrli:entity>
+    <xbrli:period><xbrli:startDate>2027-07-01</xbrli:startDate><xbrli:endDate>2027-09-30</xbrli:endDate></xbrli:period>
+  </xbrli:context>
+  <xbrli:unit id="pure"><xbrli:measure>xbrli:pure</xbrli:measure></xbrli:unit>
+  <us-gaap:ConcentrationRiskPercentage1 contextRef="q-1" unitRef="pure" decimals="2" id="q-2">0.15</us-gaap:ConcentrationRiskPercentage1>
+</xbrli:xbrl>

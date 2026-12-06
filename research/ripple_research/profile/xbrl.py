@@ -23,8 +23,8 @@ QUALIFIER_MEMBERS = {
     ),
     "ConcentrationRiskByTypeAxis": frozenset({"CustomerConcentrationRiskMember"}),
 }
-MIN_YEAR_DAYS = 350
-MAX_YEAR_DAYS = 380
+YEAR_DAYS = (350, 380)
+QUARTER_DAYS = (80, 100)
 MAX_INSTANCE_CHARS = 40_000_000
 BENCHMARK_AXIS = "ConcentrationRiskByBenchmarkAxis"
 
@@ -78,10 +78,10 @@ def _contexts(root: ET.Element) -> dict[str, Context]:
     return found
 
 
-def _annual(context: Context, year_end: date) -> bool:
-    if context.start is None or context.end != year_end:
+def _covers(context: Context, period_end: date, days: tuple[int, int]) -> bool:
+    if context.start is None or context.end != period_end:
         return False
-    return MIN_YEAR_DAYS <= (context.end - context.start).days <= MAX_YEAR_DAYS
+    return days[0] <= (context.end - context.start).days <= days[1]
 
 
 def _dimension(context: Context) -> tuple[str | None, str | None] | None:
@@ -141,14 +141,16 @@ def _read(text: str, node: ET.Element, context: Context) -> XbrlFact | None:
     )
 
 
-def instance_facts(text: str, year_end: date) -> list[XbrlFact]:
+def instance_facts(
+    text: str, period_end: date, days: tuple[int, int] = YEAR_DAYS
+) -> list[XbrlFact]:
     if len(text) > MAX_INSTANCE_CHARS or UNSAFE.search(text) is not None:
         return []
     try:
         root = ET.fromstring(text)  # noqa: S314
     except ET.ParseError:
         return []
-    contexts = {k: c for k, c in _contexts(root).items() if _annual(c, year_end)}
+    contexts = {k: c for k, c in _contexts(root).items() if _covers(c, period_end, days)}
     wanted = {*REVENUE_CONCEPTS, SHARE_CONCEPT}
     found: list[XbrlFact] = []
     for node in root:

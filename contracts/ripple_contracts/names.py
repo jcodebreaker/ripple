@@ -143,11 +143,37 @@ def _spans(text: str, alias: AliasEntry) -> list[tuple[int, int]]:
         for m in pattern.finditer(mapped.text)
     ]
     capitalised = name[:1].isupper()
+    return [s for s in spans if not (capitalised and text[s[0]].islower())]
+
+
+def _at_sentence_start(text: str, position: int) -> bool:
+    return SENTENCE_LEAD.search(text[max(0, position - 12) : position]) is not None
+
+
+def _common_only(name: str) -> bool:
+    upper_short = name.isupper() and len(name) <= MAX_UPPER_NAME_CHARS
+    return is_common_word(name) and not upper_short
+
+
+def _confirmed(text: str, found: Sequence[Mention]) -> list[Mention]:
+    plain = {m.entity_id for m in found if not _common_only(m.alias_text)}
     return [
-        s
-        for s in spans
-        if not (capitalised and text[s[0]].islower()) and not _single_word_before_name(text, s)
+        m
+        for m in found
+        if m.entity_id in plain
+        or not _common_only(m.alias_text)
+        or not _at_sentence_start(text, m.span[0])
     ]
+
+
+def _outermost(found: Sequence[Mention]) -> list[Mention]:
+    ordered = sorted(found, key=lambda m: (m.span[0], -m.span[1], m.via_subsidiary, m.entity_id))
+    kept: list[Mention] = []
+    for mention in ordered:
+        if kept and mention.span[0] < kept[-1].span[1]:
+            continue
+        kept.append(mention)
+    return kept
 
 
 def resolve_mentions(text: str, aliases: Sequence[AliasEntry]) -> list[Mention]:
@@ -161,13 +187,8 @@ def resolve_mentions(text: str, aliases: Sequence[AliasEntry]) -> list[Mention]:
         for a in usable(aliases)
         for span in _spans(text, a)
     ]
-    found.sort(key=lambda m: (m.span[0], -m.span[1], m.via_subsidiary, m.entity_id))
-    kept: list[Mention] = []
-    for mention in found:
-        if kept and mention.span[0] < kept[-1].span[1]:
-            continue
-        kept.append(mention)
-    return kept
+    kept = _outermost(_confirmed(text, found))
+    return [m for m in kept if not _single_word_before_name(text, m.span)]
 
 
 def mentioned_entities(text: str, aliases: Sequence[AliasEntry]) -> list[str]:

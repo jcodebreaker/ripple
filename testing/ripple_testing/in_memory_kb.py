@@ -88,6 +88,9 @@ class InMemoryKB:
         wanted = set(entity_ids)
         return [e for e in self._visible_edges(as_of) if e.src_id in wanted and e.dst_id in wanted]
 
+    def edge_history(self, edge_id: str) -> list[Edge]:
+        return [e for e in self._edges if e.edge_id == edge_id]
+
     def market_state(self, entity_ids: list[str]) -> list[MarketState]:
         missing = [k for k in entity_ids if k not in self._states]
         if missing:

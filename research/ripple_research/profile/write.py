@@ -76,7 +76,7 @@ def review_reason(action: Action) -> str | None:
 
 def queue_review(services: ProfileServices, action: Action, trigger: str, reason: str) -> str:
     edge = action.edge
-    key = f"{edge.edge_id}|{action.op.value}|{action.rule_id}|{trigger}|{action.fact_ids}"
+    key = f"{edge.edge_id}|{action.op.value}"
     services.store.add_review(
         ReviewItem(
             item_id="rev_" + hashlib.sha256(key.encode("utf-8")).hexdigest()[:16],

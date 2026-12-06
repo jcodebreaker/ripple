@@ -1,4 +1,6 @@
 import re
+from collections.abc import Sequence
+from dataclasses import dataclass, replace
 from datetime import UTC, date, datetime
 from pathlib import Path
 
@@ -80,7 +82,15 @@ def _kb() -> InMemoryKB:
     return kb
 
 
-def _services() -> ProfileServices:
+@dataclass(frozen=True)
+class Follow:
+    filing: FilingRef
+    files: dict[str, str]
+    documents: tuple[str, ...] = ()
+    meta: bool = True
+
+
+def _services(follow: Sequence[Follow] = ()) -> ProfileServices:
     filing = FilingRef(
         accession="0001596532-27-000010",
         url=PRIMARY,
@@ -96,29 +106,40 @@ def _services() -> ProfileServices:
         }
     )
     registrant = Registrant(
-        cik=CIK, name="Arista Networks, Inc.", sic="3576", filings=[filing, quarterly]
+        cik=CIK,
+        name="Arista Networks, Inc.",
+        sic="3576",
+        filings=[filing, quarterly, *(f.filing for f in follow)],
     )
-    index = FakeFilingIndex(
-        {CIK: registrant},
-        {
-            PRIMARY: [
-                FilingDocumentRef(url=PRIMARY, document_type="10-K"),
-                FilingDocumentRef(url=EXHIBIT, document_type="EX-21.1"),
-                FilingDocumentRef(url=INSTANCE, document_type="XML"),
-            ]
-        },
-    )
-    meta = FilingMeta(
-        url=PRIMARY,
-        form_type="10-K",
-        document_type="10-K",
-        registrant_cik=CIK,
-        registrant_name="Arista Networks, Inc.",
-        filed=FILED,
-        period_of_report=date(2026, 12, 31),
-    )
+    documents = {
+        PRIMARY: [
+            FilingDocumentRef(url=PRIMARY, document_type="10-K"),
+            FilingDocumentRef(url=EXHIBIT, document_type="EX-21.1"),
+            FilingDocumentRef(url=INSTANCE, document_type="XML"),
+        ]
+    }
+    for extra in follow:
+        documents[extra.filing.url] = [
+            FilingDocumentRef(url=extra.filing.url, document_type=extra.filing.form_type),
+            *(FilingDocumentRef(url=url, document_type="XML") for url in extra.documents),
+        ]
+    index = FakeFilingIndex({CIK: registrant}, documents)
+    meta = {
+        f.url: FilingMeta(
+            url=f.url,
+            form_type=f.form_type,
+            document_type=f.form_type,
+            registrant_cik=CIK,
+            registrant_name="Arista Networks, Inc.",
+            filed=f.filed,
+            period_of_report=f.period_of_report,
+        )
+        for f in [filing, *(x.filing for x in follow if x.meta)]
+    }
     urls = {PRIMARY: "anet_10k.txt", EXHIBIT: "anet_ex21.txt", INSTANCE: "anet_instance.xml"}
-    filings = FakeFilingSource(FIXTURES, urls, {PRIMARY: meta})
+    for extra in follow:
+        urls.update(extra.files)
+    filings = FakeFilingSource(FIXTURES, urls, meta)
     return ProfileServices(_kb(), InMemoryProfileStore(), filings, index, lambda: NOW)
 
 
@@ -250,3 +271,259 @@ async def test_endings_and_drops_wait_for_review_one_per_link(subsidiary: bool) 
     [review] = services.store.reviews()
     assert review.kind == GraphOp.CLOSED
     assert ("subsidiary" in review.reason) is subsidiary
+
+
+def _follow(
+    accession: str,
+    form: str,
+    filed: date,
+    period: date | None,
+    fixture: str | None,
+    items: Sequence[str] = (),
+    instance: str | None = None,
+) -> Follow:
+    folder = FOLDER.replace("000159653227000010", accession.replace("-", ""))
+    url = folder + "primary.htm"
+    filing = FilingRef(
+        accession=accession,
+        url=url,
+        form_type=form,
+        filed=filed,
+        period_of_report=period,
+        items=list(items),
+    )
+    files = {} if fixture is None else {url: fixture}
+    if instance is None:
+        return Follow(filing, files)
+    return Follow(filing, {**files, folder + "q_htm.xml": instance}, (folder + "q_htm.xml",))
+
+
+def _edge_ops(services: ProfileServices) -> list[tuple[str, GraphOp, str]]:
+    return [
+        (c.subject_id, c.op, c.rule_id)
+        for c in services.store.changes()
+        if c.subject_kind == "edge"
+    ]
+
+
+async def _poll_twice(services: ProfileServices) -> None:
+    await build_profile(services, "anet")
+    logged = len(services.store.changes())
+    reports = await poll_filings(services)
+    assert reports
+    assert len(services.store.changes()) > logged
+    settled = len(services.store.changes())
+    assert [r.facts_written for r in await poll_filings(services)] == []
+    assert len(services.store.changes()) == settled
+    assert verify_graph(services) == []
+
+
+async def test_quarterly_figures_fill_gaps_but_never_resize_an_annual_figure() -> None:
+    quarter = _follow(
+        "0001596532-27-000020",
+        "10-Q",
+        date(2027, 5, 4),
+        date(2027, 3, 31),
+        "anet_10q.txt",
+        instance="anet_10q_instance.xml",
+    )
+    services = _services([quarter])
+    await _poll_twice(services)
+    facts = {(f.key, f.object_entity_id): f for f in services.store.facts("anet")}
+    assert facts[("quarterly:data center", None)].value == 0.76
+    assert facts[("quarterly:customer", "msft")].value == 0.3
+    assert facts[("quarterly:customer", "smci")].period == "FY2027-Q1"
+    assert ("quarterly:customer", "avgo") not in facts
+    msft = _current(services, "msft>anet:supplier")
+    assert msft is not None
+    assert (msft.exposure_mean, msft.period) == (0.26, "FY2026")
+    smci = _current(services, "smci>anet:supplier")
+    assert smci is not None
+    assert (smci.exposure_mean, smci.period, smci.exposure_basis) == (
+        0.12,
+        "FY2027-Q1",
+        ExposureBasis.DISCLOSED,
+    )
+    assert ("smci>anet:supplier", GraphOp.VALUE_UPDATED, "R2") in _edge_ops(services)
+    assert services.store.seen_filings("anet") >= {quarter.filing.accession}
+
+
+async def test_current_reports_add_links_and_queue_every_ending() -> None:
+    agreement = _follow(
+        "0001596532-27-000030", "8-K", date(2027, 3, 10), None, "anet_8k.txt", ("1.01", "1.02")
+    )
+    earnings = _follow("0001596532-27-000031", "8-K", date(2027, 4, 30), None, None, ("2.02",))
+    services = _services([agreement, earnings])
+    await build_profile(services, "anet")
+    before = _current(services, "smci>anet:supplier")
+    await _poll_twice(services)
+    created = _current(services, "avgo>anet:customer")
+    assert created is not None
+    assert (created.exposure_basis, created.inferred, created.period) == (
+        ExposureBasis.CLASS_PRIOR,
+        True,
+        "2027-03",
+    )
+    assert ("avgo>anet:customer", GraphOp.CREATED, "R1") in _edge_ops(services)
+    assert _current(services, "mu>anet:supplier") is None
+    assert _current(services, "smci>anet:supplier") == before
+    assert [(r.kind, r.subject_id) for r in services.store.reviews()] == [
+        (GraphOp.CLOSED, "smci>anet:supplier")
+    ]
+    assert earnings.filing.accession not in services.store.seen_filings("anet")
+
+
+async def test_an_amendment_restates_only_a_changed_stored_figure() -> None:
+    amended = _follow(
+        "0001596532-27-000040", "10-K/A", date(2027, 4, 20), date(2026, 12, 31), "anet_10ka.txt"
+    )
+    older = _follow("0001596532-25-000040", "10-K/A", date(2027, 4, 21), date(2024, 12, 31), None)
+    services = _services([amended, older])
+    await _poll_twice(services)
+    msft = _current(services, "msft>anet:supplier")
+    assert msft is not None
+    assert (msft.exposure_mean, msft.period) == (0.28, "FY2026")
+    assert ("msft>anet:supplier", GraphOp.RESTATED, "R4") in _edge_ops(services)
+    by_customer = {
+        f.object_entity_id: services.store.fact_history(f.fact_id)
+        for f in services.store.facts("anet")
+        if f.key == "customer" and f.object_entity_id
+    }
+    assert [v.value for v in by_customer["msft"]] == [pytest.approx(0.26), pytest.approx(0.28)]
+    assert len(by_customer["meta"]) == 1
+    assert older.filing.accession not in services.store.seen_filings("anet")
+
+
+def _customer_history(services: ProfileServices, customer: str) -> list[float | None]:
+    return [
+        v.value
+        for f in services.store.facts("anet")
+        if f.key == "customer" and f.object_entity_id == customer
+        for v in services.store.fact_history(f.fact_id)
+    ]
+
+
+async def test_a_complete_amendment_keeps_the_tagged_figure_over_the_rounded_sentence() -> None:
+    first, second = (
+        _follow(
+            accession,
+            "10-K/A",
+            filed,
+            date(2026, 12, 31),
+            "anet_10ka_full.txt",
+            instance="anet_10ka_instance.xml",
+        )
+        for accession, filed in [
+            ("0001596532-27-000041", date(2027, 4, 20)),
+            ("0001596532-27-000042", date(2027, 5, 20)),
+        ]
+    )
+    services = _services([first, second])
+    await build_profile(services, "anet")
+    reports = {r.accession: r.facts_written for r in await poll_filings(services)}
+    assert reports[first.filing.accession] == 1
+    assert reports[second.filing.accession] == 0
+    assert _customer_history(services, "msft") == [pytest.approx(0.26), pytest.approx(0.2634)]
+    assert len(_customer_history(services, "meta")) == 1
+
+
+async def test_a_failing_follow_up_is_tried_three_times_and_others_still_read() -> None:
+    broken = _follow("0001596532-27-000050", "10-Q", date(2027, 5, 4), date(2027, 3, 31), None)
+    unknown = _follow(
+        "0001596532-27-000051", "8-K", date(2027, 5, 5), None, "anet_8k.txt", ("1.01",)
+    )
+    unknown = replace(unknown, meta=False)
+    agreement = _follow(
+        "0001596532-27-000052", "8-K", date(2027, 5, 6), None, "anet_8k.txt", ("1.01",)
+    )
+    services = _services([broken, unknown, agreement])
+    await build_profile(services, "anet")
+    notes: list[str] = []
+    for _ in range(4):
+        reports = await poll_filings(services)
+        notes += [r.note or "" for r in reports if r.accession == broken.filing.accession]
+        assert _current(services, "avgo>anet:customer") is not None
+    assert len(notes) == 3
+    assert "could not be read (1)" in notes[0]
+    assert "could not be read (2)" in notes[1]
+    assert notes[2].startswith("gave up")
+    seen = services.store.seen_filings("anet")
+    assert broken.filing.accession in seen
+    assert agreement.filing.accession in seen
+    assert unknown.filing.accession not in seen
+
+
+def _closed(edge: Edge, **update: object) -> Edge:
+    return edge.model_copy(
+        update={
+            **update,
+            "valid_to": date(2026, 6, 30),
+            "recorded_at": datetime(2026, 12, 5, tzinfo=UTC),
+        }
+    )
+
+
+@pytest.mark.parametrize("route", ["agreement", "quarter"])
+async def test_a_closed_link_is_reopened_only_through_review(route: str) -> None:
+    if route == "agreement":
+        follow = _follow(
+            "0001596532-27-000030", "8-K", date(2027, 3, 10), None, "anet_8k.txt", ("1.01",)
+        )
+        edge_id = "avgo>anet:customer"
+        update: dict[str, object] = {"edge_id": edge_id, "src_id": "avgo", "type": "customer"}
+    else:
+        follow = _follow(
+            "0001596532-27-000020",
+            "10-Q",
+            date(2027, 5, 4),
+            date(2027, 3, 31),
+            "anet_10q.txt",
+            instance="anet_10q_instance.xml",
+        )
+        edge_id = "smci>anet:supplier"
+        update = {}
+    services = _services([follow])
+    smci = _current(services, "smci>anet:supplier")
+    assert smci is not None
+    services.kb.upsert_edge(_closed(smci, **update))
+    await build_profile(services, "anet")
+    await poll_filings(services)
+    assert _current(services, edge_id) is None
+    assert (GraphOp.CREATED, edge_id) in [(r.kind, r.subject_id) for r in services.store.reviews()]
+    assert edge_id not in [subject for subject, _, _ in _edge_ops(services)]
+
+
+async def test_quarters_size_a_link_forward_but_a_smaller_quarter_waits_for_review() -> None:
+    quarters = [
+        ("0001596532-27-000020", "10-Q", date(2027, 5, 4), date(2027, 3, 31), "anet_10q.txt"),
+        ("0001596532-27-000021", "10-Q", date(2027, 8, 4), date(2027, 6, 30), None),
+        ("0001596532-27-000022", "10-Q", date(2027, 11, 3), date(2027, 9, 30), None),
+        ("0001596532-27-000023", "10-Q/A", date(2027, 12, 1), date(2027, 9, 30), None),
+    ]
+    instances = [
+        "anet_10q_instance.xml",
+        "anet_10q2_instance.xml",
+        "anet_10q3_instance.xml",
+        "anet_10q3a_instance.xml",
+    ]
+    follow = [
+        _follow(a, form, filed, period, text or "anet_10q_later.txt", instance=instance)
+        for (a, form, filed, period, text), instance in zip(quarters, instances, strict=True)
+    ]
+    services = _services(follow)
+    await build_profile(services, "anet")
+    await poll_filings(services)
+    smci = _current(services, "smci>anet:supplier")
+    assert smci is not None
+    assert (smci.exposure_mean, smci.period) == (0.16, "FY2027-Q3")
+    ops = [(op, rule) for subject, op, rule in _edge_ops(services) if subject == smci.edge_id]
+    assert ops == [
+        (GraphOp.VALUE_UPDATED, "R2"),
+        (GraphOp.VALUE_UPDATED, "R2"),
+        (GraphOp.RESTATED, "R4"),
+    ]
+    sizes = [e.exposure_mean for e in services.kb.edge_history(smci.edge_id)]
+    assert 0.08 not in sizes
+    [review] = [r for r in services.store.reviews() if r.kind == GraphOp.VALUE_UPDATED]
+    assert review.subject_id == smci.edge_id
+    assert "smaller share" in review.reason

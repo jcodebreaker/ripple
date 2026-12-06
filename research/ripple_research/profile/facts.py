@@ -5,8 +5,9 @@ from ripple_contracts.enums import ClaimUnit, FactBasis, SlotKind, VerifierResul
 from ripple_contracts.evidence import confidence, scored_evidence
 from ripple_contracts.hashing import claim_id
 from ripple_contracts.models import PIPELINE_VERSION, Claim, Document
-from ripple_contracts.profile import ProfileFact, fact_id, name_key
+from ripple_contracts.profile import ProfileFact, fact_id, is_quarter, name_key
 
+QUARTERLY_SCOPE = "quarterly:"
 CODE_XBRL = "code:xbrl"
 CODE_EXHIBIT = "code:exhibit"
 CODE_TEMPLATE = "code:template"
@@ -36,6 +37,10 @@ class Subject:
 class Read:
     fact: ProfileFact
     claims: tuple[Claim, ...]
+
+
+def scoped(source: Source, key: str) -> str:
+    return QUARTERLY_SCOPE + key if is_quarter(source.period) else key
 
 
 def slot_id(owner_id: str, subject: Subject) -> str:

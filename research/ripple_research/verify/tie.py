@@ -6,8 +6,8 @@ from datetime import date
 from ripple_contracts.enums import ClaimUnit
 from ripple_contracts.evidence import normalise
 from ripple_contracts.models import Entity
+from ripple_contracts.names import resolve_mentions, seed_aliases
 from ripple_research.text.grammar import NOT_TEMPLATE, Parties, Phrase, Token, match_template
-from ripple_research.text.names import mention_spans
 from ripple_research.text.numbers import (
     ParsedNumber,
     close,
@@ -106,9 +106,8 @@ def _runs_into(text: str, number: ParsedNumber) -> bool:
 
 def sentence_tokens(claim: ValueClaim, text: str) -> list[Token]:
     names = [
-        Token("e", entity.entity_id, span)
-        for entity in claim.universe
-        for span in mention_spans(text, entity)
+        Token("e", m.entity_id, m.span)
+        for m in resolve_mentions(text, seed_aliases(claim.universe))
     ]
     numbers = [n for n in parse_numbers(text) if n.unit == claim.unit]
     return [*names, *(Token("n", str(i), (n.start, n.end)) for i, n in enumerate(numbers))]

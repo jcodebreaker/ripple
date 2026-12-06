@@ -1,0 +1,17 @@
+UNITED STATES SECURITIES AND EXCHANGE COMMISSION
+Washington, D.C. 20549
+FORM 8-K
+CURRENT REPORT
+Arista Networks, Inc.
+
+Item 1.01 Entry into a Material Definitive Agreement.
+
+On March 8, 2027, Arista Networks, Inc. (the "Company") entered into a long-term supply agreement with Broadcom Inc. ("Broadcom"), pursuant to which Broadcom will supply switching silicon to the Company.
+
+On March 8, 2027, the Company entered into a master purchase agreement with Microsoft Corporation, under which Microsoft agreed to purchase networking systems from the Company over a term of five (5) years.
+
+The Company also entered into a supply agreement with Micron, pursuant to which the Company will not supply anything to Micron.
+
+Item 1.02 Termination of a Material Definitive Agreement.
+
+On March 9, 2027, the Company and Super Micro Computer terminated the supply agreement.

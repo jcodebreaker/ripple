@@ -1,6 +1,6 @@
 import re
 from collections.abc import Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import date, datetime
 
 from ripple_contracts.enums import (
@@ -16,8 +16,23 @@ from ripple_contracts.enums import (
 )
 from ripple_contracts.evidence import n_eff_for
 from ripple_contracts.models import PIPELINE_VERSION, Edge
-from ripple_contracts.profile import ProfileFact, period_year
+from ripple_contracts.profile import ProfileFact, is_quarter, period_order, period_year
 from ripple_contracts.refs import EdgeId
+
+
+@dataclass(frozen=True)
+class Prior:
+    kind: ExposureKind
+    mean: float
+    n_eff: float
+    p_exists: float
+    sign: float
+
+
+AGREEMENT_PRIORS: dict[str, Prior] = {
+    EdgeType.SUPPLIER: Prior(ExposureKind.REV_SHARE, 0.05, 2.0, 0.9, 0.95),
+    EdgeType.CUSTOMER: Prior(ExposureKind.COGS_SHARE, 0.10, 2.0, 0.9, 0.85),
+}
 
 DISCLOSED_P_EXISTS = 0.98
 SUPPLIER_SIGN_PRIOR = 0.95
@@ -26,6 +41,7 @@ DISPUTE_ABS = 0.05
 DISPUTE_REL = 0.20
 SAME_VALUE = 1e-6
 DROPPED_MARK = "no longer named"
+QUARTER_DECREASE = "a later quarter states a smaller share, which weakens the link"
 COMPARED_EXCLUDED = frozenset({"recorded_at"})
 PROFILE_RULE = re.compile(r"^R[1-8] ")
 AUTO_OPS = frozenset(
@@ -204,12 +220,49 @@ def reconcile_fact(signal: Signal, current: Edge | None, now: datetime) -> Actio
         return confirmed(signal, current, now)
     if current.exposure_basis == ExposureBasis.CLASS_PRIOR:
         return strengthened(signal, current, now)
-    new_year, old_year = period_year(signal.fact.period), period_year(current.period)
-    if new_year is None or old_year is None or new_year > old_year:
-        return strengthened(signal, current, now)
-    if new_year == old_year:
+    new, old = period_order(signal.fact.period), period_order(current.period)
+    if is_quarter(signal.fact.period) and not is_quarter(current.period):
+        return confirmed(signal, current, now)
+    if new is None or old is None or new > old:
+        action = strengthened(signal, current, now)
+        both = is_quarter(signal.fact.period) and is_quarter(current.period)
+        lower = signal.fact.value < current.exposure_mean - SAME_VALUE
+        return replace(action, review=QUARTER_DECREASE) if action and both and lower else action
+    if new == old:
         return same_period(signal, current, now)
     return None
+
+
+def agreed(signal: Signal, edge_id: EdgeId, now: datetime) -> Action | None:
+    fact = signal.fact
+    if fact.object_entity_id is None or not verified(fact):
+        return None
+    prior = AGREEMENT_PRIORS[edge_id.type]
+    edge = Edge(
+        edge_id=str(edge_id),
+        src_id=edge_id.src_id,
+        dst_id=edge_id.dst_id,
+        type=edge_id.type,
+        exposure_kind=prior.kind,
+        exposure_basis=ExposureBasis.CLASS_PRIOR,
+        exposure_mean=prior.mean,
+        exposure_n_eff=prior.n_eff,
+        p_exists=max(prior.p_exists, fact.confidence),
+        sign_prior=prior.sign,
+        lag_class=LagClass.DRIFT,
+        period=fact.period or f"{signal.document_date:%Y-%m}",
+        confidence=fact.confidence,
+        tier=SourceTier.INFERENCE,
+        inferred=True,
+        derivation=_note(fact, "R1 created from a material agreement in a current report"),
+        valid_from=signal.document_date,
+        recorded_at=now,
+        pipeline_version=PIPELINE_VERSION,
+        evidence_ids=list(fact.evidence_ids),
+    )
+    return Action(
+        edge, GraphOp.CREATED, _rule("R1", fact), None, (fact.fact_id,), edge.derivation or ""
+    )
 
 
 def closed(current: Edge, document_date: date, trigger: str, now: datetime) -> Action | None:

@@ -1,0 +1,9 @@
+UNITED STATES SECURITIES AND EXCHANGE COMMISSION
+Washington, D.C. 20549
+FORM 10-Q
+QUARTERLY REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934
+Arista Networks, Inc.
+
+Item 2. Management's Discussion and Analysis
+
+Revenue grew in the quarter, led by our cloud customers.

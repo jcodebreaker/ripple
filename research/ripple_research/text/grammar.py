@@ -99,7 +99,7 @@ def skeleton(text: str, tokens: Sequence[Token]) -> str:
     return normalise("".join(pieces)).strip().rstrip(".!?").strip()
 
 
-def _phrase(text: str | None, index: int) -> Phrase | None:
+def period_phrase(text: str | None, index: int) -> Phrase | None:
     if text is None:
         return None
     years = [int(y) for y in re.findall(YEAR, text)]
@@ -146,7 +146,7 @@ def _choose(found: re.Match[str], ordered: Sequence[Token], target: int, parties
     named = names[position] if len(names) > 1 else names[0]
     if named != parties.counterparty:
         return Match(None, WRONG_PAIRING if len(names) > 1 else OTHER_COMPANY)
-    return Match(_phrase(periods[0] if periods else None, position), None)
+    return Match(period_phrase(periods[0] if periods else None, position), None)
 
 
 def match_template(text: str, tokens: Sequence[Token], target: Token, parties: Parties) -> Match:
