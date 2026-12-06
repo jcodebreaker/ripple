@@ -2,6 +2,7 @@ from dataclasses import replace
 
 import numpy as np
 import pytest
+from engine_support import simulate_raw
 
 from ripple_contracts.dists import (
     Bernoulli,
@@ -44,7 +45,6 @@ from ripple_engine.simulate.run import run
 from ripple_engine.spec.build import verify_hash, with_hash
 from ripple_engine.spec.judged import JudgementMismatchError, apply_judgements, link_slots
 from ripple_engine.spec.routes import DRIFT_ONSET, FAST_ONSET, judged_timing
-from ripple_testing.engine import simulate_raw
 from ripple_testing.fake_judgement import FAKE_MANIFEST, fake_judgement_set, first_hop_edges
 
 SEED = 20261205
