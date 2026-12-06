@@ -6,6 +6,7 @@ from pydantic import Field, model_validator
 from ripple_contracts.world.base import (
     Label,
     Name,
+    Number,
     WorldModel,
     finite,
     require,
@@ -25,13 +26,23 @@ from ripple_contracts.world.vocab import (
 )
 
 QUOTE_MAX_WORDS = 25
+SWING_UNITS = (
+    "Units of the usual swing of the channel's series over that horizon: the yardstick's "
+    "return, or for ^TNX its yield change in percentage points, after removing its regression "
+    "on ^GSPC over the swing window; equity_risk uses the plain ^GSPC series."
+)
+SWING_SCALE = (
+    "Usual swing of the channel's series over each horizon in the channel's own unit (log "
+    "return, or percentage points of yield for ^TNX), market-orthogonalised as for moves; "
+    "equity_risk uses the plain ^GSPC series."
+)
+RESIDUAL_SCALE = "Daily residual scale in log return; scale by the square root of h for h sessions."
 MIN_OWN_SESSIONS = 250
 OneLine = Annotated[str, Field(min_length=1, max_length=120, pattern=r"^[^\n\r]+$")]
 EventName = Annotated[str, Field(min_length=1, max_length=80, pattern=r"^[^\n\r]+$")]
 HttpsUrl = Annotated[str, Field(pattern=r"^https://[^\s]+$")]
 Symbol = Annotated[str, Field(min_length=1, max_length=20, pattern=r"^[A-Z0-9^=.\-]+$")]
 Positive = Annotated[float, Field(gt=0.0, allow_inf_nan=False)]
-Number = Annotated[float, Field(allow_inf_nan=False)]
 
 
 class CatalogueRow(WorldModel):
@@ -141,7 +152,7 @@ class ChannelMove(WorldModel):
     event_id: Name
     channel: Channel
     symbol: Symbol
-    move: Horizons
+    move: Horizons = Field(description=SWING_UNITS)
     end_session: date
 
     @model_validator(mode="after")
@@ -154,9 +165,9 @@ class ChannelMove(WorldModel):
 class ChannelPrior(WorldModel):
     channel: Channel
     symbol: Symbol
-    swing: PositiveHorizons
-    news_mean: Horizons
-    news_sd: PositiveHorizons
+    swing: PositiveHorizons = Field(description=SWING_SCALE)
+    news_mean: Horizons = Field(description=SWING_UNITS)
+    news_sd: PositiveHorizons = Field(description=SWING_UNITS)
     n_days: int = Field(ge=1)
 
     @model_validator(mode="after")
@@ -190,7 +201,7 @@ class Shrinkage(WorldModel):
 
 
 class Residual(WorldModel):
-    scale: Positive
+    scale: Positive = Field(description=RESIDUAL_SCALE)
     df: float = Field(gt=2.0, allow_inf_nan=False)
 
 

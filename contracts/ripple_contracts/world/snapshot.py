@@ -8,6 +8,7 @@ from ripple_contracts.models import Band
 from ripple_contracts.world.base import (
     Label,
     Name,
+    Number,
     Sha256,
     Share,
     WorldModel,
@@ -80,9 +81,9 @@ class ChannelView(WorldModel):
 class RecordEventView(WorldModel):
     event_id: Name
     match: Share
-    h1: float
-    h5: float
-    h20: float
+    h1: Number
+    h5: Number
+    h20: Number
 
 
 class RecordView(WorldModel):

@@ -17,6 +17,7 @@ Name = Annotated[str, Field(pattern=NAME_PATTERN)]
 Sha256 = Annotated[str, Field(pattern=SHA256_PATTERN)]
 Share = Annotated[float, Field(ge=0.0, le=1.0)]
 Label = Annotated[str, Field(min_length=1, max_length=200)]
+Number = Annotated[float, Field(allow_inf_nan=False)]
 
 
 class WorldModel(BaseModel):
@@ -46,8 +47,13 @@ def finite(values: Sequence[float]) -> bool:
     return all(math.isfinite(v) for v in values)
 
 
+AS_OF_EXEMPT = "created_at"
+
+
 def _dates(node: object) -> Iterator[date]:
-    if isinstance(node, date) and not isinstance(node, datetime):
+    if isinstance(node, datetime):
+        yield node.date()
+    elif isinstance(node, date):
         yield node
     elif isinstance(node, dict):
         for value in node.values():
@@ -58,4 +64,6 @@ def _dates(node: object) -> Iterator[date]:
 
 
 def latest_date(model: BaseModel) -> date | None:
-    return max(_dates(model.model_dump(mode="python")), default=None)
+    data = model.model_dump(mode="python")
+    data.pop(AS_OF_EXEMPT, None)
+    return max(_dates(data), default=None)

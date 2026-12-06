@@ -23,12 +23,13 @@ from ripple_contracts.world.vocab import (
     ChannelStrength,
     ChannelTiming,
     Confidence,
+    Horizon,
 )
 
 type WMapVersion = Literal["wmap-1"]
 
 W_MAP_VERSION: WMapVersion = "wmap-1"
-W_MAP_SHA256 = "22ccfa12aaca479005d6d85b18ef884701de3dd4a81c90f744dbab47e2523f2c"
+W_MAP_SHA256 = "bb78fbdc605e6d04b179dc69e2a1c0f64521fd4466fa7767b140e1687969c775"
 
 REACH_TARGET: Mapping[ChannelReach, float] = MappingProxyType(
     {
@@ -51,7 +52,13 @@ CONFIDENCE_WEIGHT: Mapping[Confidence, float] = MappingProxyType(
     {Confidence.LOW: 0.40, Confidence.MEDIUM: 0.75, Confidence.HIGH: 1.00}
 )
 SIGN_CERTAINTY = 0.94
-FLIP_DIRECTIONS: frozenset[ChannelDirection] = frozenset({ChannelDirection.OPPOSITE})
+FLIP_SHARE: Mapping[ChannelDirection, float] = MappingProxyType(
+    {
+        ChannelDirection.SAME_AS_HISTORY: 0.0,
+        ChannelDirection.OPPOSITE: SIGN_CERTAINTY,
+        ChannelDirection.UNCLEAR: 0.5,
+    }
+)
 TIMING_H1_SHARE: Mapping[ChannelTiming, float] = MappingProxyType(
     {
         ChannelTiming.SAME_SESSION: 1.00,
@@ -83,7 +90,7 @@ class ChannelModifier(WorldModel):
     active: bool
     p_reach: Share
     p_flip: Share
-    gain: float
+    gain: float = Field(ge=0.0, allow_inf_nan=False)
     h1_share: Share
     weight: Share
 
@@ -106,19 +113,18 @@ def neutral_judgement(version_id: str, channel: Channel, reach: ChannelReach) ->
 
 
 def channel_modifier(judgement: ChannelJudgement) -> ChannelModifier:
+    weight = CONFIDENCE_WEIGHT[judgement.confidence]
     if judgement.reach is ChannelReach.NO:
         return ChannelModifier(
-            active=False, p_reach=0.0, p_flip=0.0, gain=0.0, h1_share=1.0, weight=1.0
+            active=False, p_reach=0.0, p_flip=0.0, gain=0.0, h1_share=1.0, weight=weight
         )
-    weight = CONFIDENCE_WEIGHT[judgement.confidence]
     reach = REACH_TARGET[judgement.reach]
-    flips = judgement.direction in FLIP_DIRECTIONS
     timing = judgement.timing
     share = 1.0 if timing is None else TIMING_H1_SHARE[timing]
     return ChannelModifier(
         active=True,
         p_reach=reach + (1.0 - weight) * (1.0 - reach),
-        p_flip=weight * SIGN_CERTAINTY if flips else 0.0,
+        p_flip=weight * FLIP_SHARE[judgement.direction],
         gain=math.pow(STRENGTH_TARGET[judgement.strength], weight),
         h1_share=1.0 - weight * (1.0 - share),
         weight=weight,
@@ -130,10 +136,11 @@ def is_neutral(modifier: ChannelModifier) -> bool:
     return plain and modifier.gain == 1.0 and modifier.h1_share == 1.0
 
 
-def expected_multiplier(modifier: ChannelModifier) -> float:
+def expected_multiplier(modifier: ChannelModifier, horizon: Horizon) -> float:
     if not modifier.active:
         return 0.0
-    return modifier.p_reach * modifier.gain * (1.0 - 2.0 * modifier.p_flip)
+    share = modifier.h1_share if horizon is Horizon.H1 else 1.0
+    return modifier.p_reach * modifier.gain * (1.0 - 2.0 * modifier.p_flip) * share
 
 
 def _plain[K: StrEnum](table: Mapping[K, float]) -> dict[str, object]:
@@ -148,7 +155,7 @@ def wmap_tables() -> dict[str, dict[str, object]]:
         "strength_target": _plain(STRENGTH_TARGET),
         "confidence_weight": _plain(CONFIDENCE_WEIGHT),
         "sign_certainty": {"value": SIGN_CERTAINTY},
-        "flip_directions": {d.value: True for d in sorted(FLIP_DIRECTIONS)},
+        "flip_share": _plain(FLIP_SHARE),
         "timing_h1_share": _plain(TIMING_H1_SHARE),
     }
 

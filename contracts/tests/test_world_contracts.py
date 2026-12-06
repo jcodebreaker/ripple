@@ -19,6 +19,7 @@ from ripple_contracts.world import (
     ChannelStrength,
     Confidence,
     EventLibrary,
+    Horizon,
     RecordRule,
     WorldEvent,
     WorldSpec,
@@ -47,7 +48,7 @@ SCENARIO_HASHES = {
         "9cada93002148b4afb7bd3d37116a9837fc3fc5dce03c88e1c4794d05b118bff"
     ),
 }
-PINNED_W_MAP = "22ccfa12aaca479005d6d85b18ef884701de3dd4a81c90f744dbab47e2523f2c"
+PINNED_W_MAP = "bb78fbdc605e6d04b179dc69e2a1c0f64521fd4466fa7767b140e1687969c775"
 LIBRARY_FIELDS = {
     "event_id",
     "name",
@@ -77,10 +78,11 @@ def test_wmap_table_is_pinned_by_its_sha() -> None:
 def test_wmap_neutral_is_history_and_no_reach_contributes_nothing() -> None:
     plain = channel_modifier(neutral_judgement("yours", Channel.OIL, ChannelReach.YES))
     assert is_neutral(plain)
-    assert expected_multiplier(plain) == 1.0
+    assert expected_multiplier(plain, Horizon.H5) == 1.0
     off = channel_modifier(neutral_judgement("yours", Channel.OIL, ChannelReach.NO))
     assert not off.active
-    assert expected_multiplier(off) == 0.0
+    assert expected_multiplier(off, Horizon.H5) == 0.0
+    assert off.weight == 0.4
 
 
 def test_wmap_confidence_shrinks_toward_history() -> None:
@@ -98,7 +100,7 @@ def test_wmap_confidence_shrinks_toward_history() -> None:
     assert low.p_reach == pytest.approx(0.30 + 0.6 * 0.70)
     assert low.gain == pytest.approx(2.0**0.4)
     assert low.p_flip == pytest.approx(0.4 * 0.94)
-    assert expected_multiplier(high) < 0.0 < expected_multiplier(low)
+    assert expected_multiplier(high, Horizon.H5) < 0.0 < expected_multiplier(low, Horizon.H5)
 
 
 @pytest.mark.parametrize(
@@ -256,6 +258,18 @@ def _drop_judgement(d: Json) -> None:
     judgements.pop()
 
 
+def _drop_brent(d: Json) -> None:
+    event = _item(d, "analogues", 0)
+    symbols = event["yardsticks_available"]
+    assert isinstance(symbols, list)
+    event["yardsticks_available"] = [x for x in symbols if x != "BZ=F"]
+
+
+def _early_record(d: Json) -> None:
+    first = _item(d, "analogues", 0)["first_session"]
+    _item(_field(_item(d, "targets", 0), "record"), "entries", 0).update(end_session=first)
+
+
 SPEC_BREAKS: list[tuple[Callable[[Json], None], str]] = [
     (_swap_targets, "targets must be sorted"),
     (_duplicate_analogue, "analogues must be sorted"),
@@ -271,6 +285,13 @@ SPEC_BREAKS: list[tuple[Callable[[Json], None], str]] = [
     (lambda d: _field(d, "version").update(version_id="other"), "unknown version"),
     (lambda d: d.update(wmap_sha256="0" * 64), "frozen W-MAP"),
     (lambda d: _field(_item(d, "targets", 0), "record").update(market_id="Bad Id"), "pattern"),
+    (lambda d: _item(d, "channel_moves", 6).update(symbol="CL=F"), "prior's yardstick"),
+    (_drop_brent, "available at the event"),
+    (lambda d: _field(_item(d, "targets", 5), "record").update(market_id=None), "ring zero"),
+    (lambda d: _field(_item(d, "targets", 0), "record").update(market_id="idx_sp500"), "ring zero"),
+    (lambda d: _item(_field(d, "selection"), "kept", 0).update(record_weight=0.5), "disagree"),
+    (_early_record, "record window must end after"),
+    (lambda d: _field(d, "event").update(event_id="wev_bad"), "pattern"),
 ]
 
 

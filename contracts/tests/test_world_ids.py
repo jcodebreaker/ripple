@@ -23,8 +23,8 @@ GOOD: list[tuple[str, WorldValueRef]] = [
         WorldChannelValue("escalation", Channel.NATURAL_GAS, Horizon.H20, "p90"),
     ),
     (
-        "world:de_escalation:record:idx_sp500:amber_gate_clash_2018_05:h1",
-        WorldRecordValue("de_escalation", "idx_sp500", "amber_gate_clash_2018_05", Horizon.H1),
+        "world:de_escalation:record:idx_sp500:amber_gate_clash_2018_07:h1",
+        WorldRecordValue("de_escalation", "idx_sp500", "amber_gate_clash_2018_07", Horizon.H1),
     ),
 ]
 BAD = [
