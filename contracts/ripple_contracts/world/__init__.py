@@ -65,9 +65,11 @@ from ripple_contracts.world.snapshot import (
     WorldSnapshot,
 )
 from ripple_contracts.world.spec import (
+    WEIGHT_TOLERANCE,
     WORLD_EVENT_ID_PATTERN,
     WORLD_EVENT_PREFIX,
     WORLD_SPEC_HASH_EXCLUDED,
+    ExposureFactRef,
     SelectionKept,
     SelectionLeftOut,
     SelectionReport,
@@ -85,6 +87,7 @@ from ripple_contracts.world.spec import (
     world_seed,
     world_spec_hash,
 )
+from ripple_contracts.world.tables import WorldTables, library_sha256, preferred_priors
 from ripple_contracts.world.vocab import (
     ACTOR,
     CHANNEL_UNIT,
@@ -165,6 +168,7 @@ __all__ = [
     "SPREAD_ZERO",
     "STRENGTH_TARGET",
     "TIMING_H1_SHARE",
+    "WEIGHT_TOLERANCE",
     "WHOLE_MARKET",
     "WORLD_EVENT_ID_PATTERN",
     "WORLD_EVENT_PREFIX",
@@ -198,6 +202,7 @@ __all__ = [
     "EntityRecord",
     "EventLibrary",
     "EventType",
+    "ExposureFactRef",
     "FactView",
     "Feature",
     "Horizon",
@@ -238,6 +243,7 @@ __all__ = [
     "WorldRecordValue",
     "WorldSnapshot",
     "WorldSpec",
+    "WorldTables",
     "WorldTarget",
     "WorldTargetValue",
     "WorldValueRef",
@@ -252,11 +258,13 @@ __all__ = [
     "format_world_value",
     "is_neutral",
     "latest_date",
+    "library_sha256",
     "match_weight",
     "neutral_judgement",
     "neutral_modifier",
     "news_lead",
     "parse_world_value",
+    "preferred_priors",
     "rationale_ok",
     "record_stream",
     "record_weight",

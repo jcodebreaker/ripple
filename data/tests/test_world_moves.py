@@ -13,6 +13,7 @@ from ripple_contracts.world import (
     Channel,
     EventLibrary,
     Horizon,
+    preferred_priors,
 )
 from ripple_data.world import MappingPrices, WorldPanel, build_tables
 from ripple_data.world.moves import (
@@ -22,7 +23,6 @@ from ripple_data.world.moves import (
     WINDOW,
     channel_moves,
     channel_priors,
-    preferred_priors,
 )
 from ripple_data.world.prices import world_complete_bars
 from ripple_data.world.sessions import late_close

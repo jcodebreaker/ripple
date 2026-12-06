@@ -4,9 +4,9 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from ripple_contracts.world import Basis, Channel, Sensitivity
+from ripple_contracts.world import Basis, Channel, Sensitivity, preferred_priors
 from ripple_data.world import MappingPrices, WorldPanel
-from ripple_data.world.moves import channel_priors, preferred_priors
+from ripple_data.world.moves import channel_priors
 from ripple_data.world.sensitivity import PRIOR_SESSIONS, ridge, sensitivities
 from ripple_testing.world_fakes import FAKE_AS_OF, fake_catalogue, fake_planted
 from ripple_testing.world_fixture import fixture_panel
