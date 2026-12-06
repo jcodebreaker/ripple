@@ -45,7 +45,7 @@ def test_records_match_the_contract_reference_for_every_row() -> None:
         for mine, theirs in zip(record.entries, reference.entries, strict=True):
             assert mine.end_session == theirs.end_session
             for h in Horizon:
-                assert mine.move.at(h) == pytest.approx(theirs.move.at(h), rel=1e-9, abs=1e-12)
+                assert mine.move.at(h) == pytest.approx(theirs.move.at(h), rel=1e-8, abs=1e-9)
     rates = next(r for r in records if r.target_id == "yd_us10y")
     expected = panel.window_sum(panel.changes("^TNX"), library.events[0].first_session, 5)
     assert rates.entries[0].move.h5 == pytest.approx(expected, rel=1e-9)

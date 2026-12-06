@@ -31,9 +31,9 @@ from ripple_testing.world_prices import (
 )
 
 FIXTURE_HASHES = {
-    "de_escalation": "29943765e1c88c1a03b353859a510f62e41c62e73ed289baf0befeea44bcbf05",
-    "escalation": "84d5d7355d49aca8a3800b03941eae0d2cfec3c58d6eeaa5ff845c2b83cc2a39",
-    "yours": "acf762df1cf744f6e1215163d8562bb8dedaa07106679d9598273b097db97acc",
+    "de_escalation": "8c098d9ff1ca84473247453f430b112963f1c10da2bb8f4ed7c11e49db1d36ca",
+    "escalation": "260da3c05b7ac1694548d034ebdf6d74155908f521620c31000ffb516552af78",
+    "yours": "4fa9347bcaea082396431a8d175cddea024a1273021ba136ee8dc339376add76",
 }
 DAY = date(2020, 3, 4)
 

@@ -75,7 +75,9 @@ SENSITIVITY_SESSIONS = 500
 RIDGE_LAMBDA = 0.5
 RESIDUAL_DF = 5.0
 NEWS_SD = 1.5
-SIGNIFICANT = 12
+SIGNIFICANT = 10
+DECIMALS = 10
+WEIGHT_SIGNIFICANT = 12
 KEPT_IDS = (
     "idx_nasdaq100",
     "idx_nyse",
@@ -193,7 +195,11 @@ def us_iran_event() -> WorldEvent:
 
 
 def _r(value: float) -> float:
-    return float(f"{value:.{SIGNIFICANT}g}")
+    return float(f"{round(value, DECIMALS):.{SIGNIFICANT}g}") + 0.0
+
+
+def _weight(value: float) -> float:
+    return float(f"{value:.{WEIGHT_SIGNIFICANT}g}")
 
 
 def _horizons(values: dict[Horizon, float]) -> Horizons:
@@ -391,7 +397,7 @@ def make_world_spec(
     for target_id in KEPT_IDS:
         row = catalogue.row(target_id)
         record = entity_record(panel, row, library)
-        weight = _r(record_weight([matches[e.event_id] for e in record.entries], rule))
+        weight = _weight(record_weight([matches[e.event_id] for e in record.entries], rule))
         sensitivity = fake_sensitivity(panel, row, event.as_of)
         targets.append(
             WorldTarget(row=row, sensitivity=sensitivity, record=record, record_weight=weight)

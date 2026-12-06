@@ -106,7 +106,9 @@ def test_moves_and_swings_match_the_contract_reference_units() -> None:
         assert mine[key].symbol == move.symbol
         assert mine[key].end_session == move.end_session
         for horizon in Horizon:
-            assert mine[key].move.at(horizon) == pytest.approx(move.move.at(horizon), rel=1e-9)
+            assert mine[key].move.at(horizon) == pytest.approx(
+                move.move.at(horizon), rel=1e-8, abs=1e-9
+            )
     priors = preferred_priors(channel_priors(world))
     checked = 0
     for prior in reference_priors(panel, FAKE_AS_OF):
@@ -115,7 +117,7 @@ def test_moves_and_swings_match_the_contract_reference_units() -> None:
             continue
         for horizon in Horizon:
             assert priors[prior.channel].swing.at(horizon) == pytest.approx(
-                prior.swing.at(horizon), rel=1e-9
+                prior.swing.at(horizon), rel=1e-8, abs=1e-9
             )
         checked += 1
     assert checked >= 8
