@@ -42,9 +42,9 @@
         "policy_shift": "large"
       },
       "first_session": "2016-06-24",
-      "source_url": "https://www.gov.uk/government/news/eu-referendum-outcome-pm-statement-24-june-2016",
-      "publisher": "UK Prime Minister's Office",
-      "quote": "The British people have voted to leave the European Union and their will must be respected.",
+      "source_url": "https://www.gov.uk/government/topical-events/eu-referendum",
+      "publisher": "UK Government (GOV.UK)",
+      "quote": "On Thursday 23 June 2016 the EU referendum took place and the people of the United Kingdom voted to leave the European Union.",
       "yardsticks_available": [
         "BZ=F",
         "CL=F",
@@ -74,9 +74,9 @@
         "retaliation": "limited"
       },
       "first_session": "2019-08-01",
-      "source_url": "https://en.wikipedia.org/wiki/China%E2%80%93United_States_trade_war",
-      "publisher": "Wikipedia",
-      "quote": "Trump announced on Twitter that additional 10% tariff will be levied on the",
+      "source_url": "https://ustr.gov/about-us/policy-offices/press-office/press-releases/2019/august/ustr-announces-next-steps-proposed",
+      "publisher": "Office of the US Trade Representative",
+      "quote": "This new tariff will go into effect on September 1 as announced by President Trump on August 1.",
       "yardsticks_available": [
         "BDRY",
         "BZ=F",
@@ -205,7 +205,7 @@
       "first_session": "2020-02-24",
       "source_url": "https://www.who.int/news-room/speeches/item/who-director-general-s-opening-remarks-at-the-media-briefing-on-covid-19---24-february-2020",
       "publisher": "World Health Organization",
-      "quote": "The sudden increases of cases in Italy, the Islamic Republic of Iran and the Republic of Korea are deeply concerning.",
+      "quote": "Outside China, there are now 2074 cases in 28 countries, and 23 deaths.",
       "yardsticks_available": [
         "BDRY",
         "BZ=F",
@@ -258,6 +258,37 @@
       ]
     },
     {
+      "event_id": "deepwater_horizon_blowout_2010_04",
+      "name": "Deepwater Horizon rig blowout and oil spill in the Gulf of Mexico",
+      "event_type": "health_or_disaster",
+      "features": {
+        "kind": "other",
+        "reach": "regional",
+        "duration": "months"
+      },
+      "first_session": "2010-04-21",
+      "source_url": "https://www.bsee.gov/sites/bsee.gov/files/reports/safety/dwhfinal.pdf",
+      "publisher": "Bureau of Ocean Energy Management, Regulation and Enforcement (US Department of the Interior)",
+      "quote": "Flowing hydrocarbons fueled a fire on the rig that continued to burn until the rig sank on April 22.",
+      "yardsticks_available": [
+        "BZ=F",
+        "CL=F",
+        "DX-Y.NYB",
+        "EEM",
+        "FXI",
+        "GC=F",
+        "HG=F",
+        "HYG",
+        "ITA",
+        "NG=F",
+        "SOXX",
+        "ZW=F",
+        "^GSPC",
+        "^TNX",
+        "^VIX"
+      ]
+    },
+    {
       "event_id": "eu_iran_oil_embargo_2012_01",
       "name": "EU adopts an embargo on Iranian crude oil",
       "event_type": "sanctions",
@@ -270,6 +301,37 @@
       "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32012D0035",
       "publisher": "Council of the European Union",
       "quote": "The import, purchase or transport of Iranian crude oil and petroleum products shall be prohibited.",
+      "yardsticks_available": [
+        "BZ=F",
+        "CL=F",
+        "DX-Y.NYB",
+        "EEM",
+        "FXI",
+        "GC=F",
+        "HG=F",
+        "HYG",
+        "ITA",
+        "NG=F",
+        "SOXX",
+        "ZW=F",
+        "^GSPC",
+        "^TNX",
+        "^VIX"
+      ]
+    },
+    {
+      "event_id": "euro_area_stabilisation_package_2010_05",
+      "name": "EU finance ministers agree a euro-area financial stabilisation package",
+      "event_type": "financial_stress",
+      "features": {
+        "origin": "sovereign",
+        "spread": "regional",
+        "response": "fast"
+      },
+      "first_session": "2010-05-10",
+      "source_url": "https://data.consilium.europa.eu/doc/document/ST-9602-2010-INIT/en/pdf",
+      "publisher": "Council of the European Union",
+      "quote": "The Council and the Member States have decided today on a comprehensive package of measures to preserve financial stability in Europe",
       "yardsticks_available": [
         "BZ=F",
         "CL=F",
@@ -330,9 +392,9 @@
         "us_role": "none"
       },
       "first_session": "2019-06-13",
-      "source_url": "https://www.pbs.org/newshour/world/u-s-blames-iran-for-tanker-attacks-near-persian-gulf-pompeo-says",
-      "publisher": "PBS NewsHour (Associated Press)",
-      "quote": "Secretary of State Mike Pompeo said Thursday that the United States government blames Iran for attacks on two oil tankers near the Persian Gulf",
+      "source_url": "https://www.dvidshub.net/news/327384/centcom-statement-events-gulf-oman",
+      "publisher": "US Central Command Public Affairs (via DVIDS)",
+      "quote": "The U.S. and our regional partners are assisting in the response to attacks in the Gulf of Oman.",
       "yardsticks_available": [
         "BDRY",
         "BZ=F",
@@ -427,7 +489,7 @@
       "first_session": "2023-10-09",
       "source_url": "https://news.un.org/en/story/2023/10/1142012",
       "publisher": "UN News",
-      "quote": "The UN Secretary-General condemned “in the strongest terms” the attack by Hamas against Israeli towns, UN Spokesperson Stéphane Dujarric said.",
+      "quote": "At dawn, a Hamas-led operation launched thousands of rockets towards Israel from the Gaza Strip",
       "yardsticks_available": [
         "BDRY",
         "BZ=F",
@@ -457,9 +519,9 @@
         "retaliation": "limited"
       },
       "first_session": "2019-05-16",
-      "source_url": "https://en.wikipedia.org/wiki/China%E2%80%93United_States_trade_war",
-      "publisher": "Wikipedia",
-      "quote": "Trump signed executive order 13873, placing Huawei on the Department of Commerce's Entity List.",
+      "source_url": "https://www.govinfo.gov/content/pkg/FR-2019-05-21/html/2019-10616.htm",
+      "publisher": "Federal Register (US Bureau of Industry and Security)",
+      "quote": "Huawei will be listed on the Entity List under the destination of China.",
       "yardsticks_available": [
         "BDRY",
         "BZ=F",
@@ -508,6 +570,37 @@
       ]
     },
     {
+      "event_id": "hurricane_sandy_2012_10",
+      "name": "Hurricane Sandy makes landfall in New Jersey",
+      "event_type": "health_or_disaster",
+      "features": {
+        "kind": "storm",
+        "reach": "regional",
+        "duration": "weeks"
+      },
+      "first_session": "2012-10-31",
+      "source_url": "https://www.nhc.noaa.gov/data/tcr/AL182012_Sandy.pdf",
+      "publisher": "NOAA National Hurricane Center",
+      "quote": "Sandy weakened somewhat and then made landfall as a post-tropical cyclone near Brigantine, New Jersey with 70-kt maximum sustained winds.",
+      "yardsticks_available": [
+        "BZ=F",
+        "CL=F",
+        "DX-Y.NYB",
+        "EEM",
+        "FXI",
+        "GC=F",
+        "HG=F",
+        "HYG",
+        "ITA",
+        "NG=F",
+        "SOXX",
+        "ZW=F",
+        "^GSPC",
+        "^TNX",
+        "^VIX"
+      ]
+    },
+    {
       "event_id": "iran_strikes_israel_2024_04",
       "name": "Iran launches drones and missiles at Israel",
       "event_type": "strike_or_attack",
@@ -518,9 +611,9 @@
         "us_role": "support"
       },
       "first_session": "2024-04-15",
-      "source_url": "https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2024/04/13/statement-from-president-joe-biden-on-irans-attacks-against-the-state-of-israel/",
-      "publisher": "The White House (archived)",
-      "quote": "Earlier today, Iran—and its proxies operating out of Yemen, Syria and Iraq—launched an unprecedented air attack against military facilities in Israel.",
+      "source_url": "https://news.un.org/en/story/2024/04/1148551",
+      "publisher": "UN News",
+      "quote": "According to the latest reports, Iran launched hundreds of drones and missiles from its territory toward Israel, with most intercepted.",
       "yardsticks_available": [
         "BDRY",
         "BZ=F",
@@ -641,42 +734,10 @@
         "duration": "months"
       },
       "first_session": "2011-02-22",
-      "source_url": "https://www.ogj.com/general-interest/economics-markets/article/17267154/market-watch-libyan-oil-disruption-pushes-oil-price-to-30month-high",
-      "publisher": "Oil & Gas Journal",
-      "quote": "Unlike the Egyptian situation a few weeks ago, disruptions to crude oil supply are now a reality, with many Libyan oil fields and ports shut.",
+      "source_url": "https://www.eia.gov/todayinenergy/detail.php?id=590",
+      "publisher": "US Energy Information Administration",
+      "quote": "Following the outbreak of civil unrest in mid-February, Libyan oil and natural gas production has been cut by 60 to 90 percent",
       "yardsticks_available": [
-        "BZ=F",
-        "CL=F",
-        "DX-Y.NYB",
-        "EEM",
-        "FXI",
-        "GC=F",
-        "HG=F",
-        "HYG",
-        "ITA",
-        "NG=F",
-        "SOXX",
-        "ZW=F",
-        "^GSPC",
-        "^TNX",
-        "^VIX"
-      ]
-    },
-    {
-      "event_id": "nord_stream_leaks_2022_09",
-      "name": "Pressure drop and leaks on the Nord Stream pipelines",
-      "event_type": "energy_supply_shock",
-      "features": {
-        "commodity": "gas",
-        "size": "small",
-        "duration": "months"
-      },
-      "first_session": "2022-09-26",
-      "source_url": "https://via.ritzau.dk/pressemeddelelse/13660500/leak-at-north-stream-2-in-the-baltic-sea?publisherId=13560521",
-      "publisher": "Danish Energy Agency",
-      "quote": "The Danish Authorities has today been informed about a pressure drop in the Nord Stream 2 pipeline.",
-      "yardsticks_available": [
-        "BDRY",
         "BZ=F",
         "CL=F",
         "DX-Y.NYB",
@@ -708,6 +769,38 @@
       "publisher": "OPEC",
       "quote": "Accordingly, in the interest of restoring market equilibrium, the Conference decided to maintain the production level",
       "yardsticks_available": [
+        "BZ=F",
+        "CL=F",
+        "DX-Y.NYB",
+        "EEM",
+        "FXI",
+        "GC=F",
+        "HG=F",
+        "HYG",
+        "ITA",
+        "NG=F",
+        "SOXX",
+        "ZW=F",
+        "^GSPC",
+        "^TNX",
+        "^VIX"
+      ]
+    },
+    {
+      "event_id": "opec_plus_output_cut_2022_10",
+      "name": "OPEC+ lowers its production target from November 2022",
+      "event_type": "energy_supply_shock",
+      "features": {
+        "commodity": "oil",
+        "size": "medium",
+        "duration": "months"
+      },
+      "first_session": "2022-10-05",
+      "source_url": "https://www.opec.org/pr-detail/73-05-oct-2022.html",
+      "publisher": "OPEC",
+      "quote": "Adjust downward the overall production by 2 mb/d from the August 2022 required production levels",
+      "yardsticks_available": [
+        "BDRY",
         "BZ=F",
         "CL=F",
         "DX-Y.NYB",
@@ -758,19 +851,18 @@
       ]
     },
     {
-      "event_id": "reciprocal_tariff_pause_2025_04",
-      "name": "US pauses higher reciprocal tariff rates for 90 days except China",
-      "event_type": "tariff",
+      "event_id": "rare_earth_controls_2025_10",
+      "name": "China expands rare-earth export controls and the US threatens a 100% tariff",
+      "event_type": "export_control",
       "features": {
-        "level": "low",
-        "breadth": "broad",
-        "partners": "all",
-        "retaliation": "none"
+        "products": "broad_tech",
+        "breadth": "country_wide",
+        "retaliation": "broad"
       },
-      "first_session": "2025-04-09",
-      "source_url": "https://www.whitehouse.gov/presidential-actions/2025/04/modifying-reciprocal-tariff-rates-to-reflect-trading-partner-retaliation-and-alignment/",
+      "first_session": "2025-10-09",
+      "source_url": "https://www.whitehouse.gov/fact-sheets/2025/11/fact-sheet-president-donald-j-trump-strikes-deal-on-economic-and-trade-relations-with-china/",
       "publisher": "The White House",
-      "quote": "temporarily suspend, for a period of 90 days, except with respect to the PRC, application of the individual ad valorem duties",
+      "quote": "China will suspend the global implementation of the expansive new export controls on rare earths and related measures that it announced on October 9, 2025.",
       "yardsticks_available": [
         "BDRY",
         "BZ=F",
@@ -1338,39 +1430,6 @@
       "publisher": "Wikipedia",
       "quote": "A presidential election was held in the United States on November 8, 2016.",
       "yardsticks_available": [
-        "BZ=F",
-        "CL=F",
-        "DX-Y.NYB",
-        "EEM",
-        "FXI",
-        "GC=F",
-        "HG=F",
-        "HYG",
-        "ITA",
-        "NG=F",
-        "SOXX",
-        "ZW=F",
-        "^GSPC",
-        "^TNX",
-        "^VIX"
-      ]
-    },
-    {
-      "event_id": "us_strikes_iran_2025_06",
-      "name": "US strikes Iranian nuclear sites",
-      "event_type": "strike_or_attack",
-      "features": {
-        "target": "military",
-        "retaliation": "limited",
-        "chokepoint": "threatened",
-        "us_role": "direct"
-      },
-      "first_session": "2025-06-23",
-      "source_url": "https://news.un.org/en/story/2025/06/1164756",
-      "publisher": "UN News",
-      "quote": "massive overnight strikes by the United States on Iran’s nuclear facilities only increase the risk of a wider war",
-      "yardsticks_available": [
-        "BDRY",
         "BZ=F",
         "CL=F",
         "DX-Y.NYB",
