@@ -10,10 +10,9 @@ from ripple_contracts.models import Edge
 from ripple_data.errors import DataError
 from ripple_data.killtest.arms import propagation
 from ripple_data.killtest.blocks import VARIANTS, Variant
-from ripple_data.killtest.evaluate import predict as graph_predict
-from ripple_data.killtest.graph import build_graph, permutations
+from ripple_data.killtest.graph import permutations
 from ripple_data.killtest.models import DayObs, Fit, FloatArray, HubDay, Options
-from ripple_data.killtest.scenario import hub_scenario, point_set, predict
+from ripple_data.killtest.scenario import check_day, hub_scenario, point_set, predict
 from ripple_data.killtest.table import param_table
 from ripple_engine.backtest import compile_scenario
 from ripple_testing.data import make_edge
@@ -68,27 +67,83 @@ def _json(values: dict[str, FloatArray]) -> Json:
     return {arm: v.tolist() for arm, v in values.items()}
 
 
+def _walk(edges: list[Edge], options: Options) -> tuple[FloatArray, FloatArray]:
+    index = {n: i for i, n in enumerate(IDS)}
+    walk, share = np.zeros((len(IDS), len(IDS))), np.zeros((len(IDS), len(IDS)))
+    for e in edges:
+        dst, src = index[e.dst_id], index[e.src_id]
+        if e.type.value in options.types:
+            sign = 2 * e.sign_prior - 1
+            walk[dst, src] += (
+                KAPPA[e.type.value] * sign * e.p_exists * e.exposure_mean**options.alpha
+            )
+        if e.type == EdgeType.SUPPLIER:
+            share[dst, src] += e.exposure_mean
+    return walk, share
+
+
+def _expected(day: DayObs, edges: list[Edge], options: Options) -> dict[str, FloatArray]:
+    walk, share = _walk(edges, options)
+    hub, move = IDS.index(day.hub_day.hub), day.hub_day.ar_hub
+    step = walk[:, hub].copy()
+    total = step.copy()
+    walk[hub, :], walk[:, hub] = 0.0, 0.0
+    for hop in range(1, options.hops):
+        step = walk @ step
+        total += options.delta**hop * step
+    rows = [IDS.index(n) for n in day.names]
+    b1 = day.beta_theme * PHI[day.hub_day.hub] * move
+    g = total[rows] * move
+    return {
+        "B1": b1,
+        "B2": share[rows, hub] * move,
+        "M": b1 + g if options.theme else g,
+        "B1*": day.beta_theme * day.theta_target,
+    }
+
+
 @pytest.mark.parametrize("name", sorted(CASES))
-def test_the_core_predicts_what_the_kill_test_graph_predicts(name: str) -> None:
+def test_the_core_predicts_the_written_out_kill_test_model(name: str) -> None:
     edges, options = _edges(), CASES[name].options
-    graph = build_graph(list(IDS), edges, options.alpha)
     moved: set[str] = set()
     for day in _days(CASES[name]):
-        old = graph_predict(day, graph, FIT, options)
-        new = predict(day, IDS, edges, param_table(FIT), options)
-        assert not differences(_json(old), _json(new))
-        moved |= {arm for arm, values in new.items() if np.any(values != 0.0)}
+        found = predict(day, IDS, edges, param_table(FIT), options)
+        assert not differences(_json(_expected(day, edges, options)), _json(found))
+        moved |= {arm for arm, values in found.items() if np.any(values != 0.0)}
     assert moved == {"B1", "B2", "M", "B1*"}
 
 
-def test_a_scenario_refuses_self_links_repeated_links_and_a_scored_hub() -> None:
-    day, edges, arm = _days(Variant())[0], _edges(), propagation(Options())
+def test_a_hand_worked_day() -> None:
+    edges = [
+        make_edge("h0", "n00", EdgeType.SUPPLIER, 0.25, 1.0),
+        make_edge("n00", "n01", EdgeType.CUSTOMER, 0.04, 0.5),
+        make_edge("h0", "n02", EdgeType.RIVAL, 0.09, 1.0),
+        make_edge("n01", "h0", EdgeType.SUPPLIER, 0.16, 1.0),
+    ]
+    names = ("n00", "n01", "n02")
+    day = DayObs(
+        hub_day=HubDay("h0", date(2024, 3, 1), 4.0, 2.0, 0.6, False),
+        names=names,
+        y=np.zeros(3),
+        beta_theme=np.ones(3),
+        theta_target=np.full(3, 0.6),
+        asian=np.zeros(3, dtype=np.bool_),
+        hub_name=np.zeros(3, dtype=np.bool_),
+    )
+    found = predict(day, IDS, edges, param_table(FIT), Options())
+    assert found["B1"] == pytest.approx([0.7, 0.7, 0.7])
+    assert found["B2"] == pytest.approx([0.5, 0.0, 0.0])
+    assert found["M"] == pytest.approx([1.42, 0.7126, 0.664])
+
+
+def test_a_day_refuses_self_links_repeated_links_and_a_scored_hub() -> None:
+    day, edges = _days(Variant())[0], _edges()
     hub = day.hub_day.hub
     for bad in ([*edges, edges[0]], [*edges, make_edge("n01", "n01", KINDS[0], 0.1, 0.9)]):
         with pytest.raises(DataError):
-            hub_scenario(day, IDS, bad, arm)
+            predict(day, IDS, bad, param_table(FIT), Options())
     with pytest.raises(DataError, match="hub scored True"):
-        hub_scenario(replace(day, names=(*day.names[:-1], hub)), IDS, edges, arm)
+        check_day(replace(day, names=(*day.names[:-1], hub)), edges)
 
 
 def _moved(edges: list[Edge], mapping: dict[str, str]) -> list[Edge]:

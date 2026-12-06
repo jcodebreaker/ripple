@@ -51,9 +51,7 @@ def edge_contributions(
         demand = -base[e] * float(draws.magnitude[0]) if cut else 0.0
         fast[row, layout.dst[e]] = weights[e] * multiplier * float(shock.r1[0]) + demand
         slow[row, layout.dst[e]] = weights[e] * multiplier * float(shock.drift[0])
-    tilde = np.tile(
-        pass_through.masked(weights[None, :], pass_through.hub_free(layout)), (len(hub_edges), 1)
-    )
+    tilde = np.tile(pass_through.free_weights(layout, weights[None, :]), (len(hub_edges), 1))
     delta = np.full(len(hub_edges), float(draws.params.network.delta_hop[0]))
     ends = end_factors(model, outcome)
     spread_fast = pass_through.propagate(tilde, fast, delta, layout, model.hops)

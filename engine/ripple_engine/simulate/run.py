@@ -49,6 +49,7 @@ def primary(model: Model, given: Context, weights: FloatArray) -> Primary:
     multiplier = draws.params.network.multiplier
     demand = pass_through.demand_impulse(given)
     delta = draws.params.network.delta_hop
+    tilde = pass_through.free_weights(layout, weights)
     first = pass_through.from_hub(layout, weights, multiplier * hub.reaction) + demand
     first_drift = pass_through.from_hub(layout, weights, multiplier * hub.drift)
     return Primary(
@@ -56,8 +57,8 @@ def primary(model: Model, given: Context, weights: FloatArray) -> Primary:
         drift=hub.drift,
         f1=sector.reaction,
         fd=sector.drift,
-        g=pass_through.spread(layout, weights, first, delta, model.hops),
-        gd=pass_through.spread(layout, weights, first_drift, delta, model.hops),
+        g=pass_through.propagate(tilde, first, delta, layout, model.hops),
+        gd=pass_through.propagate(tilde, first_drift, delta, layout, model.hops),
         demand=demand,
     )
 

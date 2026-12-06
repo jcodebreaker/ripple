@@ -14,7 +14,7 @@ from ripple_testing import FakeFilingSource, InMemoryKB, make_shock
 from ripple_testing.app.container import build_fake_container
 from ripple_testing.app.fixture_log import write_fixture
 from ripple_testing.goldens.database import freeze_database
-from ripple_testing.goldens.killtest_core import freeze_recording
+from ripple_testing.goldens.killtest_recording import freeze_recording
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_FIXTURE = REPO_ROOT / "app" / "tests" / "fixtures" / "run_nvda.jsonl"

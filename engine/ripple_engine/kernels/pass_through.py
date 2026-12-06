@@ -82,7 +82,5 @@ def propagate(
     return total
 
 
-def spread(
-    layout: Links, weights: FloatArray, first: FloatArray, delta: FloatArray, hops: int
-) -> FloatArray:
-    return propagate(masked(weights, hub_free(layout)), first, delta, layout, hops)
+def free_weights(layout: Links, weights: FloatArray) -> FloatArray:
+    return masked(weights, hub_free(layout))

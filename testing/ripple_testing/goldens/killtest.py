@@ -5,7 +5,7 @@ from pathlib import Path
 from ripple_contracts.models import Edge
 from ripple_data.errors import DataError
 from ripple_data.killtest.blocks import VARIANTS, GraphSource, Variant
-from ripple_data.killtest.evaluate import loo_fits, predict
+from ripple_data.killtest.evaluate import loo_fits
 from ripple_data.killtest.fitting import fit_all
 from ripple_data.killtest.forward_store import (
     FORWARD_FILE,
@@ -14,8 +14,9 @@ from ripple_data.killtest.forward_store import (
     load_store,
     stored_rows,
 )
-from ripple_data.killtest.graph import Graph
 from ripple_data.killtest.models import DayObs, Fit, FloatArray, Options
+from ripple_data.killtest.scenario import predict
+from ripple_data.killtest.table import param_table
 from ripple_testing.goldens.core import Json, as_json, differences, render
 from ripple_testing.goldens.killtest_report import development_report
 from ripple_testing.goldens.world import World, copy_database, open_world
@@ -57,12 +58,12 @@ def arm_rows(found: list[tuple[DayObs, dict[str, FloatArray]]]) -> dict[str, Jso
 
 
 def predictions(
-    days: list[DayObs], graphs: list[Graph], fits: list[Fit], options: Options
+    days: list[DayObs], source: GraphSource, fits: list[Fit], options: Options
 ) -> dict[str, Json]:
     return arm_rows(
         [
-            (day, predict(day, graph, fit, options))
-            for day, graph, fit in zip(days, graphs, fits, strict=True)
+            (day, predict(day, source.ids, source.edges(day.hub_day.day), param_table(f), options))
+            for day, f in zip(days, fits, strict=True)
         ]
     )
 
@@ -76,7 +77,7 @@ def development_arms(world: World, variant: Variant) -> dict[str, Json]:
     days = filtered(world.development_days, variant)
     graph = world.source.graph(variant.options.alpha)
     fits = loo_fits(days, graph, variant.options)
-    return predictions(days, [graph] * len(days), fits, variant.options)
+    return predictions(days, world.source, fits, variant.options)
 
 
 def holdout_fit(world: World, variant: Variant) -> Fit:
@@ -93,9 +94,7 @@ def holdout_days(world: World, variant: Variant) -> list[DayObs]:
 def holdout_arms(world: World, variant: Variant) -> dict[str, Json]:
     fit = holdout_fit(world, variant)
     days = holdout_days(world, variant)
-    alpha = variant.options.alpha
-    graphs = [world.source.graph(alpha, d.hub_day.day) for d in days]
-    return predictions(days, graphs, [fit] * len(days), variant.options)
+    return predictions(days, world.source, [fit] * len(days), variant.options)
 
 
 def edge_rows(edges: list[Edge]) -> Json:
@@ -147,25 +146,30 @@ def forward_days(world: World, report_dir: Path) -> tuple[list[DayObs], GraphSou
 
 def forward_dataset(world: World, report_dir: Path) -> Json:
     days, source, fit = forward_days(world, report_dir)
-    graphs = [source.graph(REGISTERED.options.alpha, d.hub_day.day) for d in days]
     return {
         "inputs": [day_inputs(d) for d in days],
         "edges": edge_inputs(source, days),
         "fits": [as_json(fit_json(fit))],
-        "arms": predictions(days, graphs, [fit] * len(days), REGISTERED.options),
+        "arms": predictions(days, source, [fit] * len(days), REGISTERED.options),
         "variants": {},
     }
 
 
-def killtest_outputs(db_path: Path, seed_dir: Path, report_dir: Path, work: Path) -> Json:
+def _datasets(world: World, report_dir: Path) -> dict[str, Json]:
+    return {
+        "development": development_dataset(world),
+        "holdout": holdout_dataset(world),
+        "forward": forward_dataset(world, report_dir),
+    }
+
+
+def killtest_outputs(
+    db_path: Path, seed_dir: Path, report_dir: Path, work: Path, report: bool = True
+) -> Json:
     world = open_world(copy_database(db_path, work), seed_dir, report_dir)
     try:
-        return {
-            "development": development_dataset(world),
-            "holdout": holdout_dataset(world),
-            "forward": forward_dataset(world, report_dir),
-            "report": development_report(world, report_dir),
-        }
+        found = _datasets(world, report_dir)
+        return {**found, REPORT_KEY: development_report(world, report_dir)} if report else found
     finally:
         world.kb.close()
 

@@ -8,7 +8,6 @@ from ripple_data.killtest.evaluate import (
     VERDICT_MODELS,
     compare,
     development,
-    predict,
     rivals_of,
     score_day,
     summarise,
@@ -25,6 +24,8 @@ from ripple_data.killtest.models import (
     Options,
 )
 from ripple_data.killtest.placebo import run_placebo
+from ripple_data.killtest.scenario import predict
+from ripple_data.killtest.table import param_table
 
 type EdgesAsOf = Callable[[date], list[Edge]]
 
@@ -55,11 +56,14 @@ class GraphSource:
     current: list[Edge]
     as_of: EdgesAsOf | None = None
     cache: dict[tuple[float, date | None], Graph] = field(default_factory=dict)
+    links: dict[date, list[Edge]] = field(default_factory=dict)
 
     def edges(self, day: date | None = None) -> list[Edge]:
-        if day is not None and self.as_of is not None:
-            return self.as_of(day)
-        return self.current
+        if day is None or self.as_of is None:
+            return self.current
+        if day not in self.links:
+            self.links[day] = self.as_of(day)
+        return self.links[day]
 
     def graph(self, alpha: float, day: date | None = None) -> Graph:
         moment = day if self.as_of is not None else None
@@ -103,16 +107,18 @@ def development_variant(days: list[DayObs], source: GraphSource, variant: Varian
     chosen = _filtered(days, variant)
     graph = source.graph(variant.options.alpha)
     wanted = [variant.days(d) for d in chosen] if variant.days is not None else None
-    return _result(development(chosen, graph, variant.options, wanted))
+    return _result(development(chosen, graph, source.edges(), variant.options, wanted))
 
 
 def frozen_scores(
     days: list[DayObs], source: GraphSource, fit: Fit, options: Options
 ) -> list[DayScore]:
     found = []
+    table = param_table(fit)
     for day in days:
         graph = source.graph(options.alpha, day.hub_day.day)
-        found.append(score_day(day, predict(day, graph, fit, options), rivals_of(day, graph)))
+        predicted = predict(day, graph.ids, source.edges(day.hub_day.day), table, options)
+        found.append(score_day(day, predicted, rivals_of(day, graph)))
     return found
 
 
@@ -134,9 +140,10 @@ def development_block(
     options: Options | None = None,
 ) -> Block:
     chosen = options or Options()
-    graph = source.graph(chosen.alpha)
-    evaluation = summarise(development(observed.days, graph, chosen))
-    placebo = run_placebo(observed.days, [graph], chosen, None, mappings)
+    graph, edges = source.graph(chosen.alpha), source.edges()
+    evaluation = summarise(development(observed.days, graph, edges, chosen))
+    every_day = [edges] * len(observed.days)
+    placebo = run_placebo(observed.days, graph, every_day, chosen, None, mappings)
     return Block(
         name="development",
         candidates=len(observed.days) + observed.thin,
@@ -156,10 +163,11 @@ def frozen_block(
     mappings: list[dict[str, str]],
 ) -> Block:
     options = Options()
-    fit = fit_all(development_days, source.graph(options.alpha), options)
+    graph = source.graph(options.alpha)
+    fit = fit_all(development_days, graph, options)
     evaluation = summarise(frozen_scores(observed.days, source, fit, options))
-    graphs = [source.graph(options.alpha, d.hub_day.day) for d in observed.days]
-    placebo = run_placebo(observed.days, graphs, options, fit, mappings)
+    edges = [source.edges(d.hub_day.day) for d in observed.days]
+    placebo = run_placebo(observed.days, graph, edges, options, fit, mappings)
     return Block(
         name=name,
         candidates=len(observed.days) + observed.thin,

@@ -1,8 +1,10 @@
 import math
+from collections.abc import Sequence
 
 import numpy as np
 
-from ripple_data.killtest.fitting import fit_phi, loo_kappas, phi_for
+from ripple_contracts.models import Edge
+from ripple_data.killtest.fitting import fit_phi, loo_kappas
 from ripple_data.killtest.graph import Graph
 from ripple_data.killtest.metrics import direction_hits, ndcg, spearman
 from ripple_data.killtest.models import (
@@ -16,6 +18,8 @@ from ripple_data.killtest.models import (
     Options,
     Placebo,
 )
+from ripple_data.killtest.scenario import predict
+from ripple_data.killtest.table import param_table
 
 MODELS = ("B1", "B2", "M", "B1*")
 VERDICT_MODELS = ("B2", "M")
@@ -28,24 +32,6 @@ BOOTSTRAP_DRAWS = 10_000
 BOOTSTRAP_SEED = 20261204
 PASS, MARGINAL, FAIL, INCONCLUSIVE = "PASS", "MARGINAL", "FAIL", "INCONCLUSIVE"
 RIVAL_KEY = "M_rivals"
-
-
-def channel(day: DayObs, graph: Graph, kappa: dict[str, float], options: Options) -> FloatArray:
-    used = {t: kappa.get(t, 0.0) for t in options.types}
-    hub = day.hub_day.hub
-    return graph.channel(hub, day.names, used, options.delta, options.hops) * day.hub_day.ar_hub
-
-
-def predict(day: DayObs, graph: Graph, fit: Fit, options: Options) -> dict[str, FloatArray]:
-    move = day.hub_day.ar_hub
-    b1 = day.beta_theme * phi_for(fit, day.hub_day.hub) * move
-    g = channel(day, graph, fit.kappa, options)
-    return {
-        "B1": b1,
-        "B2": graph.b2(day.hub_day.hub, day.names) * move,
-        "M": b1 + g if options.theme else g,
-        "B1*": day.beta_theme * day.theta_target,
-    }
 
 
 def rivals_of(day: DayObs, graph: Graph) -> BoolArray:
@@ -82,21 +68,23 @@ def loo_fits(days: list[DayObs], graph: Graph, options: Options) -> list[Fit]:
 
 
 def development(
-    days: list[DayObs], graph: Graph, options: Options, scored: list[bool] | None = None
+    days: list[DayObs],
+    graph: Graph,
+    edges: Sequence[Edge],
+    options: Options,
+    scored: list[bool] | None = None,
 ) -> list[DayScore]:
     if len(days) < MIN_TRAINING_DAYS:
         return []
     keep = scored or [True] * len(days)
     fits = loo_fits(days, graph, options)
     return [
-        score_day(day, predict(day, graph, fit, options), rivals_of(day, graph))
+        score_day(
+            day, predict(day, graph.ids, edges, param_table(fit), options), rivals_of(day, graph)
+        )
         for day, fit, wanted in zip(days, fits, keep, strict=True)
         if wanted
     ]
-
-
-def frozen(days: list[DayObs], graph: Graph, fit: Fit, options: Options) -> list[DayScore]:
-    return [score_day(d, predict(d, graph, fit, options), rivals_of(d, graph)) for d in days]
 
 
 def bootstrap(

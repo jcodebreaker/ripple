@@ -1,4 +1,3 @@
-import itertools
 import math
 from datetime import date, timedelta
 
@@ -9,6 +8,7 @@ from ripple_contracts.dists import Normal
 from ripple_contracts.enums import EdgeType
 from ripple_contracts.models import Edge
 from ripple_data.errors import DataError
+from ripple_data.killtest.arms import propagation
 from ripple_data.killtest.evaluate import (
     FAIL,
     INCONCLUSIVE,
@@ -29,11 +29,11 @@ from ripple_data.killtest.fitting import (
     shrunk_se,
 )
 from ripple_data.killtest.graph import Graph, build_graph, permutations
-from ripple_data.killtest.metrics import direction_hits, ndcg, spearman, tie_discounts
 from ripple_data.killtest.models import DayObs, FloatArray, HubDay, Options, Placebo
 from ripple_data.killtest.params import fitted_params
 from ripple_data.killtest.placebo import run_placebo
 from ripple_data.killtest.table import fitted_table
+from ripple_engine.backtest import HubScenario, Points, compile_scenario
 from ripple_testing.data import make_edge
 
 TRUE_KAPPA = {"supplier": 0.8, "customer": 0.4, "rival": 0.3}
@@ -58,7 +58,23 @@ def synthetic_graph(seed: int = 11) -> Graph:
     return build_graph(IDS, synthetic_edges(seed), 0.5)
 
 
-def synthetic_days(graph: Graph, with_graph: bool, n_days: int = 36, seed: int = 5) -> list[DayObs]:
+def graph_effect(hub: str, move: float) -> FloatArray:
+    scenario = HubScenario(
+        node_ids=tuple(IDS),
+        hub=hub,
+        edges=tuple(synthetic_edges()),
+        names=NAMES,
+        beta_sector=np.ones(len(NAMES)),
+        move=move,
+    )
+    points = Points({f"kappa_{k}": np.array([v]) for k, v in TRUE_KAPPA.items()}, None, 0.5, 0.5)
+    found: FloatArray = compile_scenario(scenario, propagation(Options(theme=False))).evaluate(
+        points
+    )[0]
+    return found
+
+
+def synthetic_days(with_graph: bool, n_days: int = 36, seed: int = 5) -> list[DayObs]:
     rng = np.random.default_rng(seed)
     beta = rng.uniform(0.5, 1.5, len(NAMES))
     days = []
@@ -66,7 +82,7 @@ def synthetic_days(graph: Graph, with_graph: bool, n_days: int = 36, seed: int =
         hub = HUBS[k % len(HUBS)]
         move = float(rng.choice([-1.0, 1.0]) * rng.uniform(3, 8))
         theta = 0.3 * move + float(rng.normal(0, 0.3))
-        g = graph.channel(hub, NAMES, TRUE_KAPPA, 0.5, 3) * move if with_graph else 0.0
+        g = graph_effect(hub, move) if with_graph else 0.0
         y = beta * theta + g + rng.normal(0, 0.4, len(NAMES))
         days.append(
             DayObs(
@@ -83,15 +99,16 @@ def synthetic_days(graph: Graph, with_graph: bool, n_days: int = 36, seed: int =
 
 
 def _verdicts(graph: Graph, days: list[DayObs], draws: int) -> dict[str, str]:
-    evaluation = summarise(development(days, graph, Options()))
+    edges = synthetic_edges()
+    evaluation = summarise(development(days, graph, edges, Options()))
     mappings = permutations(IDS, set(HUBS), draws, 20261204)
-    placebo = run_placebo(days, [graph], Options(), None, mappings)
+    placebo = run_placebo(days, graph, [edges] * len(days), Options(), None, mappings)
     return {m: compare(evaluation, m, placebo[m]).verdict for m in ("B2", "M")}
 
 
 def test_known_kappa_world_passes_and_recovers_kappa() -> None:
     graph = synthetic_graph()
-    days = synthetic_days(graph, with_graph=True)
+    days = synthetic_days(with_graph=True)
     assert _verdicts(graph, days, 199)["M"] == PASS
     fit = fit_all(days, graph)
     for kind, value in TRUE_KAPPA.items():
@@ -106,7 +123,7 @@ def test_world_without_graph_effect_fails_on_18_of_20_seeds() -> None:
     graph = synthetic_graph()
     fails = {"B2": 0, "M": 0}
     for seed in range(20):
-        days = synthetic_days(graph, with_graph=False, seed=100 + seed)
+        days = synthetic_days(with_graph=False, seed=100 + seed)
         for model, verdict in _verdicts(graph, days, 199).items():
             fails[model] += verdict == FAIL
         if seed < 3:
@@ -118,17 +135,18 @@ def test_world_without_graph_effect_fails_on_18_of_20_seeds() -> None:
 
 def test_too_few_days_is_inconclusive() -> None:
     graph = synthetic_graph()
-    days = synthetic_days(graph, with_graph=True, n_days=6)
-    evaluation = summarise(development(days, graph, Options()))
+    days = synthetic_days(with_graph=True, n_days=6)
+    edges = synthetic_edges()
+    evaluation = summarise(development(days, graph, edges, Options()))
     assert len(evaluation.days) == 6
     assert compare(evaluation, "M", None).verdict == INCONCLUSIVE
-    assert development(days[:2], graph, Options()) == []
+    assert development(days[:2], graph, edges, Options()) == []
     assert summarise([]).mean_rho == {}
 
 
 def test_leave_one_out_kappas_match_direct_refits() -> None:
     graph = synthetic_graph()
-    days = synthetic_days(graph, with_graph=True, n_days=8)
+    days = synthetic_days(with_graph=True, n_days=8)
     fast = loo_kappas(days, graph, Options().types)
     for position in (0, 5):
         slow = fit_all(days[:position] + days[position + 1 :], graph).kappa
@@ -137,7 +155,7 @@ def test_leave_one_out_kappas_match_direct_refits() -> None:
 
 def test_clustered_errors_match_the_sandwich_formula() -> None:
     graph = synthetic_graph()
-    days = synthetic_days(graph, with_graph=True, n_days=10)
+    days = synthetic_days(with_graph=True, n_days=10)
     blocks = [design(d, graph, Options().types) for d in days]
     x = np.vstack([b[0] for b in blocks])
     u = np.concatenate([b[1] for b in blocks])
@@ -148,51 +166,6 @@ def test_clustered_errors_match_the_sandwich_formula() -> None:
     )
     scale = 10 / 9 * (x.shape[0] - 1) / (x.shape[0] - 3)
     assert clustered_cov(blocks, coef) == pytest.approx(scale * bread @ meat @ bread)
-
-
-def test_spearman_hand_cases() -> None:
-    a = np.array([1.0, 2.0, 3.0, 4.0])
-    assert spearman(a, a) == pytest.approx(1.0)
-    assert spearman(a, -a) == pytest.approx(-1.0)
-    assert spearman(np.zeros(4), a) == 0.0
-    assert spearman(np.array([1.0]), np.array([2.0])) == 0.0
-    tied = spearman(np.array([0.0, 0.0, 1.0]), np.array([1.0, 2.0, 3.0]))
-    assert tied == pytest.approx(math.sqrt(3) / 2)
-
-
-def _plain_ndcg(order: tuple[int, ...], realised: FloatArray) -> float:
-    gains = np.abs(realised)
-    disc = 1 / np.log2(np.arange(2, len(order) + 2))
-    disc[10:] = 0
-    return float(gains[list(order)] @ disc) / float(np.sort(gains)[::-1] @ disc)
-
-
-def test_ndcg_hand_cases_and_tie_averaging() -> None:
-    realised = np.array([3.0, 2.0, 1.0])
-    assert ndcg(realised, realised) == pytest.approx(1.0)
-    expected = (1 + 2 / math.log2(3) + 3 / 2) / (3 + 2 / math.log2(3) + 1 / 2)
-    assert ndcg(np.array([1.0, 2.0, 3.0]), realised) == pytest.approx(expected)
-    assert ndcg(realised, np.zeros(3)) == 0.0
-    shared = (1 + 1 / math.log2(3)) / 2
-    tied = (3 * shared + 1 * shared + 2 * 0.5) / (3 + 2 / math.log2(3) + 0.5)
-    assert ndcg(np.array([1.0, 1.0, 0.0]), np.array([3.0, 1.0, 2.0])) == pytest.approx(tied)
-    y = np.array([4.0, -1.0, 2.5, 0.5])
-    prediction = np.array([0.0, 2.0, 0.0, 0.0])
-    orders = [o for o in itertools.permutations(range(4)) if o[0] == 1]
-    average = np.mean([_plain_ndcg(o, y) for o in orders])
-    assert ndcg(prediction, y) == pytest.approx(average)
-    assert ndcg(np.zeros(4), y) == pytest.approx(
-        np.mean([_plain_ndcg(o, y) for o in itertools.permutations(range(4))])
-    )
-    many = tie_discounts(np.zeros(12))
-    assert many == pytest.approx(np.full(12, sum(1 / math.log2(k + 1) for k in range(1, 11)) / 12))
-
-
-def test_direction_hits_count_zero_predictions_as_misses() -> None:
-    prediction = np.array([2.0, -1.0, 0.0, 3.0])
-    realised = np.array([1.0, 1.0, 5.0, 2.0])
-    include = np.array([True, True, True, False])
-    assert direction_hits(prediction, realised, include) == (1, 3)
 
 
 def test_bootstrap_is_seed_stable() -> None:
@@ -230,31 +203,27 @@ def test_relabelled_graph_matches_relabelled_edges() -> None:
     relabelled = graph.relabelled(mapping)
     for kind in Options().types:
         assert relabelled.strength[kind] == pytest.approx(expected.strength[kind])
-    assert relabelled.supplier_share == pytest.approx(expected.supplier_share)
     assert set(mapping) == set(NAMES)
 
 
-def test_subset_and_b2() -> None:
+def test_subset_and_unknown_ids() -> None:
     edges = synthetic_edges()
-    graph = build_graph(IDS, edges, 0.5)
-    day = synthetic_days(graph, with_graph=True, n_days=1)[0]
+    day = synthetic_days(with_graph=True, n_days=1)[0]
     keep = np.array([i % 2 == 0 for i in range(len(NAMES))])
     assert len(day.subset(keep).names) == 15
-    supplier = next(e for e in edges if e.type == EdgeType.SUPPLIER)
-    assert graph.b2(supplier.src_id, (supplier.dst_id,))[0] == pytest.approx(supplier.exposure_mean)
     assert build_graph(["a"], edges, 0.5).strength["supplier"].sum() == 0
 
 
 def test_fitted_params_skip_non_finite_values() -> None:
     graph = synthetic_graph()
-    fit = fit_all(synthetic_days(graph, with_graph=True, n_days=4), graph)
+    fit = fit_all(synthetic_days(with_graph=True, n_days=4), graph)
     broken = fit.__class__(**{**fit.__dict__, "phi_pooled_se": math.nan})
     assert "phi_theme_pooled" not in [p.name for p in fitted_params(fitted_table(broken))]
 
 
 def test_a_fit_without_its_statistics_is_refused() -> None:
     graph = synthetic_graph()
-    fit = fit_all(synthetic_days(graph, with_graph=True, n_days=4), graph)
+    fit = fit_all(synthetic_days(with_graph=True, n_days=4), graph)
     with pytest.raises(DataError, match="kappa"):
         fitted_table(fit.__class__(**{**fit.__dict__, "kappa_se": {}}))
     with pytest.raises(DataError, match="0 days"):
@@ -262,8 +231,7 @@ def test_a_fit_without_its_statistics_is_refused() -> None:
 
 
 def test_phi_is_shrunk_towards_the_pooled_slope_with_its_own_error() -> None:
-    graph = synthetic_graph()
-    days = synthetic_days(graph, with_graph=True, n_days=9)
+    days = synthetic_days(with_graph=True, n_days=9)
     a = np.array([d.hub_day.ar_hub for d in days])
     theta = np.array([d.hub_day.theta for d in days])
     pooled = float(a @ theta / (a @ a))
@@ -284,7 +252,7 @@ def test_phi_is_shrunk_towards_the_pooled_slope_with_its_own_error() -> None:
 
 def test_clipped_kappa_is_written_as_its_unclipped_mean() -> None:
     graph = synthetic_graph()
-    fit = fit_all(synthetic_days(graph, with_graph=False, seed=101), graph)
+    fit = fit_all(synthetic_days(with_graph=False, seed=101), graph)
     clipped = [t for t, v in fit.kappa.items() if v == 0.0]
     assert clipped
     params = {p.name: p for p in fitted_params(fitted_table(fit))}

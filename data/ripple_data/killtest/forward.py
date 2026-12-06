@@ -1,17 +1,17 @@
+from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import date
 
 import numpy as np
 
+from ripple_contracts.models import Edge
 from ripple_data.killtest.evaluate import (
     FAIL,
     MARGINAL,
     P_PLACEBO,
     PASS,
     VERDICT_MODELS,
-    channel,
     compare,
-    predict,
     rivals_of,
     score_day,
     summarise,
@@ -22,6 +22,8 @@ from ripple_data.killtest.metrics import spearman
 from ripple_data.killtest.models import DayObs, DayScore, Fit, FloatArray, Options, Placebo
 from ripple_data.killtest.ranges import Centres, centres, range_rows, range_test
 from ripple_data.killtest.report import comparison_json, evaluation_json
+from ripple_data.killtest.scenario import arm_points, arm_values, predict
+from ripple_data.killtest.table import param_table
 
 CHECKPOINTS = (20, 40)
 FINAL_DAY = 40
@@ -36,31 +38,30 @@ class Frozen:
 
 
 def _placebo_draws(
-    day: DayObs, graph: Graph, fit: Fit, b1: FloatArray, mappings: list[dict[str, str]]
+    day: DayObs, ids: Sequence[str], edges: Sequence[Edge], fit: Fit, mappings: list[dict[str, str]]
 ) -> dict[str, object]:
-    base = spearman(b1, day.y)
-    options = Options()
-    gains: dict[str, list[float]] = {"B2": [], "M": []}
-    rho: dict[str, list[float]] = {"B2": [], "M": []}
-    for mapping in mappings:
-        moved = graph.relabelled(mapping)
-        b2 = moved.b2(day.hub_day.hub, day.names) * day.hub_day.ar_hub
-        model = b1 + channel(day, moved, fit.kappa, options)
-        for key, predicted in (("B2", b2), ("M", model)):
-            value = spearman(predicted, day.y)
-            rho[key].append(value)
-            gains[key].append(round(value - base, 6))
-    body: dict[str, object] = dict(gains)
-    for key, found in rho.items():
-        body[f"mean_spearman_{key}"] = float(np.mean(found)) if found else None
+    points = arm_points(param_table(fit), day.hub_day.hub, Options())
+    base = spearman(arm_values(day, ids, edges, points["B1"])[0], day.y)
+    rho: dict[str, list[float]] = {}
+    for key in ("B2", "M"):
+        rows = arm_values(day, ids, edges, points[key], mappings) if mappings else ()
+        rho[key] = [spearman(r, day.y) for r in rows]
+    body: dict[str, object] = {key: [round(v - base, 6) for v in rho[key]] for key in rho}
+    for key, values in rho.items():
+        body[f"mean_spearman_{key}"] = float(np.mean(values)) if values else None
     return body
 
 
 def score_forward_day(
-    day: DayObs, graph: Graph, frozen: Frozen, sigma: FloatArray, long_gaps: int
+    day: DayObs,
+    graph: Graph,
+    edges: Sequence[Edge],
+    frozen: Frozen,
+    sigma: FloatArray,
+    long_gaps: int,
 ) -> dict[str, object]:
     fit = frozen.fit
-    predictions = predict(day, graph, fit, Options())
+    predictions = predict(day, graph.ids, edges, param_table(fit), Options())
     scored = score_day(day, predictions, rivals_of(day, graph))
     found: Centres = centres(day, graph, fit, sigma)
     return {
@@ -75,7 +76,7 @@ def score_forward_day(
         "tries": scored.tries,
         "frozen": {"kappa": fit.kappa, "phi_hub": phi_for(fit, day.hub_day.hub)},
         "placebo": {
-            kind: _placebo_draws(day, graph, fit, predictions["B1"], frozen.mappings[kind])
+            kind: _placebo_draws(day, graph.ids, edges, fit, frozen.mappings[kind])
             for kind in PLACEBO_KINDS
         },
         "range": range_rows(found, frozen.quantiles),

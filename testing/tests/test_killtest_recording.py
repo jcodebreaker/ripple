@@ -6,7 +6,7 @@ import pytest
 from ripple_data.errors import DataError
 from ripple_testing.goldens.core import Json, render
 from ripple_testing.goldens.killtest import digests
-from ripple_testing.goldens.killtest_core import freeze_recording, recording_digest
+from ripple_testing.goldens.killtest_recording import freeze_recording, recording_digest
 
 PREDICTIONS: Json = {
     "development": {"arms": {"M": [[{"hub": "h"}, ["a"], [0.5]]]}, "variants": {}},

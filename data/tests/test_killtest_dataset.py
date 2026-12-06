@@ -5,9 +5,9 @@ from ripple_contracts.enums import Calendar, EdgeType, RoleClass
 from ripple_contracts.models import Entity
 from ripple_data.killtest import dataset
 from ripple_data.killtest.dataset import THRESHOLD, HubDayBuilder
-from ripple_data.killtest.evaluate import predict
-from ripple_data.killtest.graph import build_graph
 from ripple_data.killtest.models import Fit, FloatArray, Options
+from ripple_data.killtest.scenario import predict
+from ripple_data.killtest.table import param_table
 from ripple_data.market.factors import PricePanel
 from ripple_data.market.frames import FloatSeries
 from ripple_data.market.returns import GAP, ewma_std
@@ -135,11 +135,10 @@ def _predictions(closes: dict[str, FloatSeries], day_index: int) -> dict[str, Fl
             strict=True,
         )
     ]
-    graph = build_graph(ids, edges, 0.5)
     fit = Fit(
         {"supplier": 0.5, "customer": 0.3, "rival": 0.1}, {}, {}, {"ha": 0.2}, {}, {}, 0.1, 0.0
     )
-    predictions = predict(observed, graph, fit, Options())
+    predictions = predict(observed, ids, edges, param_table(fit), Options())
     return {k: v for k, v in predictions.items() if k != "B1*"} | {"beta": observed.beta_theme}
 
 

@@ -1,6 +1,5 @@
 from collections import Counter
 from collections.abc import Mapping, Sequence
-from dataclasses import replace
 
 import numpy as np
 
@@ -21,7 +20,7 @@ from ripple_engine.backtest import Arm, HubScenario, Points, compile_scenario
 type Kappas = Mapping[EdgeType, float]
 
 
-def _check(day: DayObs, edges: Sequence[Edge]) -> None:
+def check_day(day: DayObs, edges: Sequence[Edge]) -> None:
     loops = [e.edge_id for e in edges if e.src_id == e.dst_id]
     repeated = [k for k, n in Counter(e.edge_id for e in edges).items() if n > 1]
     hub = day.hub_day.hub
@@ -33,12 +32,12 @@ def _check(day: DayObs, edges: Sequence[Edge]) -> None:
 
 
 def hub_scenario(day: DayObs, ids: Sequence[str], edges: Sequence[Edge], arm: Arm) -> HubScenario:
-    _check(day, edges)
     kinds = {k.id for k in arm.registry.link_kinds}
+    kept = tuple(e for e in edges if e.type in kinds)
     return HubScenario(
         node_ids=tuple(ids),
         hub=day.hub_day.hub,
-        edges=tuple(e for e in edges if e.type in kinds),
+        edges=supplier_share_links(kept) if arm == SUPPLIER_SHARE else kept,
         names=day.names,
         beta_sector=day.beta_theme,
         move=day.hub_day.ar_hub,
@@ -57,27 +56,36 @@ def table_points(table: ParamTable, hub: str, arm: Arm, options: Options) -> Poi
     return point_set([table.kappa], [table.phi_point(hub)], arm, options)
 
 
-def _run(scenario: HubScenario, arm: Arm, points: Points) -> FloatArray:
-    row: FloatArray = compile_scenario(scenario, arm).evaluate(points)[0]
-    return row
+def arm_values(
+    day: DayObs,
+    ids: Sequence[str],
+    edges: Sequence[Edge],
+    scored: tuple[Arm, Points],
+    mappings: Sequence[Mapping[str, str]] | None = None,
+) -> FloatArray:
+    check_day(day, edges)
+    arm, values = scored
+    compiled = compile_scenario(hub_scenario(day, ids, edges, arm), arm)
+    relabel = None if mappings is None else compiled.relabel(mappings)
+    found: FloatArray = compiled.evaluate(values, relabel)
+    return found
+
+
+def arm_points(table: ParamTable, hub: str, options: Options) -> dict[str, tuple[Arm, Points]]:
+    model = propagation(options)
+    return {
+        "B1": (SECTOR_BETA, table_points(table, hub, SECTOR_BETA, options)),
+        "B2": (SUPPLIER_SHARE, supplier_share_points(options)),
+        "M": (model, table_points(table, hub, model, options)),
+    }
 
 
 def predict(
     day: DayObs, ids: Sequence[str], edges: Sequence[Edge], table: ParamTable, options: Options
 ) -> dict[str, FloatArray]:
-    hub = day.hub_day.hub
-    model = propagation(options)
-    direct = hub_scenario(day, ids, edges, SUPPLIER_SHARE)
-    direct = replace(direct, edges=supplier_share_links(direct.edges))
-    return {
-        "B1": _run(
-            hub_scenario(day, ids, edges, SECTOR_BETA),
-            SECTOR_BETA,
-            table_points(table, hub, SECTOR_BETA, options),
-        ),
-        "B2": _run(direct, SUPPLIER_SHARE, supplier_share_points(options)),
-        "M": _run(
-            hub_scenario(day, ids, edges, model), model, table_points(table, hub, model, options)
-        ),
-        "B1*": day.beta_theme * day.theta_target,
+    check_day(day, edges)
+    found = {
+        arm: arm_values(day, ids, edges, scored)[0]
+        for arm, scored in arm_points(table, day.hub_day.hub, options).items()
     }
+    return {**found, "B1*": day.beta_theme * day.theta_target}

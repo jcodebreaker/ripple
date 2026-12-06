@@ -141,6 +141,8 @@ def test_a_relabelling_reads_each_row_at_its_preimage() -> None:
     swapped = compile_scenario(_scenario(_swapped()), links).evaluate(_points())[0]
     assert np.array_equal(found[1], swapped)
     assert not np.array_equal(found[0], found[1])
+    shared = compiled.evaluate(_points(), compiled.relabel([{}, {"a": "b", "b": "a"}]))
+    assert np.array_equal(shared, found)
 
 
 def test_an_arm_needs_a_channel_and_a_registered_link_kind() -> None:

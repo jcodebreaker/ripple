@@ -9,7 +9,13 @@ from ripple_engine.arrays import FloatArray, IntArray
 from ripple_engine.errors import InvalidSpecError
 from ripple_engine.kernels.hub_reaction import observed_move
 from ripple_engine.kernels.layout import build_links
-from ripple_engine.kernels.pass_through import from_hub, kind_matrix, link_weights, spread
+from ripple_engine.kernels.pass_through import (
+    free_weights,
+    from_hub,
+    kind_matrix,
+    link_weights,
+    propagate,
+)
 from ripple_engine.kernels.sector import followed, sector_exposure
 from ripple_engine.params.registry import LinkKind, Registry
 
@@ -104,8 +110,9 @@ class Compiled:
 
     def _check(self, relabel: IntArray, n: int) -> None:
         nodes = self._links.n_nodes
-        if relabel.ndim != 2 or relabel.shape[0] not in (1, n) or relabel.shape[1] != nodes:
-            raise InvalidSpecError(f"a relabelling needs 1 or {n} rows of {nodes} companies")
+        rows = relabel.shape[0] if relabel.ndim == 2 else 0
+        if rows < 1 or relabel.shape[1] != nodes or (n > 1 and rows not in (1, n)):
+            raise InvalidSpecError(f"relabelling rows need {nodes} companies and 1 or {n} rows")
         if np.any(np.sort(relabel, axis=1) != np.arange(nodes)[None, :]):
             raise InvalidSpecError("each relabelling row must be a permutation")
         if np.any(relabel[:, self._links.hub] != self._links.hub):
@@ -120,7 +127,8 @@ class Compiled:
         kappa = kind_matrix(links, kappas, impulse.size)
         weights = link_weights(self._sign, kappa, self._exposure, points.alpha, self._exists)
         first = from_hub(links, weights, impulse)
-        return spread(links, weights, first, np.full(impulse.size, points.delta), registry.hops)
+        delta = np.full(impulse.size, points.delta)
+        return propagate(free_weights(links, weights), first, delta, links, registry.hops)
 
     def evaluate(self, points: Points, relabel: IntArray | None = None) -> FloatArray:
         n = _batch(points, self.arm)

@@ -109,7 +109,7 @@ def _score_one(inputs: ForwardInputs, candidate: Candidate, frozen: Frozen) -> J
     else:
         graph = inputs.source.graph(Options().alpha, day)
         sigma = _sigma(inputs.builder, observed)
-        row = score_forward_day(observed, graph, frozen, sigma, gaps)
+        row = score_forward_day(observed, graph, inputs.source.edges(day), frozen, sigma, gaps)
     row["missing_names"] = inputs.builder.missing(day)
     return row
 
