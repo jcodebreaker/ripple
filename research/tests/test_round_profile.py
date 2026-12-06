@@ -5,6 +5,7 @@ from dataclasses import dataclass, replace
 import pytest
 from pydantic import BaseModel
 
+from ripple_contracts.enums import AgentRole
 from ripple_research.backends.base import CallRequest, CallResult, ProgressSink
 from ripple_research.backends.budget import RunBudget
 from ripple_research.backends.pricing import (
@@ -16,7 +17,7 @@ from ripple_research.backends.pricing import (
 )
 from ripple_research.backends.replay import ReplayBackend
 from ripple_research.backends.request import create_args, first_message, prompt_chars
-from ripple_research.roles import EXTRACTION_CONCURRENCY, WEB_SEARCH_MAX_USES
+from ripple_research.roles import EXTRACTION_CONCURRENCY
 from ripple_testing.research import MSFT_QUESTION, Runner
 
 CAP = 5.0
@@ -26,6 +27,8 @@ OUTPUT_TOKENS = 2_000
 TOOL_TURNS = 4
 SEARCH_TURNS = 3
 LATENCY_S = 0.002
+SEARCHES_PER_AGENT = 3
+SEARCHING_ROLES = frozenset({AgentRole.ANALOGUE_RESEARCHER, AgentRole.LINK_RESEARCHER})
 
 
 @dataclass(frozen=True)
@@ -47,7 +50,8 @@ async def recorded_round_one(run_question: Runner, monkeypatch: pytest.MonkeyPat
         self: ReplayBackend, request: CallRequest[T], progress: ProgressSink
     ) -> CallResult[T]:
         args = create_args(request, allow_tools=True)
-        searches = WEB_SEARCH_MAX_USES if request.web_search else 0
+        searching = request.role in SEARCHING_ROLES
+        searches = SEARCHES_PER_AGENT if searching else 0
         models = tuple(reachable_models(args.model, args.fallbacks))
         chars = prompt_chars(args, first_message(request.user))
         tools = request.tools is not None

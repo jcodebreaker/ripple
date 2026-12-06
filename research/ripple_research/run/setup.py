@@ -13,6 +13,7 @@ from ripple_research.backends.record import FixtureRecorder, RecordingBackend, R
 from ripple_research.backends.replay import ReplayBackend
 from ripple_research.clock import Clock
 from ripple_research.run.mode import CredentialProbe
+from ripple_research.search.service import SearchFactory
 
 type ClientFactory = Callable[[], anthropic.AsyncAnthropic]
 
@@ -36,6 +37,7 @@ class SetupConfig:
     credentials: CredentialProbe
     client_factory: ClientFactory
     clock: Clock
+    search: SearchFactory = list
 
 
 def offline_setup(config: SetupConfig, shock: Shock, filings: FilingSource) -> ResearchSetup:

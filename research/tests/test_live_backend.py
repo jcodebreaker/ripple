@@ -158,7 +158,7 @@ async def test_haiku_has_no_fallback(clock: FakeClock) -> None:
 FILING_URL = "https://www.sec.gov/Archives/edgar/data/1596532/filing.htm"
 
 
-def link_request(tmp_path: Path, tools: int = 8, search: bool = False) -> CallRequest[LeadBatch]:
+def link_request(tmp_path: Path, tools: int = 8) -> CallRequest[LeadBatch]:
     (tmp_path / "filing.txt").write_text(
         "Arista Networks annual report. Microsoft represented 20%.", "utf-8"
     )
@@ -176,7 +176,6 @@ def link_request(tmp_path: Path, tools: int = 8, search: bool = False) -> CallRe
         limits=limits(tools),
         max_tokens=REQUEST_MAX_TOKENS,
         tools=executor,
-        web_search=search,
     )
 
 
@@ -204,7 +203,7 @@ async def test_tool_loop(tmp_path: Path, clock: FakeClock) -> None:
     results = path(second, "messages", -1, "content")
     assert path(results, 0, "type") == "tool_result"
     assert "filing.htm" in str(path(results, 0, "content"))
-    assert result.searches == 1
+    assert result.searches == 0
     assert states == [AgentState.SEARCHING]
 
 
@@ -255,24 +254,6 @@ async def test_run_budget_blocks_the_call(clock: FakeClock) -> None:
     with pytest.raises(BudgetExceeded):
         await backend(stub, clock).call(plan_request(budget=RunBudget(0.0)), ignore)
     assert stub.bodies == []
-
-
-async def test_web_search_turns_are_structured_by_a_separate_call(
-    tmp_path: Path, clock: FakeClock
-) -> None:
-    notes: Json = {"type": "text", "text": "Found a filing about Arista and Microsoft."}
-    stub = Stub([(200, message([notes])), (200, message([text({"leads": []})]))])
-    result = await backend(stub, clock).call(link_request(tmp_path, search=True), ignore)
-    search, structuring = stub.bodies
-    assert "format" not in str(path(search, "output_config"))
-    assert '"type": "web_search_20260209"' in json.dumps(path(search, "tools"))
-    assert path(structuring, "output_config", "format", "type") == "json_schema"
-    assert "tools" not in structuring
-    assert "tool_choice" not in structuring
-    assert path(structuring, "messages", 0, "role") == "user"
-    assert "assistant" not in json.dumps(path(structuring, "messages"))
-    assert "Found a filing about Arista" in str(path(structuring, "messages", 0, "content"))
-    assert result.output == LeadBatch(leads=[])
 
 
 def iteration(kind: str, model: str, output: int) -> Json:

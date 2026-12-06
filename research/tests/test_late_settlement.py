@@ -7,7 +7,7 @@ import pytest
 from anthropic.types.beta import BetaMessage, BetaMessageParam
 
 from ripple_contracts.enums import AgentRole, AgentState
-from ripple_research.backends.base import CallRequest
+from ripple_research.backends.base import CallRequest, ToolOutcome, ToolSpec
 from ripple_research.backends.budget import AgentLimits, RunBudget
 from ripple_research.backends.charging import Retry, reserved_call
 from ripple_research.backends.live import LiveBackend, drop_paused_turns
@@ -151,11 +151,20 @@ async def ignore(state: AgentState, detail: str) -> None:
     return None
 
 
+class OneTool:
+    def specs(self) -> list[ToolSpec]:
+        return [ToolSpec("kb_lookup", "Look up.", LeadBatch)]
+
+    async def execute(self, name: str, arguments: dict[str, object]) -> ToolOutcome:
+        return ToolOutcome("[]", False)
+
+
 async def test_a_forced_final_answer_after_a_pause_never_resends_the_paused_turn() -> None:
     bodies: list[Json] = []
     answer: Json = {"type": "text", "text": json.dumps({"leads": []})}
+    paused: Json = {"type": "text", "text": "p" * 100_000}
     replies = [
-        body([], "pause_turn", 150_000),
+        body([paused], "pause_turn", 150_000),
         body([answer], "end_turn"),
         body([answer], "end_turn"),
     ]
@@ -179,8 +188,8 @@ async def test_a_forced_final_answer_after_a_pause_never_resends_the_paused_turn
         output_type=LeadBatch,
         limits=AgentLimits(8, 60.0, 4000, 1.0),
         max_tokens=REQUEST_MAX_TOKENS,
-        web_search=True,
-        run_budget=RunBudget(1.3),
+        tools=OneTool(),
+        run_budget=RunBudget(0.75),
     )
     result = await LiveBackend(client, FakeClock()).call(request, ignore)
     assert result.stop_reason == "the cost cap cannot cover another tool turn"

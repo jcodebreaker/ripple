@@ -30,9 +30,6 @@ from ripple_research.backends.request import (
     create_args,
     first_message,
     prompt_chars,
-    seen_urls,
-    structuring_args,
-    structuring_messages,
 )
 from ripple_research.clock import Clock
 from ripple_research.errors import (
@@ -41,10 +38,10 @@ from ripple_research.errors import (
     AgentTruncatedError,
     CallOverBudgetError,
 )
-from ripple_research.roles import WEB_SEARCH_MAX_USES
 
 log = structlog.get_logger("ripple_research.live")
-SEARCH_TOOLS = frozenset({"edgar_search", "web_search"})
+WEB_SEARCH = "web_search"
+SEARCH_TOOLS = frozenset({"edgar_search", WEB_SEARCH})
 AUTO = {"type": "auto"}
 
 
@@ -145,10 +142,6 @@ class LiveBackend:
             if message.stop_reason == "tool_use" and request.tools is not None:
                 await self._tools(session, request.tools, message, progress)
                 continue
-            if request.web_search:
-                urls = seen_urls(session.messages)
-                notes = structuring_messages(request.user, final_text(message), urls)
-                message = await self._turn(session, structuring_args(request), notes)
             return self._result(session, message)
 
     async def _send(self, args: CreateArgs, messages: list[BetaMessageParam]) -> BetaMessage:
@@ -170,9 +163,8 @@ class LiveBackend:
     ) -> BetaMessage:
         request = session.request
         budget = request.run_budget
-        searches = WEB_SEARCH_MAX_USES if request.web_search and args.tool_choice == AUTO else 0
         models = reachable_models(args.model, args.fallbacks)
-        ceiling = call_ceiling_usd(prompt_chars(args, messages), args.max_tokens, searches, models)
+        ceiling = call_ceiling_usd(prompt_chars(args, messages), args.max_tokens, 0, models)
         message = await reserved_call(
             lambda: self._send(args, messages),
             budget,
@@ -235,7 +227,9 @@ class LiveBackend:
         await progress(state, f"Using {block.name}")
         outcome = await tools.execute(block.name, dict(block.input))
         session.budget.record_tool(outcome.new_lead)
-        if block.name == "edgar_search":
+        session.cost += outcome.cost_usd
+        session.budget.record_turn(0, outcome.cost_usd)
+        if block.name == WEB_SEARCH:
             session.searches += 1
         return outcome
 

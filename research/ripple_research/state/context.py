@@ -8,6 +8,7 @@ from ripple_research.backends.base import LLMBackend
 from ripple_research.backends.budget import RunBudget
 from ripple_research.clock import Clock
 from ripple_research.roles import ROUND_DEADLINE_S
+from ripple_research.search.service import SearchService
 from ripple_research.state.documents import DocumentStore
 from ripple_research.state.event_log import EventLog
 from ripple_research.state.queries import QueryLedger
@@ -28,6 +29,7 @@ class RunContext:
     backend: LLMBackend | None
     budget: RunBudget
     documents: DocumentStore | None = None
+    search: SearchService | None = None
     ledger: QueryLedger = field(default_factory=QueryLedger)
     started: float = 0.0
     searches: int = 0
@@ -64,5 +66,9 @@ class RunContext:
         return max(0.0, self.round_deadline_s - (self.clock.monotonic() - self.round_started))
 
     async def close_backend(self) -> None:
-        if self.backend is not None:
-            await self.backend.aclose()
+        try:
+            if self.backend is not None:
+                await self.backend.aclose()
+        finally:
+            if self.search is not None:
+                await self.search.aclose()

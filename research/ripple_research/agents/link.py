@@ -1,12 +1,19 @@
 from ripple_contracts.enums import SlotKind
-from ripple_research.agents.common import agent_request, evidence_quotes, slot_value
+from ripple_research.agents.common import (
+    agent_request,
+    evidence_quotes,
+    search_scope,
+    slot_value,
+)
 from ripple_research.agents.runner import AgentTask, run_agent
 from ripple_research.roles import GAP_LINK_DEADLINE_S
 from ripple_research.schemas import Lead, LeadBatch
+from ripple_research.search.agent_search import SearchScope
 from ripple_research.slotref import slot_entity_ids
 from ripple_research.state.context import RunContext
 
 LINK_TOOLS = ("edgar_search", "edgar_fetch", "kb_lookup")
+RECENT_LOOKBACK_DAYS = 60
 
 
 def _company(context: RunContext, entity_id: str) -> str:
@@ -29,13 +36,22 @@ def link_brief(context: RunContext, task: AgentTask) -> str:
     return "\n".join(lines)
 
 
-async def run_link(context: RunContext, task: AgentTask) -> list[Lead]:
+def link_scope(context: RunContext, task: AgentTask) -> SearchScope | None:
     slots = context.slots()
-    recent = any(slots[s].kind == SlotKind.PRICED_IN for s in task.slot_ids)
+    if not any(slots[s].kind == SlotKind.PRICED_IN for s in task.slot_ids):
+        return None
+    hub = context.working_spec().shock.target_id
+    ids = sorted({e for s in task.slot_ids for e in slot_entity_ids(slots[s], hub)})
+    names = " and ".join(context.entity(e).name for e in ids)
+    objective = f"Recent company statements or filings about the business link between {names}"
+    return search_scope(context, objective, ids, RECENT_LOOKBACK_DAYS)
+
+
+async def run_link(context: RunContext, task: AgentTask) -> list[Lead]:
     deadline = GAP_LINK_DEADLINE_S if task.round > 1 else None
-    request = agent_request(
-        context, task, "link", link_brief(context, task), LeadBatch, LINK_TOOLS, recent, deadline
-    )
+    scope = link_scope(context, task)
+    brief = link_brief(context, task)
+    request = agent_request(context, task, "link", brief, LeadBatch, LINK_TOOLS, scope, deadline)
     result = await run_agent(context, task, request)
     if result is None:
         return []

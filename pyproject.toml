@@ -88,6 +88,7 @@ containers = ["ripple_contracts"]
 exhaustive = true
 layers = [
     "protocols",
+    "search",
     "evidence | grid | results | value_refs",
     "models",
     "dists | refs",
@@ -146,6 +147,7 @@ layers = [
     "slots",
     "verify",
     "state",
+    "search",
     "backends | text",
     "clock | concurrency | prompts | roles | schemas | slotref | viewer",
     "errors",

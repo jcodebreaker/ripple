@@ -36,5 +36,9 @@ def test_env_example_lists_every_setting_and_loads(tmp_path: Path) -> None:
     example = Path(__file__).resolve().parents[2] / ".env.example"
     (tmp_path / ".env").write_text(example.read_text("utf-8"), "utf-8")
     keys = {line.split("=", 1)[0] for line in example.read_text("utf-8").splitlines() if line}
-    assert keys == {"RIPPLE_" + name.upper() for name in Settings.model_fields}
+    names = {
+        str(field.validation_alias or "RIPPLE_" + name.upper())
+        for name, field in Settings.model_fields.items()
+    }
+    assert keys == names
     assert Settings().model_dump() == Settings.model_construct().model_dump()

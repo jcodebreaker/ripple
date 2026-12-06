@@ -1,5 +1,6 @@
 from ripple_contracts.enums import ShockClass
-from ripple_research.agents.common import agent_request
+from ripple_contracts.evidence import COMPANY_DOMAINS
+from ripple_research.agents.common import agent_request, search_scope
 from ripple_research.agents.findings import AnalogueFindings
 from ripple_research.agents.runner import AgentTask, run_agent
 from ripple_research.schemas import AnalogueBatch
@@ -33,6 +34,10 @@ def analogue_brief(context: RunContext, task: AgentTask) -> str:
 
 
 async def run_analogue(context: RunContext, task: AgentTask) -> AnalogueFindings | None:
+    shock = context.working_spec().shock
+    kind = str(shock.shock_class).replace("_", " ")
+    objective = f"Past {kind} events at listed companies and how their shares moved"
+    scope = search_scope(context, objective, COMPANY_DOMAINS, None)
     request = agent_request(
         context,
         task,
@@ -40,7 +45,7 @@ async def run_analogue(context: RunContext, task: AgentTask) -> AnalogueFindings
         analogue_brief(context, task),
         AnalogueBatch,
         ANALOGUE_TOOLS,
-        True,
+        scope,
     )
     result = await run_agent(context, task, request)
     if result is None:

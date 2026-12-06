@@ -9,6 +9,7 @@ from ripple_contracts.evidence import find_span
 from ripple_contracts.models import Entity, Model
 from ripple_contracts.protocols import FilingSource, KnowledgeBase
 from ripple_research.backends.base import ToolOutcome, ToolSpec
+from ripple_research.search.agent_search import AgentSearch
 from ripple_research.state.documents import DocumentStore
 from ripple_research.state.queries import QueryLedger, query_key
 from ripple_research.text.names import resolve_name
@@ -38,6 +39,10 @@ class EventDbInput(Model):
     shock_class: ShockClass
 
 
+class WebSearchInput(Model):
+    queries: list[str]
+
+
 SPECS = {
     "edgar_search": ToolSpec(
         "edgar_search", "Search SEC EDGAR full text for filings.", EdgarSearchInput
@@ -50,6 +55,12 @@ SPECS = {
     ),
     "event_db_query": ToolSpec(
         "event_db_query", "Past events of a shock class already in the database.", EventDbInput
+    ),
+    "web_search": ToolSpec(
+        "web_search",
+        "Search the web with one to three short keyword queries. Results are leads to return, "
+        "limited to SEC filings and the covered companies' own sites.",
+        WebSearchInput,
     ),
 }
 
@@ -75,8 +86,11 @@ class ResearchTools:
         kb: KnowledgeBase,
         documents: DocumentStore,
         ledger: QueryLedger,
+        web: AgentSearch | None = None,
     ) -> None:
-        self._names = [n for n in names if n in SPECS]
+        offered = [n for n in names if n in SPECS]
+        self._names = [n for n in offered if n != "web_search" or web is not None]
+        self._web = web
         self._filings = filings
         self._kb = kb
         self._documents = documents
@@ -111,6 +125,8 @@ class ResearchTools:
             return self._lookup(parsed)
         if isinstance(parsed, EventDbInput):
             return self._events(parsed)
+        if isinstance(parsed, WebSearchInput) and self._web is not None:
+            return await self._web.run(parsed.queries)
         return ToolOutcome("Unsupported tool input.", False, True)
 
     def _ciks(self, company: str) -> list[str]:

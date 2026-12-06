@@ -141,12 +141,22 @@ async def costly_reply(system: str, payload: Json) -> httpx2.Response:
     return await research_reply(system, payload)
 
 
+async def paused_analogue_reply(system: str, payload: Json) -> httpx2.Response:
+    tools_on = "tools" in payload and payload.get("tool_choice") != {"type": "none"}
+    if system.startswith("You are an analogue researcher") and tools_on:
+        return body([{"type": "text", "text": "p" * 300_000}], "pause_turn")
+    if system.startswith(("You turn a what-if", "You plan research")):
+        return await research_reply(system, payload)
+    return answer(next(v for k, v in FINAL.items() if system.startswith(k)))
+
+
 async def test_a_call_the_cap_cannot_cover_stops_only_that_agent(tmp_path: Path) -> None:
-    events = await LiveRun(tmp_path, research_reply, cap=0.8).events()
-    codes = {(e.code, e.recoverable) for e in errors(events)}
-    assert codes == {("call_over_budget", True)}
+    events = await LiveRun(tmp_path, paused_analogue_reply, cap=0.8).events()
+    assert errors(events) == []
     forced = "Done (the cost cap cannot cover another tool turn)"
     assert agent_details(events, "analogue_researcher") == [forced]
+    assert agent_details(events, "link_researcher:1") == ["Done", "Done"]
+    assert agent_details(events, "player_profiler") == ["Done"]
     assert events[-1].event.type == "run.done"
     final = [e.event.snapshot for e in events if isinstance(e.event, SimSnapshot)][-1]
     assert final.stage == Stage.FINAL

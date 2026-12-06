@@ -3,7 +3,7 @@ import contextlib
 from collections.abc import AsyncIterator
 from dataclasses import dataclass
 
-from ripple_contracts.enums import AgentRole, ResearchMode, SlotStatus, Stage
+from ripple_contracts.enums import ResearchMode, SlotStatus, Stage
 from ripple_contracts.errors import RippleError
 from ripple_contracts.models import (
     Budget,
@@ -21,7 +21,7 @@ from ripple_research.agents.planner import gap_slot
 from ripple_research.backends.budget import RunBudget
 from ripple_research.errors import error_code
 from ripple_research.question.structurer import structure
-from ripple_research.roles import MAX_ROUNDS, ROLE_TABLE, ROUND_DEADLINE_S, max_agents
+from ripple_research.roles import MAX_ROUNDS, ROUND_DEADLINE_S, max_agents
 from ripple_research.run.fork import run_fork
 from ripple_research.run.ledger import ledger_entry
 from ripple_research.run.mode import resolve_research_mode
@@ -29,6 +29,7 @@ from ripple_research.run.round import research_round
 from ripple_research.run.setup import ResearchSetup, SetupConfig, live_setup, offline_setup
 from ripple_research.run.simulate import RESEARCH_SKIPPED, Simulated, simulate
 from ripple_research.run.specs import commit_spec, save_first_spec
+from ripple_research.search.service import SearchService
 from ripple_research.state.context import RunContext
 from ripple_research.state.documents import DocumentStore
 from ripple_research.state.event_log import EventLog, slot_status
@@ -52,7 +53,7 @@ def budget_summary(settings: Settings) -> Budget:
     return Budget(
         cost_cap_usd=settings.cost_cap_usd,
         max_agents=max_agents(),
-        max_searches_per_agent=ROLE_TABLE[AgentRole.LINK_RESEARCHER].max_tool_calls,
+        max_searches_per_agent=settings.max_searches_per_agent,
         round_deadline_s=ROUND_DEADLINE_S,
         max_rounds=MAX_ROUNDS,
     )
@@ -170,6 +171,8 @@ class ResearchOrchestrator:
         if context.mode != ResearchMode.LIVE:
             return None
         setup = live_setup(self._services.setup, self._services.filings, context.run_id)
+        if setup.backend is not None:
+            context.search = SearchService(self._services.setup.search(), context.budget)
         return self._attach(context, setup)
 
     def _offline(self, context: RunContext) -> ResearchSetup:

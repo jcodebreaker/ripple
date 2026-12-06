@@ -23,6 +23,7 @@ class ToolOutcome:
     text: str
     new_lead: bool
     is_error: bool = False
+    cost_usd: float = 0.0
 
 
 class ToolExecutor(Protocol):
@@ -42,7 +43,6 @@ class CallRequest[T: BaseModel]:
     limits: AgentLimits
     max_tokens: int
     tools: ToolExecutor | None = None
-    web_search: bool = False
     run_budget: RunBudget | None = None
 
 

@@ -1,6 +1,12 @@
 from pathlib import Path
 
-from ripple_contracts.protocols import Engine, FilingSource, KnowledgeBase, Orchestrator
+from ripple_contracts.protocols import (
+    Engine,
+    FilingSource,
+    KnowledgeBase,
+    Orchestrator,
+    SearchProvider,
+)
 from ripple_contracts.settings import Settings
 from ripple_research.backends.fixtures import default_fixture_root
 from ripple_research.clock import Clock, SystemClock
@@ -11,6 +17,7 @@ from ripple_research.run.mode import (
 )
 from ripple_research.run.orchestrator import ResearchOrchestrator, Services
 from ripple_research.run.setup import ClientFactory, SetupConfig, default_client
+from ripple_research.search.service import SearchFactory, choose_providers
 from ripple_research.viewer import Viewer
 
 
@@ -25,7 +32,11 @@ def create_orchestrator(
     fixture_root: Path | None = None,
     credentials: CredentialProbe = anthropic_credentials_present,
     client_factory: ClientFactory = default_client,
+    search: SearchFactory | None = None,
 ) -> Orchestrator:
+    def providers() -> list[SearchProvider]:
+        return choose_providers(settings, credentials, client_factory)
+
     setup = SetupConfig(
         fixture_root=fixture_root or default_fixture_root(),
         replay_speed=settings.replay_speed,
@@ -33,6 +44,7 @@ def create_orchestrator(
         credentials=credentials,
         client_factory=client_factory,
         clock=clock or SystemClock(),
+        search=search or providers,
     )
     return ResearchOrchestrator(Services(kb, engine, viewer, filings, settings, setup))
 

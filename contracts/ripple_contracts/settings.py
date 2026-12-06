@@ -1,7 +1,10 @@
 from pathlib import Path
 from typing import Literal
 
+from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+MAX_SEARCHES_PER_AGENT = 10
 
 
 class Settings(BaseSettings):
@@ -16,7 +19,11 @@ class Settings(BaseSettings):
     research_mode: Literal["auto", "live", "offline"] = "auto"
     replay_speed: float = 1.0
     record_fixture_dir: Path | None = None
-    cost_cap_usd: float = 5.0
+    cost_cap_usd: float = Field(default=5.0, gt=0.0)
+    max_searches_per_agent: int = Field(default=3, ge=0, le=MAX_SEARCHES_PER_AGENT)
+    search_provider: Literal["auto", "parallel", "anthropic", "off"] = "auto"
+    search_mode: Literal["turbo", "fast", "basic", "advanced"] = "basic"
+    parallel_api_key: SecretStr | None = Field(default=None, validation_alias="PARALLEL_API_KEY")
     sec_user_agent: str = "Ripple research prototype contact@example.com"
     sec_max_rps: float = 8.0
     price_start: str = "2019-01-01"
