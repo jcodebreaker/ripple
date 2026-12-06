@@ -34,7 +34,9 @@ from ripple_contracts.world.rules import (
 )
 from ripple_contracts.world.vocab import (
     ACTOR,
+    CHANNEL_UNIT,
     Channel,
+    ChannelUnit,
     EventType,
     Region,
     Ring,
@@ -167,6 +169,10 @@ class SelectionReport(WorldModel):
         return self
 
 
+def _yield_row(channel: Channel | None) -> bool:
+    return channel is not None and CHANNEL_UNIT[channel] is ChannelUnit.YIELD_CHANGE
+
+
 class WorldTarget(WorldModel):
     row: CatalogueRow
     sensitivity: Sensitivity
@@ -177,8 +183,11 @@ class WorldTarget(WorldModel):
     def _same_target(self) -> "WorldTarget":
         ids = {self.row.target_id, self.sensitivity.target_id, self.record.target_id}
         require(len(ids) == 1, "row, sensitivity and record must name one target")
-        market = self.row.ring is Ring.MARKET
-        require(market == (self.record.market_id is None), "only ring zero has no market_id")
+        own = self.row.ring is Ring.MARKET or _yield_row(self.row.yardstick_for)
+        require(
+            own == (self.record.market_id is None),
+            "only ring zero and yield rows have no market_id",
+        )
         return self
 
     @property
@@ -237,14 +246,11 @@ class WorldSpec(WorldModel):
         events = {a.event_id: a for a in self.analogues}
         stray = [m.event_id for m in self.channel_moves if m.event_id not in events]
         require(not stray, f"channel moves must belong to analogue events: {stray}")
-        prior_symbol = {p.channel: p.symbol for p in self.channel_priors}
         for move in self.channel_moves:
             event = events[move.event_id]
             where = f"{move.event_id} {move.channel}"
             ok = move.end_session > event.first_session
             require(ok, f"a move window must end after its first session: {where}")
-            same = move.symbol == prior_symbol[move.channel]
-            require(same, f"a move must use its channel prior's yardstick: {where}")
             listed = move.symbol in event.yardsticks_available
             require(listed, f"a move's yardstick must be available at the event: {where}")
 

@@ -285,7 +285,7 @@ SPEC_BREAKS: list[tuple[Callable[[Json], None], str]] = [
     (lambda d: _field(d, "version").update(version_id="other"), "unknown version"),
     (lambda d: d.update(wmap_sha256="0" * 64), "frozen W-MAP"),
     (lambda d: _field(_item(d, "targets", 0), "record").update(market_id="Bad Id"), "pattern"),
-    (lambda d: _item(d, "channel_moves", 6).update(symbol="CL=F"), "prior's yardstick"),
+    (lambda d: _item(d, "channel_moves", 6).update(symbol="GC=F"), "not a yardstick of oil"),
     (_drop_brent, "available at the event"),
     (lambda d: _field(_item(d, "targets", 5), "record").update(market_id=None), "ring zero"),
     (lambda d: _field(_item(d, "targets", 0), "record").update(market_id="idx_sp500"), "ring zero"),
@@ -303,6 +303,35 @@ def test_world_spec_validators_refuse_bad_input(
     breaks(data)
     with pytest.raises(ValidationError, match=message):
         WorldSpec.model_validate_json(json.dumps(data))
+
+
+def _oil_move_on_wti(d: Json) -> None:
+    moves = d["channel_moves"]
+    assert isinstance(moves, list)
+    move = next(m for m in moves if m["channel"] == "oil")
+    move["symbol"] = "CL=F"
+    analogues = d["analogues"]
+    assert isinstance(analogues, list)
+    event = next(a for a in analogues if a["event_id"] == move["event_id"])
+    symbols = event["yardsticks_available"]
+    assert isinstance(symbols, list)
+    event["yardsticks_available"] = sorted({*symbols, "CL=F"})
+
+
+def _yield_row_without_market(d: Json) -> None:
+    targets = d["targets"]
+    assert isinstance(targets, list)
+    row = next(t for t in targets if t["row"]["yardstick_for"] == "rates")
+    row["record"]["market_id"] = None
+
+
+def test_a_move_may_use_any_yardstick_of_its_channel_and_yield_rows_need_no_market() -> None:
+    data = _spec_json()
+    _oil_move_on_wti(data)
+    _yield_row_without_market(data)
+    spec = WorldSpec.model_validate_json(json.dumps(data))
+    assert any(m.symbol == "CL=F" for m in spec.channel_moves)
+    assert any(t.record.market_id is None and t.row.yardstick_for is not None for t in spec.targets)
 
 
 def test_library_json_has_the_documented_fields_and_round_trips() -> None:

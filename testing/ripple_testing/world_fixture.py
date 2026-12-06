@@ -301,7 +301,7 @@ def fake_sensitivity(panel: SyntheticPanel, row: CatalogueRow, as_of: date) -> S
 
 
 def entity_record(panel: SyntheticPanel, row: CatalogueRow, library: EventLibrary) -> EntityRecord:
-    plain = row.ring is Ring.MARKET
+    plain = row.ring is Ring.MARKET or row.yardstick_for is Channel.RATES
     market = panel.changes(MARKET_SYMBOL)
     entries = []
     for event in library.events:
