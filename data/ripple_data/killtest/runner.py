@@ -10,6 +10,12 @@ from ripple_contracts.settings import Settings
 from ripple_data.errors import DataError
 from ripple_data.factory import open_sqlite_kb
 from ripple_data.kb.store import SqliteKB
+from ripple_data.killtest.amendment_runner import past_quantiles, recorder
+from ripple_data.killtest.amendment_store import (
+    AMENDMENT_HEADER,
+    freeze_amendment,
+    run_amendment,
+)
 from ripple_data.killtest.blocks import GraphSource, development_block, frozen_block
 from ripple_data.killtest.dataset import Candidate, DaySets, HubDayBuilder, Observed
 from ripple_data.killtest.fitting import fit_all
@@ -44,6 +50,7 @@ class RunOptions:
     draws: int | None = None
     freeze_forward: bool = False
     forward_header: str = FROZEN_HEADER
+    amendment_header: str = AMENDMENT_HEADER
 
 
 @dataclass(frozen=True)
@@ -112,12 +119,19 @@ def forward_inputs(kb: SqliteKB, context: Context) -> ForwardInputs:
 
 def _forward(
     kb: SqliteKB, context: Context, report_dir: Path, holdout_done: bool, options: RunOptions
-) -> dict[str, object]:
+) -> tuple[dict[str, object], dict[str, object]]:
     inputs = forward_inputs(kb, context)
     path = report_dir / FORWARD_FILE
     if options.freeze_forward:
-        return freeze_forward(inputs, path, holdout_done, options.draws)
-    return run_forward(inputs, path, holdout_done, options.forward_header)
+        return freeze_forward(inputs, path, holdout_done, options.draws), {}
+    block = run_forward(inputs, path, holdout_done, options.forward_header)
+    amendment = run_amendment(
+        report_dir,
+        lambda forward: recorder(inputs, kb, forward),
+        options.forward_header,
+        options.amendment_header,
+    )
+    return block, amendment
 
 
 def holdout_candidates(stored: dict[str, object]) -> list[Candidate]:
@@ -155,11 +169,25 @@ def _score(
         stored = stored_holdout(report_dir / HOLDOUT_FILE)
     if stored is not None:
         context = replace(context, sets=replace(context.sets, holdout=holdout_candidates(stored)))
-    forward = _forward(kb, context, report_dir, stored is not None, options)
+    forward, amendment = _forward(kb, context, report_dir, stored is not None, options)
     fitted_at = datetime.now(UTC)
     kb.market.put_params(params, fitted_at.isoformat())
     edges = len(context.source.current)
-    return KillReport(fitted_at, context.sets, dev_block, stored, forward, params, edges)
+    return KillReport(fitted_at, context.sets, dev_block, stored, forward, params, edges, amendment)
+
+
+def freeze_forward_amendment(settings: Settings, seed_dir: Path, report_dir: Path) -> str:
+    kb = open_sqlite_kb(settings)
+    try:
+        context = _context(kb, seed_dir)
+        stored = stored_holdout(report_dir / HOLDOUT_FILE)
+        if stored is None:
+            raise DataError("v2.2 amends the forward set, which starts after the holdout")
+        sets = replace(context.sets, holdout=holdout_candidates(stored))
+        inputs = forward_inputs(kb, replace(context, sets=sets))
+        return freeze_amendment(report_dir, lambda forward: past_quantiles(inputs, forward))
+    finally:
+        kb.close()
 
 
 def run_killtest(

@@ -1,6 +1,7 @@
 import json
 from pathlib import Path
 
+from ripple_data.killtest.amendment_markdown import amendment_section
 from ripple_data.killtest.forward_markdown import forward_section
 from ripple_data.killtest.markdown import (
     Json,
@@ -22,6 +23,9 @@ def render_markdown(body: Json) -> str:
         "Development (exploratory, never a verdict)", as_dict(body.get("development_exploratory"))
     )
     lines += forward_section(as_dict(body.get("forward")))
+    amendment = as_dict(body.get("forward_v2_2"))
+    if amendment:
+        lines += amendment_section(amendment)
     lines += ["## Fitted parameters (development set, written to model_param)", ""]
     lines += [*param_table(body), ""]
     lines += [

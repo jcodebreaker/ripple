@@ -10,7 +10,7 @@ from ripple_data.build import SEED_DIR, run_build
 from ripple_data.factory import open_edgar, open_sqlite_kb
 from ripple_data.kb.stats import collect_stats, render_stats
 from ripple_data.killtest.markdown import verdict_paragraph
-from ripple_data.killtest.runner import run_killtest
+from ripple_data.killtest.runner import freeze_forward_amendment, run_killtest
 from ripple_data.logs import configure_logging
 from ripple_data.seeding.files import SeedFiles
 from ripple_data.seeding.lock import extend_lock
@@ -139,7 +139,21 @@ def killtest(
         typer.echo(f"forward range test: {forward.get('range_test')}")
         if forward.get("status"):
             typer.echo(f"forward: {forward.get('status')}")
+    amendment = body.get("forward_v2_2") if isinstance(body.get("forward_v2_2"), dict) else {}
+    if isinstance(amendment, dict) and amendment:
+        typer.echo(f"forward v2.2 option A: {amendment.get('option_a_status')}")
+        typer.echo(f"forward v2.2 sector ranges: {amendment.get('sector_range_label_status')}")
     typer.echo(f"report: {REPORT_DIR / 'kill_test.md'}")
+
+
+@app.command("freeze-forward-v2-2")
+def freeze_forward_v2_2() -> None:
+    settings = _settings()
+    try:
+        digest = freeze_forward_amendment(settings, SEED_DIR, REPORT_DIR)
+    except RippleError as error:
+        raise _fail(error) from error
+    typer.echo(f"forward v2.2 registered; pin AMENDMENT_HEADER {digest} in amendment_store.py")
 
 
 @app.command()

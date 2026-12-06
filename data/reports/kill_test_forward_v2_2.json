@@ -1,0 +1,125 @@
+{
+ "version": "7.4 v2.2",
+ "registered_on": "2026-12-05",
+ "created_at": "2026-12-06T00:45:14.655522+00:00",
+ "amends": {
+  "version": "7.4 v2.1",
+  "file": "kill_test_forward.json",
+  "header_sha256": "8d1230820101dbb5d116a1d65f9acc4b4a75afc3a3c1f552c5af8d11e6cd3485",
+  "file_sha1": "ca2b703e156334ef5568dd58f4bfdc7b4c1953fb",
+  "scored_days_at_registration": 0
+ },
+ "rules": {
+  "option_a": {
+   "model": "M",
+   "against": "B1",
+   "non_inferiority_margin": 0.05,
+   "bootstrap_probability": 0.9,
+   "bootstrap_draws": 10000,
+   "bootstrap_seed": 20261204,
+   "not_worse": "share of day-level resamples whose mean Spearman of M minus B1 exceeds minus the margin",
+   "top_ten": "mean NDCG@10 of M at least that of B1",
+   "quote_backed_share": 0.95,
+   "quote_backed": "link-days on scored forward days whose link carries at least one claim with verifier result exact or partial whose quote is found in the stored document text, over all link-days in the graph that scored the day",
+   "first_read_day": 20,
+   "final_day": 40,
+   "window": "the first 20 and the first 40 scored forward days by date; INCONCLUSIVE before 20 days or when a scored day has no link record",
+   "multiplicity": "read at both 20 and 40 days with no adjustment for looking twice, the owner's rule as written",
+   "trigger": "PASS supports the approved accuracy wording; a FAIL at a checkpoint withdraws it; it never supports a claim that Ripple predicts better than B1"
+  },
+  "sector_ranges": {
+   "range": "the P40 baseline 80% range: B1 plus sigma times the frozen baseline 10th and 90th percentiles, on scored name-days with a direct supplier link from the hub",
+   "min_name_days": 100,
+   "coverage": [
+    0.7,
+    0.9
+   ],
+   "checkpoints": [
+    20,
+    40
+   ],
+   "label": "based on the sector, not on links",
+   "trigger": "PASS at a checkpoint allows ranges for direct suppliers of the hub centred on B1, never on links, labelled as above; a day-20 PASS is withdrawn if day 40 is not PASS; not PASS at day 40 ends this route; INCONCLUSIVE never allows"
+  },
+  "shadow": {
+   "status": "secondary shadow items; none changes what P41 lets the product show",
+   "range_pinball": {
+    "levels": [
+     0.05,
+     0.1,
+     0.5,
+     0.9,
+     0.95
+    ],
+    "quantiles": "5th, 10th, 50th, 90th and 95th percentiles of (y - c) / sigma over the past supplier name-days, frozen in this file; c and sigma per name-day are recovered from the P40 range stored in the v2.1 day row",
+    "loss": "mean pinball loss over the five levels, summed per day",
+    "skill": "1 - loss(P40 model range) / loss(sector-only range)",
+    "interval": "paired day-level bootstrap",
+    "bootstrap_draws": 10000,
+    "bootstrap_seed": 20261205,
+    "p_value": "share of resamples with skill at most 0",
+    "min_name_days": 100,
+    "p40_coverage_check": "unchanged"
+   },
+   "c1_blend": {
+    "formula": "z(B1) + weight * z(x_supplier * hub move), z-scored within the day over the scored names (population sd; a constant term scores 0)",
+    "weight": 0.5,
+    "unverdicted_weights": [
+     0.25,
+     1.0
+    ],
+    "link_term": "first-hop direct supplier strength from the hub, as in the P40 range centre; customer, rival and further hops enter at 0",
+    "b1": "the B1 arm's predictions on the day's scored names with the frozen v2.1 fit"
+   },
+   "b3_empirical_hub_day_beta": {
+    "formula": "((n * b + k * beta_theme * phi_hub) / (n + k)) * hub move",
+    "b": "least-squares slope through the origin of the name's target on the hub's abnormal move over the same hub's development, holdout and forward candidate days, thin ones included, dated at least 14 calendar days before the scored day",
+    "n": "number of those days with a finite non-zero hub move on which the name has a finite target",
+    "k": 5.0,
+    "phi_hub": "frozen v2.1 fit"
+   },
+   "family": {
+    "S1_range_pinball_skill": "pinball skill of the P40 model range over the sector-only range is above 0",
+    "S2_c1_not_worse_than_b1": "C1_0.5 is not worse than B1 by more than 0.05 in mean Spearman",
+    "S3_b2_beats_b3": "B2 beats B3 in mean Spearman",
+    "S4_c1_beats_b3": "C1_0.5 beats B3 in mean Spearman"
+   },
+   "s2_margin": 0.05,
+   "s2_to_s4_bootstrap_draws": 10000,
+   "s2_to_s4_bootstrap_seed": 20261204,
+   "p_value": "share of day-level resamples in which the tested condition fails",
+   "holm_alpha": 0.1,
+   "holm": "inconclusive members enter with p = 1; judged at the 20 and 40 day checkpoints"
+  }
+ },
+ "range_quantiles": {
+  "q80": {
+   "model": [
+    -1.525612247799069,
+    1.407390060771705
+   ],
+   "baseline": [
+    -1.5924926081456106,
+    1.5110087553419533
+   ]
+  },
+  "levels_5": {
+   "model": [
+    -2.2366191537693187,
+    -1.525612247799069,
+    -0.007452091574796875,
+    1.407390060771705,
+    2.116219237340627
+   ],
+   "baseline": [
+    -2.383019393556116,
+    -1.5924926081456106,
+    0.01009010928224118,
+    1.5110087553419533,
+    2.2135948290857126
+   ]
+  },
+  "past_name_days": 741
+ },
+ "days": []
+}
