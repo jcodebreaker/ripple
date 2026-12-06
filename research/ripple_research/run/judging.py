@@ -22,10 +22,11 @@ from ripple_contracts.models import (
 from ripple_contracts.protocols import JudgementApplier, JudgementStore
 from ripple_contracts.settings import Settings
 from ripple_engine import JudgementMismatchError
-from ripple_research.backends.budget import RunBudget
+from ripple_research.backends.budget import RunBudget, judge_reserve_active
 from ripple_research.errors import error_code
 from ripple_research.judge.pack import hypothetical_input
 from ripple_research.judge.runner import (
+    FAILED_FLAGS,
     JudgeOutcome,
     default_config,
     judge,
@@ -38,14 +39,6 @@ from ripple_research.state.context import JudgeServices, RunContext
 JUDGE_BUDGET_CODE = "judge_budget"
 JUDGE_AGENT_ID = "link_judge"
 JUDGED_KINDS = frozenset({SlotKind.EDGE_REACH, SlotKind.EDGE_GAIN, SlotKind.THEME_GAIN})
-FAILED_FLAGS = frozenset(
-    {
-        JudgementFlag.JUDGE_FAILED,
-        JudgementFlag.JUDGE_TIMEOUT,
-        JudgementFlag.JUDGE_BUDGET,
-        JudgementFlag.NO_RECORDING,
-    }
-)
 
 
 STORE_METHODS = (
@@ -82,9 +75,7 @@ def judge_services(
 
 
 def judge_reserved(settings: Settings, judging: JudgeServices | None) -> bool:
-    reserve = settings.judge_reserve_usd
-    active = judging is not None and settings.judge_enabled
-    return active and 0.0 < reserve < settings.cost_cap_usd
+    return judge_reserve_active(settings, judging is not None)
 
 
 def run_budgets(

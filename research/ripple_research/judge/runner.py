@@ -5,6 +5,8 @@ from collections import Counter
 from collections.abc import Sequence
 from dataclasses import dataclass, field
 
+from pydantic import BaseModel
+
 from ripple_contracts.enums import AgentRole, AgentState, JudgementFlag
 from ripple_contracts.errors import BudgetExceeded
 from ripple_contracts.judgement import (
@@ -62,6 +64,14 @@ BUDGET = "budget"
 NO_RECORDING = "no_recording"
 FAILED = "failed"
 BACKTICK_ESCAPE = "\\u0060"
+FAILED_FLAGS = frozenset(
+    {
+        JudgementFlag.JUDGE_FAILED,
+        JudgementFlag.JUDGE_TIMEOUT,
+        JudgementFlag.JUDGE_BUDGET,
+        JudgementFlag.NO_RECORDING,
+    }
+)
 
 
 @dataclass(frozen=True)
@@ -106,8 +116,8 @@ def judge_manifest(config: JudgeConfig) -> JudgeManifest:
 
 
 @dataclass(frozen=True)
-class Sample:
-    output: JudgeBatchOutput | None
+class Sample[T: BaseModel]:
+    output: T | None
     served: str | None = None
     cost_usd: float = 0.0
     failure: str | None = None
@@ -116,7 +126,7 @@ class Sample:
 @dataclass(frozen=True)
 class BatchResult:
     edges: list[PackEdge]
-    samples: list[Sample]
+    samples: list[Sample[JudgeBatchOutput]]
     timed_out: bool = False
 
     @property
@@ -170,9 +180,9 @@ def _failure(error: Exception) -> str:
     return FAILED
 
 
-async def _sample(
-    backend: LLMBackend, request: CallRequest[JudgeBatchOutput], model: str
-) -> Sample:
+async def call_sample[T: BaseModel](
+    backend: LLMBackend, request: CallRequest[T], model: str
+) -> Sample[T]:
     try:
         result = await backend.call(request, _quiet)
     except (AgentFailedError, FixtureInvalidError, FixtureKeyMissingError, BudgetExceeded) as error:
@@ -180,6 +190,30 @@ async def _sample(
     if result.served_model != model:
         return Sample(None, result.served_model, result.cost_usd, SERVED_MODEL)
     return Sample(result.output, result.served_model, result.cost_usd)
+
+
+async def gather_samples[T: BaseModel](
+    backend: LLMBackend, requests: Sequence[CallRequest[T]], model: str, deadline_s: float
+) -> list[Sample[T]] | None:
+    try:
+        async with asyncio.timeout(deadline_s):
+            return list(await asyncio.gather(*(call_sample(backend, r, model) for r in requests)))
+    except TimeoutError:
+        return None
+
+
+def samples_flag[T: BaseModel](
+    samples: Sequence[Sample[T]], timed_out: bool
+) -> JudgementFlag | None:
+    if timed_out:
+        return JudgementFlag.JUDGE_TIMEOUT
+    if sum(s.output is not None for s in samples) >= MIN_VALID_SAMPLES:
+        return None
+    if any(s.failure == BUDGET for s in samples):
+        return JudgementFlag.JUDGE_BUDGET
+    if samples and all(s.failure == NO_RECORDING for s in samples):
+        return JudgementFlag.NO_RECORDING
+    return JudgementFlag.JUDGE_FAILED
 
 
 @dataclass(frozen=True)
@@ -215,26 +249,14 @@ class JudgeRun:
             self.request(judge_input, edges, index, total, k) for k in range(self.config.samples)
         ]
         deadline = self.deadline_s if self.deadline_s is not None else self.config.deadline_s
-        try:
-            async with asyncio.timeout(deadline):
-                samples = await asyncio.gather(
-                    *(_sample(self.backend, r, self.config.model) for r in requests)
-                )
-        except TimeoutError:
+        samples = await gather_samples(self.backend, requests, self.config.model, deadline)
+        if samples is None:
             return BatchResult(edges, [], timed_out=True)
-        return BatchResult(edges, list(samples))
+        return BatchResult(edges, samples)
 
 
 def _batch_flag(result: BatchResult) -> JudgementFlag | None:
-    if result.timed_out:
-        return JudgementFlag.JUDGE_TIMEOUT
-    if len(result.valid) >= MIN_VALID_SAMPLES:
-        return None
-    if any(s.failure == BUDGET for s in result.samples):
-        return JudgementFlag.JUDGE_BUDGET
-    if result.samples and all(s.failure == NO_RECORDING for s in result.samples):
-        return JudgementFlag.NO_RECORDING
-    return JudgementFlag.JUDGE_FAILED
+    return samples_flag(result.samples, result.timed_out)
 
 
 def _links(

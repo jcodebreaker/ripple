@@ -6,6 +6,7 @@ from typing import Literal
 
 from pydantic import Field, model_validator
 
+from ripple_contracts.enums import SourceTier
 from ripple_contracts.hashing import content_hash
 from ripple_contracts.world import (
     W_MAP_VERSION,
@@ -30,7 +31,7 @@ from ripple_research.world.channels import (
     WorldResearch,
     WorldRole,
 )
-from ripple_research.world.sources import WorldTier
+from ripple_research.world.sources import figures_allowed, world_tier_problem
 
 type PackVersionId = Literal["world-pack-1"]
 type Age = Literal["this_week", "this_month", "older", "undated"]
@@ -95,10 +96,17 @@ class PackChannel(WorldModel):
 
 class PackPassage(WorldModel):
     evidence_id: str
-    tier: WorldTier
+    tier: SourceTier
     age: Age
     now: bool
     text: str
+
+    @model_validator(mode="after")
+    def _tier(self) -> "PackPassage":
+        problem = world_tier_problem(self.tier)
+        if problem is not None:
+            raise ValueError(problem)
+        return self
 
 
 class PackAnalogue(WorldModel):
@@ -152,6 +160,9 @@ class ChannelJudgePack(WorldModel):
         cited |= {i for n in self.noted for i in n.evidence_ids}
         if not cited <= set(shown):
             raise ValueError("every cited evidence id has a passage in the pack")
+        wires = {p.evidence_id for p in self.passages if not figures_allowed(p.tier)}
+        if wires & {i for c in self.channels for i in c.evidence_ids}:
+            raise ValueError("a channel never cites a news passage")
         return self
 
     def channel(self, channel: Channel) -> PackChannel:

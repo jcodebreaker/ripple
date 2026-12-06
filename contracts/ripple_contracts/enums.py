@@ -37,6 +37,7 @@ class SourceTier(StrEnum):
     NEWS = "news"
     INFERENCE = "inference"
     HUMAN = "human"
+    OFFICIAL = "official"
 
 
 class ReviewStatus(StrEnum):
@@ -178,6 +179,9 @@ class AgentRole(StrEnum):
     PLAYER_PROFILER = "player_profiler"
     EXTRACTOR = "extractor"
     LINK_JUDGE = "link_judge"
+    EVENT_SCOUT = "event_scout"
+    CHANNEL_RESEARCHER = "channel_researcher"
+    CHANNEL_JUDGE = "channel_judge"
 
 
 class AgentState(StrEnum):

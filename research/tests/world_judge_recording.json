@@ -1,0 +1,1436 @@
+{
+ "recorded_with": "hand-authored: channel-judge outputs written by the world judge builder for the offline us_iran_conflict pack; no model was called",
+ "calls": [
+  {
+   "key": "channel_judge:0:0",
+   "role": "channel_judge",
+   "model": "claude-opus-5-5",
+   "output": {
+    "versions": [
+     {
+      "version_id": "de_escalation",
+      "channels": [
+       {
+        "channel": "china_equity",
+        "reach": "no",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "chips",
+        "reach": "no",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "credit",
+        "reach": "possible",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "defence",
+        "reach": "yes",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "dollar",
+        "reach": "possible",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "emerging",
+        "reach": "no",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "equity_risk",
+        "reach": "yes",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "gold_haven",
+        "reach": "yes",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "grains",
+        "reach": "no",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "industrial_metals",
+        "reach": "no",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "natural_gas",
+        "reach": "no",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "oil",
+        "reach": "possible",
+        "direction": "same_as_history",
+        "strength": "weaker",
+        "timing": "gradual",
+        "confidence": "medium",
+        "rationale": "Strikes that stop within days would tend to move oil less than in past conflicts.",
+        "evidence_ids": [
+         "wclm_f2fd7466e01a3a87"
+        ]
+       },
+       {
+        "channel": "rates",
+        "reach": "possible",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "shipping",
+        "reach": "yes",
+        "direction": "same_as_history",
+        "strength": "weaker",
+        "timing": "gradual",
+        "confidence": "medium",
+        "rationale": "Insurers raising war-risk cover would tend to lift shipping costs.",
+        "evidence_ids": [
+         "wclm_cb9fd3ea51b11bf2"
+        ]
+       }
+      ],
+      "news": {
+       "call": "against",
+       "confidence": "low",
+       "evidence_ids": []
+      }
+     },
+     {
+      "version_id": "escalation",
+      "channels": [
+       {
+        "channel": "china_equity",
+        "reach": "no",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "chips",
+        "reach": "no",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "credit",
+        "reach": "possible",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "defence",
+        "reach": "yes",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "dollar",
+        "reach": "possible",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "emerging",
+        "reach": "no",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "equity_risk",
+        "reach": "yes",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "gold_haven",
+        "reach": "yes",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "grains",
+        "reach": "no",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "industrial_metals",
+        "reach": "no",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "natural_gas",
+        "reach": "no",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "oil",
+        "reach": "yes",
+        "direction": "same_as_history",
+        "strength": "much_stronger",
+        "timing": "same_session",
+        "confidence": "high",
+        "rationale": "A closed strait would tend to cut tanker traffic more than in past conflicts.",
+        "evidence_ids": [
+         "wclm_f2fd7466e01a3a87"
+        ]
+       },
+       {
+        "channel": "rates",
+        "reach": "possible",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "shipping",
+        "reach": "yes",
+        "direction": "same_as_history",
+        "strength": "stronger",
+        "timing": "same_session",
+        "confidence": "high",
+        "rationale": "Insurers raising war-risk cover would tend to lift shipping costs.",
+        "evidence_ids": [
+         "wclm_cb9fd3ea51b11bf2"
+        ]
+       }
+      ],
+      "news": {
+       "call": "consistent",
+       "confidence": "low",
+       "evidence_ids": [
+        "wclm_9dc6df70fda78bdf"
+       ]
+      }
+     },
+     {
+      "version_id": "yours",
+      "channels": [
+       {
+        "channel": "china_equity",
+        "reach": "no",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "chips",
+        "reach": "possible",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": "gradual",
+        "confidence": "low",
+        "rationale": "Insurers raising war-risk cover would tend to lift shipping costs.",
+        "evidence_ids": [
+         "wclm_f2fd7466e01a3a87"
+        ]
+       },
+       {
+        "channel": "credit",
+        "reach": "possible",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "defence",
+        "reach": "yes",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "dollar",
+        "reach": "possible",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "emerging",
+        "reach": "no",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "equity_risk",
+        "reach": "yes",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "gold_haven",
+        "reach": "yes",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": "next_session",
+        "confidence": "medium",
+        "rationale": "Investors moving toward safe assets would tend to support gold.",
+        "evidence_ids": [
+         "wclm_b24d7c053f866541"
+        ]
+       },
+       {
+        "channel": "grains",
+        "reach": "no",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "industrial_metals",
+        "reach": "no",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "natural_gas",
+        "reach": "no",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "oil",
+        "reach": "yes",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": "next_session",
+        "confidence": "medium",
+        "rationale": "Threatened shipping would tend to move oil about as it did in past conflicts.",
+        "evidence_ids": [
+         "wclm_f2fd7466e01a3a87"
+        ]
+       },
+       {
+        "channel": "rates",
+        "reach": "possible",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "shipping",
+        "reach": "yes",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": "next_session",
+        "confidence": "medium",
+        "rationale": "Insurers raising war-risk cover would tend to lift shipping costs.",
+        "evidence_ids": [
+         "wclm_cb9fd3ea51b11bf2"
+        ]
+       }
+      ],
+      "news": {
+       "call": "points_to",
+       "confidence": "medium",
+       "evidence_ids": [
+        "wclm_9dc6df70fda78bdf"
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "key": "channel_judge:0:1",
+   "role": "channel_judge",
+   "model": "claude-opus-5-5",
+   "output": {
+    "versions": [
+     {
+      "version_id": "de_escalation",
+      "channels": [
+       {
+        "channel": "china_equity",
+        "reach": "no",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "chips",
+        "reach": "no",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "credit",
+        "reach": "possible",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "defence",
+        "reach": "yes",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "dollar",
+        "reach": "possible",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "emerging",
+        "reach": "no",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "equity_risk",
+        "reach": "yes",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "gold_haven",
+        "reach": "yes",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "grains",
+        "reach": "no",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "industrial_metals",
+        "reach": "no",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "natural_gas",
+        "reach": "no",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "oil",
+        "reach": "possible",
+        "direction": "same_as_history",
+        "strength": "weaker",
+        "timing": "gradual",
+        "confidence": "medium",
+        "rationale": "Strikes that stop within days would tend to move oil less than in past conflicts.",
+        "evidence_ids": [
+         "wclm_f2fd7466e01a3a87"
+        ]
+       },
+       {
+        "channel": "rates",
+        "reach": "possible",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "shipping",
+        "reach": "yes",
+        "direction": "same_as_history",
+        "strength": "weaker",
+        "timing": "gradual",
+        "confidence": "medium",
+        "rationale": "Insurers raising war-risk cover would tend to lift shipping costs.",
+        "evidence_ids": [
+         "wclm_cb9fd3ea51b11bf2"
+        ]
+       }
+      ],
+      "news": {
+       "call": "against",
+       "confidence": "low",
+       "evidence_ids": []
+      }
+     },
+     {
+      "version_id": "escalation",
+      "channels": [
+       {
+        "channel": "china_equity",
+        "reach": "no",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "chips",
+        "reach": "no",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "credit",
+        "reach": "possible",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "defence",
+        "reach": "yes",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "dollar",
+        "reach": "possible",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "emerging",
+        "reach": "no",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "equity_risk",
+        "reach": "yes",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "gold_haven",
+        "reach": "yes",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "grains",
+        "reach": "no",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "industrial_metals",
+        "reach": "no",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "natural_gas",
+        "reach": "no",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "oil",
+        "reach": "yes",
+        "direction": "same_as_history",
+        "strength": "stronger",
+        "timing": "same_session",
+        "confidence": "high",
+        "rationale": "A closed strait would tend to cut tanker traffic more than in past conflicts.",
+        "evidence_ids": [
+         "wclm_f2fd7466e01a3a87"
+        ]
+       },
+       {
+        "channel": "rates",
+        "reach": "possible",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "shipping",
+        "reach": "yes",
+        "direction": "same_as_history",
+        "strength": "stronger",
+        "timing": "same_session",
+        "confidence": "high",
+        "rationale": "Insurers raising war-risk cover would tend to lift shipping costs.",
+        "evidence_ids": [
+         "wclm_cb9fd3ea51b11bf2"
+        ]
+       }
+      ],
+      "news": {
+       "call": "consistent",
+       "confidence": "low",
+       "evidence_ids": [
+        "wclm_9dc6df70fda78bdf"
+       ]
+      }
+     },
+     {
+      "version_id": "yours",
+      "channels": [
+       {
+        "channel": "china_equity",
+        "reach": "no",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "chips",
+        "reach": "no",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "credit",
+        "reach": "possible",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "defence",
+        "reach": "yes",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "dollar",
+        "reach": "possible",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "emerging",
+        "reach": "no",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "equity_risk",
+        "reach": "yes",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "gold_haven",
+        "reach": "yes",
+        "direction": "opposite",
+        "strength": "typical",
+        "timing": "next_session",
+        "confidence": "low",
+        "rationale": "Investors moving toward safe assets would tend to support gold.",
+        "evidence_ids": [
+         "wclm_b24d7c053f866541"
+        ]
+       },
+       {
+        "channel": "grains",
+        "reach": "no",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "industrial_metals",
+        "reach": "no",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "natural_gas",
+        "reach": "no",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "oil",
+        "reach": "yes",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": "next_session",
+        "confidence": "medium",
+        "rationale": "Threatened shipping would tend to move oil about as it did in past conflicts.",
+        "evidence_ids": [
+         "wclm_f2fd7466e01a3a87"
+        ]
+       },
+       {
+        "channel": "rates",
+        "reach": "possible",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "shipping",
+        "reach": "yes",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": "next_session",
+        "confidence": "medium",
+        "rationale": "Insurers raising war-risk cover would tend to lift shipping costs.",
+        "evidence_ids": [
+         "wclm_cb9fd3ea51b11bf2"
+        ]
+       }
+      ],
+      "news": {
+       "call": "points_to",
+       "confidence": "medium",
+       "evidence_ids": [
+        "wclm_9dc6df70fda78bdf"
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "key": "channel_judge:0:2",
+   "role": "channel_judge",
+   "model": "claude-opus-5-5",
+   "output": {
+    "versions": [
+     {
+      "version_id": "de_escalation",
+      "channels": [
+       {
+        "channel": "china_equity",
+        "reach": "no",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "chips",
+        "reach": "no",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "credit",
+        "reach": "possible",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "defence",
+        "reach": "yes",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "dollar",
+        "reach": "possible",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "emerging",
+        "reach": "no",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "equity_risk",
+        "reach": "yes",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "gold_haven",
+        "reach": "yes",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "grains",
+        "reach": "no",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "industrial_metals",
+        "reach": "no",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "natural_gas",
+        "reach": "no",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "oil",
+        "reach": "possible",
+        "direction": "same_as_history",
+        "strength": "weaker",
+        "timing": "gradual",
+        "confidence": "medium",
+        "rationale": "Strikes that stop within days would tend to move oil less than in past conflicts.",
+        "evidence_ids": [
+         "wclm_f2fd7466e01a3a87"
+        ]
+       },
+       {
+        "channel": "rates",
+        "reach": "possible",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "shipping",
+        "reach": "yes",
+        "direction": "same_as_history",
+        "strength": "weaker",
+        "timing": "gradual",
+        "confidence": "medium",
+        "rationale": "Insurers raising war-risk cover would tend to lift shipping costs.",
+        "evidence_ids": []
+       }
+      ],
+      "news": {
+       "call": "against",
+       "confidence": "low",
+       "evidence_ids": []
+      }
+     },
+     {
+      "version_id": "escalation",
+      "channels": [
+       {
+        "channel": "china_equity",
+        "reach": "no",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "chips",
+        "reach": "no",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "credit",
+        "reach": "possible",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "defence",
+        "reach": "yes",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "dollar",
+        "reach": "possible",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "emerging",
+        "reach": "no",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "equity_risk",
+        "reach": "yes",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "gold_haven",
+        "reach": "yes",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "grains",
+        "reach": "no",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "industrial_metals",
+        "reach": "no",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "natural_gas",
+        "reach": "no",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "oil",
+        "reach": "yes",
+        "direction": "same_as_history",
+        "strength": "stronger",
+        "timing": "same_session",
+        "confidence": "high",
+        "rationale": "A closed strait would tend to cut tanker traffic more than in past conflicts.",
+        "evidence_ids": [
+         "wclm_f2fd7466e01a3a87"
+        ]
+       },
+       {
+        "channel": "rates",
+        "reach": "possible",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "shipping",
+        "reach": "yes",
+        "direction": "same_as_history",
+        "strength": "stronger",
+        "timing": "same_session",
+        "confidence": "high",
+        "rationale": "Insurers raising war-risk cover would tend to lift shipping costs.",
+        "evidence_ids": [
+         "wclm_cb9fd3ea51b11bf2"
+        ]
+       }
+      ],
+      "news": {
+       "call": "consistent",
+       "confidence": "low",
+       "evidence_ids": [
+        "wclm_9dc6df70fda78bdf"
+       ]
+      }
+     },
+     {
+      "version_id": "yours",
+      "channels": [
+       {
+        "channel": "china_equity",
+        "reach": "no",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "chips",
+        "reach": "no",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "credit",
+        "reach": "possible",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "defence",
+        "reach": "yes",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "dollar",
+        "reach": "possible",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "emerging",
+        "reach": "no",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "equity_risk",
+        "reach": "yes",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "gold_haven",
+        "reach": "yes",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": "next_session",
+        "confidence": "medium",
+        "rationale": "Investors moving toward safe assets would tend to support gold.",
+        "evidence_ids": [
+         "wclm_b24d7c053f866541"
+        ]
+       },
+       {
+        "channel": "grains",
+        "reach": "no",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "industrial_metals",
+        "reach": "no",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "natural_gas",
+        "reach": "no",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "oil",
+        "reach": "yes",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": "next_session",
+        "confidence": "medium",
+        "rationale": "Threatened shipping would tend to move oil about as it did in past conflicts.",
+        "evidence_ids": [
+         "wclm_f2fd7466e01a3a87"
+        ]
+       },
+       {
+        "channel": "rates",
+        "reach": "possible",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": null,
+        "confidence": "low",
+        "rationale": "No source in the pack bears on this channel for this version.",
+        "evidence_ids": []
+       },
+       {
+        "channel": "shipping",
+        "reach": "yes",
+        "direction": "same_as_history",
+        "strength": "typical",
+        "timing": "next_session",
+        "confidence": "medium",
+        "rationale": "Insurers raising war-risk cover would tend to lift shipping costs.",
+        "evidence_ids": [
+         "wclm_cb9fd3ea51b11bf2"
+        ]
+       }
+      ],
+      "news": {
+       "call": "consistent",
+       "confidence": "low",
+       "evidence_ids": [
+        "wclm_9dc6df70fda78bdf"
+       ]
+      }
+     }
+    ]
+   }
+  }
+ ]
+}

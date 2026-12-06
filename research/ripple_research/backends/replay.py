@@ -1,7 +1,7 @@
 from pydantic import BaseModel, ValidationError
 
 from ripple_research.backends.base import CallRequest, CallResult, ProgressSink
-from ripple_research.backends.fixtures import FixtureCall, Manifest
+from ripple_research.backends.fixtures import FixtureCall, Manifest, Recording
 from ripple_research.clock import Clock
 from ripple_research.errors import FixtureInvalidError, FixtureKeyMissingError
 
@@ -10,7 +10,7 @@ HAND_AUTHORED = "hand-authored"
 
 
 class ReplayBackend:
-    def __init__(self, manifest: Manifest, speed: float, clock: Clock) -> None:
+    def __init__(self, manifest: Manifest | Recording, speed: float, clock: Clock) -> None:
         self._calls = {c.key: c for c in manifest.calls}
         self._speed = max(0.0, speed)
         self._clock = clock

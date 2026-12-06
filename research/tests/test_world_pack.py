@@ -1,7 +1,7 @@
 import json
 from datetime import UTC, date, datetime
 
-from ripple_contracts.enums import ClaimUnit, FactBasis, SlotKind
+from ripple_contracts.enums import ClaimUnit, FactBasis, SlotKind, SourceTier
 from ripple_contracts.models import PIPELINE_VERSION
 from ripple_contracts.profile import ProfileFact, fact_id
 from ripple_contracts.world import Channel, NotedChannel, Region, WorldEvent
@@ -18,7 +18,6 @@ from ripple_research.world.channels import (
     regional_facts,
 )
 from ripple_research.world.pack import BACKTICK_ESCAPE, build_channel_pack
-from ripple_research.world.sources import WorldTier
 from ripple_testing.fake_profiles import InMemoryProfileStore
 from ripple_testing.world_fakes import FAKE_AS_OF, fake_catalogue, fake_library
 from ripple_testing.world_fixture import us_iran_event
@@ -32,7 +31,7 @@ WIRE_QUOTE = "Officials said strikes on military sites continued overnight"
 ID_KEYS = ("_id", "_ids", "_version")
 
 
-def evidence(url: str, quote: str, tier: WorldTier, published: date) -> WorldEvidence:
+def evidence(url: str, quote: str, tier: SourceTier, published: date) -> WorldEvidence:
     return WorldEvidence(
         evidence_id=evidence_id(url, quote),
         url=url,
@@ -70,10 +69,10 @@ def profiles() -> InMemoryProfileStore:
 
 
 def research(event: WorldEvent, drop_wire: bool = False) -> WorldResearch:
-    oil = evidence(OIL_URL, OIL_QUOTE, WorldTier.OFFICIAL, date(2026, 11, 20))
-    table = evidence(TABLE_URL, TABLE_QUOTE, WorldTier.OFFICIAL, date(2026, 11, 2))
+    oil = evidence(OIL_URL, OIL_QUOTE, SourceTier.OFFICIAL, date(2026, 11, 20))
+    table = evidence(TABLE_URL, TABLE_QUOTE, SourceTier.OFFICIAL, date(2026, 11, 2))
     table = table.model_copy(update={"passage": TABLE_QUOTE})
-    wire = evidence(WIRE_URL, WIRE_QUOTE, WorldTier.NEWS, date(2026, 12, 3))
+    wire = evidence(WIRE_URL, WIRE_QUOTE, SourceTier.NEWS, date(2026, 12, 3))
     items = [oil, table] if drop_wire else [oil, table, wire]
     findings = []
     for channel in sorted(Channel, key=lambda c: c.value):
@@ -176,7 +175,7 @@ def test_the_channel_pack_is_deterministic_digit_free_and_carries_no_prices() ->
     gas = pack.channel(Channel.NATURAL_GAS)
     assert (gas.cited, gas.applies, gas.evidence_ids) == (False, "unclear", [])
     assert pack.channel(Channel.OIL).cited
-    assert [p.now for p in pack.passages if p.tier is WorldTier.NEWS] == [True]
+    assert [p.now for p in pack.passages if p.tier is SourceTier.NEWS] == [True]
     assert {a.event_id for a in pack.analogues} == {e.event_id for e in fake_library().events}
     regional = [e for e in pack.exposures if e.kind is FactKind.REGIONAL_REVENUE]
     assert [(e.target_id, e.region, e.share) for e in regional] == [
