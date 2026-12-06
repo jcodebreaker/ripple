@@ -13,21 +13,17 @@ from ripple_contracts.judgement import (
     theme_dist,
 )
 from ripple_contracts.models import JUDGED_PIPELINE_VERSION, Edge, ScenarioSpec, Slot, SpecNode
-from ripple_contracts.refs import THEME_GAIN, EdgeField, EdgeSlot
+from ripple_contracts.refs import THEME_GAIN, EdgeField, EdgeSlot, parse_edge_id
 from ripple_engine.errors import InvalidSpecError
 from ripple_engine.spec.build import verify_hash, with_hash
 from ripple_engine.spec.routes import find_routes, judged_timing
 
 OWNER = AgentRole.LINK_JUDGE.value
 JUDGED_N_EFF = 1.0
-REACH_LABEL = "Whether this shock reaches {dst} through {src} (model's reading)"
-GAIN_LABEL = "How strongly this shock passes from {src} to {dst} (model's reading)"
-SIGN_LABEL = "Whether {dst} moves the same way as {src} on this shock (model's reading)"
-THEME_LABEL = "Whether the wider group moves with {hub} on this shock (model's reading)"
-EDGE_LABELS: dict[EdgeField, tuple[SlotKind, str]] = {
-    "reach": (SlotKind.EDGE_REACH, REACH_LABEL),
-    "gain": (SlotKind.EDGE_GAIN, GAIN_LABEL),
-    "sign": (SlotKind.EDGE_SIGN, SIGN_LABEL),
+EDGE_KINDS: dict[EdgeField, SlotKind] = {
+    "reach": SlotKind.EDGE_REACH,
+    "gain": SlotKind.EDGE_GAIN,
+    "sign": SlotKind.EDGE_SIGN,
 }
 
 
@@ -39,7 +35,6 @@ def _slot(
     slot_id: str,
     kind: SlotKind,
     subject_id: str,
-    label: str,
     dist: Dist,
     confidence: JudgeConfidence,
     evidence_ids: list[str],
@@ -48,7 +43,7 @@ def _slot(
         slot_id=slot_id,
         kind=kind,
         subject_id=subject_id,
-        label=label,
+        label="",
         dist=dist,
         confidence=SLOT_CONFIDENCE[confidence],
         n_eff=JUDGED_N_EFF,
@@ -58,45 +53,48 @@ def _slot(
     )
 
 
-def link_slots(edge: Edge, link: JudgedLink, names: dict[str, str]) -> list[Slot]:
+def link_slots(edge: Edge, link: JudgedLink) -> list[Slot]:
     effect, judgement = link.effect, link.judgement
     found: list[tuple[EdgeField, Dist]] = []
     if effect.p_reach < 1.0:
         found.append(("reach", reach_dist(effect)))
-    found.append(("gain", gain_dist(effect)))
+    if effect.gain_mean != 1.0:
+        found.append(("gain", gain_dist(effect)))
     sign = sign_dist(effect)
     if sign is not None:
         found.append(("sign", sign))
-    src, dst = names[edge.src_id], names[edge.dst_id]
-    slots = []
-    for field, dist in found:
-        kind, label = EDGE_LABELS[field]
-        slots.append(
-            _slot(
-                str(EdgeSlot(edge.ref, field)),
-                kind,
-                edge.dst_id,
-                label.format(src=src, dst=dst),
-                dist,
-                judgement.confidence,
-                list(judgement.link_evidence_ids),
-            )
+    return [
+        _slot(
+            str(EdgeSlot(edge.ref, field)),
+            EDGE_KINDS[field],
+            edge.dst_id,
+            dist,
+            judgement.confidence,
+            list(judgement.link_evidence_ids),
         )
-    return slots
+        for field, dist in found
+    ]
 
 
-def theme_slot(sector: JudgedSector, hub_id: str, hub_name: str) -> Slot | None:
+def theme_slot(sector: JudgedSector, hub_id: str) -> Slot | None:
     if sector.effect.mean == 1.0:
         return None
     return _slot(
         str(THEME_GAIN),
         SlotKind.THEME_GAIN,
         hub_id,
-        THEME_LABEL.format(hub=hub_name),
         theme_dist(sector.effect),
         sector.judgement.confidence,
         [],
     )
+
+
+def judged_edge(spec: ScenarioSpec, edge_id: str) -> Edge | None:
+    hub = spec.shock.target_id
+    ref = parse_edge_id(edge_id)
+    if ref is None or ref.src_id != hub:
+        raise JudgementMismatchError(f"the judged link {edge_id} does not start at {hub}")
+    return next((e for e in spec.edges if e.edge_id == edge_id), None)
 
 
 def _check(spec: ScenarioSpec, judgement_set: JudgementSet) -> None:
@@ -131,23 +129,21 @@ def _merged(spec: ScenarioSpec, written: list[Slot]) -> list[Slot]:
 def apply_judgements(spec: ScenarioSpec, judgement_set: JudgementSet) -> ScenarioSpec:
     verify_hash(spec)
     _check(spec, judgement_set)
-    hub = spec.shock.target_id
-    edges = {e.edge_id: e for e in spec.edges if e.src_id == hub}
-    names = {n.entity.entity_id: n.entity.short_name for n in spec.nodes}
     written: list[Slot] = []
     lags: dict[str, LagClass] = {}
     for link in judgement_set.links:
-        edge = edges.get(link.judgement.edge_id)
+        edge = judged_edge(spec, link.judgement.edge_id)
         if edge is None or is_neutral_link(link.effect):
             continue
-        written.extend(link_slots(edge, link, names))
+        written.extend(link_slots(edge, link))
         if link.effect.lag_class is not None:
             lags[edge.edge_id] = link.effect.lag_class
     sector = judgement_set.sector
-    theme = None if sector is None else theme_slot(sector, hub, names[hub])
+    theme = None if sector is None else theme_slot(sector, spec.shock.target_id)
     if theme is not None:
         written.append(theme)
-    if not written:
+    nodes = retimed(spec, lags)
+    if not written and nodes == spec.nodes:
         return spec
     version = spec.spec_version + 1
     judged = spec.model_copy(
@@ -155,7 +151,7 @@ def apply_judgements(spec: ScenarioSpec, judgement_set: JudgementSet) -> Scenari
             "spec_version": version,
             "spec_id": f"{spec.run_id}:s{version}",
             "slots": _merged(spec, written),
-            "nodes": retimed(spec, lags),
+            "nodes": nodes,
             "pipeline_version": JUDGED_PIPELINE_VERSION,
         }
     )

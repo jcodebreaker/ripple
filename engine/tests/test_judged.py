@@ -16,7 +16,12 @@ from ripple_contracts.dists import (
 from ripple_contracts.enums import (
     Calendar,
     DistKind,
+    EdgeType,
+    JudgeConfidence,
     LagClass,
+    RoleClass,
+    SectorCall,
+    SectorStrength,
     ShockClass,
     SlotKind,
     SlotStatus,
@@ -24,12 +29,15 @@ from ripple_contracts.enums import (
 )
 from ripple_contracts.judgement import (
     JudgedLink,
+    JudgedSector,
     JudgementSet,
     LinkEffect,
+    SectorJudgement,
     ThemeEffect,
     neutral_link_effect,
     neutral_link_judgement,
     neutral_theme_effect,
+    theme_effect,
 )
 from ripple_contracts.models import JUDGED_PIPELINE_VERSION, Edge, ScenarioSpec, Slot
 from ripple_contracts.refs import THEME_GAIN, EdgeSlot, SlotRef
@@ -45,6 +53,7 @@ from ripple_engine.simulate.run import run
 from ripple_engine.spec.build import verify_hash, with_hash
 from ripple_engine.spec.judged import JudgementMismatchError, apply_judgements, link_slots
 from ripple_engine.spec.routes import DRIFT_ONSET, FAST_ONSET, judged_timing
+from ripple_testing.engine import fresh_spec, graph_kb
 from ripple_testing.fake_judgement import FAKE_MANIFEST, fake_judgement_set, first_hop_edges
 
 SEED = 20261205
@@ -128,9 +137,8 @@ def test_neutral_judgement_slots_leave_every_array_bit_identical(any_spec: Scena
 
 
 def lowered(spec: ScenarioSpec, edge: Edge, p_reach: float, gain: float) -> ScenarioSpec:
-    names = {n.entity.entity_id: n.entity.short_name for n in spec.nodes}
     link = judged_link(edge.edge_id, effect(min(p_reach, 0.999), gain))
-    return with_slots(spec, link_slots(edge, link, names))
+    return with_slots(spec, link_slots(edge, link))
 
 
 def edge_median(spec: ScenarioSpec, edge: Edge) -> float:
@@ -148,7 +156,7 @@ def edge_median(spec: ScenarioSpec, edge: Edge) -> float:
 def test_lower_reach_or_gain_never_raises_the_edge_effect(any_spec: ScenarioSpec) -> None:
     moved: set[str] = set()
     for edge in first_hop_edges(any_spec):
-        for p_reach, gain in ((1.0, 2.0), (0.8, 1.0)):
+        for p_reach, gain in ((1.0, 2.0), (0.8, 1.5)):
             before = edge_median(lowered(any_spec, edge, p_reach, gain), edge)
             cases = (("reach", 0.5 * p_reach, gain), ("gain", p_reach, 0.5 * gain))
             for name, lower_p, lower_gain in cases:
@@ -236,17 +244,16 @@ def test_judged_timing_never_makes_an_asian_name_immediate(key_spec: ScenarioSpe
     assert (node.lag_class, node.onset_hours) == (LagClass.NEXT_SESSION, FAST_ONSET[Calendar.KR])
 
 
-def test_apply_judgements_writes_slots_only_for_first_hop_edges(any_spec: ScenarioSpec) -> None:
+def test_apply_judgements_writes_slots_only_where_a_reading_moves_a_value(
+    any_spec: ScenarioSpec,
+) -> None:
     hub = any_spec.shock.target_id
     first = first_hop_edges(any_spec)
-    later = next(e for e in any_spec.edges if e.src_id != hub)
     lowered_effect = effect(p_reach=0.5, gain=0.5)
-    opposite = effect(p_same=0.1)
     links = [
         judged_link(first[0].edge_id, lowered_effect),
-        judged_link(first[1].edge_id, opposite),
-        judged_link(later.edge_id, lowered_effect),
-        judged_link("zzz>yyy:supplier", lowered_effect),
+        judged_link(first[1].edge_id, effect(p_same=0.1)),
+        judged_link(f"{hub}>zzz:supplier", lowered_effect),
     ]
     judged = create_engine().apply_judgements(any_spec, with_links(any_spec, links, sector=True))
     verify_hash(judged)
@@ -256,11 +263,11 @@ def test_apply_judgements_writes_slots_only_for_first_hop_edges(any_spec: Scenar
     assert set(new) == {
         f"edge:{first[0].edge_id}:reach",
         f"edge:{first[0].edge_id}:gain",
-        f"edge:{first[1].edge_id}:gain",
         f"edge:{first[1].edge_id}:sign",
         str(THEME_GAIN),
     }
     assert all(s.status is SlotStatus.FILLED and s.n_eff == 1.0 for s in new.values())
+    assert all(s.label == "" for s in new.values())
     assert [s.slot_id for s in judged.slots][: len(any_spec.slots)] == [
         s.slot_id for s in any_spec.slots
     ]
@@ -271,13 +278,27 @@ def test_apply_judgements_writes_slots_only_for_first_hop_edges(any_spec: Scenar
     assert create_engine().simulate(judged, Stage.FINAL, 200).nodes
 
 
-def test_apply_judgements_refuses_a_foreign_map_or_a_judged_spec(cut_spec: ScenarioSpec) -> None:
+def test_apply_judgements_refuses_a_foreign_map_another_hub_or_a_judged_spec(
+    cut_spec: ScenarioSpec,
+) -> None:
     foreign = FAKE_MANIFEST.model_copy(update={"map_version": "jmap-0"})
     with pytest.raises(JudgementMismatchError, match="jmap-0"):
         apply_judgements(cut_spec, fake_judgement_set(cut_spec, manifest=foreign))
+    elsewhere = next(e for e in cut_spec.edges if e.src_id != cut_spec.shock.target_id)
+    other_hub = with_links(cut_spec, [judged_link(elsewhere.edge_id, effect(p_reach=0.5))])
+    with pytest.raises(JudgementMismatchError, match="does not start at msft"):
+        apply_judgements(cut_spec, other_hub)
     judged = apply_judgements(cut_spec, fake_judgement_set(cut_spec))
     with pytest.raises(JudgementMismatchError, match="already"):
         apply_judgements(judged, fake_judgement_set(cut_spec))
+    version = judged.spec_version + 1
+    later = with_hash(
+        judged.model_copy(
+            update={"spec_version": version, "spec_id": f"{judged.run_id}:s{version}"}
+        )
+    )
+    with pytest.raises(JudgementMismatchError, match="already"):
+        apply_judgements(later, fake_judgement_set(cut_spec))
 
 
 def test_theme_reading_that_keeps_the_mean_writes_nothing(cut_spec: ScenarioSpec) -> None:
@@ -288,3 +309,74 @@ def test_theme_reading_that_keeps_the_mean_writes_nothing(cut_spec: ScenarioSpec
     assert apply_judgements(cut_spec, found.model_copy(update={"links": [], "sector": kept})) == (
         cut_spec
     )
+
+
+def test_an_against_the_hub_reading_flips_the_theme_term(key_spec: ScenarioSpec) -> None:
+    reading = SectorJudgement(
+        call=SectorCall.AGAINST_HUB,
+        strength=SectorStrength.TYPICAL,
+        confidence=JudgeConfidence.HIGH,
+        rationale="The wider group is likely to move against {hub}.",
+    )
+    sector = JudgedSector(judgement=reading, effect=theme_effect(reading, 1))
+    found = fake_judgement_set(key_spec).model_copy(update={"links": [], "sector": sector})
+    judged = apply_judgements(key_spec, found)
+    slot = next(s for s in judged.slots if s.slot_id == str(THEME_GAIN))
+    assert slot.dist == Normal(kind=DistKind.NORMAL, params=NormalParams(mu=-1.0, sigma=0.15))
+    plain, flipped = mean_draws(compile_model(key_spec)), mean_draws(compile_model(judged))
+    assert flipped.theme_gain[0] == -1.0
+    assert plain.theme_gain[0] == 1.0
+
+
+def test_gain_leaves_the_demand_impulse_alone_and_reach_cuts_it(cut_spec: ScenarioSpec) -> None:
+    edge = first_hop_edges(cut_spec)[0]
+    plain = simulate_raw(cut_spec, RUNS, SEED).outcome.primary
+    gain_only = with_slots(cut_spec, link_slots(edge, judged_link(edge.edge_id, effect(1.0, 2.0))))
+    assert [s.kind for s in gain_only.slots[len(cut_spec.slots) :]] == [SlotKind.EDGE_GAIN]
+    gained = simulate_raw(gain_only, RUNS, SEED).outcome.primary
+    reached = simulate_raw(lowered(cut_spec, edge, 0.5, 2.0), RUNS, SEED).outcome.primary
+    assert np.array_equal(gained.demand, plain.demand)
+    assert np.any(draw(compile_model(gain_only), Streams(SEED), RUNS).gain != 1.0)
+    assert not np.array_equal(reached.demand, plain.demand)
+
+
+def node_timing(spec: ScenarioSpec, entity_id: str) -> tuple[LagClass, float]:
+    node = next(n for n in spec.nodes if n.entity.entity_id == entity_id)
+    return node.lag_class, node.onset_hours
+
+
+def test_only_route_edges_of_first_hop_companies_are_retimed(key_spec: ScenarioSpec) -> None:
+    drift = effect(gain=2.0, lag_class=LagClass.DRIFT)
+    links = [judged_link(e.edge_id, drift) for e in first_hop_edges(key_spec) if e.dst_id != "tsmc"]
+    msft = next(e for e in first_hop_edges(key_spec) if e.dst_id == "msft")
+    links = [link for link in links if link.judgement.edge_id != msft.edge_id]
+    links.append(judged_link(msft.edge_id, effect(lag_class=LagClass.NEXT_SESSION)))
+    judged = apply_judgements(key_spec, with_links(key_spec, links))
+    assert node_timing(judged, "msft") == (LagClass.NEXT_SESSION, DRIFT_ONSET[Calendar.US])
+    assert node_timing(judged, "mu") == (LagClass.DRIFT, DRIFT_ONSET[Calendar.US])
+    assert node_timing(judged, "tsmc") == node_timing(key_spec, "tsmc")
+    for node in key_spec.nodes:
+        if node.hop != 1:
+            assert node_timing(judged, node.entity.entity_id) == node_timing(
+                key_spec, node.entity.entity_id
+            )
+
+
+def test_a_company_with_two_hub_links_takes_its_route_link_timing() -> None:
+    links = [
+        ("nvda", "g0", EdgeType.SUPPLIER, 0.3, 30.0, 0.95),
+        ("nvda", "g0", EdgeType.RIVAL, 0.05, 30.0, 0.95),
+    ]
+    spec = fresh_spec(ShockClass.KEY_PERSON_DEPARTURE, graph_kb("nvda", [RoleClass.FOUNDRY], links))
+    route, other = sorted(
+        (e for e in spec.edges if e.dst_id == "g0"), key=lambda e: e.type != EdgeType.SUPPLIER
+    )
+    before = node_timing(spec, "g0")
+    assert before == (LagClass.IMMEDIATE, FAST_ONSET[Calendar.US])
+    drift = effect(gain=2.0, lag_class=LagClass.DRIFT)
+    off_route = apply_judgements(spec, with_links(spec, [judged_link(other.edge_id, drift)]))
+    assert node_timing(off_route, "g0") == before
+    next_session = effect(gain=2.0, lag_class=LagClass.NEXT_SESSION)
+    both = [judged_link(other.edge_id, drift), judged_link(route.edge_id, next_session)]
+    judged = apply_judgements(spec, with_links(spec, both))
+    assert node_timing(judged, "g0") == (LagClass.NEXT_SESSION, DRIFT_ONSET[Calendar.US])

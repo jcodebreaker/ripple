@@ -1,6 +1,7 @@
 import pytest
 
 from ripple_app.view.drivers import (
+    THEME_CONFIDENCE,
     THEME_LABEL,
     Term,
     node_drivers,
@@ -9,9 +10,10 @@ from ripple_app.view.drivers import (
 )
 from ripple_contracts.enums import Stage
 from ripple_contracts.models import ScenarioSpec
-from ripple_contracts.refs import MAGNITUDE, PRICED_IN
-from ripple_contracts.results import Contribution
+from ripple_contracts.refs import MAGNITUDE, PRICED_IN, THEME_GAIN
+from ripple_contracts.results import Contribution, ThemeTerm
 from ripple_engine import create_engine
+from ripple_testing.fake_judgement import fake_judgement_set
 
 
 def contributions(spec: ScenarioSpec, entity_id: str) -> list[Contribution]:
@@ -50,3 +52,18 @@ def test_summarise_weights_confidence_and_handles_zero() -> None:
     empty = summarise([Term(None, "a", 0.0, 0.6, ())], 0.2)
     assert empty.drivers == []
     assert empty.confidence == 0.2
+
+
+def test_the_theme_driver_cites_a_judged_theme_slot(key_spec: ScenarioSpec) -> None:
+    plain = term(key_spec, "tsmc", ThemeTerm(source="theme", value=1.0))
+    assert (plain.slot_id, plain.confidence, plain.evidence_ids) == (None, THEME_CONFIDENCE, ())
+    judged = create_engine().apply_judgements(key_spec, fake_judgement_set(key_spec))
+    slot = next(s for s in judged.slots if s.slot_id == str(THEME_GAIN))
+    cited = slot.model_copy(update={"evidence_ids": ["ev_theme"]})
+    spec = judged.model_copy(
+        update={"slots": [cited if s.slot_id == slot.slot_id else s for s in judged.slots]}
+    )
+    found = term(spec, "tsmc", ThemeTerm(source="theme", value=1.0))
+    assert found.slot_id == THEME_GAIN
+    assert found.label == THEME_LABEL
+    assert (found.confidence, found.evidence_ids) == (slot.confidence, ("ev_theme",))

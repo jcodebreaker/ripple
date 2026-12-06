@@ -28,6 +28,7 @@ from ripple_engine.sensitivity.diff import attribute, replay
 from ripple_engine.sensitivity.inputs import value_params
 from ripple_engine.simulate.quantiles import round_one
 from ripple_engine.spec.build import verify_hash, with_hash
+from ripple_engine.spec.judged import JudgementMismatchError
 from ripple_engine.spec.routes import link_score
 from ripple_engine.version import ENGINE_VERSION
 
@@ -43,6 +44,7 @@ __all__ = [
     "EngineError",
     "HubScenario",
     "InvalidSpecError",
+    "JudgementMismatchError",
     "MonteCarloEngine",
     "PlayerWording",
     "Points",

@@ -1,6 +1,6 @@
 from ripple_contracts.enums import SlotKind
 from ripple_contracts.models import ActionDef, Player, PolicyTable, ScenarioSpec, Slot
-from ripple_contracts.refs import EdgeSlot, parse_slot_ref
+from ripple_contracts.refs import EdgeSlot, ThemeSlot, parse_slot_ref
 from ripple_engine import InvalidSpecError, PlayerWording, TemplateWording, Wording
 
 SHOCK_KINDS = (SlotKind.PRICED_IN, SlotKind.SHOCK_MAGNITUDE, SlotKind.ANALOGUE_SET)
@@ -48,12 +48,28 @@ def _policy(table: PolicyTable, words: Wording) -> PolicyTable:
     return table.model_copy(update={"rows": rows})
 
 
+def _names(spec: ScenarioSpec) -> dict[str, str]:
+    return {n.entity.entity_id: n.entity.short_name for n in spec.nodes}
+
+
+def _edge_text(ref: EdgeSlot, words: Wording) -> str:
+    match ref.field:
+        case "exposure":
+            return words.exposure[ref.edge.type]
+        case "exists":
+            return words.exists
+        case "sign":
+            return words.sign
+        case "reach":
+            return words.reach
+        case "gain":
+            return words.gain
+
+
 def _edge_label(spec: ScenarioSpec, ref: EdgeSlot, words: Wording) -> str:
-    names = {n.entity.entity_id: n.entity.short_name for n in spec.nodes}
+    names = _names(spec)
     edge = ref.edge
-    src, dst = names[edge.src_id], names[edge.dst_id]
-    texts = {"exposure": words.exposure[edge.type], "exists": words.exists, "sign": words.sign}
-    return texts[ref.field].format(src=src, dst=dst)
+    return _edge_text(ref, words).format(src=names[edge.src_id], dst=names[edge.dst_id])
 
 
 def _shock_label(spec: ScenarioSpec, kind: SlotKind, words: Wording) -> str:
@@ -70,6 +86,8 @@ def _label(spec: ScenarioSpec, slot: Slot, players: dict[str, Player], words: Wo
     ref = parse_slot_ref(slot.slot_id)
     if isinstance(ref, EdgeSlot):
         return _edge_label(spec, ref, words)
+    if isinstance(ref, ThemeSlot):
+        return words.theme_gain.format(hub=_names(spec).get(spec.shock.target_id, "the company"))
     if slot.kind in SHOCK_KINDS:
         return _shock_label(spec, slot.kind, words)
     player = players.get(slot.subject_id)
