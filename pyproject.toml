@@ -3,6 +3,7 @@ name = "ripple"
 version = "0.1.0"
 description = "Market what-if research prototype: how a shock spreads through linked companies."
 readme = "README.md"
+license = "Apache-2.0"
 requires-python = "==3.12.*"
 dependencies = [
     "ripple-app",

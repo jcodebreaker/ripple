@@ -6,6 +6,7 @@ build-backend = "hatchling.build"
 name = "ripple-engine"
 version = "0.1.0"
 description = "Ripple simulation engine: scenario specs, Monte Carlo runs and snapshots."
+license = "Apache-2.0"
 requires-python = "==3.12.*"
 dependencies = [
     "ripple-contracts",

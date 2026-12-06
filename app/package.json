@@ -2,6 +2,7 @@
   "name": "ripple-web",
   "version": "0.1.0",
   "private": true,
+  "license": "Apache-2.0",
   "type": "module",
   "description": "Ripple web UI checks: lint and unit tests for the vanilla ES modules.",
   "engines": {

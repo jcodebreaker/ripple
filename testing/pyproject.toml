@@ -6,6 +6,7 @@ build-backend = "hatchling.build"
 name = "ripple-testing"
 version = "0.1.0"
 description = "Development only: fakes, fixtures, the fake-mode CLI and the golden harness."
+license = "Apache-2.0"
 requires-python = "==3.12.*"
 dependencies = [
     "ripple-app",

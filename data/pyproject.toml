@@ -6,6 +6,7 @@ build-backend = "hatchling.build"
 name = "ripple-data"
 version = "0.1.0"
 description = "Ripple knowledge base: SQLite store, price and filing sources, seed graph and kill test."
+license = "Apache-2.0"
 requires-python = "==3.12.*"
 dependencies = [
     "ripple-contracts",
