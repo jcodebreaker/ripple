@@ -3,13 +3,14 @@ from dataclasses import dataclass
 
 import numpy as np
 
+from ripple_contracts.enums import Window
 from ripple_contracts.models import EventRecord, ScenarioSpec, Shock
 from ripple_contracts.refs import ANALOGUES
+from ripple_contracts.registry import Template
 from ripple_engine.arrays import FloatArray
 from ripple_engine.kernels.base import Context, Moves
 from ripple_engine.params.draws import Draws
-from ripple_engine.params.registry import SizeRule, Template
-from ripple_engine.params.windows import WINDOW_SOURCES, Window
+from ripple_engine.params.windows import WINDOW_SOURCES
 from ripple_engine.units import PERCENT, TRADING_DAYS
 
 MIN_EVENTS = 3
@@ -102,7 +103,7 @@ def reaction_stats(spec: ScenarioSpec, gamma: float, kappa0: float) -> ReactionS
     return ReactionStats(windows=windows, n_events=len(analogues))
 
 
-def magnitude_scale(size: SizeRule, magnitude: FloatArray, m_ref: FloatArray) -> FloatArray:
+def magnitude_scale(size: str, magnitude: FloatArray, m_ref: FloatArray) -> FloatArray:
     if size == "unsized":
         return np.ones_like(magnitude)
     ratio = np.clip(magnitude / np.maximum(m_ref, 1e-12), SCALE_FLOOR, SCALE_CAP)

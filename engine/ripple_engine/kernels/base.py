@@ -1,9 +1,9 @@
 from dataclasses import dataclass
 
+from ripple_contracts.registry import Template
 from ripple_engine.arrays import FloatArray
 from ripple_engine.kernels.layout import Layout
 from ripple_engine.params.draws import Draws
-from ripple_engine.params.registry import Template
 
 
 @dataclass(frozen=True)

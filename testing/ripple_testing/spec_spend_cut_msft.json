@@ -2537,7 +2537,96 @@
       "label": "Day 30"
     }
   ],
+  "registry": {
+    "link_kinds": [
+      {
+        "id": "supplier",
+        "kappa": "kappa_supplier",
+        "sign": "same"
+      },
+      {
+        "id": "customer",
+        "kappa": "kappa_customer",
+        "sign": "same"
+      },
+      {
+        "id": "rival",
+        "kappa": "kappa_rival",
+        "sign": "from_input"
+      }
+    ],
+    "template": {
+      "id": "customer_spend_cut",
+      "hub": {
+        "reaction": "firm1",
+        "drift": "firm20"
+      },
+      "severity": "theme1",
+      "size": "relative",
+      "multiplier": "class_return_multiplier:customer_spend_cut",
+      "channels": [
+        {
+          "kind": "sector",
+          "rule": {
+            "rule": "own_draws",
+            "windows": {
+              "reaction": "theme1",
+              "drift": "theme20"
+            }
+          }
+        },
+        {
+          "kind": "links"
+        },
+        {
+          "kind": "demand",
+          "through": [
+            "supplier"
+          ]
+        }
+      ],
+      "player": {
+        "id": "peer_buyers",
+        "member_roles": [
+          "cloud_buyer"
+        ],
+        "buys_through": "supplier",
+        "into_origin": false,
+        "counter": {
+          "rule": "lift"
+        },
+        "base_rates": [
+          {
+            "bucket": "mild",
+            "probs": [
+              0.85,
+              0.1,
+              0.05
+            ]
+          },
+          {
+            "bucket": "moderate",
+            "probs": [
+              0.7,
+              0.2,
+              0.1
+            ]
+          },
+          {
+            "bucket": "severe",
+            "probs": [
+              0.5,
+              0.3,
+              0.2
+            ]
+          }
+        ],
+        "decision_hours": 48.0
+      }
+    },
+    "hops": 3
+  },
   "pipeline_version": "p1.0.0",
   "created_at": "2026-12-04T00:00:00Z",
-  "input_hash": "eba8af7f5dd9471c8662a7758b67d3612486908329117917ea55db93ee7500f3"
+  "input_hash": "9cada93002148b4afb7bd3d37116a9837fc3fc5dce03c88e1c4794d05b118bff"
 }

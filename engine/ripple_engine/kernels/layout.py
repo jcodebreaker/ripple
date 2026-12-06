@@ -3,7 +3,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from ripple_contracts.enums import EdgeType, LagClass
+from ripple_contracts.enums import LagClass
 from ripple_contracts.models import Edge, ScenarioSpec
 from ripple_engine.arrays import BoolArray, FloatArray, IntArray
 from ripple_engine.errors import InvalidSpecError
@@ -19,14 +19,14 @@ class Links:
     edges: tuple[Edge, ...]
     src: IntArray
     dst: IntArray
-    types: tuple[EdgeType, ...]
+    types: tuple[str, ...]
     scatter: FloatArray
 
     @property
     def n_nodes(self) -> int:
         return len(self.node_ids)
 
-    def of_kinds(self, *kinds: EdgeType) -> BoolArray:
+    def of_kinds(self, *kinds: str) -> BoolArray:
         return np.array([t in kinds for t in self.types], dtype=np.bool_)
 
     def from_hub(self) -> BoolArray:

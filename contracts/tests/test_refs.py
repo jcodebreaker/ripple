@@ -38,7 +38,7 @@ def test_slot_refs_round_trip(text: str, ref: object) -> None:
 
 @pytest.mark.parametrize(
     "text",
-    ["shock:size", "edge:nvda>tsmc:partner:exposure", "player:Peer:policy"],
+    ["shock:size", "edge:nvda>tsmc:Partner:exposure", "player:Peer:policy"],
 )
 def test_bad_slot_refs(text: str) -> None:
     assert parse_slot_ref(text) is None

@@ -110,10 +110,10 @@ def synthetic_closes(
     return closes
 
 
-def make_edge(src: str, dst: str, kind: EdgeType, exposure: float, p_exists: float) -> Edge:
-    sign = {EdgeType.SUPPLIER: 0.95, EdgeType.CUSTOMER: 0.85, EdgeType.RIVAL: 0.40}[kind]
+def make_edge(src: str, dst: str, kind: str, exposure: float, p_exists: float) -> Edge:
+    sign = {EdgeType.SUPPLIER: 0.95, EdgeType.CUSTOMER: 0.85, EdgeType.RIVAL: 0.40}[EdgeType(kind)]
     return Edge(
-        edge_id=f"{src}>{dst}:{kind.value}",
+        edge_id=f"{src}>{dst}:{kind}",
         src_id=src,
         dst_id=dst,
         type=kind,

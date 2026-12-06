@@ -8,7 +8,6 @@ from ripple_contracts.dists import Dist
 from ripple_contracts.enums import (
     Calendar,
     ClaimUnit,
-    EdgeType,
     EventSeries,
     EventWindow,
     ExposureBasis,
@@ -18,7 +17,6 @@ from ripple_contracts.enums import (
     ParamSource,
     ReviewStatus,
     RoleClass,
-    ShockClass,
     SlotKind,
     SourceTier,
     VerifierResult,
@@ -119,7 +117,7 @@ def edge_from(row: Row, evidence_ids: list[str]) -> Edge:
         edge_id=row["edge_id"],
         src_id=row["src_id"],
         dst_id=row["dst_id"],
-        type=EdgeType(row["type"]),
+        type=row["type"],
         exposure_kind=ExposureKind(row["exposure_kind"]),
         exposure_basis=ExposureBasis(row["exposure_basis"]),
         exposure_mean=row["exposure_mean"],
@@ -172,7 +170,7 @@ def event_from(row: Row, reactions: list[EventReaction]) -> EventRecord:
     features = json.loads(row["features_json"])
     return EventRecord(
         event_id=row["event_id"],
-        shock_class=ShockClass(row["shock_class"]),
+        shock_class=row["shock_class"],
         entity_id=row["entity_id"],
         yf_symbol=row["yf_symbol"],
         name=row["name"],

@@ -40,7 +40,7 @@ def build_graph(ids: list[str], edges: list[Edge], alpha: float) -> Graph:
             continue
         dst, src = index[edge.dst_id], index[edge.src_id]
         sign = 2.0 * edge.sign_prior - 1.0
-        strength[edge.type.value][dst, src] += sign * edge.p_exists * edge.exposure_mean**alpha
+        strength[str(edge.type)][dst, src] += sign * edge.p_exists * edge.exposure_mean**alpha
     return Graph(tuple(ids), index, strength)
 
 

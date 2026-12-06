@@ -1,119 +1,95 @@
-from dataclasses import dataclass
-from typing import Literal
+from pathlib import Path
 
-from ripple_contracts.enums import EdgeType, ShockClass
-from ripple_engine.errors import InvalidSpecError
-from ripple_engine.params.windows import Window
+from pydantic import Field, model_validator
 
-type SignRule = Literal["same", "from_input"]
-type SizeRule = Literal["unsized", "relative"]
-
-
-@dataclass(frozen=True)
-class LinkKind:
-    id: EdgeType
-    kappa: str
-    sign: SignRule
-
-
-@dataclass(frozen=True)
-class Windows:
-    reaction: Window
-    drift: Window
-
-
-@dataclass(frozen=True)
-class FollowHub:
-    pass
-
-
-@dataclass(frozen=True)
-class OwnDraws:
-    windows: Windows
-
-
-type SectorRule = FollowHub | OwnDraws
-
-
-@dataclass(frozen=True)
-class Lift:
-    pass
-
-
-@dataclass(frozen=True)
-class RivalBonus:
-    through: EdgeType
-
-
-type Counter = Lift | RivalBonus
-
-
-@dataclass(frozen=True)
-class PlayerRule:
-    buys_through: EdgeType
-    into_origin: bool
-    counter: Counter
-
-
-@dataclass(frozen=True)
-class Template:
-    hub: Windows
-    severity: Window
-    size: SizeRule
-    sector: SectorRule
-    demand_through: tuple[EdgeType, ...]
-    player: PlayerRule
-
-
-@dataclass(frozen=True)
-class Registry:
-    link_kinds: tuple[LinkKind, ...]
-    templates: dict[ShockClass, Template]
-    hops: int
-
-    def link_kind(self, kind: EdgeType) -> LinkKind:
-        for found in self.link_kinds:
-            if found.id == kind:
-                return found
-        raise InvalidSpecError(f"the registry has no link kind {kind}")
-
-    def template(self, shock_class: ShockClass) -> Template:
-        found = self.templates.get(shock_class)
-        if found is None:
-            raise InvalidSpecError(f"the registry has no template for {shock_class}")
-        return found
-
-
-FIRM = Windows(reaction=Window.FIRM_REACTION, drift=Window.FIRM_DRIFT)
-SECTOR = Windows(reaction=Window.SECTOR_REACTION, drift=Window.SECTOR_DRIFT)
-
-LEGACY = Registry(
-    link_kinds=(
-        LinkKind(id=EdgeType.SUPPLIER, kappa="kappa_supplier", sign="same"),
-        LinkKind(id=EdgeType.CUSTOMER, kappa="kappa_customer", sign="same"),
-        LinkKind(id=EdgeType.RIVAL, kappa="kappa_rival", sign="from_input"),
-    ),
-    templates={
-        ShockClass.KEY_PERSON_DEPARTURE: Template(
-            hub=FIRM,
-            severity=Window.FIRM_REACTION,
-            size="unsized",
-            sector=FollowHub(),
-            demand_through=(),
-            player=PlayerRule(
-                buys_through=EdgeType.SUPPLIER,
-                into_origin=True,
-                counter=RivalBonus(through=EdgeType.RIVAL),
-            ),
-        ),
-        ShockClass.CUSTOMER_SPEND_CUT: Template(
-            hub=FIRM,
-            severity=Window.SECTOR_REACTION,
-            size="relative",
-            sector=OwnDraws(windows=SECTOR),
-            demand_through=(EdgeType.SUPPLIER,),
-            player=PlayerRule(buys_through=EdgeType.SUPPLIER, into_origin=False, counter=Lift()),
-        ),
-    },
-    hops=3,
+from ripple_contracts.registry import (
+    DemandChannel,
+    FollowHub,
+    LinkKind,
+    LinksChannel,
+    OwnDraws,
+    Rule,
+    SectorChannel,
+    SpecRegistry,
+    Template,
+    check_registry,
 )
+from ripple_engine.errors import InvalidSpecError
+from ripple_engine.params.wording import TemplateWording, Wording
+
+REGISTRY_FILE = Path(__file__).with_name("registry.json")
+
+
+def link_kind(kinds: tuple[LinkKind, ...], kind: str) -> LinkKind:
+    for found in kinds:
+        if found.id == kind:
+            return found
+    raise InvalidSpecError(f"the registry has no link kind {kind}")
+
+
+def _wording_gaps(template: Template, wording: TemplateWording | None) -> list[str]:
+    if wording is None:
+        return [f"template {template.id}"]
+    gaps = []
+    if template.size == "relative" and wording.magnitude is None:
+        gaps.append(f"the size of {template.id}")
+    if template.player is not None and wording.player is None:
+        gaps.append(f"the player of {template.id}")
+    return gaps
+
+
+class Registry(Rule):
+    link_kinds: tuple[LinkKind, ...]
+    templates: tuple[Template, ...]
+    hops: int = Field(ge=1)
+    wording: Wording | None = None
+
+    @model_validator(mode="after")
+    def _worded(self) -> "Registry":
+        check_registry(self.link_kinds, self.templates)
+        if self.wording is None:
+            return self
+        gaps = [f"link kind {k.id}" for k in self.link_kinds if k.id not in self.wording.exposure]
+        for template in self.templates:
+            gaps.extend(_wording_gaps(template, self.wording.templates.get(template.id)))
+        if gaps:
+            raise ValueError(f"the registry has no wording for {', '.join(gaps)}")
+        return self
+
+    def link_kind(self, kind: str) -> LinkKind:
+        return link_kind(self.link_kinds, kind)
+
+    def template(self, template_id: str) -> Template:
+        for found in self.templates:
+            if found.id == template_id:
+                return found
+        raise InvalidSpecError(f"the registry has no template for {template_id}")
+
+    def for_shock(self, template_id: str) -> SpecRegistry:
+        template = self.template(template_id)
+        return SpecRegistry(link_kinds=self.link_kinds, template=template, hops=self.hops)
+
+    def words(self) -> Wording:
+        if self.wording is None:
+            raise InvalidSpecError("this registry has no wording, so it cannot build specs")
+        return self.wording
+
+
+def load_registry(path: Path) -> Registry:
+    return Registry.model_validate_json(path.read_text("utf-8"))
+
+
+SHIPPED_REGISTRY = load_registry(REGISTRY_FILE)
+
+
+def sector_rule(template: Template) -> FollowHub | OwnDraws | None:
+    found = [c.rule for c in template.channels if isinstance(c, SectorChannel)]
+    return found[0] if found else None
+
+
+def has_links(template: Template) -> bool:
+    return any(isinstance(c, LinksChannel) for c in template.channels)
+
+
+def demand_kinds(template: Template) -> tuple[str, ...]:
+    return tuple(k for c in template.channels if isinstance(c, DemandChannel) for k in c.through)

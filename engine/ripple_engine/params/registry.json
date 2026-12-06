@@ -1,0 +1,230 @@
+{
+  "hops": 3,
+  "link_kinds": [
+    {
+      "id": "supplier",
+      "kappa": "kappa_supplier",
+      "sign": "same"
+    },
+    {
+      "id": "customer",
+      "kappa": "kappa_customer",
+      "sign": "same"
+    },
+    {
+      "id": "rival",
+      "kappa": "kappa_rival",
+      "sign": "from_input"
+    }
+  ],
+  "templates": [
+    {
+      "id": "key_person_departure",
+      "hub": {
+        "reaction": "firm1",
+        "drift": "firm20"
+      },
+      "severity": "firm1",
+      "size": "unsized",
+      "multiplier": "class_return_multiplier:key_person_departure",
+      "channels": [
+        {
+          "kind": "sector",
+          "rule": {
+            "rule": "follow_hub"
+          }
+        },
+        {
+          "kind": "links"
+        }
+      ],
+      "player": {
+        "id": "peer_buyers",
+        "member_roles": [
+          "cloud_buyer",
+          "device_maker"
+        ],
+        "buys_through": "supplier",
+        "into_origin": true,
+        "counter": {
+          "rule": "rival_bonus",
+          "through": "rival"
+        },
+        "base_rates": [
+          {
+            "bucket": "mild",
+            "probs": [
+              0.85,
+              0.1,
+              0.05
+            ]
+          },
+          {
+            "bucket": "moderate",
+            "probs": [
+              0.7,
+              0.2,
+              0.1
+            ]
+          },
+          {
+            "bucket": "severe",
+            "probs": [
+              0.5,
+              0.3,
+              0.2
+            ]
+          }
+        ],
+        "decision_hours": 48.0
+      }
+    },
+    {
+      "id": "customer_spend_cut",
+      "hub": {
+        "reaction": "firm1",
+        "drift": "firm20"
+      },
+      "severity": "theme1",
+      "size": "relative",
+      "multiplier": "class_return_multiplier:customer_spend_cut",
+      "channels": [
+        {
+          "kind": "sector",
+          "rule": {
+            "rule": "own_draws",
+            "windows": {
+              "reaction": "theme1",
+              "drift": "theme20"
+            }
+          }
+        },
+        {
+          "kind": "links"
+        },
+        {
+          "kind": "demand",
+          "through": [
+            "supplier"
+          ]
+        }
+      ],
+      "player": {
+        "id": "peer_buyers",
+        "member_roles": [
+          "cloud_buyer"
+        ],
+        "buys_through": "supplier",
+        "into_origin": false,
+        "counter": {
+          "rule": "lift"
+        },
+        "base_rates": [
+          {
+            "bucket": "mild",
+            "probs": [
+              0.85,
+              0.1,
+              0.05
+            ]
+          },
+          {
+            "bucket": "moderate",
+            "probs": [
+              0.7,
+              0.2,
+              0.1
+            ]
+          },
+          {
+            "bucket": "severe",
+            "probs": [
+              0.5,
+              0.3,
+              0.2
+            ]
+          }
+        ],
+        "decision_hours": 48.0
+      }
+    }
+  ],
+  "wording": {
+    "exposure": {
+      "supplier": "Share of {dst} sales from {src}",
+      "customer": "Share of {dst} purchases from {src}",
+      "rival": "Product overlap of {dst} with {src}"
+    },
+    "exists": "Whether {src} and {dst} are linked",
+    "sign": "Whether {dst} moves with {src}",
+    "priced_in": "How much the market already expects",
+    "assumed": "{label} (assumed)",
+    "policy": "How {name} respond",
+    "precedent": "Base rate",
+    "rationales": {
+      "mild": "Orders are committed quarters ahead.",
+      "moderate": "Some buyers hedge their supply risk.",
+      "severe": "A long disruption invites second sourcing."
+    },
+    "templates": {
+      "key_person_departure": {
+        "analogues": "Past departures of company leaders",
+        "magnitude": null,
+        "player": {
+          "names": [
+            {
+              "when_role": "cloud_buyer",
+              "name": "Cloud buyers"
+            },
+            {
+              "when_role": null,
+              "name": "Big customers"
+            }
+          ],
+          "sees": "Risk to what they buy from {hub}.",
+          "actions": [
+            {
+              "label": "Keep orders steady",
+              "description": "No change to orders."
+            },
+            {
+              "label": "Slow some orders",
+              "description": "Each buyer cuts some purchases from the company."
+            },
+            {
+              "label": "Move orders to rivals",
+              "description": "Each buyer cuts purchases and shifts them to rivals."
+            }
+          ]
+        }
+      },
+      "customer_spend_cut": {
+        "analogues": "Past spending cuts by big buyers",
+        "magnitude": "Size of the spending cut",
+        "player": {
+          "names": [
+            {
+              "when_role": null,
+              "name": "Other cloud buyers"
+            }
+          ],
+          "sees": "{hub} pulling back, and what it says about demand.",
+          "actions": [
+            {
+              "label": "Keep spending plans",
+              "description": "No change to spending."
+            },
+            {
+              "label": "Follow with cuts",
+              "description": "Each buyer cuts some spending with its suppliers."
+            },
+            {
+              "label": "Step in",
+              "description": "Each buyer raises some spending with its suppliers."
+            }
+          ]
+        }
+      }
+    }
+  }
+}

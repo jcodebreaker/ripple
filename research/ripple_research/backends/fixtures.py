@@ -64,7 +64,7 @@ def load_manifest(directory: Path) -> Manifest:
         ) from error
 
 
-def find_scenario(root: Path, shock_class: ShockClass, target_id: str) -> Path | None:
+def find_scenario(root: Path, shock_class: str, target_id: str) -> Path | None:
     if not root.is_dir():
         return None
     for directory in sorted(p for p in root.iterdir() if (p / MANIFEST).is_file()):

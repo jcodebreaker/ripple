@@ -8,6 +8,7 @@ from ripple_engine.kernels.base import Context
 from ripple_engine.kernels.hub_reaction import hub_reaction, kept_share
 from ripple_engine.kernels.sector import sector_moves
 from ripple_engine.params.draws import Draws
+from ripple_engine.params.registry import has_links
 from ripple_engine.plan.model import Model
 
 
@@ -50,8 +51,9 @@ def primary(model: Model, given: Context, weights: FloatArray) -> Primary:
     demand = pass_through.demand_impulse(given)
     delta = draws.params.network.delta_hop
     tilde = pass_through.free_weights(layout, weights)
-    first = pass_through.from_hub(layout, weights, multiplier * hub.reaction) + demand
-    first_drift = pass_through.from_hub(layout, weights, multiplier * hub.drift)
+    carried = weights if has_links(model.template) else np.zeros_like(weights)
+    first = pass_through.from_hub(layout, carried, multiplier * hub.reaction) + demand
+    first_drift = pass_through.from_hub(layout, carried, multiplier * hub.drift)
     return Primary(
         r1=hub.reaction,
         drift=hub.drift,

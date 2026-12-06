@@ -1,3 +1,4 @@
+import json
 import shutil
 from datetime import UTC, date, datetime
 from pathlib import Path
@@ -5,13 +6,15 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
+from ripple_contracts.enums import ShockClass
 from ripple_contracts.errors import NotFoundError
 from ripple_contracts.models import Bar, Edge
 from ripple_data.doc_ids import make_document
-from ripple_data.errors import StorageConflictError, StorageError
+from ripple_data.errors import StaleSpecError, StorageConflictError, StorageError
 from ripple_data.kb.db import Database, connect
 from ripple_data.kb.edge_versions import is_visible
 from ripple_data.kb.store import SqliteKB
+from ripple_testing.factories import make_spec
 from ripple_testing.mini_kb import load_mini_kb
 
 TABLES = {
@@ -83,6 +86,31 @@ def test_bitemporal_history_survives_reopen(mini_sqlite: SqliteKB, tmp_path: Pat
     assert reopened.graph.has_version(new)
     assert not reopened.graph.has_version(new.model_copy(update={"valid_from": date(2001, 1, 1)}))
     reopened.close()
+
+
+def test_data_defined_kinds_round_trip(mini_sqlite: SqliteKB, tmp_path: Path) -> None:
+    old = mini_sqlite.edges_between(["nvda", "tsmc"])[0]
+    edge = old.model_copy(update={"type": "licensor", "edge_id": "nvda>tsmc:licensor"})
+    mini_sqlite.upsert_edge(Edge.model_validate(edge.model_dump()))
+    event = mini_sqlite.events(ShockClass.KEY_PERSON_DEPARTURE)[0]
+    outage = event.model_copy(update={"event_id": "evt_outage", "shock_class": "supplier_outage"})
+    mini_sqlite.add_event(outage)
+    mini_sqlite.close()
+    reopened = SqliteKB(tmp_path / "kb.db", tmp_path / "docs")
+    kinds = {e.edge_id: e.type for e in reopened.edges_between(["nvda", "tsmc"])}
+    assert kinds["nvda>tsmc:licensor"] == "licensor"
+    assert [e.event_id for e in reopened.events("supplier_outage")] == ["evt_outage"]
+    reopened.close()
+
+
+def test_a_spec_saved_by_an_older_version_fails_plainly(mini_sqlite: SqliteKB) -> None:
+    spec = make_spec()
+    mini_sqlite.save_spec(spec)
+    old = json.loads(spec.model_dump_json())
+    del old["registry"]
+    mini_sqlite.connection.execute("UPDATE spec_version SET spec_json = ?", (json.dumps(old),))
+    with pytest.raises(StaleSpecError, match="older version"):
+        mini_sqlite.load_spec(spec.run_id)
 
 
 def test_upsert_requires_stored_claims(mini_sqlite: SqliteKB) -> None:

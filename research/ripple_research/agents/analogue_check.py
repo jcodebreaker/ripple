@@ -2,7 +2,7 @@ import hashlib
 from dataclasses import dataclass
 from datetime import date
 
-from ripple_contracts.enums import ClaimUnit, ShockClass, SlotKind, VerifierResult
+from ripple_contracts.enums import ClaimUnit, SlotKind, VerifierResult
 from ripple_contracts.errors import RippleError
 from ripple_contracts.evidence import find_span, scored_evidence
 from ripple_contracts.hashing import claim_id
@@ -64,7 +64,7 @@ def source_filers(source: Source, entity: Entity) -> set[str]:
     return document_filers(source.document, [entity])
 
 
-def event_id(symbol: str, event_date: str, shock_class: ShockClass) -> str:
+def event_id(symbol: str, event_date: str, shock_class: str) -> str:
     key = f"{shock_class}:{symbol.upper()}:{event_date}"
     return "evt_rs_" + hashlib.sha256(key.encode()).hexdigest()[:12]
 
@@ -85,8 +85,8 @@ def _company(
     return None, symbol
 
 
-def _features(shock_class: ShockClass, proposed: ProposedEvent) -> dict[str, str]:
-    allowed = FEATURE_VALUES[shock_class]
+def _features(shock_class: str, proposed: ProposedEvent) -> dict[str, str]:
+    allowed = FEATURE_VALUES.get(shock_class, {})
     return {t.key: t.value for t in proposed.features if t.value in allowed.get(t.key, ())}
 
 

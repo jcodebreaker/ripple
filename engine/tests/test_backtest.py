@@ -1,5 +1,6 @@
 from collections.abc import Callable
 from dataclasses import replace
+from typing import Literal
 
 import numpy as np
 import pytest
@@ -20,7 +21,7 @@ from ripple_engine.errors import InvalidSpecError
 from ripple_engine.kernels import pass_through
 from ripple_engine.kernels.sector import sector_exposure
 from ripple_engine.params.draws import Draws
-from ripple_engine.params.registry import LEGACY, SignRule
+from ripple_engine.params.registry import SHIPPED_REGISTRY
 from ripple_engine.plan.model import Model, compile_model
 from ripple_engine.plan.sampling import mean_draws
 from ripple_engine.simulate.run import channel_context, primary
@@ -41,9 +42,13 @@ MOVE = -4.0
 BOTH: tuple[Channel, ...] = ("sector", "links")
 
 
-def _arm(sign: SignRule = "from_input", hops: int = 2, channels: tuple[Channel, ...] = BOTH) -> Arm:
+def _arm(
+    sign: Literal["same", "from_input"] = "from_input",
+    hops: int = 2,
+    channels: tuple[Channel, ...] = BOTH,
+) -> Arm:
     kinds = tuple(LinkKind(id=k, kappa=f"kappa_{k}", sign=sign) for k in KAPPA)
-    registry = Registry(link_kinds=kinds, templates={}, hops=hops)
+    registry = Registry(link_kinds=kinds, templates=(), hops=hops)
     return Arm(registry=registry, channels=tuple(c for c in BOTH if c in channels))
 
 
@@ -64,7 +69,8 @@ def _values(arm: Arm, points: Points | None = None) -> FloatArray:
 def _point_draws(model: Model, draws: Draws) -> Draws:
     edges = model.layout.edges
     signs = [
-        1.0 if LEGACY.link_kind(e.type).sign == "same" else 2.0 * e.sign_prior - 1.0 for e in edges
+        1.0 if SHIPPED_REGISTRY.link_kind(e.type).sign == "same" else 2.0 * e.sign_prior - 1.0
+        for e in edges
     ]
     network = replace(draws.params.network, multiplier=np.ones(1))
     return replace(
@@ -77,7 +83,7 @@ def _point_draws(model: Model, draws: Draws) -> Draws:
 
 
 def test_evaluate_is_the_products_sector_and_link_moves(key_spec: ScenarioSpec) -> None:
-    model = compile_model(key_spec, LEGACY)
+    model = compile_model(key_spec)
     draws = _point_draws(model, mean_draws(model))
     layout, network = model.layout, draws.params.network
     shock = primary(model, channel_context(model, draws), pass_through.edge_weights(layout, draws))
@@ -88,11 +94,11 @@ def test_evaluate_is_the_products_sector_and_link_moves(key_spec: ScenarioSpec) 
     scenario = HubScenario(
         layout.node_ids, hub, layout.edges, names, layout.beta_theme[rows], float(shock.r1[0])
     )
-    kappas = {k.kappa: network.kappas[k.id] for k in LEGACY.link_kinds}
+    kappas = {k.kappa: network.kappas[k.id] for k in SHIPPED_REGISTRY.link_kinds}
     points = Points(
         kappas, draws.params.reaction.phi, float(network.alpha[0]), float(network.delta_hop[0])
     )
-    arm = Arm(registry=LEGACY, channels=BOTH)
+    arm = Arm(registry=SHIPPED_REGISTRY, channels=BOTH)
     found = compile_scenario(scenario, arm).evaluate(points)
     betas = sector_exposure(layout.beta_theme, layout.hub)[None, :]
     assert np.array_equal(found, (betas * shock.f1[:, None] + shock.g)[:, rows])
@@ -144,7 +150,7 @@ def test_a_relabelling_reads_each_row_at_its_preimage() -> None:
 def test_bad_arms_scenarios_points_and_relabellings_are_refused() -> None:
     compiled = compile_scenario(_scenario(), _arm())
     kinds = tuple(k for k in _arm().registry.link_kinds if k.id != RIVAL)
-    narrow = Arm(registry=Registry(link_kinds=kinds, templates={}, hops=2), channels=BOTH)
+    narrow = Arm(registry=Registry(link_kinds=kinds, templates=(), hops=2), channels=BOTH)
     moved = compiled.relabel([{"h": "a", "a": "h"}])
     refused: list[tuple[Callable[[], object], str]] = [
         (lambda: compile_scenario(_scenario(), _arm(channels=())), "channel"),

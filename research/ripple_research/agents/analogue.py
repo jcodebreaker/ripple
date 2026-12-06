@@ -7,7 +7,7 @@ from ripple_research.schemas import AnalogueBatch
 from ripple_research.state.context import RunContext
 
 ANALOGUE_TOOLS = ("event_db_query", "edgar_search", "edgar_fetch")
-FEATURE_VALUES: dict[ShockClass, dict[str, tuple[str, ...]]] = {
+FEATURE_VALUES: dict[str, dict[str, tuple[str, ...]]] = {
     ShockClass.KEY_PERSON_DEPARTURE: {
         "onset": ("sudden", "planned"),
         "successor": ("insider", "outsider", "unnamed"),
@@ -20,9 +20,8 @@ FEATURE_VALUES: dict[ShockClass, dict[str, tuple[str, ...]]] = {
 def analogue_brief(context: RunContext, task: AgentTask) -> str:
     spec = context.working_spec()
     shock = spec.shock
-    features = "\n".join(
-        f"- {key}: {', '.join(values)}" for key, values in FEATURE_VALUES[shock.shock_class].items()
-    )
+    allowed = FEATURE_VALUES.get(shock.shock_class, {})
+    features = "\n".join(f"- {key}: {', '.join(values)}" for key, values in allowed.items())
     known = (
         "\n".join(f"- {e.name} ({e.yf_symbol}) on {e.event_date}" for e in spec.events) or "- none"
     )

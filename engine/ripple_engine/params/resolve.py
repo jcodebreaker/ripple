@@ -2,12 +2,11 @@ from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 
 from ripple_contracts.dists import Dist
-from ripple_contracts.enums import EdgeType
 from ripple_contracts.models import ModelParam, Shock
+from ripple_contracts.registry import SpecRegistry
 from ripple_engine.errors import InvalidSpecError
 from ripple_engine.params import dists
 from ripple_engine.params.priors import PHI_PREFIX, POOLED_PHI, THEME_VOL
-from ripple_engine.params.registry import LinkKind
 
 DELTA_HOP_RANGE = (0.1, 0.9)
 
@@ -22,7 +21,7 @@ class Param:
 
 @dataclass(frozen=True)
 class Network[T]:
-    kappas: dict[EdgeType, T]
+    kappas: dict[str, T]
     alpha: T
     delta_hop: T
     kappa_rev: T
@@ -122,13 +121,13 @@ class _Table:
         return Param(name=name, dist=found.dist, truncated=truncated, clip=clip)
 
 
-def _network(table: _Table, shock: Shock, link_kinds: tuple[LinkKind, ...]) -> Network[Param]:
+def _network(table: _Table, rules: SpecRegistry) -> Network[Param]:
     return Network(
-        kappas={k.id: table.param(k.kappa, truncated=True) for k in link_kinds},
+        kappas={k.id: table.param(k.kappa, truncated=True) for k in rules.link_kinds},
         alpha=table.param("exposure_alpha"),
         delta_hop=table.param("delta_hop", clip=DELTA_HOP_RANGE),
         kappa_rev=table.param("kappa_rev"),
-        multiplier=table.param(f"class_return_multiplier:{shock.shock_class}"),
+        multiplier=table.param(rules.template.multiplier),
     )
 
 
@@ -141,13 +140,13 @@ def _reaction(table: _Table, shock: Shock) -> Reaction[Param]:
     )
 
 
-def _kernels(table: _Table, shock: Shock, link_kinds: tuple[LinkKind, ...]) -> Kernels[Param]:
+def _kernels(table: _Table, shock: Shock, rules: SpecRegistry) -> Kernels[Param]:
     def named(*names: str) -> tuple[Param, Param, Param]:
         first, second, third = (table.param(n) for n in names)
         return first, second, third
 
     return Kernels(
-        network=_network(table, shock, link_kinds),
+        network=_network(table, rules),
         reaction=_reaction(table, shock),
         timing=Timing(
             tau=named("tau_immediate_h", "tau_next_session_h", "tau_drift_h"),
@@ -161,9 +160,9 @@ def _kernels(table: _Table, shock: Shock, link_kinds: tuple[LinkKind, ...]) -> K
     )
 
 
-def _parameters(table: _Table, shock: Shock, link_kinds: tuple[LinkKind, ...]) -> Parameters:
+def _parameters(table: _Table, shock: Shock, rules: SpecRegistry) -> Parameters:
     return Parameters(
-        kernels=_kernels(table, shock, link_kinds),
+        kernels=_kernels(table, shock, rules),
         calibration=Calibration(
             kernel_gamma=table.param("kernel_gamma"),
             shrink_kappa0=table.param("shrink_kappa0"),
@@ -172,10 +171,8 @@ def _parameters(table: _Table, shock: Shock, link_kinds: tuple[LinkKind, ...]) -
     )
 
 
-def resolve(
-    params: Iterable[ModelParam], shock: Shock, link_kinds: tuple[LinkKind, ...]
-) -> Parameters:
-    return _parameters(_Table({p.name: p for p in params}), shock, link_kinds)
+def resolve(params: Iterable[ModelParam], shock: Shock, rules: SpecRegistry) -> Parameters:
+    return _parameters(_Table({p.name: p for p in params}), shock, rules)
 
 
 def calibration_means(parameters: Parameters) -> Calibration[float]:

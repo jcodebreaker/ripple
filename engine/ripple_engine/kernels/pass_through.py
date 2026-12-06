@@ -2,16 +2,16 @@ from collections.abc import Mapping
 
 import numpy as np
 
-from ripple_contracts.enums import EdgeType
 from ripple_engine.arrays import BoolArray, FloatArray
 from ripple_engine.errors import InvalidSpecError
 from ripple_engine.kernels.base import Context
 from ripple_engine.kernels.layout import Layout, Links
 from ripple_engine.params.draws import Draws
+from ripple_engine.params.registry import demand_kinds
 from ripple_engine.units import PERCENT
 
 
-def kind_matrix(links: Links, values: Mapping[EdgeType, FloatArray], n: int) -> FloatArray:
+def kind_matrix(links: Links, values: Mapping[str, FloatArray], n: int) -> FloatArray:
     kappa = np.zeros((n, len(links.edges)))
     for kind, value in values.items():
         kappa[:, links.of_kinds(kind)] = value[:, None]
@@ -63,7 +63,7 @@ def from_hub(layout: Links, weights: FloatArray, impulse: FloatArray) -> FloatAr
 
 def demand_impulse(context: Context) -> FloatArray:
     layout, draws = context.layout, context.draws
-    mask = layout.from_hub() & layout.of_kinds(*context.template.demand_through)
+    mask = layout.from_hub() & layout.of_kinds(*demand_kinds(context.template))
     return masked(-context.base * draws.magnitude[:, None], mask) @ layout.scatter
 
 

@@ -5,6 +5,7 @@ from typing import Literal
 import numpy as np
 
 from ripple_contracts.models import Edge
+from ripple_contracts.registry import LinkKind
 from ripple_engine.arrays import FloatArray, IntArray
 from ripple_engine.errors import InvalidSpecError
 from ripple_engine.kernels.hub_reaction import observed_move
@@ -17,7 +18,7 @@ from ripple_engine.kernels.pass_through import (
     propagate,
 )
 from ripple_engine.kernels.sector import followed, sector_exposure
-from ripple_engine.params.registry import LinkKind, Registry
+from ripple_engine.params.registry import Registry
 
 __all__ = [
     "Arm",

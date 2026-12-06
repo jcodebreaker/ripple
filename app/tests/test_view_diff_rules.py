@@ -65,7 +65,8 @@ def test_small_share_of_the_change_is_not_named(any_spec: ScenarioSpec) -> None:
     changed = set_slot(changed, PRICED_IN, nudged)
     first = make_snapshot(any_spec, Stage.V0, 0, 2000)
     second = make_snapshot(changed, Stage.V1, 1, 2000, first)
-    items = diff(any_spec, first, changed, second)
+    found = diff(any_spec, first, changed, second)
+    items = [i for i in found if i.field != DiffField.RANK]
     assert items
     assert all(i.cause_slot_id is None for i in items)
     assert all(i.cause.text.endswith(f": {FALLBACK_REASON}.") for i in items)

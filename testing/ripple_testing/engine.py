@@ -20,7 +20,7 @@ from ripple_contracts.models import Edge, Entity, MarketState, ScenarioSpec, Slo
 from ripple_contracts.refs import EdgeSlot, SlotRef, parse_slot_ref
 from ripple_engine.arrays import FloatArray
 from ripple_engine.params.draws import Streams
-from ripple_engine.params.registry import LEGACY
+from ripple_engine.params.registry import SHIPPED_REGISTRY
 from ripple_engine.plan.model import Model, compile_model
 from ripple_engine.plan.sampling import draw
 from ripple_engine.sensitivity.coverage import shock_fixed
@@ -31,7 +31,7 @@ from ripple_testing import InMemoryKB, make_shock
 from ripple_testing.mini_kb import MiniKBData, load_mini_kb
 
 RUN_ID = "run_000000000001"
-KAPPAS = tuple(kind.kappa for kind in LEGACY.link_kinds)
+KAPPAS = tuple(kind.kappa for kind in SHIPPED_REGISTRY.link_kinds)
 
 type Link = tuple[str, str, EdgeType, float, float, float]
 ROLES = tuple(RoleClass)
@@ -186,7 +186,7 @@ def point(value: float) -> Dist:
 
 
 def fresh_spec(shock_class: ShockClass, kb: InMemoryKB | None = None) -> ScenarioSpec:
-    return build_spec(make_shock(shock_class), kb or InMemoryKB(), RUN_ID, LEGACY)
+    return build_spec(make_shock(shock_class), kb or InMemoryKB(), RUN_ID, SHIPPED_REGISTRY)
 
 
 @dataclass(frozen=True)
@@ -197,7 +197,7 @@ class Simulated:
 
 
 def simulate_raw(spec: ScenarioSpec, n_runs: int, seed: int) -> Simulated:
-    model = compile_model(spec, LEGACY)
+    model = compile_model(spec)
     outcome = run(model, draw(model, Streams(seed), n_runs))
     return Simulated(model=model, outcome=outcome, final=final_effect(model, outcome))
 
@@ -209,7 +209,7 @@ def few_events(spec: ScenarioSpec, count: int) -> ScenarioSpec:
 def edge_component(
     spec: ScenarioSpec, edge_id: str, entity_id: str, n_runs: int, seed: int
 ) -> FloatArray:
-    model = compile_model(spec, LEGACY)
+    model = compile_model(spec)
     draws = shock_fixed(model, draw(model, Streams(seed), n_runs))
     column = [e.edge_id for e in model.layout.edges].index(edge_id)
     exists = draws.exists.copy()

@@ -38,11 +38,12 @@ from ripple_contracts.models import (
 from ripple_contracts.protocols import KnowledgeBase
 from ripple_contracts.refs import ANALOGUES, MAGNITUDE, PRICED_IN, EdgeField, EdgeSlot
 from ripple_engine.params.priors import prior_params
+from ripple_engine.params.registry import SHIPPED_REGISTRY
 from ripple_testing.fake_players import build_player, policy_slot
 
 FAST_ONSET = {Calendar.US: 0.05, Calendar.JP: 2.5, Calendar.KR: 2.5, Calendar.TW: 3.5}
 DRIFT_ONSET = {Calendar.US: 17.0, Calendar.JP: 26.5, Calendar.KR: 26.5, Calendar.TW: 27.5}
-EXPOSURE_LABELS = {
+EXPOSURE_LABELS: dict[str, str] = {
     EdgeType.SUPPLIER: "Share of {dst} sales from {src}",
     EdgeType.CUSTOMER: "Share of {dst} purchases from {src}",
     EdgeType.RIVAL: "Product overlap of {dst} with {src}",
@@ -209,6 +210,7 @@ def build_fake_spec(shock: Shock, kb: KnowledgeBase, run_id: str) -> ScenarioSpe
         events=events,
         players=[] if player is None else [player],
         grid=scenario_grid(),
+        registry=SHIPPED_REGISTRY.for_shock(shock.shock_class),
         pipeline_version=PIPELINE_VERSION,
         created_at=datetime.combine(shock.as_of, time(), tzinfo=UTC),
         input_hash="",

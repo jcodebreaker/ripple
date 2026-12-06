@@ -2,7 +2,6 @@ import sqlite3
 from datetime import date
 from pathlib import Path
 
-from ripple_contracts.enums import ShockClass
 from ripple_contracts.models import (
     Claim,
     Document,
@@ -66,7 +65,7 @@ class SqliteKB:
     def theme_vol_daily(self) -> float:
         return self.market.theme_vol_daily()
 
-    def events(self, shock_class: ShockClass) -> list[EventRecord]:
+    def events(self, shock_class: str) -> list[EventRecord]:
         return self.event_store.events(shock_class)
 
     def add_event(self, event: EventRecord) -> EventRecord:

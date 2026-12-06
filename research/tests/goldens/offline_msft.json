@@ -17,14 +17,14 @@
  "ledger": [
   {
    "branch_probs": {
-    "counter": 0.0893,
-    "hold": 0.6744,
-    "trim": 0.2363
+    "counter": 0.0882,
+    "hold": 0.6732,
+    "trim": 0.2386
    },
    "created_at": "2026-12-04T14:00:00Z",
    "engine_version": "0.1.0",
-   "entry_hash": "79105b0cc7dec0f3f488d6637f8e853f7d82aa5ada40c35eff6e9f67417b5392",
-   "ledger_id": "led_79105b0cc7de",
+   "entry_hash": "a44c36b7388589df8cd1886fe58fe80ee97804b02afe4c38f8adc94cbc8dea7c",
+   "ledger_id": "led_a44c36b73885",
    "model_cutoffs": {
     "claude-haiku-5-5": "unknown",
     "claude-opus-5-5": "2026-06",
@@ -40,333 +40,333 @@
    },
    "nodes": [
     {
-     "effect_p50": -2.191502,
+     "effect_p50": -2.18988,
      "entity_id": "msft",
-     "total_p05": -5.140028,
-     "total_p10": -4.415319,
-     "total_p50": -2.185764,
-     "total_p90": -0.013814,
-     "total_p95": 0.726717,
+     "total_p05": -5.126025,
+     "total_p10": -4.389159,
+     "total_p50": -2.173269,
+     "total_p90": 0.0063,
+     "total_p95": 0.755729,
      "us_sessions": 1
     },
     {
-     "effect_p50": -7.630362,
-     "entity_id": "nvda",
-     "total_p05": -16.357315,
-     "total_p10": -14.055817,
-     "total_p50": -7.818975,
-     "total_p90": -2.812013,
-     "total_p95": -1.425879,
-     "us_sessions": 1
-    },
-    {
-     "effect_p50": -7.685368,
-     "entity_id": "anet",
-     "total_p05": -17.407004,
-     "total_p10": -14.536787,
-     "total_p50": -7.815273,
-     "total_p90": -3.202486,
-     "total_p95": -2.000367,
-     "us_sessions": 1
-    },
-    {
-     "effect_p50": -4.901668,
+     "effect_p50": -4.907767,
      "entity_id": "amd",
-     "total_p05": -11.669036,
-     "total_p10": -9.950705,
-     "total_p50": -4.976738,
-     "total_p90": -0.663641,
-     "total_p95": 0.616059,
+     "total_p05": -11.61562,
+     "total_p10": -9.97134,
+     "total_p50": -5.003198,
+     "total_p90": -0.594056,
+     "total_p95": 0.722849,
      "us_sessions": 1
     },
     {
-     "effect_p50": -0.199651,
-     "entity_id": "smci",
-     "total_p05": -6.665357,
-     "total_p10": -5.289604,
-     "total_p50": -0.218295,
-     "total_p90": 4.901391,
-     "total_p95": 6.366374,
+     "effect_p50": -7.668567,
+     "entity_id": "anet",
+     "total_p05": -17.121782,
+     "total_p10": -14.618966,
+     "total_p50": -7.86274,
+     "total_p90": -3.195344,
+     "total_p95": -2.020914,
      "us_sessions": 1
     },
     {
-     "effect_p50": -3.843217,
+     "effect_p50": -7.654877,
+     "entity_id": "nvda",
+     "total_p05": -16.449401,
+     "total_p10": -13.995462,
+     "total_p50": -7.807369,
+     "total_p90": -2.8768,
+     "total_p95": -1.511052,
+     "us_sessions": 1
+    },
+    {
+     "effect_p50": -3.856505,
      "entity_id": "vrt",
-     "total_p05": -9.807949,
-     "total_p10": -8.399727,
-     "total_p50": -3.966442,
-     "total_p90": 0.088557,
-     "total_p95": 1.205459,
+     "total_p05": -9.695855,
+     "total_p10": -8.382266,
+     "total_p50": -4.018677,
+     "total_p90": -0.046828,
+     "total_p95": 1.121055,
      "us_sessions": 1
     },
     {
-     "effect_p50": -0.1574,
+     "effect_p50": -0.113558,
+     "entity_id": "avgo",
+     "total_p05": -3.053876,
+     "total_p10": -2.426336,
+     "total_p50": -0.123478,
+     "total_p90": 2.186265,
+     "total_p95": 2.82525,
+     "us_sessions": 1
+    },
+    {
+     "effect_p50": -0.062346,
+     "entity_id": "meta",
+     "total_p05": -2.745694,
+     "total_p10": -2.159741,
+     "total_p50": -0.053035,
+     "total_p90": 2.008726,
+     "total_p95": 2.54731,
+     "us_sessions": 1
+    },
+    {
+     "effect_p50": -0.159307,
      "entity_id": "mu",
-     "total_p05": -3.816112,
-     "total_p10": -2.984981,
-     "total_p50": -0.176136,
-     "total_p90": 2.653137,
-     "total_p95": 3.458819,
+     "total_p05": -3.969184,
+     "total_p10": -3.057915,
+     "total_p50": -0.227683,
+     "total_p90": 2.590926,
+     "total_p95": 3.355286,
      "us_sessions": 1
     },
     {
      "effect_p50": 0.0,
      "entity_id": "skhynix",
-     "total_p05": -3.304161,
-     "total_p10": -2.570444,
-     "total_p50": -0.014343,
-     "total_p90": 2.533605,
-     "total_p95": 3.272589,
+     "total_p05": -3.328072,
+     "total_p10": -2.599959,
+     "total_p50": 0.005156,
+     "total_p90": 2.513648,
+     "total_p95": 3.292939,
      "us_sessions": 1
     },
     {
-     "effect_p50": -0.138968,
-     "entity_id": "tsmc",
-     "total_p05": -2.461157,
-     "total_p10": -1.922536,
-     "total_p50": -0.142426,
-     "total_p90": 1.662788,
-     "total_p95": 2.153711,
-     "us_sessions": 1
-    },
-    {
-     "effect_p50": -0.112046,
-     "entity_id": "avgo",
-     "total_p05": -3.131342,
-     "total_p10": -2.470889,
-     "total_p50": -0.184209,
-     "total_p90": 2.14423,
-     "total_p95": 2.803707,
-     "us_sessions": 1
-    },
-    {
-     "effect_p50": -0.061873,
-     "entity_id": "meta",
-     "total_p05": -2.674443,
-     "total_p10": -2.111876,
-     "total_p50": -0.077404,
-     "total_p90": 1.983522,
-     "total_p95": 2.563498,
-     "us_sessions": 1
-    },
-    {
-     "effect_p50": -3.713017,
-     "entity_id": "msft",
-     "total_p05": -10.225015,
-     "total_p10": -8.555793,
-     "total_p50": -3.67612,
-     "total_p90": 1.079911,
-     "total_p95": 2.580005,
-     "us_sessions": 5
-    },
-    {
-     "effect_p50": -10.023376,
-     "entity_id": "nvda",
-     "total_p05": -23.321105,
-     "total_p10": -20.081931,
-     "total_p50": -10.086629,
-     "total_p90": -0.878483,
-     "total_p95": 1.959726,
-     "us_sessions": 5
-    },
-    {
-     "effect_p50": -9.13551,
-     "entity_id": "anet",
-     "total_p05": -21.477675,
-     "total_p10": -18.323181,
-     "total_p50": -9.389868,
-     "total_p90": -1.551376,
-     "total_p95": 0.642575,
-     "us_sessions": 5
-    },
-    {
-     "effect_p50": -6.834896,
-     "entity_id": "amd",
-     "total_p05": -19.206947,
-     "total_p10": -16.300692,
-     "total_p50": -6.883784,
-     "total_p90": 2.457759,
-     "total_p95": 5.21634,
-     "us_sessions": 5
-    },
-    {
-     "effect_p50": -5.515704,
+     "effect_p50": -0.201406,
      "entity_id": "smci",
-     "total_p05": -22.961522,
-     "total_p10": -18.966947,
-     "total_p50": -5.432135,
-     "total_p90": 8.062639,
-     "total_p95": 11.668178,
-     "us_sessions": 5
+     "total_p05": -6.714579,
+     "total_p10": -5.395324,
+     "total_p50": -0.223657,
+     "total_p90": 4.826298,
+     "total_p95": 6.336192,
+     "us_sessions": 1
     },
     {
-     "effect_p50": -5.248414,
-     "entity_id": "vrt",
-     "total_p05": -16.591775,
-     "total_p10": -13.918331,
-     "total_p50": -5.270198,
-     "total_p90": 2.922826,
-     "total_p95": 5.424953,
-     "us_sessions": 5
-    },
-    {
-     "effect_p50": -4.358289,
-     "entity_id": "mu",
-     "total_p05": -15.071045,
-     "total_p10": -12.491302,
-     "total_p50": -4.32081,
-     "total_p90": 3.660225,
-     "total_p95": 6.2042,
-     "us_sessions": 5
-    },
-    {
-     "effect_p50": -4.320381,
-     "entity_id": "skhynix",
-     "total_p05": -14.149614,
-     "total_p10": -11.994271,
-     "total_p50": -4.469181,
-     "total_p90": 3.097956,
-     "total_p95": 5.412177,
-     "us_sessions": 5
-    },
-    {
-     "effect_p50": -3.7946,
+     "effect_p50": -0.140524,
      "entity_id": "tsmc",
-     "total_p05": -11.559711,
-     "total_p10": -9.639559,
-     "total_p50": -3.798362,
-     "total_p90": 1.975535,
-     "total_p95": 3.906769,
-     "us_sessions": 5
+     "total_p05": -2.497638,
+     "total_p10": -1.957438,
+     "total_p50": -0.183058,
+     "total_p90": 1.607296,
+     "total_p95": 2.13989,
+     "us_sessions": 1
     },
     {
-     "effect_p50": -3.536125,
-     "entity_id": "avgo",
-     "total_p05": -13.129215,
-     "total_p10": -10.803412,
-     "total_p50": -3.587685,
-     "total_p90": 3.34882,
-     "total_p95": 5.328515,
-     "us_sessions": 5
-    },
-    {
-     "effect_p50": -1.774439,
-     "entity_id": "meta",
-     "total_p05": -8.468335,
-     "total_p10": -6.973717,
-     "total_p50": -1.79001,
-     "total_p90": 3.251363,
-     "total_p95": 4.749242,
-     "us_sessions": 5
-    },
-    {
-     "effect_p50": -5.565303,
+     "effect_p50": -3.70965,
      "entity_id": "msft",
-     "total_p05": -18.493965,
-     "total_p10": -15.218812,
-     "total_p50": -5.608054,
-     "total_p90": 3.978298,
-     "total_p95": 7.029854,
-     "us_sessions": 21
+     "total_p05": -10.272516,
+     "total_p10": -8.681459,
+     "total_p50": -3.699516,
+     "total_p90": 1.152296,
+     "total_p95": 2.676014,
+     "us_sessions": 5
     },
     {
-     "effect_p50": -12.557756,
-     "entity_id": "nvda",
-     "total_p05": -36.252805,
-     "total_p10": -30.377458,
-     "total_p50": -12.728943,
-     "total_p90": 4.730168,
-     "total_p95": 10.426122,
-     "us_sessions": 21
-    },
-    {
-     "effect_p50": -10.858324,
-     "entity_id": "anet",
-     "total_p05": -30.331761,
-     "total_p10": -25.914022,
-     "total_p50": -11.292333,
-     "total_p90": 3.13043,
-     "total_p95": 7.470166,
-     "us_sessions": 21
-    },
-    {
-     "effect_p50": -9.055708,
+     "effect_p50": -6.892417,
      "entity_id": "amd",
-     "total_p05": -33.280189,
-     "total_p10": -27.640726,
-     "total_p50": -9.222554,
-     "total_p90": 8.856256,
-     "total_p95": 14.245861,
-     "us_sessions": 21
+     "total_p05": -19.194127,
+     "total_p10": -16.253348,
+     "total_p50": -6.934311,
+     "total_p90": 2.253009,
+     "total_p95": 5.191751,
+     "us_sessions": 5
     },
     {
-     "effect_p50": -8.470045,
-     "entity_id": "smci",
-     "total_p05": -43.784924,
-     "total_p10": -35.847677,
-     "total_p50": -8.76559,
-     "total_p90": 18.75088,
-     "total_p95": 27.050216,
-     "us_sessions": 21
+     "effect_p50": -9.111685,
+     "entity_id": "anet",
+     "total_p05": -21.604563,
+     "total_p10": -18.575581,
+     "total_p50": -9.335474,
+     "total_p90": -1.622013,
+     "total_p95": 0.741723,
+     "us_sessions": 5
     },
     {
-     "effect_p50": -6.815546,
+     "effect_p50": -10.025451,
+     "entity_id": "nvda",
+     "total_p05": -23.631714,
+     "total_p10": -20.168218,
+     "total_p50": -10.224771,
+     "total_p90": -0.846747,
+     "total_p95": 1.797495,
+     "us_sessions": 5
+    },
+    {
+     "effect_p50": -5.266139,
      "entity_id": "vrt",
-     "total_p05": -28.802526,
-     "total_p10": -23.835228,
-     "total_p50": -6.847132,
-     "total_p90": 9.954302,
-     "total_p95": 14.874496,
-     "us_sessions": 21
+     "total_p05": -16.412158,
+     "total_p10": -14.025249,
+     "total_p50": -5.386673,
+     "total_p90": 3.100448,
+     "total_p95": 5.626443,
+     "us_sessions": 5
     },
     {
-     "effect_p50": -6.705456,
-     "entity_id": "mu",
-     "total_p05": -28.645884,
-     "total_p10": -23.528889,
-     "total_p50": -6.751428,
-     "total_p90": 9.57732,
-     "total_p95": 14.693964,
-     "us_sessions": 21
-    },
-    {
-     "effect_p50": -6.548233,
-     "entity_id": "skhynix",
-     "total_p05": -26.735411,
-     "total_p10": -21.957208,
-     "total_p50": -6.738403,
-     "total_p90": 8.665548,
-     "total_p95": 13.181048,
-     "us_sessions": 21
-    },
-    {
-     "effect_p50": -5.750667,
-     "entity_id": "tsmc",
-     "total_p05": -21.531472,
-     "total_p10": -17.672163,
-     "total_p50": -5.742418,
-     "total_p90": 5.740228,
-     "total_p95": 9.668365,
-     "us_sessions": 21
-    },
-    {
-     "effect_p50": -5.644504,
+     "effect_p50": -3.566478,
      "entity_id": "avgo",
-     "total_p05": -24.595576,
-     "total_p10": -20.309638,
-     "total_p50": -5.987904,
-     "total_p90": 8.29196,
-     "total_p95": 12.831602,
+     "total_p05": -13.161898,
+     "total_p10": -10.863035,
+     "total_p50": -3.560978,
+     "total_p90": 3.374214,
+     "total_p95": 5.589823,
+     "us_sessions": 5
+    },
+    {
+     "effect_p50": -1.774777,
+     "entity_id": "meta",
+     "total_p05": -8.284443,
+     "total_p10": -6.840282,
+     "total_p50": -1.735209,
+     "total_p90": 3.277031,
+     "total_p95": 4.771831,
+     "us_sessions": 5
+    },
+    {
+     "effect_p50": -4.395773,
+     "entity_id": "mu",
+     "total_p05": -15.204052,
+     "total_p10": -12.624639,
+     "total_p50": -4.504138,
+     "total_p90": 3.706893,
+     "total_p95": 6.274494,
+     "us_sessions": 5
+    },
+    {
+     "effect_p50": -4.353282,
+     "entity_id": "skhynix",
+     "total_p05": -14.097979,
+     "total_p10": -11.798417,
+     "total_p50": -4.344179,
+     "total_p90": 3.093701,
+     "total_p95": 5.181999,
+     "us_sessions": 5
+    },
+    {
+     "effect_p50": -5.564378,
+     "entity_id": "smci",
+     "total_p05": -23.150123,
+     "total_p10": -19.137865,
+     "total_p50": -5.51152,
+     "total_p90": 7.5517,
+     "total_p95": 11.66324,
+     "us_sessions": 5
+    },
+    {
+     "effect_p50": -3.812294,
+     "entity_id": "tsmc",
+     "total_p05": -11.576995,
+     "total_p10": -9.71799,
+     "total_p50": -3.883606,
+     "total_p90": 1.826984,
+     "total_p95": 3.723579,
+     "us_sessions": 5
+    },
+    {
+     "effect_p50": -5.559017,
+     "entity_id": "msft",
+     "total_p05": -18.746325,
+     "total_p10": -15.418643,
+     "total_p50": -5.469062,
+     "total_p90": 4.090028,
+     "total_p95": 7.307394,
      "us_sessions": 21
     },
     {
-     "effect_p50": -2.751294,
+     "effect_p50": -9.146715,
+     "entity_id": "amd",
+     "total_p05": -32.745481,
+     "total_p10": -27.292059,
+     "total_p50": -9.233156,
+     "total_p90": 8.974428,
+     "total_p95": 14.752627,
+     "us_sessions": 21
+    },
+    {
+     "effect_p50": -10.862921,
+     "entity_id": "anet",
+     "total_p05": -31.378735,
+     "total_p10": -26.484097,
+     "total_p50": -11.159727,
+     "total_p90": 3.34361,
+     "total_p95": 7.558854,
+     "us_sessions": 21
+    },
+    {
+     "effect_p50": -12.65244,
+     "entity_id": "nvda",
+     "total_p05": -36.806716,
+     "total_p10": -31.040934,
+     "total_p50": -12.824751,
+     "total_p90": 4.724406,
+     "total_p95": 10.139096,
+     "us_sessions": 21
+    },
+    {
+     "effect_p50": -6.867456,
+     "entity_id": "vrt",
+     "total_p05": -29.014698,
+     "total_p10": -23.848129,
+     "total_p50": -6.979554,
+     "total_p90": 10.042492,
+     "total_p95": 15.037932,
+     "us_sessions": 21
+    },
+    {
+     "effect_p50": -5.693516,
+     "entity_id": "avgo",
+     "total_p05": -24.62182,
+     "total_p10": -19.99526,
+     "total_p50": -5.651224,
+     "total_p90": 8.458129,
+     "total_p95": 12.832088,
+     "us_sessions": 21
+    },
+    {
+     "effect_p50": -2.749385,
      "entity_id": "meta",
-     "total_p05": -16.624984,
-     "total_p10": -13.305946,
-     "total_p50": -2.970537,
-     "total_p90": 7.485088,
-     "total_p95": 10.584318,
+     "total_p05": -16.03754,
+     "total_p10": -13.010168,
+     "total_p50": -2.724665,
+     "total_p90": 7.663262,
+     "total_p95": 10.642928,
+     "us_sessions": 21
+    },
+    {
+     "effect_p50": -6.790999,
+     "entity_id": "mu",
+     "total_p05": -28.237042,
+     "total_p10": -23.260375,
+     "total_p50": -6.795241,
+     "total_p90": 9.378443,
+     "total_p95": 14.645998,
+     "us_sessions": 21
+    },
+    {
+     "effect_p50": -6.624772,
+     "entity_id": "skhynix",
+     "total_p05": -26.553264,
+     "total_p10": -22.074061,
+     "total_p50": -6.512846,
+     "total_p90": 8.293631,
+     "total_p95": 13.112051,
+     "us_sessions": 21
+    },
+    {
+     "effect_p50": -8.504625,
+     "entity_id": "smci",
+     "total_p05": -44.044622,
+     "total_p10": -35.665436,
+     "total_p50": -8.660708,
+     "total_p90": 17.996594,
+     "total_p95": 26.576726,
+     "us_sessions": 21
+    },
+    {
+     "effect_p50": -5.811878,
+     "entity_id": "tsmc",
+     "total_p05": -21.790004,
+     "total_p10": -17.586342,
+     "total_p50": -5.855674,
+     "total_p90": 5.733351,
+     "total_p95": 9.430498,
      "us_sessions": 21
     }
    ],
@@ -376,32 +376,32 @@
    "research_mode": "offline",
    "resolution_rule": "hub_move_day:msft:3sigma",
    "run_id": "run_0000000000b1",
-   "seed": 162511255184373052,
+   "seed": 45493169972079520,
    "seq": 1,
    "snapshot_id": "run_0000000000b1:v2",
-   "spec_hash": "1cb66317dce856a693b2843aaa7966056ef2eb366bf23add8fb53a53bb6f0823"
+   "spec_hash": "5c77b9bf7ab8691664020e9eb68fbb1d96f458cb2096674f8531f2a881527dcc"
   }
  ],
  "ledger_nodes": [
-  ["msft", "nvda", "anet", "amd", "smci", "vrt", "mu", "skhynix", "tsmc", "avgo", "meta", "msft", "nvda", "anet", "amd", "smci", "vrt", "mu", "skhynix", "tsmc", "avgo", "meta", "msft", "nvda", "anet", "amd", "smci", "vrt", "mu", "skhynix", "tsmc", "avgo", "meta"]
+  ["msft", "amd", "anet", "nvda", "vrt", "avgo", "meta", "mu", "skhynix", "smci", "tsmc", "msft", "amd", "anet", "nvda", "vrt", "avgo", "meta", "mu", "skhynix", "smci", "tsmc", "msft", "amd", "anet", "nvda", "vrt", "avgo", "meta", "mu", "skhynix", "smci", "tsmc"]
  ],
  "snapshots": [
   {
    "n_runs": 2000,
-   "seed": 299603978918375441,
-   "spec_hash": "aa23e5b789494994747db26140593b5aa152f403fa587545b346c9c3ba26d3df",
+   "seed": 103424215857821065,
+   "spec_hash": "f7f182f37bdfae659ff30549408a327b7ca8924fcc96a835b9cb6447c3c60283",
    "stage": "v0"
   },
   {
    "n_runs": 2000,
-   "seed": 806484222278031805,
-   "spec_hash": "342c2485f7ae9c5a773fc76c7c2e5429a4c10cc6484491c91233814ffc1cf69f",
+   "seed": 955078956946544084,
+   "spec_hash": "5c77b9bf7ab8691664020e9eb68fbb1d96f458cb2096674f8531f2a881527dcc",
    "stage": "v1"
   },
   {
    "n_runs": 10000,
-   "seed": 162511255184373052,
-   "spec_hash": "1cb66317dce856a693b2843aaa7966056ef2eb366bf23add8fb53a53bb6f0823",
+   "seed": 45493169972079520,
+   "spec_hash": "5c77b9bf7ab8691664020e9eb68fbb1d96f458cb2096674f8531f2a881527dcc",
    "stage": "final"
   }
  ]

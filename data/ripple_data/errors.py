@@ -27,3 +27,7 @@ class StorageConflictError(ValidationFailed):
 
 class DisallowedUrlError(ExternalSourceError):
     pass
+
+
+class StaleSpecError(ValidationFailed):
+    pass

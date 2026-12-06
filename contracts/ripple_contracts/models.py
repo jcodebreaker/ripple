@@ -11,7 +11,6 @@ from ripple_contracts.enums import (
     ClaimUnit,
     DiffField,
     EdgeChange,
-    EdgeType,
     EventSeries,
     EventWindow,
     ExposureBasis,
@@ -26,7 +25,6 @@ from ripple_contracts.enums import (
     ReviewStatus,
     RoleClass,
     SeverityBucket,
-    ShockClass,
     SlotKind,
     SlotStatus,
     SourceTier,
@@ -37,6 +35,7 @@ from ripple_contracts.enums import (
     VerifierResult,
 )
 from ripple_contracts.refs import EdgeId, SlotRefText
+from ripple_contracts.registry import KindId, SpecRegistry
 
 CONTRACT_VERSION = "1.0.0"
 PIPELINE_VERSION = "p1.0.0"
@@ -125,7 +124,7 @@ class Edge(Model):
     edge_id: str
     src_id: str
     dst_id: str
-    type: EdgeType
+    type: KindId
     exposure_kind: ExposureKind
     exposure_basis: ExposureBasis
     exposure_mean: Fraction
@@ -176,7 +175,7 @@ class EventReaction(Model):
 
 class EventRecord(Model):
     event_id: str
-    shock_class: ShockClass
+    shock_class: KindId
     entity_id: str | None
     yf_symbol: str
     name: str
@@ -254,7 +253,7 @@ class Assumption(Model):
 
 class Shock(Model):
     shock_id: str
-    shock_class: ShockClass
+    shock_class: KindId
     target_id: str
     question: str
     title: str
@@ -298,6 +297,7 @@ class ScenarioSpec(Model):
     events: list[EventRecord]
     players: list[Player]
     grid: list[GridPoint]
+    registry: SpecRegistry
     pipeline_version: str
     created_at: datetime
     input_hash: str

@@ -190,10 +190,6 @@ def snapshots(events: list[RunEvent]) -> list[SimSnapshot]:
     return [e.event for e in events if isinstance(e.event, SimSnapshot)]
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="real engine: value of information drifts on rerun, docs/DECISIONS.md P48 (b)",
-)
 @pytest.mark.parametrize("question", [NVDA_QUESTION, MSFT_QUESTION])
 async def test_reruns_reach_a_fixed_point(
     tmp_path: Path, offline_settings: Settings, question: str

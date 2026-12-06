@@ -4,15 +4,13 @@ from typing import Annotated, Literal, get_args
 
 from pydantic import PlainSerializer, PlainValidator, WithJsonSchema
 
-from ripple_contracts.enums import EdgeType
-
 type ShockField = Literal["priced_in", "magnitude", "analogues"]
 type EdgeField = Literal["exposure", "exists", "sign"]
 
 SHOCK_FIELDS: tuple[ShockField, ...] = get_args(ShockField.__value__)
 EDGE_FIELDS: tuple[EdgeField, ...] = get_args(EdgeField.__value__)
 NAME = re.compile(r"[a-z0-9_.-]+")
-EDGE_ID = re.compile(r"([a-z0-9_.-]+)>([a-z0-9_.-]+):(supplier|customer|rival)")
+EDGE_ID = re.compile(r"([a-z0-9_.-]+)>([a-z0-9_.-]+):([a-z0-9_.-]+)")
 
 
 def is_name(text: object) -> bool:
@@ -28,14 +26,14 @@ def require(ok: bool, what: str) -> None:
 class EdgeId:
     src_id: str
     dst_id: str
-    type: EdgeType
+    type: str
 
     def __post_init__(self) -> None:
         ends = is_name(self.src_id) and is_name(self.dst_id)
-        require(ends and isinstance(self.type, EdgeType), "edge id")
+        require(ends and is_name(self.type), "edge id")
 
     def __str__(self) -> str:
-        return f"{self.src_id}>{self.dst_id}:{self.type.value}"
+        return f"{self.src_id}>{self.dst_id}:{self.type}"
 
 
 @dataclass(frozen=True)
@@ -83,7 +81,7 @@ def parse_edge_id(text: str) -> EdgeId | None:
     match = EDGE_ID.fullmatch(text)
     if match is None:
         return None
-    return EdgeId(match[1], match[2], EdgeType(match[3]))
+    return EdgeId(match[1], match[2], match[3])
 
 
 def parse_slot_ref(text: str) -> SlotRef | None:

@@ -8,7 +8,6 @@ from ripple_contracts.models import ScenarioSpec, Snapshot
 from ripple_contracts.refs import MAGNITUDE, PRICED_IN
 from ripple_engine import create_engine
 from ripple_engine.arrays import FloatArray
-from ripple_engine.params.registry import LEGACY
 from ripple_engine.plan.model import compile_model
 from ripple_engine.plan.sampling import mean_draws
 from ripple_engine.simulate.drivers import node_terms
@@ -50,7 +49,7 @@ def snapshots(spec: ScenarioSpec) -> dict[str, Snapshot]:
 
 
 def mean_mode(spec: ScenarioSpec) -> Json:
-    model = compile_model(spec, LEGACY)
+    model = compile_model(spec)
     outcome = run(model, mean_draws(model))
     shock = outcome.primary
     primary = {"r1": shock.r1, "drift": shock.drift, "f1": shock.f1, "fd": shock.fd}

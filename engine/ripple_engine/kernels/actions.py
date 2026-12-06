@@ -4,11 +4,11 @@ import numpy as np
 
 from ripple_contracts.models import Player, PolicyTable, ScenarioSpec, Slot
 from ripple_contracts.refs import PolicySlot
+from ripple_contracts.registry import Lift, PlayerRule, RivalBonus
 from ripple_engine.arrays import BoolArray, FloatArray, IntArray
 from ripple_engine.errors import InvalidSpecError
 from ripple_engine.kernels.layout import Layout
 from ripple_engine.params.players import ACTION_IDS, policy_matrix
-from ripple_engine.params.registry import Lift, PlayerRule, RivalBonus
 
 MODERATE_FROM = 1.0
 SEVERE_ABOVE = 2.0
@@ -58,11 +58,13 @@ def _bonus_edges(layout: Layout, rule: PlayerRule) -> BoolArray:
 
 
 def player_config(
-    spec: ScenarioSpec, layout: Layout, slots: dict[str, Slot], rule: PlayerRule
+    spec: ScenarioSpec, layout: Layout, slots: dict[str, Slot], rule: PlayerRule | None
 ) -> PlayerConfig | None:
     if not spec.players:
         return None
     player = spec.players[0]
+    if rule is None or rule.id != player.player_id:
+        raise InvalidSpecError(f"the template has no rule for player {player.player_id}")
     check_members(player, layout)
     table = _table(slots, player)
     chosen = np.array([k in set(player.member_ids) for k in layout.node_ids], dtype=np.bool_)
@@ -71,7 +73,7 @@ def player_config(
     return PlayerConfig(
         player=player,
         table=table,
-        policy=policy_matrix(table),
+        policy=policy_matrix(table, rule),
         impulse_edges=np.asarray(impulse, dtype=np.bool_),
         bonus_edges=_bonus_edges(layout, rule),
         propagate_edges=layout.avoiding(chosen),

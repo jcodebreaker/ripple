@@ -12,14 +12,14 @@ DIRECT_KAPPA = "kappa_supplier_direct"
 
 def registry(types: tuple[str, ...], hops: int) -> Registry:
     kinds = tuple(LinkKind(id=EdgeType(t), kappa=f"kappa_{t}", sign="from_input") for t in types)
-    return Registry(link_kinds=kinds, templates={}, hops=hops)
+    return Registry(link_kinds=kinds, templates=(), hops=hops)
 
 
-SECTOR_BETA = Arm(registry=Registry(link_kinds=(), templates={}, hops=1), channels=("sector",))
+SECTOR_BETA = Arm(registry=Registry(link_kinds=(), templates=(), hops=1), channels=("sector",))
 SUPPLIER_SHARE = Arm(
     registry=Registry(
         link_kinds=(LinkKind(id=EdgeType.SUPPLIER, kappa=DIRECT_KAPPA, sign="same"),),
-        templates={},
+        templates=(),
         hops=1,
     ),
     channels=("links",),

@@ -35,7 +35,7 @@ def _filled[T: (Beta, Bernoulli)](slot: Slot | None, kind: type[T]) -> T | None:
 
 def _exposure_update(fill: EdgeFill) -> dict[str, object]:
     best = best_exposure(fill.pool)
-    if fill.edge.type is not EdgeType.SUPPLIER or best is None:
+    if fill.edge.type != EdgeType.SUPPLIER or best is None:
         return {}
     exposure = _filled(fill.exposure, Beta)
     if exposure is None:

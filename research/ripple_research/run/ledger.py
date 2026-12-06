@@ -43,7 +43,7 @@ def branch_probs(result: SimResult) -> dict[str, float]:
 
 def ledger_entry(context: RunContext, final: Simulated) -> LedgerEntry:
     spec, result = final.spec, final.result
-    order = [n.entity_id for n in final.snapshot.nodes]
+    order = [n.entity.entity_id for n in spec.nodes]
     return LedgerEntry(
         ledger_id="",
         seq=0,

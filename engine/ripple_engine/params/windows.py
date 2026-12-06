@@ -1,14 +1,4 @@
-from enum import StrEnum
-
-from ripple_contracts.enums import EventSeries, EventWindow
-
-
-class Window(StrEnum):
-    FIRM_REACTION = "firm1"
-    FIRM_DRIFT = "firm20"
-    SECTOR_REACTION = "theme1"
-    SECTOR_DRIFT = "theme20"
-
+from ripple_contracts.enums import EventSeries, EventWindow, Window
 
 WINDOW_SOURCES: dict[Window, tuple[EventSeries, EventWindow]] = {
     Window.FIRM_REACTION: (EventSeries.FIRM, EventWindow.REACTION_1),

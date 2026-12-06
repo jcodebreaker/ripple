@@ -257,3 +257,10 @@ class ProfileState(StrEnum):
     FRESH = "fresh"
     STALE = "stale"
     NEVER_BUILT = "never_built"
+
+
+class Window(StrEnum):
+    FIRM_REACTION = "firm1"
+    FIRM_DRIFT = "firm20"
+    SECTOR_REACTION = "theme1"
+    SECTOR_DRIFT = "theme20"

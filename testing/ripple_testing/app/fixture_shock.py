@@ -96,7 +96,7 @@ def _features(shock: Shock, target: Entity) -> dict[str, str]:
     return {"onset": shock.onset.value, "size": size}
 
 
-def _title(shock_class: ShockClass, target: Entity, magnitude: float) -> tuple[str, str]:
+def _title(shock_class: str, target: Entity, magnitude: float) -> tuple[str, str]:
     if shock_class == ShockClass.KEY_PERSON_DEPARTURE:
         return f"What if {target.short_name}'s CEO left?", "Leadership shocks"
     percent = round(magnitude * 100)

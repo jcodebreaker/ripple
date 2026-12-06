@@ -1,7 +1,6 @@
 import pytest
 
 from ripple_contracts.models import ScenarioSpec
-from ripple_engine.params.registry import LEGACY
 from ripple_engine.plan.model import compile_model
 from ripple_engine.plan.sampling import mean_draws
 from ripple_engine.simulate.drivers import node_terms
@@ -10,7 +9,7 @@ from ripple_engine.simulate.run import run
 
 
 def test_terms_add_up_to_the_mean_pass(any_spec: ScenarioSpec) -> None:
-    model = compile_model(any_spec, LEGACY)
+    model = compile_model(any_spec)
     final = final_effect(model, run(model, mean_draws(model)))[0]
     terms = node_terms(model)
     for i, node_terms_i in enumerate(terms):
@@ -18,7 +17,7 @@ def test_terms_add_up_to_the_mean_pass(any_spec: ScenarioSpec) -> None:
 
 
 def test_terms_name_their_channel(key_spec: ScenarioSpec) -> None:
-    model = compile_model(key_spec, LEGACY)
+    model = compile_model(key_spec)
     terms = node_terms(model)
     assert [t.source for t in terms[model.layout.hub]] == ["analogues", "player"]
     tsmc = terms[model.layout.index("tsmc")]

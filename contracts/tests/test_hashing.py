@@ -1,18 +1,21 @@
 import hashlib
 import math
+from typing import get_args, get_origin
 
 import pytest
+from pydantic import BaseModel
 
 from ripple_contracts.dists import Normal, NormalParams, Point, PointParams
 from ripple_contracts.enums import DistKind
 from ripple_contracts.hashing import (
+    SPEC_HASH_EXCLUDED,
     canonical_json,
     claim_id,
     content_hash,
     shock_content_id,
     spec_input_hash,
 )
-from ripple_contracts.models import Driver
+from ripple_contracts.models import Driver, ScenarioSpec
 from ripple_contracts.refs import PRICED_IN
 from ripple_testing.factories import make_shock, make_spec
 
@@ -45,6 +48,38 @@ def test_spec_input_hash_ignores_run_identity_and_stamps() -> None:
     second = make_spec(run_id="run_b")
     assert first.input_hash == spec_input_hash(first)
     assert spec_input_hash(first) == spec_input_hash(second)
+
+
+def test_rewording_the_question_keeps_the_spec_hash() -> None:
+    spec = make_spec()
+    shock = spec.shock.model_copy(update={"question": "What if Nvidia's CEO retired?"})
+    shock = shock.model_copy(update={"shock_id": shock_content_id(shock)})
+    reworded = spec.model_copy(update={"shock": shock})
+    assert shock.shock_id != spec.shock.shock_id
+    assert spec_input_hash(reworded) == spec.input_hash
+
+
+def _model_in(annotation: object) -> type[BaseModel] | None:
+    if isinstance(annotation, type) and issubclass(annotation, BaseModel):
+        return annotation
+    found = [m for m in map(_model_in, get_args(annotation)) if m is not None]
+    return found[0] if found else None
+
+
+@pytest.mark.parametrize("path", SPEC_HASH_EXCLUDED)
+def test_every_excluded_path_names_a_spec_field(path: str) -> None:
+    model: type[BaseModel] | None = ScenarioSpec
+    listed = False
+    for part in path.split("."):
+        if part == "*":
+            assert listed, path
+            listed = False
+            continue
+        assert model is not None, path
+        assert part in model.model_fields, path
+        annotation = model.model_fields[part].annotation
+        listed = get_origin(annotation) is list
+        model = _model_in(annotation)
 
 
 def test_shock_content_id_depends_on_content_not_on_the_existing_id() -> None:

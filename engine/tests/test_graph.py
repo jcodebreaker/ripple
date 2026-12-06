@@ -5,7 +5,6 @@ from ripple_contracts.enums import ShockClass
 from ripple_contracts.models import ScenarioSpec
 from ripple_engine.errors import InvalidSpecError
 from ripple_engine.kernels import pass_through
-from ripple_engine.params.registry import LEGACY
 from ripple_engine.plan.model import compile_model
 from ripple_engine.plan.sampling import mean_draws
 from ripple_engine.simulate.run import channel_context
@@ -14,7 +13,7 @@ from ripple_testing.engine import chain_kb, column, fresh_spec, point, simulate_
 
 
 def test_edge_weights_combine_sign_kappa_exposure_and_existence(key_spec: ScenarioSpec) -> None:
-    model = compile_model(key_spec, LEGACY)
+    model = compile_model(key_spec)
     draws = mean_draws(model)
     weights = pass_through.edge_weights(model.layout, draws)
     i = [e.edge_id for e in model.layout.edges].index("nvda>tsmc:supplier")
@@ -25,7 +24,7 @@ def test_edge_weights_combine_sign_kappa_exposure_and_existence(key_spec: Scenar
 
 
 def test_push_and_spread_weight_each_hop_by_delta(key_spec: ScenarioSpec) -> None:
-    layout = compile_model(key_spec, LEGACY).layout
+    layout = compile_model(key_spec).layout
     ids = [(e.src_id, e.dst_id) for e in layout.edges]
     weights = np.zeros((1, len(layout.edges)))
     weights[0, ids.index(("tsmc", "asml"))] = 0.5
@@ -46,7 +45,7 @@ def test_push_and_spread_weight_each_hop_by_delta(key_spec: ScenarioSpec) -> Non
 
 
 def test_hub_is_cut_out_and_demand_targets_suppliers(cut_spec: ScenarioSpec) -> None:
-    model = compile_model(cut_spec, LEGACY)
+    model = compile_model(cut_spec)
     layout = model.layout
     free = pass_through.hub_free(layout)
     assert not free[layout.from_hub()].any()
@@ -62,7 +61,7 @@ def test_hub_is_cut_out_and_demand_targets_suppliers(cut_spec: ScenarioSpec) -> 
 
 
 def test_hop_loop_matches_the_closed_forms_bit_for_bit(key_spec: ScenarioSpec) -> None:
-    layout = compile_model(key_spec, LEGACY).layout
+    layout = compile_model(key_spec).layout
     rng = np.random.default_rng(7)
     weights = rng.normal(size=(4, len(layout.edges)))
     first = rng.normal(size=(4, layout.n_nodes))

@@ -4,7 +4,6 @@ import numpy as np
 
 from ripple_contracts.models import ScenarioSpec
 from ripple_engine.params.draws import Streams
-from ripple_engine.params.registry import LEGACY
 from ripple_engine.plan.model import compile_model
 from ripple_engine.plan.sampling import draw
 from ripple_engine.simulate.paths import (
@@ -18,7 +17,7 @@ from ripple_engine.simulate.run import run
 
 
 def test_summary_shapes_and_final_consistency(key_spec: ScenarioSpec) -> None:
-    model = compile_model(key_spec, LEGACY)
+    model = compile_model(key_spec)
     streams = Streams(11)
     draws = draw(model, streams, 400)
     outcome = run(model, draws)
@@ -42,7 +41,7 @@ def test_brownian_paths_start_at_zero_and_scale_with_time() -> None:
 
 
 def test_node_noise_is_uncorrelated(key_spec: ScenarioSpec) -> None:
-    sessions = compile_model(key_spec, LEGACY).layout.sessions
+    sessions = compile_model(key_spec).layout.sessions
     streams = Streams(8)
     ends = [brownian(streams, k, 4000, sessions)[:, -1] for k in ("amd", "tsmc", "asml")]
     for first, second in itertools.combinations(ends, 2):
@@ -51,7 +50,7 @@ def test_node_noise_is_uncorrelated(key_spec: ScenarioSpec) -> None:
 
 def test_early_player_move_waits_for_each_node(key_spec: ScenarioSpec) -> None:
     player = key_spec.players[0].model_copy(update={"decision_t_hours": 0.5})
-    model = compile_model(key_spec.model_copy(update={"players": [player]}), LEGACY)
+    model = compile_model(key_spec.model_copy(update={"players": [player]}))
     outcome = run(model, draw(model, Streams(4), 300))
     terms = node_terms(model, outcome)
     layout = model.layout

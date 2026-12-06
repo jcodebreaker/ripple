@@ -2,7 +2,6 @@ import hashlib
 import re
 from datetime import date
 
-from ripple_contracts.enums import ShockClass
 from ripple_contracts.errors import NotFoundError, ValidationFailed
 from ripple_contracts.evidence import scored_evidence
 from ripple_contracts.models import (
@@ -98,7 +97,7 @@ class InMemoryKB:
     def theme_vol_daily(self) -> float:
         return self._theme_vol_daily
 
-    def events(self, shock_class: ShockClass) -> list[EventRecord]:
+    def events(self, shock_class: str) -> list[EventRecord]:
         chosen = [e for e in self._events.values() if e.shock_class == shock_class]
         return sorted(chosen, key=lambda e: (e.event_date, e.event_id))
 

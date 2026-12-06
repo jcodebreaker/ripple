@@ -5,7 +5,7 @@ from datetime import date
 import numpy as np
 import pytest
 
-from ripple_contracts.enums import EventSeries, EventWindow, ShockClass
+from ripple_contracts.enums import EventSeries, EventWindow, ShockClass, Window
 from ripple_contracts.models import AnalogueSet, EventReaction, EventRecord, ScenarioSpec
 from ripple_contracts.refs import ANALOGUES
 from ripple_engine.kernels.hub_reaction import (
@@ -15,8 +15,6 @@ from ripple_engine.kernels.hub_reaction import (
     magnitude_scale,
     reaction_stats,
 )
-from ripple_engine.params.registry import LEGACY
-from ripple_engine.params.windows import Window
 from ripple_engine.plan.model import compile_model
 from ripple_engine.plan.sampling import mean_draws
 from ripple_engine.simulate.run import channel_context
@@ -98,7 +96,7 @@ def test_magnitude_scale() -> None:
 
 
 def test_hub_reaction(key_spec: ScenarioSpec) -> None:
-    model = compile_model(key_spec, LEGACY)
+    model = compile_model(key_spec)
     draws = mean_draws(model)
     z = {**draws.z, Window.FIRM_REACTION: np.array([-2.0]), Window.FIRM_DRIFT: np.array([-0.5])}
     given = replace(channel_context(model, replace(draws, z=z)), kept=np.array([0.5]))

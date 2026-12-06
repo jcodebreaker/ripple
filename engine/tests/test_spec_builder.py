@@ -13,7 +13,7 @@ from ripple_contracts.errors import NotFoundError
 from ripple_contracts.hashing import spec_input_hash
 from ripple_contracts.models import ScenarioSpec
 from ripple_contracts.refs import ANALOGUES, MAGNITUDE, PRICED_IN, PolicySlot
-from ripple_engine.params.registry import LEGACY
+from ripple_engine.params.registry import SHIPPED_REGISTRY
 from ripple_engine.spec.build import build_spec
 from ripple_testing import InMemoryKB, make_shock
 from ripple_testing.mini_kb import load_mini_kb
@@ -28,7 +28,9 @@ def nodes_by_id(spec: ScenarioSpec) -> dict[str, tuple[int, str | None, str, flo
 
 
 def test_built_specs_carry_timing_players_and_a_stable_hash() -> None:
-    spec = build_spec(make_shock(ShockClass.KEY_PERSON_DEPARTURE), InMemoryKB(), RUN_ID, LEGACY)
+    spec = build_spec(
+        make_shock(ShockClass.KEY_PERSON_DEPARTURE), InMemoryKB(), RUN_ID, SHIPPED_REGISTRY
+    )
     nodes = nodes_by_id(spec)
     assert nodes["nvda"] == (0, None, "immediate", 0.0)
     assert nodes["tsmc"] == (1, "nvda", "immediate", 0.05)
@@ -37,11 +39,13 @@ def test_built_specs_carry_timing_players_and_a_stable_hash() -> None:
     assert nodes["asml"] == (2, "tsmc", "drift", 17.0)
     assert nodes["samsung"] == (2, "skhynix", "drift", 26.5)
     assert [n.hop for n in spec.nodes] == sorted(n.hop for n in spec.nodes)
-    other_run = build_spec(make_shock(), InMemoryKB(), "run_000000000003", LEGACY)
+    other_run = build_spec(make_shock(), InMemoryKB(), "run_000000000003", SHIPPED_REGISTRY)
     assert spec.input_hash == spec_input_hash(spec) == other_run.input_hash
     assert spec.spec_id == f"{RUN_ID}:s1"
     assert spec.created_at.date() == spec.shock.as_of
-    cut = build_spec(make_shock(ShockClass.CUSTOMER_SPEND_CUT), InMemoryKB(), RUN_ID, LEGACY)
+    cut = build_spec(
+        make_shock(ShockClass.CUSTOMER_SPEND_CUT), InMemoryKB(), RUN_ID, SHIPPED_REGISTRY
+    )
     magnitude = next(s for s in cut.slots if s.slot_id == str(MAGNITUDE))
     assert magnitude.dist == Point(kind=DistKind.POINT, params=PointParams(value=0.2))
     assert magnitude.confidence == 1.0
@@ -49,7 +53,9 @@ def test_built_specs_carry_timing_players_and_a_stable_hash() -> None:
 
 
 def test_slots_follow_the_edges() -> None:
-    spec = build_spec(make_shock(ShockClass.KEY_PERSON_DEPARTURE), InMemoryKB(), RUN_ID, LEGACY)
+    spec = build_spec(
+        make_shock(ShockClass.KEY_PERSON_DEPARTURE), InMemoryKB(), RUN_ID, SHIPPED_REGISTRY
+    )
     slots = {s.slot_id: s for s in spec.slots}
     for edge in spec.edges:
         exposure = slots[f"edge:{edge.edge_id}:exposure"]
@@ -83,7 +89,7 @@ def test_missing_magnitude_falls_back_to_reference_cut() -> None:
     shock = make_shock(ShockClass.CUSTOMER_SPEND_CUT).model_copy(update={"magnitude": None})
     slot = next(
         s
-        for s in build_spec(shock, InMemoryKB(), RUN_ID, LEGACY).slots
+        for s in build_spec(shock, InMemoryKB(), RUN_ID, SHIPPED_REGISTRY).slots
         if s.slot_id == str(MAGNITUDE)
     )
     assert slot.dist is not None
@@ -97,7 +103,7 @@ def test_nodes_without_market_state_are_dropped() -> None:
         update={"market_states": [s for s in data.market_states if s.entity_id != "tsmc"]}
     )
     kb = InMemoryKB(data)
-    spec = build_spec(make_shock(), kb, RUN_ID, LEGACY)
+    spec = build_spec(make_shock(), kb, RUN_ID, SHIPPED_REGISTRY)
     ids = {n.entity.entity_id for n in spec.nodes}
     assert "tsmc" not in ids
     assert "asml" not in ids
@@ -112,14 +118,17 @@ def test_missing_hub_state_is_an_error() -> None:
         )
     )
     with pytest.raises(NotFoundError):
-        build_spec(make_shock(), kb, RUN_ID, LEGACY)
+        build_spec(make_shock(), kb, RUN_ID, SHIPPED_REGISTRY)
 
 
 def test_committed_fixtures_match_the_builder(
     any_spec: ScenarioSpec,
 ) -> None:
     rebuilt = build_spec(
-        make_shock(any_spec.shock.shock_class), InMemoryKB(), any_spec.run_id, LEGACY
+        make_shock(ShockClass(any_spec.shock.shock_class)),
+        InMemoryKB(),
+        any_spec.run_id,
+        SHIPPED_REGISTRY,
     )
     assert rebuilt == any_spec
 
@@ -129,6 +138,6 @@ def test_player_needs_members() -> None:
     kb = InMemoryKB(
         data.model_copy(update={"edges": [e for e in data.edges if e.dst_id != "nvda"]})
     )
-    spec = build_spec(make_shock(), kb, RUN_ID, LEGACY)
+    spec = build_spec(make_shock(), kb, RUN_ID, SHIPPED_REGISTRY)
     assert spec.players == []
     assert all(s.kind != SlotKind.PLAYER_POLICY for s in spec.slots)

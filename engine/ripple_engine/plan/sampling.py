@@ -5,7 +5,7 @@ from dataclasses import replace
 import numpy as np
 
 from ripple_contracts.dists import Normal, StudentT, StudentTParams
-from ripple_contracts.enums import DistKind, Stage
+from ripple_contracts.enums import DistKind, Stage, Window
 from ripple_contracts.models import ScenarioSpec
 from ripple_contracts.refs import (
     ANALOGUES,
@@ -22,7 +22,6 @@ from ripple_engine.kernels.hub_reaction import TParams
 from ripple_engine.params import dists
 from ripple_engine.params.draws import Draws, Streams
 from ripple_engine.params.resolve import Param
-from ripple_engine.params.windows import Window
 from ripple_engine.plan.model import Model
 
 

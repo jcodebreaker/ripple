@@ -3,7 +3,6 @@ import numpy as np
 from ripple_contracts.models import ScenarioSpec, Slot
 from ripple_contracts.results import Attribution, FinalQuantiles
 from ripple_engine.params.draws import Draws, Streams
-from ripple_engine.params.registry import LEGACY, Registry
 from ripple_engine.plan.model import Model, compile_model
 from ripple_engine.plan.sampling import draw, redraw
 from ripple_engine.simulate.paths import final_effect
@@ -24,10 +23,8 @@ def summary(model: Model, draws: Draws) -> FinalQuantiles:
     )
 
 
-def replay(
-    spec: ScenarioSpec, seed: int, n_runs: int, registry: Registry = LEGACY
-) -> FinalQuantiles:
-    model = compile_model(spec, registry)
+def replay(spec: ScenarioSpec, seed: int, n_runs: int) -> FinalQuantiles:
+    model = compile_model(spec)
     return summary(model, draw(model, Streams(seed), n_runs))
 
 
@@ -41,17 +38,16 @@ def attribute(
     current_spec: ScenarioSpec,
     seed: int,
     slot_ids: list[str],
-    registry: Registry = LEGACY,
 ) -> Attribution:
     old = {s.slot_id: s for s in previous_spec.slots}
     streams = Streams(seed)
-    model = compile_model(current_spec, registry)
+    model = compile_model(current_spec)
     draws = draw(model, streams, CAUSE_RUNS)
     base = summary(model, draws)
-    whole = replay(previous_spec, seed, CAUSE_RUNS, registry)
+    whole = replay(previous_spec, seed, CAUSE_RUNS)
     passes = {}
     for slot_id in slot_ids:
-        other = compile_model(reverted(current_spec, old[slot_id]), registry)
+        other = compile_model(reverted(current_spec, old[slot_id]))
         changed = redraw(draws, other, streams, other.refs[slot_id])
         passes[slot_id] = summary(other, changed)
     return Attribution(base=base, whole=whole, passes=passes)

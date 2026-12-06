@@ -2,12 +2,13 @@ import math
 
 import numpy as np
 
+from ripple_contracts.registry import FollowHub, OwnDraws, Windows
 from ripple_engine.arrays import FloatArray
 from ripple_engine.errors import InvalidSpecError
 from ripple_engine.kernels.base import Context, Moves
 from ripple_engine.kernels.hub_reaction import DRIFT_SESSIONS
 from ripple_engine.params.priors import THEME_VOL
-from ripple_engine.params.registry import FollowHub, OwnDraws, Windows
+from ripple_engine.params.registry import sector_rule
 from ripple_engine.units import PERCENT
 
 
@@ -31,11 +32,14 @@ def own_draws(context: Context, windows: Windows) -> Moves:
 
 
 def sector_moves(context: Context, hub: Moves) -> Moves:
-    match context.template.sector:
+    match sector_rule(context.template):
         case FollowHub():
             return follow_hub(context, hub)
         case OwnDraws(windows=windows):
             return own_draws(context, windows)
+        case None:
+            still = np.zeros(context.draws.n)
+            return Moves(reaction=still, drift=still)
 
 
 def sector_exposure(beta_sector: FloatArray, hub: int) -> FloatArray:

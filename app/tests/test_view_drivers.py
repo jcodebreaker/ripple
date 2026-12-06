@@ -9,13 +9,12 @@ from ripple_app.view.drivers import (
 )
 from ripple_contracts.models import ScenarioSpec
 from ripple_contracts.refs import MAGNITUDE, PRICED_IN
-from ripple_engine.params.registry import LEGACY
 from ripple_engine.plan.model import compile_model
 from ripple_engine.simulate.drivers import node_terms
 
 
 def test_tsmc_drivers_name_its_exposure(key_spec: ScenarioSpec) -> None:
-    model = compile_model(key_spec, LEGACY)
+    model = compile_model(key_spec)
     found = node_drivers(key_spec, "tsmc", node_terms(model)[model.layout.index("tsmc")])
     slots = [str(d.slot_id) for d in found.drivers]
     assert "edge:nvda>tsmc:supplier:exposure" in slots
@@ -29,7 +28,7 @@ def test_tsmc_drivers_name_its_exposure(key_spec: ScenarioSpec) -> None:
 
 
 def test_indirect_terms_say_through_whom(key_spec: ScenarioSpec) -> None:
-    model = compile_model(key_spec, LEGACY)
+    model = compile_model(key_spec)
     found = node_terms(model)[model.layout.index("asml")]
     labels = [term(key_spec, "asml", c).label for c in found if c.value != 0.0]
     assert "Through TSMC: share of TSMC sales from Nvidia" in labels

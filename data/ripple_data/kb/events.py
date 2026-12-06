@@ -1,7 +1,6 @@
 import json
 from collections.abc import Callable
 
-from ripple_contracts.enums import ShockClass
 from ripple_contracts.models import EventReaction, EventRecord
 from ripple_data.kb.db import Database
 from ripple_data.kb.rows import event_from, reaction_from
@@ -14,11 +13,11 @@ class EventStore:
         self._db = database
         self.reactions = reactions
 
-    def events(self, shock_class: ShockClass) -> list[EventRecord]:
+    def events(self, shock_class: str) -> list[EventRecord]:
         with self._db.snapshot():
             rows = self._db.execute(
                 "SELECT * FROM event WHERE shock_class = ? ORDER BY event_date, event_id",
-                (shock_class.value,),
+                (str(shock_class),),
             ).fetchall()
             return [event_from(r, self._reactions_of(str(r["event_id"]))) for r in rows]
 
@@ -32,7 +31,7 @@ class EventStore:
                 "INSERT OR REPLACE INTO event VALUES (?,?,?,?,?,?,?,?,?,?)",
                 (
                     stored.event_id,
-                    stored.shock_class.value,
+                    str(stored.shock_class),
                     stored.entity_id,
                     stored.yf_symbol,
                     stored.name,

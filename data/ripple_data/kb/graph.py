@@ -40,7 +40,7 @@ def _edge_values(edge: Edge) -> tuple[object, ...]:
         edge.edge_id,
         edge.src_id,
         edge.dst_id,
-        edge.type.value,
+        str(edge.type),
         edge.exposure_kind.value,
         edge.exposure_basis.value,
         edge.exposure_mean,

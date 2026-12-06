@@ -8,6 +8,7 @@ from ripple_engine.kernels import pass_through
 from ripple_engine.kernels.sector import sector_exposure
 from ripple_engine.kernels.timing import arrival, drift_ramp, player_ramp, started
 from ripple_engine.params.draws import Draws
+from ripple_engine.params.registry import demand_kinds, has_links
 from ripple_engine.plan.model import Model
 from ripple_engine.plan.sampling import mean_draws
 from ripple_engine.simulate.paths import decision_hours
@@ -43,14 +44,15 @@ def edge_contributions(
     weights = pass_through.edge_weights(layout, draws)[0]
     base = pass_through.revenue_base(draws)[0]
     multiplier = float(draws.params.network.multiplier[0])
-    targets = model.template.demand_through
+    targets = demand_kinds(model.template)
+    carried = 1.0 if has_links(model.template) else 0.0
     fast = np.zeros((len(hub_edges), layout.n_nodes))
     slow = np.zeros_like(fast)
     for row, e in enumerate(hub_edges):
         cut = layout.types[e] in targets
         demand = -base[e] * float(draws.magnitude[0]) if cut else 0.0
-        fast[row, layout.dst[e]] = weights[e] * multiplier * float(shock.r1[0]) + demand
-        slow[row, layout.dst[e]] = weights[e] * multiplier * float(shock.drift[0])
+        fast[row, layout.dst[e]] = carried * weights[e] * multiplier * float(shock.r1[0]) + demand
+        slow[row, layout.dst[e]] = carried * weights[e] * multiplier * float(shock.drift[0])
     tilde = np.tile(pass_through.free_weights(layout, weights[None, :]), (len(hub_edges), 1))
     delta = np.full(len(hub_edges), float(draws.params.network.delta_hop[0]))
     ends = end_factors(model, outcome)

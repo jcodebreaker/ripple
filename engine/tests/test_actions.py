@@ -11,7 +11,6 @@ from ripple_engine.kernels.actions import (
     player_config,
 )
 from ripple_engine.kernels.layout import build_layout
-from ripple_engine.params.registry import LEGACY
 from ripple_engine.plan.model import compile_model
 from ripple_engine.plan.sampling import mean_draws
 
@@ -30,7 +29,7 @@ def test_buckets_choices_and_expected_weights_follow_the_policy() -> None:
 
 def test_key_person_config_and_impulses(key_spec: ScenarioSpec) -> None:
     layout = build_layout(key_spec)
-    model = compile_model(key_spec, LEGACY)
+    model = compile_model(key_spec)
     config = player_config(key_spec, layout, model.slots, model.template.player)
     assert config is not None
     impulse = [layout.edges[i].edge_id for i in np.flatnonzero(config.impulse_edges)]
@@ -49,7 +48,7 @@ def test_key_person_config_and_impulses(key_spec: ScenarioSpec) -> None:
 
 
 def test_spend_cut_impulses(cut_spec: ScenarioSpec) -> None:
-    model = compile_model(cut_spec, LEGACY)
+    model = compile_model(cut_spec)
     config = model.player
     assert config is not None
     base = np.ones((1, len(model.layout.edges)))

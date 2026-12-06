@@ -2771,7 +2771,88 @@
       "label": "Day 30"
     }
   ],
+  "registry": {
+    "link_kinds": [
+      {
+        "id": "supplier",
+        "kappa": "kappa_supplier",
+        "sign": "same"
+      },
+      {
+        "id": "customer",
+        "kappa": "kappa_customer",
+        "sign": "same"
+      },
+      {
+        "id": "rival",
+        "kappa": "kappa_rival",
+        "sign": "from_input"
+      }
+    ],
+    "template": {
+      "id": "key_person_departure",
+      "hub": {
+        "reaction": "firm1",
+        "drift": "firm20"
+      },
+      "severity": "firm1",
+      "size": "unsized",
+      "multiplier": "class_return_multiplier:key_person_departure",
+      "channels": [
+        {
+          "kind": "sector",
+          "rule": {
+            "rule": "follow_hub"
+          }
+        },
+        {
+          "kind": "links"
+        }
+      ],
+      "player": {
+        "id": "peer_buyers",
+        "member_roles": [
+          "cloud_buyer",
+          "device_maker"
+        ],
+        "buys_through": "supplier",
+        "into_origin": true,
+        "counter": {
+          "rule": "rival_bonus",
+          "through": "rival"
+        },
+        "base_rates": [
+          {
+            "bucket": "mild",
+            "probs": [
+              0.85,
+              0.1,
+              0.05
+            ]
+          },
+          {
+            "bucket": "moderate",
+            "probs": [
+              0.7,
+              0.2,
+              0.1
+            ]
+          },
+          {
+            "bucket": "severe",
+            "probs": [
+              0.5,
+              0.3,
+              0.2
+            ]
+          }
+        ],
+        "decision_hours": 48.0
+      }
+    },
+    "hops": 3
+  },
   "pipeline_version": "p1.0.0",
   "created_at": "2026-12-04T00:00:00Z",
-  "input_hash": "cc31a79db0a5eb5069c78fde4ae0f988ce337bcd9db837621217521ef7f6684a"
+  "input_hash": "0a2e780d15b2f10af75b759b975a3c3fd07ffcfddaa27cc1a4a696872a1e4f1c"
 }

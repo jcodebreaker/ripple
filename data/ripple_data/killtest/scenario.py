@@ -46,7 +46,7 @@ def hub_scenario(day: DayObs, ids: Sequence[str], edges: Sequence[Edge], arm: Ar
 
 def point_set(kappas: Sequence[Kappas], phi: Sequence[float], arm: Arm, options: Options) -> Points:
     columns = {
-        kind.kappa: np.array([row.get(kind.id, 0.0) for row in kappas], dtype=np.float64)
+        kind.kappa: np.array([row.get(EdgeType(kind.id), 0.0) for row in kappas], dtype=np.float64)
         for kind in arm.registry.link_kinds
     }
     return Points(columns, np.array(phi, dtype=np.float64), options.alpha, options.delta)

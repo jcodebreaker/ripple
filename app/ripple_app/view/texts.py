@@ -20,11 +20,11 @@ WATCH = {
     RoleClass.POWER_COOLING: "Data-centre construction plans.",
     RoleClass.COMPONENTS: "Its next guidance.",
 }
-HUB_WATCH = {
+HUB_WATCH: dict[str, str] = {
     ShockClass.KEY_PERSON_DEPARTURE: "Who the board names, and how fast.",
     ShockClass.CUSTOMER_SPEND_CUT: "Whether other big buyers follow.",
 }
-HUB_WHY = {
+HUB_WHY: dict[str, str] = {
     ShockClass.KEY_PERSON_DEPARTURE: (
         "The shock starts here. Past departures of leaders at comparable companies set "
         "the size of the first move and of the drift that follows."
@@ -34,16 +34,20 @@ HUB_WHY = {
         "its suppliers is the spending they lose."
     ),
 }
-LINKS = {
+LINKS: dict[str, str] = {
     EdgeType.SUPPLIER: "Sells to {src}",
     EdgeType.CUSTOMER: "Buys from {src}",
     EdgeType.RIVAL: "Competes with {src}",
 }
-SHARES = {
+SHARES: dict[str, str] = {
     EdgeType.SUPPLIER: "About {vid} of its sales come from {src}",
     EdgeType.CUSTOMER: "About {vid} of its purchases come from {src}",
     EdgeType.RIVAL: "Its products overlap with {src} by about {vid}",
 }
+OTHER_HUB_WATCH = "What the company says next."
+OTHER_HUB_WHY = "The shock starts here."
+OTHER_LINK = "Linked to {src}"
+OTHER_SHARE = "Its link to {src} is about {vid}"
 
 
 def literal(text: str) -> str:
@@ -69,7 +73,7 @@ def _share_sentence(edge: Edge, src: str, spend_cut: bool) -> str:
             f"The link to {src} is documented but its size is not disclosed, "
             "so it is set from a cautious prior"
         )
-    sentence = SHARES[edge.type].format(
+    sentence = SHARES.get(edge.type, OTHER_SHARE).format(
         vid=token(SlotValue(EdgeSlot(edge.ref, "exposure"))), src=src
     )
     if spend_cut and edge.type == EdgeType.SUPPLIER:
@@ -78,15 +82,15 @@ def _share_sentence(edge: Edge, src: str, spend_cut: bool) -> str:
 
 
 def node_why(
-    node: SpecNode, via: Edge | None, names: dict[str, str], shock_class: ShockClass, median: float
+    node: SpecNode, via: Edge | None, names: dict[str, str], shock_class: str, median: float
 ) -> TextTemplate:
     short = literal(node.entity.short_name)
     if node.hop == 0:
-        return template(HUB_WHY[shock_class].format(hub=short))
+        return template(HUB_WHY.get(shock_class, OTHER_HUB_WHY).format(hub=short))
     if via is None:
         return template(f"{short} {direction(median)} with the whole sector.")
     src = literal(names[via.src_id])
-    link = LINKS[via.type].format(src=src)
+    link = LINKS.get(via.type, OTHER_LINK).format(src=src)
     spend_cut = shock_class == ShockClass.CUSTOMER_SPEND_CUT and node.hop == 1
     share = _share_sentence(via, src, spend_cut)
     if node.hop > 1:
@@ -94,7 +98,7 @@ def node_why(
     return template(f"{link}. {share}. On balance it {direction(median)}.")
 
 
-def node_watch(node: SpecNode, shock_class: ShockClass) -> TextTemplate:
+def node_watch(node: SpecNode, shock_class: str) -> TextTemplate:
     if node.hop == 0:
-        return template(HUB_WATCH[shock_class])
+        return template(HUB_WATCH.get(shock_class, OTHER_HUB_WATCH))
     return template(WATCH[node.entity.role_class])

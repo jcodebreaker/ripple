@@ -79,20 +79,23 @@ def _graph(
 
 
 def build_spec(shock: Shock, kb: KnowledgeBase, run_id: str, registry: Registry) -> ScenarioSpec:
+    rules, words = registry.for_shock(shock.shock_class), registry.words()
+    template = rules.template
     entities, states, routes, edges = _graph(shock, kb)
     nodes = _nodes(entities, states, routes)
     params = build_params(kb)
-    resolved = resolve(params, shock, registry.link_kinds)
-    template = registry.template(shock.shock_class)
+    resolved = resolve(params, shock, rules)
     events = kb.events(shock.shock_class)
     names = {k: entities[k].short_name for k in routes}
-    slots = [s for edge in edges for s in edge_slots(edge, names, shock.as_of, registry)]
+    kinds = rules.link_kinds
+    slots = [s for edge in edges for s in edge_slots(edge, names, shock.as_of, kinds, words)]
     m_ref = dists.mean(resolved.kernels.reaction.m_ref.dist)
-    slots.extend(shock_slots(shock, events, m_ref, template))
-    player = build_player(shock, [n.entity for n in nodes], edges, template.player)
-    if player is not None:
+    slots.extend(shock_slots(shock, events, m_ref, template, words))
+    wording = words.templates[template.id].player
+    player = build_player(shock, [n.entity for n in nodes], edges, template.player, wording)
+    if player is not None and template.player is not None:
         lambda_policy = calibration_means(resolved).lambda_policy
-        slots.append(player_policy_slot(player, lambda_policy))
+        slots.append(player_policy_slot(player, template.player, words, lambda_policy))
     spec = ScenarioSpec(
         spec_id=f"{run_id}:s1",
         spec_version=1,
@@ -105,6 +108,7 @@ def build_spec(shock: Shock, kb: KnowledgeBase, run_id: str, registry: Registry)
         events=events,
         players=[] if player is None else [player],
         grid=scenario_grid(),
+        registry=rules,
         pipeline_version=PIPELINE_VERSION,
         created_at=datetime.combine(shock.as_of, time(), tzinfo=UTC),
         input_hash="",

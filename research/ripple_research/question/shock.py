@@ -115,7 +115,7 @@ def apply_overrides(
     successor = overrides.get("successor")
     magnitude = overrides.get("magnitude")
     parsed = ParsedQuestion(
-        shock_class=shock.shock_class,
+        shock_class=ShockClass(shock.shock_class),
         target=target,
         onset=Onset(overrides.get("onset", shock.onset.value)),
         successor=Successor(successor) if successor else shock.successor,

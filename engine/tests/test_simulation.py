@@ -3,18 +3,17 @@ import math
 import numpy as np
 import pytest
 
+from ripple_contracts.enums import Window
 from ripple_contracts.models import ScenarioSpec
 from ripple_engine.kernels.hub_reaction import hub_reaction
 from ripple_engine.params.draws import Streams
-from ripple_engine.params.registry import LEGACY
-from ripple_engine.params.windows import Window
 from ripple_engine.plan.model import compile_model
 from ripple_engine.plan.sampling import draw, mean_draws
 from ripple_engine.simulate.run import channel_context, is_active, run, severity
 
 
 def test_run_shapes_and_hub_isolation(key_spec: ScenarioSpec) -> None:
-    model = compile_model(key_spec, LEGACY)
+    model = compile_model(key_spec)
     outcome = run(model, draw(model, Streams(4), 300))
     hub = model.layout.hub
     assert outcome.primary.g.shape == (300, model.layout.n_nodes)
@@ -35,7 +34,7 @@ def test_run_shapes_and_hub_isolation(key_spec: ScenarioSpec) -> None:
 
 
 def test_spend_cut_demand_and_severity(cut_spec: ScenarioSpec) -> None:
-    model = compile_model(cut_spec, LEGACY)
+    model = compile_model(cut_spec)
     draws = mean_draws(model)
     outcome = run(model, draws)
     nvda = model.layout.index("nvda")

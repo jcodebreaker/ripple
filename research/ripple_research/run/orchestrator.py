@@ -3,7 +3,7 @@ import contextlib
 from collections.abc import AsyncIterator
 from dataclasses import dataclass
 
-from ripple_contracts.enums import ResearchMode, SlotStatus, Stage
+from ripple_contracts.enums import ResearchMode, ShockClass, SlotStatus, Stage
 from ripple_contracts.errors import RippleError
 from ripple_contracts.models import (
     Budget,
@@ -197,7 +197,9 @@ class ResearchOrchestrator:
             return
         shock = context.working_spec().shock
         try:
-            setup.recorder.write(directory, shock.shock_class, shock.target_id, shock.question)
+            setup.recorder.write(
+                directory, ShockClass(shock.shock_class), shock.target_id, shock.question
+            )
         except OSError as error:
             message = f"could not write the recorded fixture: {error.strerror}"
             context.log.emit(RunError(code="record_failed", message=message, recoverable=True))

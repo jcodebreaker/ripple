@@ -1,7 +1,10 @@
 from typing import NamedTuple
 
+from pydantic import ValidationError
+
 from ripple_contracts.errors import NotFoundError
 from ripple_contracts.models import ScenarioSpec, Snapshot
+from ripple_data.errors import StaleSpecError
 from ripple_data.kb.db import Database
 from ripple_data.kb.timefmt import dt_text
 
@@ -11,6 +14,7 @@ class Queries(NamedTuple):
     exact: str
 
 
+STALE_SPEC = "This run was saved by an older version; ask it again."
 SPEC_QUERIES = Queries(
     "SELECT spec_json FROM spec_version WHERE run_id = ? ORDER BY spec_version DESC LIMIT 1",
     "SELECT spec_json FROM spec_version WHERE run_id = ? AND spec_version = ?",
@@ -38,7 +42,11 @@ class RunArtifactStore:
         )
 
     def load_spec(self, run_id: str, spec_version: int | None) -> ScenarioSpec:
-        return ScenarioSpec.model_validate_json(self._pick(SPEC_QUERIES, run_id, spec_version))
+        stored = self._pick(SPEC_QUERIES, run_id, spec_version)
+        try:
+            return ScenarioSpec.model_validate_json(stored)
+        except ValidationError as error:
+            raise StaleSpecError(STALE_SPEC) from error
 
     def save_snapshot(self, snapshot: Snapshot) -> None:
         self._db.execute(

@@ -54,14 +54,14 @@ def _members(shock: Shock, entities: list[Entity], edges: list[Edge]) -> list[En
     return [e for e in entities if e.role_class == RoleClass.CLOUD_BUYER and e.entity_id != hub]
 
 
-def _actions(shock_class: ShockClass) -> list[ActionDef]:
+def _actions(shock_class: str) -> list[ActionDef]:
     table = (
         KEY_PERSON_ACTIONS if shock_class == ShockClass.KEY_PERSON_DEPARTURE else SPEND_CUT_ACTIONS
     )
     return [ActionDef(action_id=a, label=label, description=d) for a, label, d in table]
 
 
-def _name(shock_class: ShockClass, members: list[Entity]) -> str:
+def _name(shock_class: str, members: list[Entity]) -> str:
     if shock_class == ShockClass.CUSTOMER_SPEND_CUT:
         return "Other cloud buyers"
     if any(m.role_class == RoleClass.CLOUD_BUYER for m in members):

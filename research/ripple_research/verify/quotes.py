@@ -32,7 +32,7 @@ class ClaimCheck:
     universe: Sequence[Entity] = ()
     tier: SourceTier = SourceTier.FILING
     meta: FilingMeta | None = None
-    edge_type: EdgeType | None = None
+    edge_type: str | None = None
 
 
 @dataclass(frozen=True)
@@ -94,7 +94,7 @@ def _value_problem(check: ClaimCheck) -> str | None:
 def _valued(text: str, span: tuple[int, int], check: ClaimCheck) -> Verification:
     if check.value is None or len(check.slot_entities) != 2:
         return _failed(span, NOT_STATED if check.value is None else NOT_EDGE)
-    if check.edge_type is not EdgeType.SUPPLIER:
+    if check.edge_type != EdgeType.SUPPLIER:
         return _failed(span, NOT_SUPPLIER)
     claim = ValueClaim(
         text=text,

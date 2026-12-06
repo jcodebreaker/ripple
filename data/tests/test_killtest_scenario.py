@@ -72,11 +72,9 @@ def _walk(edges: list[Edge], options: Options) -> tuple[FloatArray, FloatArray]:
     walk, share = np.zeros((len(IDS), len(IDS))), np.zeros((len(IDS), len(IDS)))
     for e in edges:
         dst, src = index[e.dst_id], index[e.src_id]
-        if e.type.value in options.types:
+        if e.type in options.types:
             sign = 2 * e.sign_prior - 1
-            walk[dst, src] += (
-                KAPPA[e.type.value] * sign * e.p_exists * e.exposure_mean**options.alpha
-            )
+            walk[dst, src] += KAPPA[e.type] * sign * e.p_exists * e.exposure_mean**options.alpha
         if e.type == EdgeType.SUPPLIER:
             share[dst, src] += e.exposure_mean
     return walk, share

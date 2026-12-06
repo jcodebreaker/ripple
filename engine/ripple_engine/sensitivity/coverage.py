@@ -9,7 +9,6 @@ from ripple_contracts.models import ScenarioSpec, Slot
 from ripple_contracts.refs import MAGNITUDE, PRICED_IN, ShockSlot
 from ripple_engine.arrays import FloatArray, IntArray
 from ripple_engine.params.draws import Draws, Streams
-from ripple_engine.params.registry import Registry
 from ripple_engine.plan.model import Model, compile_model
 from ripple_engine.plan.sampling import draw, fix_slot, simulation_seed
 from ripple_engine.simulate.paths import WORKERS, final_effect
@@ -18,6 +17,7 @@ from ripple_engine.simulate.run import run
 
 COVERAGE_RUNS = 500
 OPEN_VOI = 0.02
+UNSETTLED = frozenset({SlotStatus.KB, SlotStatus.OPEN})
 OPEN_CONFIDENCE = 0.8
 TOP_NODES = 10
 
@@ -110,11 +110,13 @@ def slot_voi(model: Model, n_runs: int = COVERAGE_RUNS) -> dict[str, float]:
 
 
 def with_voi(slot: Slot, value: float) -> Slot:
+    if slot.status not in UNSETTLED:
+        return slot.model_copy(update={"voi": value})
     opened = value >= OPEN_VOI and slot.confidence < OPEN_CONFIDENCE
-    status = SlotStatus.OPEN if opened else slot.status
+    status = SlotStatus.OPEN if opened else SlotStatus.KB
     return slot.model_copy(update={"voi": value, "status": status})
 
 
-def coverage(spec: ScenarioSpec, registry: Registry) -> list[Slot]:
-    values = slot_voi(compile_model(spec, registry))
+def coverage(spec: ScenarioSpec) -> list[Slot]:
+    values = slot_voi(compile_model(spec))
     return [with_voi(s, values[s.slot_id]) for s in spec.slots]

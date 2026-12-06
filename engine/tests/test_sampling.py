@@ -2,7 +2,7 @@ import numpy as np
 import pytest
 
 from ripple_contracts.dists import Bernoulli, BernoulliParams, Dist, Normal, NormalParams
-from ripple_contracts.enums import DistKind, EdgeType, Stage
+from ripple_contracts.enums import DistKind, EdgeType, Stage, Window
 from ripple_contracts.models import ScenarioSpec
 from ripple_contracts.refs import (
     ANALOGUES,
@@ -15,8 +15,6 @@ from ripple_contracts.refs import (
 )
 from ripple_engine.params.dists import truncated_normal_mean
 from ripple_engine.params.draws import Streams
-from ripple_engine.params.registry import LEGACY
-from ripple_engine.params.windows import Window
 from ripple_engine.plan.model import compile_model, slot_ref
 from ripple_engine.plan.sampling import draw, fix_slot, mean_draws, redraw, simulation_seed
 from ripple_engine.spec.build import with_hash
@@ -50,12 +48,11 @@ def test_uniforms_are_stratified() -> None:
 
 
 def test_adding_a_slot_leaves_other_draws_unchanged(key_spec: ScenarioSpec) -> None:
-    model = compile_model(key_spec, LEGACY)
+    model = compile_model(key_spec)
     trimmed = compile_model(
         key_spec.model_copy(
             update={"slots": [s for s in key_spec.slots if s.slot_id != str(MAGNITUDE)]}
         ),
-        LEGACY,
     )
     full, short = draw(model, Streams(5), 300), draw(trimmed, Streams(5), 300)
     assert np.array_equal(full.exposure, short.exposure)
@@ -65,7 +62,7 @@ def test_adding_a_slot_leaves_other_draws_unchanged(key_spec: ScenarioSpec) -> N
 def test_draws_stay_in_range_and_mean_draws_use_clipped_means(
     key_spec: ScenarioSpec, cut_spec: ScenarioSpec
 ) -> None:
-    model = compile_model(cut_spec, LEGACY)
+    model = compile_model(cut_spec)
     draws = draw(model, Streams(3), 200)
     assert draws.exposure.shape == (200, len(model.layout.edges))
     assert np.all((draws.exposure >= 0.0) & (draws.exposure <= 1.0))
@@ -73,7 +70,7 @@ def test_draws_stay_in_range_and_mean_draws_use_clipped_means(
     assert set(np.unique(draws.sign)) <= {-1.0, 1.0}
     assert np.all((draws.params.network.delta_hop >= 0.1) & (draws.params.network.delta_hop <= 0.9))
     assert np.all(draws.magnitude == 0.2)
-    key = compile_model(key_spec, LEGACY)
+    key = compile_model(key_spec)
     means = mean_draws(key)
     assert means.n == 1
     assert means.policy_expected
@@ -84,14 +81,14 @@ def test_draws_stay_in_range_and_mean_draws_use_clipped_means(
     moved = {"kappa_supplier": normal(-0.5, 1.0), "delta_hop": normal(2.0, 0.1)}
     params = [p.model_copy(update={"dist": moved.get(p.name, p.dist)}) for p in key_spec.params]
     spec = with_hash(key_spec.model_copy(update={"params": params}))
-    network = mean_draws(compile_model(spec, LEGACY)).params.network
+    network = mean_draws(compile_model(spec)).params.network
     assert network.kappas[EdgeType.SUPPLIER][0] == pytest.approx(truncated_normal_mean(-0.5, 1.0))
     assert network.kappas[EdgeType.SUPPLIER][0] > 0.0
     assert network.delta_hop[0] == 0.9
 
 
 def test_fix_slot_replaces_only_that_slot(key_spec: ScenarioSpec) -> None:
-    model = compile_model(key_spec, LEGACY)
+    model = compile_model(key_spec)
     draws = draw(model, Streams(9), 100)
     edge = model.layout.edges[0]
     fields: tuple[EdgeField, ...] = ("exposure", "exists")
@@ -140,7 +137,7 @@ def test_redraw_matches_a_full_draw(key_spec: ScenarioSpec, slot_id: str) -> Non
     if slot_id == str(ANALOGUES):
         changed = few_events(key_spec, 2)
     streams = Streams(11)
-    model, other = compile_model(key_spec, LEGACY), compile_model(changed, LEGACY)
+    model, other = compile_model(key_spec), compile_model(changed)
     fresh = redraw(draw(model, streams, 64), other, streams, ref)
     full = draw(other, streams, 64)
     for name in ("exposure", "exists", "sign", "priced_in", "magnitude", "policy_u"):
@@ -150,6 +147,6 @@ def test_redraw_matches_a_full_draw(key_spec: ScenarioSpec, slot_id: str) -> Non
 
 def test_magnitude_and_priced_in_use_separate_streams(cut_spec: ScenarioSpec) -> None:
     spec = set_slot(cut_spec, MAGNITUDE, beta(0.2, 20.0))
-    draws = draw(compile_model(spec, LEGACY), Streams(6), 4000)
+    draws = draw(compile_model(spec), Streams(6), 4000)
     assert np.unique(draws.magnitude).size > 100
     assert abs(np.corrcoef(draws.magnitude, draws.priced_in)[0, 1]) < 0.1

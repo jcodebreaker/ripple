@@ -3,9 +3,9 @@ from dataclasses import dataclass
 
 import numpy as np
 
+from ripple_contracts.enums import Window
 from ripple_engine.arrays import FloatArray
 from ripple_engine.params.resolve import Kernels
-from ripple_engine.params.windows import Window
 
 U_EDGE = 1e-15
 

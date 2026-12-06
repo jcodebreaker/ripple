@@ -30,14 +30,17 @@ CHAPTER_WINDOWS = (
     (71.5, 167.5, "Week 1"),
     (167.5, 720.01, "Weeks 2–4"),
 )
-NEWS = {
+NEWS: dict[str, str] = {
     ShockClass.KEY_PERSON_DEPARTURE: "{hub} announces its CEO is leaving",
     ShockClass.CUSTOMER_SPEND_CUT: "{hub} says it will cut data-centre spending by {cut}",
 }
 
 
 def _news(spec: ScenarioSpec, hub: str) -> str:
-    return NEWS[spec.shock.shock_class].format(hub=hub, cut=token(SlotValue(MAGNITUDE)))
+    news = NEWS.get(spec.shock.shock_class)
+    if news is None:
+        return literal(spec.shock.title)
+    return news.format(hub=hub, cut=token(SlotValue(MAGNITUDE)))
 
 
 def top_action(histogram: list[ActionShare]) -> ActionShare:
