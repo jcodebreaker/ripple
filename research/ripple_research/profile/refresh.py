@@ -9,6 +9,7 @@ from ripple_contracts.profile import FilingDocumentRef, FilingRef, ProfileStatus
 from ripple_research.profile.counterparties import Scan, counterparty_reads
 from ripple_research.profile.facts import CODE_REGISTRY, Read, Source, Subject, curated_fact
 from ripple_research.profile.links import relink
+from ripple_research.profile.shares import share_reads
 from ripple_research.profile.structured import (
     alias_reads,
     customer_reads,
@@ -17,7 +18,7 @@ from ripple_research.profile.structured import (
 )
 from ripple_research.profile.templates import endings
 from ripple_research.profile.write import ProfileServices, store_fact, store_read
-from ripple_research.profile.xbrl import instance_facts
+from ripple_research.profile.xbrl import YEAR_DAYS, instance_facts
 from ripple_research.verify.filing import ANNUAL_FORMS, fiscal_end, source_problem
 from ripple_research.verify.tie import fiscal_label
 
@@ -26,6 +27,7 @@ NO_FILINGS = "no SEC filings: figures are not available in a form we can verify"
 NO_ANNUAL = "no annual report on EDGAR"
 INSTANCE_TYPES = ("EX-101.INS", "XML")
 EXHIBIT_TYPES = ("EX-21", "EX-8")
+SENTENCE_KINDS = (SlotKind.PROFILE_SEGMENT, SlotKind.PROFILE_GEO)
 
 
 @dataclass
@@ -60,7 +62,7 @@ def _pick(documents: list[FilingDocumentRef], types: tuple[str, ...]) -> FilingD
     return None
 
 
-def _aliases(
+def known_aliases(
     services: ProfileServices, universe: list[Entity], reads: list[Read]
 ) -> list[AliasEntry]:
     stored = services.store.facts(None)
@@ -79,7 +81,7 @@ async def _structure(
     names = [owner.name, owner.short_name, *owner.aliases]
     subsidiaries = [r.fact.object_name or "" for r in reads]
     universe = services.kb.list_entities()
-    aliases = _aliases(services, universe, reads)
+    aliases = known_aliases(services, universe, reads)
     reads += alias_reads(primary, names, subsidiaries, aliases, services.now())
     return reads
 
@@ -92,22 +94,38 @@ async def _source_like(services: ProfileServices, url: str, primary: Source) -> 
     )
 
 
-async def _figures(
+async def structured_reads(
+    services: ProfileServices,
+    primary: Source,
+    documents: list[FilingDocumentRef],
+    scan: Scan,
+    window: tuple[date, tuple[int, int]],
+) -> list[Read]:
+    instance = _pick(documents, INSTANCE_TYPES)
+    if instance is None:
+        return []
+    source = await _source_like(services, instance.url, primary)
+    facts = await asyncio.to_thread(instance_facts, source.text, window[0], window[1])
+    now = services.now()
+    return [*segment_reads(source, facts, now), *customer_reads(source, facts, scan.aliases, now)]
+
+
+async def figure_reads(
     services: ProfileServices,
     primary: Source,
     documents: list[FilingDocumentRef],
     scan: Scan,
     year_end: date,
 ) -> list[Read]:
-    reads: list[Read] = []
-    instance = _pick(documents, INSTANCE_TYPES)
-    if instance is not None:
-        source = await _source_like(services, instance.url, primary)
-        facts = await asyncio.to_thread(instance_facts, source.text, year_end)
-        reads += segment_reads(source, facts, services.now())
-        reads += customer_reads(source, facts, scan.aliases, services.now())
+    reads = await structured_reads(services, primary, documents, scan, (year_end, YEAR_DAYS))
+    tagged = {r.fact.kind for r in reads}
+    missing = frozenset(k for k in SENTENCE_KINDS if k not in tagged)
+    reads += share_reads(primary, year_end, missing, services.now())
     reads += counterparty_reads(primary, scan, services.now())
-    return reads
+    kept: dict[str, Read] = {}
+    for read in reads:
+        kept.setdefault(read.fact.fact_id, read)
+    return list(kept.values())
 
 
 def _sector(services: ProfileServices, owner: Entity, registrant: Registrant, day: date) -> int:
@@ -143,6 +161,7 @@ def _status(
             latest_annual_period=period or (previous.latest_annual_period if previous else None),
             latest_accession=report.accession or (previous.latest_accession if previous else None),
             pending_filings=0 if built else (previous.pending_filings if previous else 0),
+            failed_filings=dict(previous.failed_filings) if previous else {},
             note=report.note,
         )
     )
@@ -164,8 +183,8 @@ async def _annual(
     documents = await services.index.filing_documents(filing.url)
     reads = await _structure(services, primary, documents, owner)
     universe = services.kb.list_entities()
-    scan = Scan(owner, universe, _aliases(services, universe, reads), meta)
-    reads += await _figures(services, primary, documents, scan, year_end)
+    scan = Scan(owner, universe, known_aliases(services, universe, reads), meta)
+    reads += await figure_reads(services, primary, documents, scan, year_end)
     written = [f for r in reads if (f := store_read(services, r, filing.accession)) is not None]
     report.facts_written += len(written)
     found = endings(text, scan.aliases, owner.entity_id)

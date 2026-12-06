@@ -1,5 +1,6 @@
 import re
 from collections.abc import Iterable
+from dataclasses import dataclass
 from datetime import date
 
 from ripple_contracts.evidence import normalise
@@ -15,6 +16,28 @@ COVER = re.compile(
 NO_META = "the filing's form and registrant are unknown"
 NOT_ANNUAL = "values are read only from an annual report (10-K, 20-F or 40-F)"
 EXHIBIT = "the document is an exhibit, not the annual report itself"
+QUARTERLY_FORMS = frozenset({"10-Q", "10-Q/A"})
+CURRENT_FORMS = frozenset({"8-K", "8-K/A"})
+
+
+@dataclass(frozen=True)
+class FilingKind:
+    forms: frozenset[str]
+    refusal: str
+    exhibit: str
+
+
+ANNUAL = FilingKind(ANNUAL_FORMS, NOT_ANNUAL, EXHIBIT)
+QUARTERLY = FilingKind(
+    QUARTERLY_FORMS,
+    "quarterly figures are read only from a quarterly report (10-Q)",
+    "the document is an exhibit, not the quarterly report itself",
+)
+CURRENT = FilingKind(
+    CURRENT_FORMS,
+    "agreements are read only from a current report (8-K)",
+    "the document is an exhibit, not the current report itself",
+)
 
 
 def cik_value(cik: str | None) -> int | None:
@@ -45,14 +68,14 @@ def fiscal_end(meta: FilingMeta | None, text: str) -> date | None:
     return cover_end(text)
 
 
-def source_problem(meta: FilingMeta | None, owner: Entity) -> str | None:
+def source_problem(meta: FilingMeta | None, owner: Entity, kind: FilingKind = ANNUAL) -> str | None:
     if meta is None:
         return NO_META
     form = meta.form_type.strip().upper()
-    if form not in ANNUAL_FORMS:
-        return NOT_ANNUAL
+    if form not in kind.forms:
+        return kind.refusal
     if meta.document_type.strip().upper() != form:
-        return EXHIBIT
+        return kind.exhibit
     if owner.entity_id not in registrants(meta, [owner]):
         return f"the filing's registrant is not {owner.short_name}"
     return None

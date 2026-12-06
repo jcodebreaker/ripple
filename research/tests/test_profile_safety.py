@@ -8,12 +8,17 @@ import anthropic
 import httpx2
 import pytest
 
+from ripple_contracts.enums import AliasKind
 from ripple_contracts.models import RunError, RunRequest
+from ripple_contracts.names import AliasEntry, seed_aliases
 from ripple_contracts.profile import FilingDocumentRef, Registrant
 from ripple_contracts.settings import Settings
 from ripple_engine import create_engine
 from ripple_research import create_orchestrator
 from ripple_research.profile import ProfileServices, refresh_if_stale
+from ripple_research.profile.agreements import agreements
+from ripple_research.profile.followups import fiscal_quarter
+from ripple_research.profile.shares import stated_shares
 from ripple_research.profile.templates import defined_aliases
 from ripple_research.profile.xbrl import instance_facts
 from ripple_testing import FakeFilingSource, InMemoryKB
@@ -40,6 +45,162 @@ def test_xbrl_refuses_declarations_anywhere_in_the_text(declaration: str) -> Non
     head, body = text.split("\n", 1)
     padded = f"{head}\n<!-- {'x' * 10_000} -->\n{declaration}\n{body}"
     assert instance_facts(padded, YEAR_END) == []
+
+
+@pytest.mark.parametrize(
+    ("sentence", "expected"),
+    [
+        (
+            "Our Data Center segment accounted for 70% of total revenue in 2026.",
+            ("data center", 0.7),
+        ),
+        ("Revenue from the Campus segment represented 30% of our net revenue.", ("campus", 0.3)),
+        ("Revenue from customers in Taiwan accounted for 12% of total revenue.", ("taiwan", 0.12)),
+        ("The United States represented 55% of net sales in fiscal 2026.", ("united_states", 0.55)),
+        ("Our other segment accounted for 10% of total revenue.", None),
+        ("Our data center segment accounted for 70% of total revenue.", None),
+        ("Revenue from Japan accounted for 9% of total revenue in 2025.", None),
+        ("Revenue from Japan accounted for 9% of total revenue in 2027.", None),
+        ("Revenue from Mars accounted for 9% of total revenue.", None),
+        ("Our Data Center segment accounted for 70% of total revenue in the fourth quarter.", None),
+        ("Our Data Center segment is expected to account for 70% of total revenue.", None),
+        ("Our Legacy segment accounted for more than 5% of total revenue.", None),
+        ("Revenue from Taiwan accounted for 12% and 10% of total revenue.", None),
+        ("We acquired Awake. Our Security segment accounted for 5% of total revenue.", None),
+    ],
+)
+def test_segment_and_region_templates_are_closed(
+    sentence: str, expected: tuple[str, float] | None
+) -> None:
+    found = [(s.key, s.value) for s in stated_shares(f"Item 7.\n\n{sentence}\n", YEAR_END)]
+    assert found == ([] if expected is None else [expected])
+
+
+OWNER_ENTERED = 'On March 8, 2027, Arista Networks, Inc. (the "Company") entered into '
+INTEL_ENTERED = 'On September 18, 2025, Intel Corporation (the "Company") entered into '
+
+
+@pytest.mark.parametrize(
+    ("owner", "sentence", "expected"),
+    [
+        (
+            "anet",
+            OWNER_ENTERED + "a supply agreement with Broadcom Inc. "
+            '("Broadcom"), pursuant to which Broadcom will supply chips to the Company.',
+            ("avgo", "supplier", True),
+        ),
+        (
+            "anet",
+            OWNER_ENTERED + "a master purchase agreement with Microsoft, under which "
+            "the Company will sell switches to Microsoft over a term of five (5) years.",
+            ("msft", "customer", True),
+        ),
+        (
+            "anet",
+            "The Company entered into a supply agreement with Microsoft, pursuant to which "
+            "the Company will purchase memory from Microsoft.",
+            ("msft", "supplier", True),
+        ),
+        (
+            "anet",
+            "On May 1, 2027, the Company and Microsoft terminated the supply agreement.",
+            ("msft", None, False),
+        ),
+        (
+            "anet",
+            "The Company terminated the foundry agreement with Taiwan Semiconductor.",
+            ("tsmc", None, False),
+        ),
+        ("anet", "The Company entered into an agreement with Microsoft.", None),
+        ("anet", "The Company entered into a supply agreement with Microsoft.", None),
+        (
+            "anet",
+            "The Company entered into a supply agreement with Microsoft, pursuant to which the "
+            "Company will not supply anything to Microsoft.",
+            None,
+        ),
+        (
+            "anet",
+            "The Company entered into a supply agreement with Microsoft, pursuant to which "
+            "Broadcom will supply chips to the Company.",
+            None,
+        ),
+        (
+            "anet",
+            "Microsoft entered into a supply agreement with Broadcom, pursuant to which "
+            "Broadcom will supply chips to Microsoft.",
+            None,
+        ),
+        ("anet", "The Company may terminate the supply agreement with Microsoft.", None),
+        (
+            "intc",
+            INTEL_ENTERED + "a purchase agreement with NVIDIA Corporation, pursuant to which "
+            "NVIDIA will purchase shares of common stock from us.",
+            None,
+        ),
+        (
+            "intc",
+            "Intel entered into a prepayment agreement with Amkor, under which Intel will "
+            "provide a prepayment to Amkor.",
+            None,
+        ),
+        (
+            "intc",
+            "We entered into a supply agreement with Amkor, under which we will provide a "
+            "deposit to Amkor.",
+            None,
+        ),
+        (
+            "intc",
+            "We entered into a supply agreement with Amkor, under which Amkor will sell shares "
+            "to us.",
+            None,
+        ),
+        (
+            "intc",
+            "We entered into a supply agreement with Amkor, under which Amkor will provide "
+            "assembly and test services to us.",
+            ("amkr", "supplier", True),
+        ),
+    ],
+)
+def test_agreement_templates_are_closed(
+    owner: str, sentence: str, expected: tuple[str, str | None, bool] | None
+) -> None:
+    named = [("Intel Corporation", "intc"), ("Intel", "intc"), ("Amkor", "amkr")]
+    aliases = [
+        *seed_aliases(load_mini_kb().entities),
+        *(
+            AliasEntry(text=t, entity_id=e, alias_kind=AliasKind.SHORT, source="seed")
+            for t, e in named
+        ),
+    ]
+    entered, ended = agreements(f"Item 1.01.\n\n{sentence}\n", aliases, owner)
+    found = [(a.entity_id, a.relation, True) for a in entered]
+    found += [(a.entity_id, a.relation, False) for a in ended]
+    assert found == ([] if expected is None else [expected])
+
+
+@pytest.mark.parametrize(
+    ("quarter_end", "year_end", "label"),
+    [
+        (date(2027, 3, 31), date(2026, 12, 31), "FY2027-Q1"),
+        (date(2026, 9, 30), date(2025, 12, 31), "FY2026-Q3"),
+        (date(2026, 4, 26), date(2026, 1, 25), "FY2027-Q1"),
+        (date(2026, 7, 26), date(2026, 1, 25), "FY2027-Q2"),
+        (date(2026, 10, 25), date(2026, 1, 25), "FY2027-Q3"),
+        (date(2026, 4, 4), date(2026, 1, 3), "FY2026-Q1"),
+        (date(2026, 10, 3), date(2026, 1, 3), "FY2026-Q3"),
+        (date(2026, 9, 26), date(2025, 12, 27), "FY2026-Q3"),
+        (date(2027, 4, 3), date(2027, 1, 2), "FY2027-Q1"),
+        (date(2026, 3, 28), date(2025, 9, 27), "FY2026-Q2"),
+        (date(2026, 12, 31), date(2025, 12, 31), None),
+    ],
+)
+def test_quarters_are_placed_in_their_fiscal_year(
+    quarter_end: date, year_end: date, label: str | None
+) -> None:
+    assert fiscal_quarter(quarter_end, year_end) == label
 
 
 def test_defined_aliases_must_belong_to_the_name() -> None:

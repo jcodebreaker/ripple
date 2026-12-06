@@ -1,0 +1,12 @@
+UNITED STATES SECURITIES AND EXCHANGE COMMISSION
+Washington, D.C. 20549
+FORM 10-Q
+QUARTERLY REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934
+For the quarterly period ended March 31, 2027
+Arista Networks, Inc.
+
+Item 2. Management's Discussion and Analysis
+
+Revenue grew in the quarter, led by our cloud customers.
+
+Microsoft accounted for 30% of our total revenue for the three months ended March 31, 2027.

@@ -62,6 +62,9 @@ class SqliteKB:
     def edges_between(self, entity_ids: list[str], as_of: date | None = None) -> list[Edge]:
         return self.graph.edges_between(entity_ids, as_of)
 
+    def edge_history(self, edge_id: str) -> list[Edge]:
+        return self.graph.edge_history(edge_id)
+
     def market_state(self, entity_ids: list[str]) -> list[MarketState]:
         return self.market.market_state(entity_ids)
 

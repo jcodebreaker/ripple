@@ -16,6 +16,7 @@ from ripple_research.profile.facts import (
     Subject,
     quoted,
     read_fact,
+    scoped,
 )
 from ripple_research.profile.templates import defined_aliases
 from ripple_research.profile.xbrl import (
@@ -80,12 +81,13 @@ def segment_reads(source: Source, facts: Sequence[XbrlFact], now: datetime) -> l
     found: list[Read] = []
     for part, total in _shares(facts, SEGMENT_AXIS):
         label = member_label(part.member or "")
-        subject = Subject(SlotKind.PROFILE_SEGMENT, name_key(label), object_name=label)
+        key = scoped(source, name_key(label))
+        subject = Subject(SlotKind.PROFILE_SEGMENT, key, object_name=label)
         found.append(_share_read(source, subject, part, total, now))
     for part, total in _shares(facts, GEO_AXIS):
         region = REGIONS.get(re.sub(r"\W", "", member_label(part.member or "")).casefold())
         if region is not None:
-            subject = Subject(SlotKind.PROFILE_GEO, region)
+            subject = Subject(SlotKind.PROFILE_GEO, scoped(source, region))
             found.append(_share_read(source, subject, part, total, now))
     return found
 
@@ -109,7 +111,8 @@ def customer_reads(
         named = None if ANONYMISED.match(label.casefold()) else exact_entity(label, aliases)
         if named == source.owner_id:
             continue
-        subject = Subject(SlotKind.PROFILE_COUNTERPARTY, "customer", label, named)
+        key = scoped(source, "customer")
+        subject = Subject(SlotKind.PROFILE_COUNTERPARTY, key, label, named)
         claim = quoted(source, subject, fact.span, CODE_XBRL, fact.value)
         reading = Reading(fact.value, FactBasis.DISCLOSED, (claim,))
         found.append(read_fact(source, subject, reading, now))

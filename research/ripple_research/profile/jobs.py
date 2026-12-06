@@ -6,6 +6,7 @@ import structlog
 from ripple_contracts.enums import ChangeSubject, GraphOp, ProfileState, SlotKind
 from ripple_contracts.profile import GraphChange, ProfileStatus, profile_state, version_key
 from ripple_research.profile.facts import Subject, curated_fact
+from ripple_research.profile.followups import read_pending
 from ripple_research.profile.reconcile import PROFILE_RULE
 from ripple_research.profile.refresh import (
     SEED_DAY,
@@ -60,6 +61,7 @@ async def poll_filings(services: ProfileServices) -> list[BuildReport]:
                 reports.append(await build_profile(services, entity.entity_id, force=True))
             else:
                 _mark_checked(services, entity.entity_id)
+            reports += await read_pending(services, entity, registrant)
         except Exception as error:  # noqa: BLE001
             reports.append(BuildReport(entity.entity_id, note=str(error) or type(error).__name__))
     return reports

@@ -1,4 +1,5 @@
 import json
+import re
 import shutil
 from collections.abc import Callable
 from datetime import UTC, datetime
@@ -6,6 +7,7 @@ from pathlib import Path
 
 import pytest
 
+from ripple_contracts import names
 from ripple_contracts.enums import ExposureBasis, ShockClass
 from ripple_contracts.errors import ValidationFailed
 from ripple_contracts.evidence import find_span, normalise
@@ -253,3 +255,20 @@ async def test_snapshot_rewrites_documents(tmp_path: Path) -> None:
     assert len(documents) == len(full)
     assert not stray.exists()
     assert verify_seed(files).ok
+
+
+def test_no_seed_name_is_shared_or_sits_inside_another_company_name(
+    committed: SeedFiles,
+) -> None:
+    owners: dict[str, set[str]] = {}
+    for alias in names.seed_aliases(committed.entities()):
+        owners.setdefault(normalise(alias.text), set()).add(alias.entity_id)
+    shared = sorted(name for name, ids in owners.items() if len(ids) > 1)
+    nested = sorted(
+        (inner, outer)
+        for inner, ids in owners.items()
+        for outer, others in owners.items()
+        if ids != others and re.search(rf"(?<!\w){re.escape(inner)}(?!\w)", outer)
+    )
+    assert shared == []
+    assert nested == []

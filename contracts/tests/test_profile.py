@@ -118,6 +118,24 @@ def test_all_names_of_one_company_count_once() -> None:
     assert mentioned_entities("a whole foods market chain", aliases) == []
 
 
+@pytest.mark.parametrize(
+    ("text", "found"),
+    [
+        ("Amazon will host a call.", []),
+        ("Amazon will host a call with Amazon.com, Inc. investors.", ["amzn"]),
+        ("AMZN shares fell.", ["amzn"]),
+        ("MSFT Ventures invested.", []),
+        ("We issued a warrant to Amazon.com NV Investment Holdings LLC.", []),
+        ("We sell to Amazon.com and others.", ["amzn"]),
+    ],
+)
+def test_the_verifier_guards_hold_in_the_shared_resolver(text: str, found: list[str]) -> None:
+    dotted = AliasEntry(
+        text="Amazon.com", entity_id="amzn", alias_kind=AliasKind.SHORT, source="seed"
+    )
+    assert mentioned_entities(text, [*seed_aliases(UNIVERSE), dotted]) == found
+
+
 def test_longest_name_wins_and_shared_aliases_never_resolve() -> None:
     aliases = [
         *seed_aliases(UNIVERSE),

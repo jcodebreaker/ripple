@@ -107,6 +107,9 @@ class GraphStore:
         wanted = set(entity_ids)
         return [e for e in self.visible_edges(as_of) if e.src_id in wanted and e.dst_id in wanted]
 
+    def edge_history(self, edge_id: str) -> list[Edge]:
+        return [e for _, e in self._all_versions(edge_id)]
+
     def visible_edges(self, as_of: date | None) -> list[Edge]:
         chosen = (e for _, e in self._all_versions() if is_visible(e, as_of))
         return sorted(chosen, key=lambda e: (e.edge_id, e.valid_from))
