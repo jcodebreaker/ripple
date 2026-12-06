@@ -66,5 +66,5 @@ async def test_filings_between_uses_acceptance_time_cik_and_form(tmp_path: Path)
     metas = [meta("a.txt", end), meta("b.txt", start), meta("c.txt", end, cik="2")]
     source = FakeFilingSource(tmp_path, meta={m.url: m for m in metas})
     hits = await source.filings_between(["1"], start, end, ["8-K"])
-    assert [h.url for h in hits] == [FAKE_BASE_URL + "a.txt"]
+    assert [(h.url, h.accepted_at) for h in hits] == [(FAKE_BASE_URL + "a.txt", end)]
     assert await source.filings_between(["1"], start, end, ["10-K"]) == []
