@@ -87,6 +87,16 @@ def document_type_in(page: str, url: str) -> str | None:
     return None
 
 
+def documents_in(page: str) -> list[tuple[str, str, str]]:
+    found: list[tuple[str, str, str]] = []
+    for row in ROW.findall(page):
+        cells = CELL.findall(row)
+        path = _document_path(cells[2]) if len(cells) >= 4 else None
+        if path is not None and path.startswith("/Archives/"):
+            found.append((path, _text(cells[3]) or UNTYPED, _text(cells[1])))
+    return found
+
+
 def _text(cell: str) -> str:
     return html.unescape(re.sub(r"<[^>]+>", "", cell)).replace("\xa0", " ").strip()
 

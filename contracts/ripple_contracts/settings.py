@@ -31,3 +31,5 @@ class Settings(BaseSettings):
     log_format: Literal["json", "console"] = "console"
     v0_runs: int = 2000
     final_runs: int = 10000
+    profile_stale_days: int = 400
+    profile_refresh_deadline_s: float = 45.0

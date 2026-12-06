@@ -59,6 +59,14 @@ class SlotKind(StrEnum):
     SHOCK_MAGNITUDE = "shock_magnitude"
     ANALOGUE_SET = "analogue_set"
     PLAYER_POLICY = "player_policy"
+    PROFILE_SEGMENT = "profile_segment"
+    PROFILE_GEO = "profile_geo"
+    PROFILE_COUNTERPARTY = "profile_counterparty"
+    PROFILE_PRODUCT = "profile_product"
+    PROFILE_SECTOR = "profile_sector"
+    PROFILE_STRUCTURE = "profile_structure"
+    PROFILE_ALIAS = "profile_alias"
+    PROFILE_PERSON = "profile_person"
 
 
 class SlotStatus(StrEnum):
@@ -204,3 +212,48 @@ class EventWindow(StrEnum):
 class EventSeries(StrEnum):
     FIRM = "firm"
     THEME = "theme"
+
+
+class FactBasis(StrEnum):
+    DISCLOSED = "disclosed"
+    DERIVED = "derived"
+    CURATED = "curated"
+
+
+class AliasKind(StrEnum):
+    LEGAL = "legal"
+    SHORT = "short"
+    BRAND = "brand"
+    SEGMENT = "segment"
+    SUBSIDIARY = "subsidiary"
+    FORMER = "former"
+    TICKER = "ticker"
+
+
+class Freshness(StrEnum):
+    FRESH = "fresh"
+    AGEING = "ageing"
+    STALE = "stale"
+
+
+class GraphOp(StrEnum):
+    CREATED = "created"
+    VALUE_UPDATED = "value_updated"
+    EXISTENCE_RAISED = "existence_raised"
+    RESTATED = "restated"
+    WEAKENED = "weakened"
+    CLOSED = "closed"
+    DISPUTED = "disputed"
+    RESOLVED = "resolved"
+    MIGRATED = "migrated"
+
+
+class ChangeSubject(StrEnum):
+    EDGE = "edge"
+    FACT = "fact"
+
+
+class ProfileState(StrEnum):
+    FRESH = "fresh"
+    STALE = "stale"
+    NEVER_BUILT = "never_built"

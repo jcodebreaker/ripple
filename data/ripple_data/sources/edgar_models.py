@@ -46,4 +46,6 @@ class FilingsBlock(Loose):
 class Submissions(Loose):
     cik: str
     name: str
+    sic: str = ""
+    sic_description: str = Field(default="", alias="sicDescription")
     filings: FilingsBlock

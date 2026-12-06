@@ -46,6 +46,7 @@ class Recorder:
         viewer: Viewer,
         filings: FilingSource,
         settings: Settings,
+        profiles: object = None,
     ) -> "Recorder":
         self.calls.append("create_orchestrator")
         self.orchestrator_args = (kb, engine, viewer, filings, settings)
@@ -71,12 +72,15 @@ def recorder(monkeypatch: pytest.MonkeyPatch) -> Recorder:
         "ripple_data",
         open_kb=fake.open_kb,
         open_filing_source=fake.open_filing_source,
+        profile_store=lambda kb: None,
+        filing_index=lambda filings: None,
     )
     stub_package(monkeypatch, "ripple_engine", create_engine=fake.create_engine)
     stub_package(
         monkeypatch,
         "ripple_research",
         create_orchestrator=fake.create_orchestrator,
+        ProfileServices=object,
         resolve_research_mode=lambda s: ResearchMode.LIVE,
     )
     return fake

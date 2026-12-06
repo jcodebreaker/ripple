@@ -10,6 +10,7 @@ from ripple_contracts.protocols import (
 from ripple_contracts.settings import Settings
 from ripple_research.backends.fixtures import default_fixture_root
 from ripple_research.clock import Clock, SystemClock
+from ripple_research.profile import ProfileServices
 from ripple_research.run.mode import (
     CredentialProbe,
     anthropic_credentials_present,
@@ -33,6 +34,7 @@ def create_orchestrator(
     credentials: CredentialProbe = anthropic_credentials_present,
     client_factory: ClientFactory = default_client,
     search: SearchFactory | None = None,
+    profiles: ProfileServices | None = None,
 ) -> Orchestrator:
     def providers() -> list[SearchProvider]:
         return choose_providers(settings, credentials, client_factory)
@@ -46,7 +48,13 @@ def create_orchestrator(
         clock=clock or SystemClock(),
         search=search or providers,
     )
-    return ResearchOrchestrator(Services(kb, engine, viewer, filings, settings, setup))
+    return ResearchOrchestrator(Services(kb, engine, viewer, filings, settings, setup, profiles))
 
 
-__all__ = ["ResearchOrchestrator", "Viewer", "create_orchestrator", "resolve_research_mode"]
+__all__ = [
+    "ProfileServices",
+    "ResearchOrchestrator",
+    "Viewer",
+    "create_orchestrator",
+    "resolve_research_mode",
+]

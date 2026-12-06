@@ -221,3 +221,80 @@ CREATE TABLE IF NOT EXISTS run_event (
   payload_json TEXT NOT NULL,
   PRIMARY KEY (run_id, seq)
 );
+
+CREATE TABLE IF NOT EXISTS profile_fact (
+  fact_version_id INTEGER PRIMARY KEY AUTOINCREMENT,
+  fact_id TEXT NOT NULL,
+  entity_id TEXT NOT NULL REFERENCES entity(entity_id),
+  kind TEXT NOT NULL,
+  fact_json TEXT NOT NULL,
+  valid_from TEXT NOT NULL,
+  valid_to TEXT,
+  recorded_at TEXT NOT NULL,
+  superseded_at TEXT
+);
+
+CREATE INDEX IF NOT EXISTS profile_fact_current ON profile_fact (fact_id, superseded_at);
+CREATE INDEX IF NOT EXISTS profile_fact_entity ON profile_fact (entity_id, kind);
+
+CREATE TABLE IF NOT EXISTS profile_fact_evidence (
+  fact_version_id INTEGER NOT NULL REFERENCES profile_fact(fact_version_id),
+  claim_id TEXT NOT NULL REFERENCES claim(claim_id),
+  PRIMARY KEY (fact_version_id, claim_id)
+);
+
+CREATE TABLE IF NOT EXISTS profile_status (
+  entity_id TEXT PRIMARY KEY REFERENCES entity(entity_id),
+  status_json TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS filing_seen (
+  entity_id TEXT NOT NULL,
+  accession TEXT NOT NULL,
+  seen_at TEXT NOT NULL,
+  PRIMARY KEY (entity_id, accession)
+);
+
+CREATE TABLE IF NOT EXISTS review_queue (
+  item_id TEXT PRIMARY KEY,
+  item_json TEXT NOT NULL,
+  created_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS graph_change (
+  seq INTEGER PRIMARY KEY,
+  change_id TEXT NOT NULL UNIQUE,
+  at TEXT NOT NULL,
+  subject_kind TEXT NOT NULL,
+  subject_id TEXT NOT NULL,
+  change_json TEXT NOT NULL,
+  prev_hash TEXT NOT NULL,
+  entry_hash TEXT NOT NULL UNIQUE
+);
+
+CREATE INDEX IF NOT EXISTS graph_change_subject ON graph_change (subject_id, seq);
+
+CREATE TRIGGER IF NOT EXISTS graph_change_no_update
+BEFORE UPDATE ON graph_change
+BEGIN
+  SELECT RAISE(ABORT, 'graph_change is append-only');
+END;
+
+CREATE TRIGGER IF NOT EXISTS graph_change_no_delete
+BEFORE DELETE ON graph_change
+BEGIN
+  SELECT RAISE(ABORT, 'graph_change is append-only');
+END;
+
+CREATE TRIGGER IF NOT EXISTS graph_change_next_seq
+BEFORE INSERT ON graph_change
+WHEN NEW.seq IS NOT (SELECT COALESCE(MAX(seq), 0) + 1 FROM graph_change)
+BEGIN
+  SELECT RAISE(ABORT, 'graph_change is append-only');
+END;
+
+CREATE TABLE IF NOT EXISTS graph_change_head (
+  id INTEGER PRIMARY KEY CHECK (id = 1),
+  seq INTEGER NOT NULL,
+  entry_hash TEXT NOT NULL
+);

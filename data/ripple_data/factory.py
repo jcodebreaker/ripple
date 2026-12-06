@@ -1,4 +1,4 @@
-from ripple_contracts.protocols import FilingSource, KnowledgeBase
+from ripple_contracts.protocols import FilingIndex, FilingSource, KnowledgeBase, ProfileStore
 from ripple_contracts.settings import Settings
 from ripple_data.kb.store import SqliteKB
 from ripple_data.market.prices import StoredReactions
@@ -22,3 +22,11 @@ def open_edgar(settings: Settings) -> EdgarClient:
 
 def open_filing_source(settings: Settings) -> FilingSource:
     return open_edgar(settings)
+
+
+def profile_store(kb: KnowledgeBase) -> ProfileStore | None:
+    return kb.profiles if isinstance(kb, SqliteKB) else None
+
+
+def filing_index(filings: FilingSource) -> FilingIndex | None:
+    return filings if isinstance(filings, EdgarClient) else None

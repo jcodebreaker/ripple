@@ -20,6 +20,7 @@ from ripple_contracts.settings import Settings
 from ripple_research.agents.planner import gap_slot
 from ripple_research.backends.budget import RunBudget
 from ripple_research.errors import error_code
+from ripple_research.profile import ProfileServices, refresh_if_stale
 from ripple_research.question.structurer import structure
 from ripple_research.roles import MAX_ROUNDS, ROUND_DEADLINE_S, max_agents
 from ripple_research.run.fork import run_fork
@@ -47,6 +48,7 @@ class Services:
     filings: FilingSource
     settings: Settings
     setup: SetupConfig
+    profiles: ProfileServices | None = None
 
 
 def budget_summary(settings: Settings) -> Budget:
@@ -72,6 +74,15 @@ def apply_coverage(context: RunContext) -> None:
     covered = {s.slot_id: s for s in context.engine.coverage(spec)}
     slots = [_covered(s, covered.get(s.slot_id)) for s in spec.slots]
     commit_spec(context, spec.model_copy(update={"slots": slots}))
+
+
+async def refresh_target(context: RunContext, profiles: ProfileServices, entity_id: str) -> None:
+    settings = context.settings
+    report = await refresh_if_stale(
+        profiles, entity_id, settings.profile_stale_days, settings.profile_refresh_deadline_s
+    )
+    if report is not None and report.accession is None and report.note:
+        context.log.emit(RunError(code="profile_stale", message=report.note, recoverable=True))
 
 
 def recoverable(context: RunContext, error: RippleError) -> None:
@@ -207,6 +218,8 @@ class ResearchOrchestrator:
         live = self._live(context)
         shock, notes = await structure(context)
         context.log.emit(ShockParsed(shock=shock, notes=notes))
+        if live is not None and self._services.profiles is not None:
+            await refresh_target(context, self._services.profiles, shock.target_id)
         save_first_spec(context, context.engine.build_spec(shock, context.kb, context.run_id))
         v0 = simulate(context, Stage.V0, 0, None)
         apply_coverage(context)

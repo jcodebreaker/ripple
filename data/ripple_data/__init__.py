@@ -1,3 +1,3 @@
-from ripple_data.factory import open_filing_source, open_kb
+from ripple_data.factory import filing_index, open_filing_source, open_kb, profile_store
 
-__all__ = ["open_filing_source", "open_kb"]
+__all__ = ["filing_index", "open_filing_source", "open_kb", "profile_store"]

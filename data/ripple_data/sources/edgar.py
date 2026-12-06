@@ -13,10 +13,16 @@ from ripple_contracts.enums import SourceTier
 from ripple_contracts.errors import ExternalSourceError
 from ripple_contracts.evidence import host_of, tier_from_url
 from ripple_contracts.models import Document, FilingHit, FilingMeta
+from ripple_contracts.profile import FilingDocumentRef, FilingRef, Registrant
 from ripple_contracts.settings import Settings
 from ripple_data.doc_ids import make_document
 from ripple_data.sources.clock import Clock, SystemClock
-from ripple_data.sources.edgar_index import accepted_in, filing_date_in, filing_meta_in
+from ripple_data.sources.edgar_index import (
+    accepted_in,
+    documents_in,
+    filing_date_in,
+    filing_meta_in,
+)
 from ripple_data.sources.edgar_models import SearchHit, SearchResponse, Submissions
 from ripple_data.sources.html_text import html_to_text
 from ripple_data.sources.sec_http import Fetched, PoliteHttp
@@ -25,6 +31,7 @@ SEARCH_URL = "https://efts.sec.gov/LATEST/search-index"
 SUBMISSIONS_URL = "https://data.sec.gov/submissions/CIK{cik}.json"
 ARCHIVE_URL = "https://www.sec.gov/Archives/edgar/data/{cik}/{folder}/{name}"
 INDEX_URL = "https://www.sec.gov/Archives/edgar/data/{cik}/{folder}/{accession}-index.htm"
+SEC_ROOT = "https://www.sec.gov"
 ARCHIVE_PATH = re.compile(r"^/Archives/edgar/data/(\d+)/(\d{18})/")
 HTML_MARKERS = ("text/html", "application/xhtml")
 
@@ -69,6 +76,35 @@ def _to_hit(hit: SearchHit) -> FilingHit:
         filed_at=hit.source.file_date,
         snippet=f"{name}, {hit.source.form}, period ending {hit.source.period_ending or 'n/a'}",
     )
+
+
+def _day(text: str) -> date | None:
+    try:
+        return date.fromisoformat(text) if text else None
+    except ValueError:
+        return None
+
+
+def filing_refs(cik: str, found: Submissions) -> list[FilingRef]:
+    recent = found.filings.recent
+    refs: list[FilingRef] = []
+    for index, accession in enumerate(recent.accession_number):
+        filed = _day(recent.filing_date[index])
+        if filed is None:
+            continue
+        folder = accession.replace("-", "")
+        name = recent.primary_document[index]
+        refs.append(
+            FilingRef(
+                accession=accession,
+                url=ARCHIVE_URL.format(cik=str(int(cik)), folder=folder, name=name),
+                form_type=recent.form[index],
+                filed=filed,
+                period_of_report=_day(recent.report_date[index]),
+                items=[i for i in (recent.items[index : index + 1] or [""])[0].split(",") if i],
+            )
+        )
+    return refs
 
 
 def _text_of(fetched: Fetched) -> str:
@@ -127,6 +163,25 @@ class EdgarClient:
     async def submissions(self, cik: str) -> Submissions:
         response = await self.get(SUBMISSIONS_URL.format(cik=cik.zfill(10)))
         return Submissions.model_validate_json(response.content)
+
+    async def registrant(self, cik: str) -> Registrant:
+        found = await self.submissions(cik)
+        return Registrant(
+            cik=cik,
+            name=found.name,
+            sic=found.sic or None,
+            sic_description=found.sic_description or None,
+            filings=filing_refs(cik, found),
+        )
+
+    async def filing_documents(self, url: str) -> list[FilingDocumentRef]:
+        page = await self._index_page(url)
+        if page is None:
+            return []
+        return [
+            FilingDocumentRef(url=SEC_ROOT + path, document_type=kind, description=text)
+            for path, kind, text in documents_in(page)
+        ]
 
     async def fetch(self, url: str) -> tuple[Document, str]:
         cached = self._cache.cached(url)

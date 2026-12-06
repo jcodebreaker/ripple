@@ -23,6 +23,7 @@ from ripple_data.kb.events import EventStore, ReactionFn
 from ripple_data.kb.graph import GraphStore
 from ripple_data.kb.ledger import Ledger
 from ripple_data.kb.market import MarketStore
+from ripple_data.kb.profiles import ProfileFactStore
 from ripple_data.kb.runs import RunArtifactStore
 
 
@@ -35,6 +36,7 @@ class SqliteKB:
         self.event_store = EventStore(self.database, reactions)
         self.runs = RunArtifactStore(self.database)
         self.ledger = Ledger(self.database)
+        self.profiles = ProfileFactStore(self.database)
 
     @property
     def connection(self) -> sqlite3.Connection:

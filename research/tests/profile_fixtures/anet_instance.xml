@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xbrli:xbrl xmlns:xbrli="http://www.xbrl.org/2003/instance" xmlns:xbrldi="http://xbrl.org/2006/xbrldi" xmlns:us-gaap="http://fasb.org/us-gaap/2026" xmlns:srt="http://fasb.org/srt/2026" xmlns:anet="http://www.arista.com/20261231" xmlns:iso4217="http://www.xbrl.org/2003/iso4217">
+  <xbrli:context id="c-1">
+    <xbrli:entity><xbrli:identifier scheme="http://www.sec.gov/CIK">0001596532</xbrli:identifier></xbrli:entity>
+    <xbrli:period><xbrli:startDate>2026-01-01</xbrli:startDate><xbrli:endDate>2026-12-31</xbrli:endDate></xbrli:period>
+  </xbrli:context>
+  <xbrli:context id="c-2">
+    <xbrli:entity><xbrli:identifier scheme="http://www.sec.gov/CIK">0001596532</xbrli:identifier>
+      <xbrli:segment><xbrldi:explicitMember dimension="us-gaap:StatementBusinessSegmentsAxis">anet:DataCenterMember</xbrldi:explicitMember></xbrli:segment>
+    </xbrli:entity>
+    <xbrli:period><xbrli:startDate>2026-01-01</xbrli:startDate><xbrli:endDate>2026-12-31</xbrli:endDate></xbrli:period>
+  </xbrli:context>
+  <xbrli:context id="c-3">
+    <xbrli:entity><xbrli:identifier scheme="http://www.sec.gov/CIK">0001596532</xbrli:identifier>
+      <xbrli:segment><xbrldi:explicitMember dimension="us-gaap:StatementBusinessSegmentsAxis">anet:CampusAndRoutingMember</xbrldi:explicitMember></xbrli:segment>
+    </xbrli:entity>
+    <xbrli:period><xbrli:startDate>2026-01-01</xbrli:startDate><xbrli:endDate>2026-12-31</xbrli:endDate></xbrli:period>
+  </xbrli:context>
+  <xbrli:context id="c-4">
+    <xbrli:entity><xbrli:identifier scheme="http://www.sec.gov/CIK">0001596532</xbrli:identifier>
+      <xbrli:segment><xbrldi:explicitMember dimension="srt:StatementGeographicalAxis">srt:AmericasMember</xbrldi:explicitMember></xbrli:segment>
+    </xbrli:entity>
+    <xbrli:period><xbrli:startDate>2026-01-01</xbrli:startDate><xbrli:endDate>2026-12-31</xbrli:endDate></xbrli:period>
+  </xbrli:context>
+  <xbrli:context id="c-5">
+    <xbrli:entity><xbrli:identifier scheme="http://www.sec.gov/CIK">0001596532</xbrli:identifier>
+      <xbrli:segment><xbrldi:explicitMember dimension="srt:StatementGeographicalAxis">anet:NewWorldMember</xbrldi:explicitMember></xbrli:segment>
+    </xbrli:entity>
+    <xbrli:period><xbrli:startDate>2026-01-01</xbrli:startDate><xbrli:endDate>2026-12-31</xbrli:endDate></xbrli:period>
+  </xbrli:context>
+  <xbrli:context id="c-6">
+    <xbrli:entity><xbrli:identifier scheme="http://www.sec.gov/CIK">0001596532</xbrli:identifier>
+      <xbrli:segment>
+        <xbrldi:explicitMember dimension="us-gaap:ConcentrationRiskByBenchmarkAxis">us-gaap:RevenueFromContractWithCustomerMember</xbrldi:explicitMember>
+        <xbrldi:explicitMember dimension="us-gaap:ConcentrationRiskByTypeAxis">us-gaap:CustomerConcentrationRiskMember</xbrldi:explicitMember>
+        <xbrldi:explicitMember dimension="srt:MajorCustomersAxis">anet:CustomerAMember</xbrldi:explicitMember>
+      </xbrli:segment>
+    </xbrli:entity>
+    <xbrli:period><xbrli:startDate>2026-01-01</xbrli:startDate><xbrli:endDate>2026-12-31</xbrli:endDate></xbrli:period>
+  </xbrli:context>
+  <xbrli:context id="c-7">
+    <xbrli:entity><xbrli:identifier scheme="http://www.sec.gov/CIK">0001596532</xbrli:identifier></xbrli:entity>
+    <xbrli:period><xbrli:startDate>2026-10-01</xbrli:startDate><xbrli:endDate>2026-12-31</xbrli:endDate></xbrli:period>
+  </xbrli:context>
+  <xbrli:unit id="usd"><xbrli:measure>iso4217:USD</xbrli:measure></xbrli:unit>
+  <xbrli:unit id="pure"><xbrli:measure>xbrli:pure</xbrli:measure></xbrli:unit>
+  <us-gaap:Revenues contextRef="c-1" unitRef="usd" decimals="-6" id="f-1">9000000000</us-gaap:Revenues>
+  <us-gaap:Revenues contextRef="c-2" unitRef="usd" decimals="-6" id="f-2">6300000000</us-gaap:Revenues>
+  <us-gaap:Revenues contextRef="c-3" unitRef="usd" decimals="-6" id="f-3">2700000000</us-gaap:Revenues>
+  <us-gaap:Revenues contextRef="c-4" unitRef="usd" decimals="-6" id="f-4">7200000000</us-gaap:Revenues>
+  <us-gaap:Revenues contextRef="c-5" unitRef="usd" decimals="-6" id="f-5">1800000000</us-gaap:Revenues>
+  <us-gaap:Revenues contextRef="c-7" unitRef="usd" decimals="-6" id="f-6">2500000000</us-gaap:Revenues>
+  <us-gaap:ConcentrationRiskPercentage1 contextRef="c-6" unitRef="pure" decimals="2" id="f-7">0.18</us-gaap:ConcentrationRiskPercentage1>
+</xbrli:xbrl>

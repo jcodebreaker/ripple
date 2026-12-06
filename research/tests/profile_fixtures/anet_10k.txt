@@ -1,0 +1,22 @@
+UNITED STATES SECURITIES AND EXCHANGE COMMISSION
+Washington, D.C. 20549
+FORM 10-K
+ANNUAL REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934
+For the fiscal year ended December 31, 2026
+Arista Networks, Inc.
+
+Item 1. Business
+
+Arista Networks, Inc. ("Arista") is an industry leader in data-driven networking for large data center, campus and routing environments. In 2022 we acquired Awake Security LLC ("Awake Security"), whose network detection product is now part of our software offering.
+
+Customer Concentration
+
+We sell to a broad base of customers. Our largest customers are cloud operators.
+
+Meta Platforms, Inc. accounted for 15% of our total revenue in 2026.
+
+Sales to Microsoft accounted for 26% of our total revenue in 2026.
+
+Super Micro is no longer a significant customer.
+
+We compete with Broadcom and other providers of networking silicon and systems.

@@ -3,28 +3,10 @@ from collections.abc import Iterable
 
 from ripple_contracts.evidence import normalise, normalise_with_map
 from ripple_contracts.models import Document, Entity
+from ripple_contracts.names import COMMON_WORD_NAMES
 
 MIN_TICKER_CHARS = 3
 MAX_UPPER_NAME_CHARS = 5
-COMMON_WORD_NAMES = frozenset(
-    {
-        "alphabet",
-        "amazon",
-        "apple",
-        "ase",
-        "azure",
-        "coherent",
-        "credo",
-        "delta",
-        "lam",
-        "meta",
-        "micron",
-        "oracle",
-        "quanta",
-        "spil",
-        "tel",
-    }
-)
 EDGAR_CIK = re.compile(r"/edgar/data/0*(\d+)/")
 SENTENCE_LEAD = re.compile(r"(?:^|[.!?:;\n\u2022]|\n\s*[-*])[\s\"'(\u201c\u2018]*$")
 

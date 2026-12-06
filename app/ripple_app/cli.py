@@ -11,6 +11,7 @@ from ripple_app.api.server import build_server
 from ripple_app.container import build_real_container
 from ripple_app.errors import ContainerError
 from ripple_app.log import configure_logging, get_logger
+from ripple_app.profiles import profile_cli
 from ripple_contracts.models import RunRequest
 from ripple_contracts.protocols import Orchestrator
 from ripple_contracts.settings import Settings
@@ -70,6 +71,9 @@ def research(
     jsonl: Annotated[Path | None, typer.Option("--jsonl", help="Write events here.")] = None,
 ) -> None:
     run_question(Settings(), real_orchestrator, question, offline, jsonl)
+
+
+cli.add_typer(profile_cli, name="profile")
 
 
 def main() -> None:
