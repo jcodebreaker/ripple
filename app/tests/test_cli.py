@@ -115,3 +115,24 @@ def test_research_streams_the_events_of_one_question(
         "run.started",
         "run.done",
     ]
+
+
+def test_search_bakeoff_writes_a_report_from_a_fixed_question_set(
+    monkeypatch: pytest.MonkeyPatch, settings: Settings, tmp_path: Path
+) -> None:
+    from ripple_research.bakeoff import harness
+    from ripple_research.bakeoff.questions import build_questions, save_questions
+    from ripple_testing.fake_search import FakeSearchProvider
+    from ripple_testing.research import research_kb
+
+    questions = tmp_path / "questions.jsonl"
+    save_questions(questions, build_questions(research_kb())[:2])
+    providers: list[list[FakeSearchProvider]] = [[FakeSearchProvider("parallel")], []]
+    monkeypatch.setattr(cli_module, "Settings", lambda: settings)
+    monkeypatch.setattr(harness, "configured_providers", lambda _: providers.pop(0))
+    args = ["search-bakeoff", "--questions", str(questions), "--out", str(tmp_path / "out")]
+    result = CliRunner().invoke(cli_module.cli, args)
+    assert result.exit_code == 0, result.output
+    assert "| parallel | 2 (0) |" in result.output
+    assert len(list((tmp_path / "out").glob("*/report.json"))) == 1
+    assert CliRunner().invoke(cli_module.cli, args).exit_code == 2

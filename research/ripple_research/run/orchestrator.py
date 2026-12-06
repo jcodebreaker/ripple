@@ -143,6 +143,7 @@ class ResearchOrchestrator:
             backend=None,
             budget=RunBudget(services.settings.cost_cap_usd),
             started=clock.monotonic(),
+            opened_on=clock.now().date(),
         )
 
     async def run(self, request: RunRequest) -> AsyncIterator[RunEvent]:
@@ -176,7 +177,8 @@ class ResearchOrchestrator:
     def _attach(self, context: RunContext, setup: ResearchSetup) -> ResearchSetup:
         context.backend = setup.backend
         context.filings = setup.filings
-        context.documents = DocumentStore(setup.filings, context.kb)
+        reader = context.search if setup.recorder is None else None
+        context.documents = DocumentStore(setup.filings, context.kb, reader)
         return setup
 
     def _live(self, context: RunContext) -> ResearchSetup | None:

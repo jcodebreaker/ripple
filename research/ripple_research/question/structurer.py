@@ -119,6 +119,6 @@ async def structure(context: RunContext) -> tuple[Shock, list[str]]:
         parsed = parse_question(question, entities)
     else:
         parsed = await _live_parse(context, entities)
-    staged = build_shock("", question, parsed, context.clock.now().date())
+    staged = build_shock("", question, parsed, context.run_day())
     shock = staged.model_copy(update={"shock_id": shock_content_id(staged)})
     return shock, list(parsed.notes)

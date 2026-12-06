@@ -1,4 +1,5 @@
 from dataclasses import dataclass, field
+from datetime import date
 
 from ripple_contracts.enums import ResearchMode
 from ripple_contracts.models import Entity, RunRequest, ScenarioSpec, Slot
@@ -37,6 +38,7 @@ class RunContext:
     entities: dict[str, Entity] = field(default_factory=dict)
     round_deadline_s: float = ROUND_DEADLINE_S
     round_started: float | None = None
+    opened_on: date | None = None
 
     @property
     def run_id(self) -> str:
@@ -59,6 +61,9 @@ class RunContext:
         if entity_id not in self.entities:
             self.entities[entity_id] = self.kb.get_entity(entity_id)
         return self.entities[entity_id]
+
+    def run_day(self) -> date:
+        return self.opened_on or self.clock.now().date()
 
     def round_remaining_s(self) -> float | None:
         if self.round_started is None:

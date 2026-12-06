@@ -13,13 +13,16 @@ from ripple_research.prompts import load_prompt
 from ripple_research.roles import role_config
 from ripple_research.search.agent_search import AgentSearch, SearchScope
 from ripple_research.state.context import RunContext
+from ripple_research.verify.as_of import as_of_cut
 
 
 def evidence_quotes(context: RunContext, slot: Slot) -> list[str]:
     try:
-        return [e.claim.quote for e in context.kb.evidence(slot.evidence_ids)]
+        found = context.kb.evidence(slot.evidence_ids)
     except NotFoundError:
         return []
+    cut = as_of_cut(context)
+    return [e.claim.quote for e in found if cut.admits(e)]
 
 
 def slot_value(slot: Slot) -> str:
@@ -32,14 +35,14 @@ def slot_value(slot: Slot) -> str:
 def search_scope(
     context: RunContext, objective: str, entity_ids: Iterable[str], lookback_days: int | None
 ) -> SearchScope:
-    as_of = context.working_spec().shock.as_of
+    cut = as_of_cut(context)
     domains = sorted({d for e in entity_ids for d in COMPANY_DOMAINS.get(e, ())})
     return SearchScope(
         objective=objective,
         include_domains=(*sorted(FILING_DOMAINS), *domains),
-        after_date=None if lookback_days is None else as_of - timedelta(days=lookback_days),
-        published_before=as_of,
-        strict=as_of < context.clock.now().date(),
+        after_date=None if lookback_days is None else cut.as_of - timedelta(days=lookback_days),
+        published_before=cut.as_of,
+        strict=cut.strict,
     )
 
 
@@ -55,7 +58,8 @@ def tools_for(
 ) -> ResearchTools:
     web = web_for(context, scope)
     offered = [*names, "web_search"] if web is not None else list(names)
-    return ResearchTools(offered, context.filings, context.kb, context.store(), context.ledger, web)
+    store, cut = context.store(), as_of_cut(context)
+    return ResearchTools(offered, context.filings, context.kb, store, context.ledger, web, cut)
 
 
 def agent_request[T: BaseModel](
