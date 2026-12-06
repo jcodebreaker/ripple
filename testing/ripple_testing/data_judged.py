@@ -47,7 +47,7 @@ from ripple_data.killtest.dataset import Candidate
 from ripple_data.killtest.judged_runner import JudgedInputs
 from ripple_data.killtest.matched import make_bands, matched_mappings
 from ripple_data.killtest.models import DayObs, Fit, HubDay
-from ripple_engine.arrays import FloatArray
+from ripple_engine import FloatArray
 from ripple_testing.data import make_edge
 from ripple_testing.fake_judgement import FAKE_MANIFEST
 

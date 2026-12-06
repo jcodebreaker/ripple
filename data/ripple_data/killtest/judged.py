@@ -17,7 +17,7 @@ from ripple_data.killtest.fitting import phi_for
 from ripple_data.killtest.models import EDGE_TYPES, DayObs, Fit, FloatArray, Options
 from ripple_data.killtest.scenario import arm_points, arm_values, table_points
 from ripple_data.killtest.table import param_table
-from ripple_engine.backtest import Arm, Points
+from ripple_engine import Arm, Points
 
 JUDGED_LINKS = Arm(registry=registry(EDGE_TYPES, 1), channels=("links",))
 UNINFORMED = frozenset(
