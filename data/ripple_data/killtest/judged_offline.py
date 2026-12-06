@@ -1,10 +1,13 @@
 from dataclasses import dataclass
 from datetime import UTC, date, datetime
 from pathlib import Path
+from typing import Literal
 
 import structlog
+from pydantic import AwareDatetime, Field, ValidationError
 
 from ripple_contracts.judgement import FreezeManifest, manifest_hash
+from ripple_contracts.models import Model
 from ripple_data.errors import DataError
 from ripple_data.killtest.dataset import Candidate
 from ripple_data.killtest.forward_store import Json, store_lock
@@ -38,6 +41,17 @@ CANDIDATE_ONLY = (
     "outcomes on pilot and gauge days are scored only after the final judge manifest is "
     "committed; a candidate manifest is not enough"
 )
+
+PROBE_FILE = "judge_recall_probe.json"
+
+
+class RecallProbe(Model):
+    kind: Literal["recall_probe"]
+    manifest_sha256: str
+    probed: int = Field(ge=1)
+    hits: int = Field(ge=0)
+    contaminated: bool
+    probed_at: AwareDatetime
 
 
 @dataclass(frozen=True)
@@ -77,13 +91,39 @@ def gauge_candidates(past: list[Candidate]) -> list[Candidate]:
     return sorted((c for c in past if c[2] <= CUTOFF), key=lambda c: c[2])
 
 
+def same_freeze(candidate: FreezeManifest, final: FreezeManifest) -> bool:
+    moved = {"registration": final.registration, "registered_at": final.registered_at}
+    return candidate.model_copy(update=moved) == final
+
+
 def allowed_freezes(report_dir: Path) -> list[FreezeManifest]:
     final = final_manifest(report_dir)
     if final is None:
         raise DataError(CANDIDATE_ONLY)
     candidate = load_manifest(report_dir / CANDIDATE_FILE)
-    same = candidate is not None and candidate.judge == final.judge
-    return [final, candidate] if same and candidate is not None else [final]
+    if candidate is None or not same_freeze(candidate, final):
+        return [final]
+    return [final, candidate]
+
+
+def check_probe(report_dir: Path, freezes: list[FreezeManifest]) -> RecallProbe:
+    path = report_dir / PROBE_FILE
+    try:
+        probe = RecallProbe.model_validate_json(path.read_text("utf-8"))
+    except FileNotFoundError as error:
+        raise DataError(
+            f"{path} is missing; the pilot is scored only after its recall probe"
+        ) from error
+    except (OSError, ValidationError) as error:
+        raise DataError(f"{path} is not a recall-probe record: {error}") from error
+    if probe.manifest_sha256 not in {manifest_hash(f) for f in freezes}:
+        raise DataError(f"{path} probed another judge manifest")
+    if probe.contaminated:
+        raise DataError(
+            f"the recall probe marked the pilot CONTAMINATED ({probe.hits} of {probe.probed} "
+            "days recalled); nothing is scored"
+        )
+    return probe
 
 
 def _summary(rows: list[Json], verdict: bool) -> Json:
@@ -98,6 +138,7 @@ def score_offline(
     report_dir: Path, chosen: OfflineSet, inputs: JudgedInputs, days: list[Candidate]
 ) -> Json:
     freezes = allowed_freezes(report_dir)
+    probe = check_probe(report_dir, freezes) if chosen.kind == PILOT.kind else None
     path = report_dir / chosen.file
     with store_lock(path):
         if path.exists():
@@ -117,6 +158,7 @@ def score_offline(
             "scored_at": datetime.now(UTC).isoformat(),
             "manifest_sha256": manifest_hash(freezes[0]),
             "fit": FIT_NOTE,
+            "recall_probe": None if probe is None else probe.model_dump(mode="json"),
             "summary": _summary(rows, chosen.verdict),
             "days": rows,
         }

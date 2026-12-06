@@ -29,7 +29,12 @@ def test_judgements_follow_the_run_and_carry_no_digit_in_any_text(
     client: TestClient, runs: Runs
 ) -> None:
     run_id = runs.finished()
-    assert "judgement.added" in runs.types(runs.frames(run_id))
+    frame = next(f for f in runs.frames(run_id) if f["event"] == "judgement.added")
+    sent = json.loads(frame["data"])["event"]
+    assert sent["links"]
+    assert all("effect" not in link for link in sent["links"])
+    assert all("rationale" not in s for link in sent["links"] for s in link["samples"])
+    assert "effect" not in sent["sector"]
     body = client.get(f"/api/runs/{run_id}/judgements").json()
     judged = RunJudgements.model_validate(body)
     assert judged.available
@@ -54,11 +59,20 @@ def test_judgements_follow_the_run_and_carry_no_digit_in_any_text(
     assert client.get("/api/runs/run_missing/judgements").status_code == 404
 
 
-def test_a_rationale_that_would_show_a_figure_is_hidden() -> None:
-    words = {"hub": "Nvidia", "dst": "3M"}
-    assert shown_rationale("The shock reaches {dst} through this link.", words) == HIDDEN_REASON
-    shown = shown_rationale("The shock reaches {dst} through this link.", {"dst": "TSMC"})
-    assert shown == "The shock reaches TSMC through this link."
+def test_a_rationale_with_a_figure_or_an_unknown_name_is_hidden(
+    client: TestClient, runs: Runs
+) -> None:
+    template = "The shock reaches {dst} through this link."
+    figure: dict[str, str | None] = {"hub": "Nvidia", "dst": "3M"}
+    unknown: dict[str, str | None] = {"hub": "Nvidia", "dst": None}
+    assert shown_rationale(template, figure) == HIDDEN_REASON
+    assert shown_rationale(template, unknown) == HIDDEN_REASON
+    assert shown_rationale("Demand moves with {hub}.", unknown) == "Demand moves with Nvidia."
+    assert shown_rationale(template, {"dst": "TSMC"}) == "The shock reaches TSMC through this link."
+    run_id = runs.finished("What if the weather changed?")
+    found = RunJudgements.model_validate(client.get(f"/api/runs/{run_id}/judgements").json())
+    assert not found.available
+    assert found.links == []
 
 
 def test_health_names_the_search_provider_and_limits_never_the_key(settings: Settings) -> None:

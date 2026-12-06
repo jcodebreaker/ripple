@@ -315,6 +315,20 @@ CREATE TABLE IF NOT EXISTS judgement_spec (
 
 CREATE INDEX IF NOT EXISTS judgement_spec_key ON judgement_spec (key);
 
+CREATE TRIGGER IF NOT EXISTS judgement_set_no_replace
+BEFORE INSERT ON judgement_set
+WHEN EXISTS (SELECT 1 FROM judgement_set WHERE key = NEW.key)
+BEGIN
+  SELECT RAISE(ABORT, 'judgement_set is append-only');
+END;
+
+CREATE TRIGGER IF NOT EXISTS judgement_spec_no_replace
+BEFORE INSERT ON judgement_spec
+WHEN EXISTS (SELECT 1 FROM judgement_spec WHERE spec_hash = NEW.spec_hash)
+BEGIN
+  SELECT RAISE(ABORT, 'judgement_spec is append-only');
+END;
+
 CREATE TRIGGER IF NOT EXISTS judgement_set_no_update
 BEFORE UPDATE ON judgement_set
 BEGIN
