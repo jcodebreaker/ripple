@@ -5,6 +5,7 @@ from typing import Protocol
 from ripple_contracts.enums import Stage
 from ripple_contracts.judgement import JudgementSet, JudgePack
 from ripple_contracts.models import (
+    AcceptedFiling,
     Bar,
     Claim,
     Document,
@@ -83,7 +84,7 @@ class FilingSource(Protocol):
 class FilingWindow(Protocol):
     async def filings_between(
         self, ciks: list[str], start: datetime, end: datetime, forms: list[str]
-    ) -> list[FilingHit]: ...
+    ) -> list[AcceptedFiling]: ...
 
 
 class JudgementStore(Protocol):

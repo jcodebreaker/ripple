@@ -1,4 +1,3 @@
-import json
 import math
 from datetime import date
 from itertools import product
@@ -7,6 +6,7 @@ import numpy as np
 import pytest
 from hypothesis import given
 from hypothesis import strategies as st
+from pydantic import ValidationError
 
 from ripple_contracts.enums import (
     Calendar,
@@ -15,6 +15,7 @@ from ripple_contracts.enums import (
     JudgedTiming,
     LagClass,
     Mechanism,
+    PackMode,
     Reach,
     SectorCall,
     SectorStrength,
@@ -29,6 +30,7 @@ from ripple_contracts.judgement import (
     GAIN_SIGMA,
     J_MAP_SHA256,
     J_MAP_VERSION,
+    LINK_NAMES,
     NOT_IMMEDIATE,
     REACH_TARGET,
     SEAL_GENESIS,
@@ -37,29 +39,45 @@ from ripple_contracts.judgement import (
     STRENGTH_TARGET,
     THEME_SIGMA,
     BaselineSign,
+    JudgedLink,
+    JudgedSector,
+    JudgeManifest,
     JudgePack,
     LinkEffect,
     LinkJudgement,
+    SealedJudgement,
     SectorJudgement,
     SignRule,
     gain_dist,
-    is_neutral_link,
     jmap_sha256,
     judgement_key,
     link_effect,
     mean_multiplier,
+    neutral_link_effect,
+    neutral_theme_effect,
     pack_hash,
     rank_score,
+    rationale_ok,
+    rationale_template,
     reach_dist,
     recentre,
+    recompute_effects,
+    render_rationale,
     seal_hash,
+    seal_matches_freeze,
     seals_valid,
     sign_dist,
     theme_effect,
 )
 from ripple_contracts.models import Slot
 from ripple_contracts.refs import THEME_GAIN, EdgeSlot, parse_slot_ref
-from ripple_testing.fake_judgement import FAKE_MANIFEST, fake_pack, fake_seal
+from ripple_testing.fake_judgement import (
+    FAKE_FREEZE,
+    FAKE_MANIFEST,
+    fake_judgement_set,
+    fake_pack,
+    fake_seal,
+)
 from ripple_testing.specs import load_spec
 
 RULES: tuple[SignRule, ...] = ("same", "from_input")
@@ -95,9 +113,9 @@ def _judgement(
     )
 
 
-def _sign_mean(effect: LinkEffect) -> float:
+def _sign_mean(effect: LinkEffect, sign_prior: float) -> float:
     dist = sign_dist(effect)
-    return 1.0 if dist is None else 2.0 * dist.params.p - 1.0
+    return 2.0 * (sign_prior if dist is None else dist.params.p) - 1.0
 
 
 def test_jmap_v1_tables_are_the_registered_values() -> None:
@@ -123,7 +141,8 @@ def test_high_confidence_reproduces_the_targets() -> None:
         effect = link_effect(_judgement(reach, strength=strength), rule, Calendar.US)
         assert effect.p_reach == REACH_TARGET[reach]
         assert effect.gain_mean == STRENGTH_TARGET[strength]
-        assert effect.gain_sigma == GAIN_SIGMA[JudgeConfidence.HIGH]
+        neutral = effect == neutral_link_effect()
+        assert effect.gain_sigma == (0.0 if neutral else GAIN_SIGMA[JudgeConfidence.HIGH])
     flips = {"high": 0.03, "medium": 0.1475, "low": 0.312}
     for confidence in JudgeConfidence:
         opposite = _judgement(direction=Direction.OPPOSITE, confidence=confidence)
@@ -149,8 +168,8 @@ def test_high_confidence_reproduces_the_targets() -> None:
 def test_neutral_inputs_give_neutral_at_any_confidence() -> None:
     for confidence, rule in product(JudgeConfidence, RULES):
         effect = link_effect(_judgement(confidence=confidence), rule, Calendar.TW)
-        assert is_neutral_link(effect)
-        assert mean_multiplier(effect) == 1.0
+        assert effect == neutral_link_effect()
+        assert mean_multiplier(effect, 0.95) == pytest.approx(0.9)
         pairs: tuple[tuple[SectorCall, BaselineSign], ...] = (
             (SectorCall.WITH_HUB, 1),
             (SectorCall.AGAINST_HUB, -1),
@@ -159,7 +178,7 @@ def test_neutral_inputs_give_neutral_at_any_confidence() -> None:
             sector = SectorJudgement(
                 call=call, strength=SectorStrength.TYPICAL, confidence=confidence, rationale="x"
             )
-            assert theme_effect(sector, baseline).mean == 1.0
+            assert theme_effect(sector, baseline) == neutral_theme_effect()
 
 
 def test_gain_slot_has_mean_gain_mean() -> None:
@@ -175,9 +194,14 @@ def test_gain_slot_has_mean_gain_mean() -> None:
         assert sampled == pytest.approx(effect.gain_mean, rel=5e-3)
 
 
-@given(JUDGEMENTS, st.sampled_from(RULES), st.sampled_from(Calendar))
+@given(
+    JUDGEMENTS,
+    st.sampled_from(RULES),
+    st.sampled_from(Calendar),
+    st.floats(min_value=0.0, max_value=1.0),
+)
 def test_every_judgement_maps_inside_the_bounds(
-    judgement: LinkJudgement, rule: SignRule, calendar: Calendar
+    judgement: LinkJudgement, rule: SignRule, calendar: Calendar, sign_prior: float
 ) -> None:
     effect = link_effect(judgement, rule, calendar)
     assert 0.0 < effect.p_reach <= 1.0
@@ -187,8 +211,8 @@ def test_every_judgement_maps_inside_the_bounds(
         assert effect.lag_class is not LagClass.IMMEDIATE
     gain = gain_dist(effect).params
     gain_mean = gain.median * math.exp(gain.sigma**2 / 2)
-    slot_means = reach_dist(effect).params.p * gain_mean * _sign_mean(effect)
-    assert mean_multiplier(effect) == pytest.approx(slot_means, rel=1e-12)
+    slot_means = reach_dist(effect).params.p * gain_mean * _sign_mean(effect, sign_prior)
+    assert mean_multiplier(effect, sign_prior) == pytest.approx(slot_means, rel=1e-12, abs=1e-15)
 
 
 def test_rank_score_neutral_monotone_and_blind_to_direction() -> None:
@@ -204,50 +228,134 @@ def test_rank_score_neutral_monotone_and_blind_to_direction() -> None:
         assert rank_score(0.9, 0.25, 0.5, effect) == rank_score(0.9, 0.25, 0.5, neutral)
 
 
-def test_recentring_brings_the_median_to_typical() -> None:
+def test_recentring_moves_by_the_smallest_step_and_is_symmetric() -> None:
     eight = [Strength.STRONGER] * 5 + [Strength.MUCH_STRONGER] * 2 + [Strength.TYPICAL]
     assert recentre(eight) == [Strength.TYPICAL] * 5 + [Strength.STRONGER] * 2 + [Strength.WEAKER]
     assert recentre(eight[:7]) == eight[:7]
-    low = [Strength.MUCH_WEAKER] * 8
-    assert recentre(low) == [Strength.TYPICAL] * 8
+    assert recentre([Strength.MUCH_WEAKER] * 8) == [Strength.TYPICAL] * 8
+    assert recentre([Strength.MUCH_STRONGER] * 8) == [Strength.TYPICAL] * 8
+    weak_split = [Strength.MUCH_WEAKER] * 4 + [Strength.TYPICAL] * 4
+    strong_split = [Strength.TYPICAL] * 4 + [Strength.MUCH_STRONGER] * 4
+    assert recentre(weak_split) == weak_split
+    assert recentre(strong_split) == strong_split
+    below = [Strength.MUCH_WEAKER] * 4 + [Strength.WEAKER] * 4
+    above = [Strength.MUCH_STRONGER] * 4 + [Strength.STRONGER] * 4
+    assert recentre(below) == [Strength.WEAKER] * 4 + [Strength.TYPICAL] * 4
+    assert recentre(above) == [Strength.STRONGER] * 4 + [Strength.TYPICAL] * 4
 
 
-def test_pack_and_key_hashes_ignore_field_order() -> None:
+def test_pack_refuses_unordered_or_repeated_ids() -> None:
     pack = fake_pack(load_spec(ShockClass.KEY_PERSON_DEPARTURE))
-    data = json.loads(pack.model_dump_json())
-    reordered = {k: data[k] for k in reversed(list(data))}
-    reordered["edges"] = [{k: e[k] for k in reversed(list(e))} for e in data["edges"]]
-    same = JudgePack.model_validate_json(json.dumps(reordered))
-    assert pack_hash(same) == pack_hash(pack)
-    manifest = FAKE_MANIFEST.model_validate_json(
-        json.dumps(dict(reversed(list(FAKE_MANIFEST.model_dump(mode="json").items()))))
-    )
-    assert judgement_key(pack_hash(same), manifest) == judgement_key(pack_hash(pack), FAKE_MANIFEST)
-    edited = pack.model_copy(update={"hub_direction": "down"})
-    assert pack_hash(edited) != pack_hash(pack)
+    data = pack.model_dump(mode="json")
+    assert JudgePack.model_validate(data) == pack
+    edges, passages = data["edges"], data["passages"]
+    duplicated_evidence = dict(edges[0], evidence=edges[0]["evidence"] * 2)
+    broken = [
+        dict(data, edges=list(reversed(edges))),
+        dict(data, edges=[edges[0], *edges]),
+        dict(data, passages=[*passages, passages[0]]),
+        dict(data, edges=[duplicated_evidence, *edges[1:]]),
+        dict(data, edges=[dict(edges[0], src_id="other"), *edges[1:]]),
+    ]
+    for case in broken:
+        with pytest.raises(ValidationError):
+            JudgePack.model_validate(case)
+
+
+def test_versions_and_frozen_settings_are_closed() -> None:
+    data = FAKE_MANIFEST.model_dump(mode="json")
+    assert data["fallbacks"] is False
+    for field, value in (
+        ("effort", "high"),
+        ("fallbacks", True),
+        ("map_version", "jmap-2"),
+        ("schema_version", "judge-2"),
+        ("pack_rules_version", "pack-2"),
+    ):
+        with pytest.raises(ValidationError):
+            JudgeManifest.model_validate(dict(data, **{field: value}))
+    pack = fake_pack(load_spec(ShockClass.KEY_PERSON_DEPARTURE)).model_dump(mode="json")
+    with pytest.raises(ValidationError):
+        JudgePack.model_validate(dict(pack, map_version="jmap-2"))
+    digest = pack_hash(fake_pack(load_spec(ShockClass.KEY_PERSON_DEPARTURE)))
     other = FAKE_MANIFEST.model_copy(update={"samples": 5})
-    assert judgement_key(pack_hash(pack), other) != judgement_key(pack_hash(pack), FAKE_MANIFEST)
+    assert judgement_key(digest, other) != judgement_key(digest, FAKE_MANIFEST)
+
+
+def test_checked_rationale_is_a_digit_free_template() -> None:
+    names = {"hub": ["Nvidia"], "dst": ["3M Company", "3M"]}
+    raw = "Nvidia buys adhesives from 3M, so 3M Company sees the order cut."
+    template = rationale_template(raw, names)
+    assert template == "{hub} buys adhesives from {dst}, so {dst} sees the order cut."
+    assert rationale_ok(template, LINK_NAMES)
+    assert render_rationale(template, {"hub": "Nvidia", "dst": "3M"}).startswith("Nvidia buys")
+    for bad in (
+        "Orders fall by a third, about 30 units.",
+        "Margins fall {other}.",
+        "See www.example.com for more.",
+        "Costs rise in $ terms.",
+        "x" * 241,
+        "Two\nlines.",
+    ):
+        assert not rationale_ok(bad, LINK_NAMES)
+    judgement = _judgement().model_copy(update={"rationale": raw})
+    effect = link_effect(_judgement(reach=Reach.NO), "same", Calendar.US)
+    with pytest.raises(ValidationError):
+        JudgedLink(judgement=judgement, effect=effect)
+    checked = judgement.model_copy(update={"rationale": template})
+    assert JudgedLink(judgement=checked, samples=[judgement], effect=effect).samples == [judgement]
+    sector = SectorJudgement(
+        call=SectorCall.NONE,
+        strength=SectorStrength.TYPICAL,
+        confidence=JudgeConfidence.LOW,
+        rationale="{dst} moves alone.",
+    )
+    with pytest.raises(ValidationError):
+        JudgedSector(judgement=sector, effect=theme_effect(sector, 1))
 
 
 def test_seal_chain_verifies_and_detects_tampering() -> None:
-    first = fake_seal(load_spec(ShockClass.KEY_PERSON_DEPARTURE), date(2026, 12, 7))
+    nvda = load_spec(ShockClass.KEY_PERSON_DEPARTURE)
+    first = fake_seal(nvda, date(2026, 12, 7))
     second = fake_seal(load_spec(ShockClass.CUSTOMER_SPEND_CUT), date(2026, 12, 8), first.seal_hash)
     assert first.prev_hash == SEAL_GENESIS
     assert seals_valid([first, second])
+    assert seal_matches_freeze(first, FAKE_FREEZE)
+    assert not seal_matches_freeze(first, FAKE_FREEZE.model_copy(update={"seed": 1}))
+    assert recompute_effects(first.judgement_set, first.pack) == first.judgement_set
     assert not seals_valid([second])
     assert not seals_valid([second, first])
-    moved = first.model_copy(update={"day": date(2026, 12, 6)})
-    assert not seals_valid([moved, second])
-    resealed = moved.model_copy(update={"seal_hash": seal_hash(moved)})
-    assert seals_valid([resealed])
-    assert not seals_valid([resealed, second])
+    again = fake_seal(nvda, date(2026, 12, 7), second.seal_hash)
+    assert not seals_valid([first, second, again])
+
+    def resealed(record: SealedJudgement) -> SealedJudgement:
+        return record.model_copy(update={"seal_hash": seal_hash(record)})
+
     links = first.judgement_set.links
     flipped = links[2].model_copy(update={"effect": links[1].effect})
     judged = first.judgement_set.model_copy(update={"links": [links[0], links[1], flipped]})
-    assert not seals_valid([first.model_copy(update={"judgement_set": judged})])
-    pack = first.pack.model_copy(update={"hub_direction": "up"})
-    swapped = first.model_copy(update={"pack": pack})
-    assert not seals_valid([swapped.model_copy(update={"seal_hash": seal_hash(swapped)})])
+    hub_day = first.pack.model_copy(update={"mode": PackMode.HYPOTHETICAL})
+    freeze = FAKE_FREEZE.model_copy(
+        update={"judge": FAKE_MANIFEST.model_copy(update={"samples": 5})}
+    )
+    tampered = [
+        first.model_copy(update={"day": date(2026, 12, 6)}),
+        first.model_copy(update={"judgement_set": judged}),
+        first.model_copy(update={"pack": first.pack.model_copy(update={"hub_direction": "up"})}),
+        first.model_copy(update={"pack": hub_day}),
+        first.model_copy(update={"hub_id": "msft"}),
+        first.model_copy(update={"freeze": freeze}),
+    ]
+    for record in tampered:
+        assert not seals_valid([record])
+        assert not seals_valid([resealed(record)])
+    with pytest.raises(ValidationError):
+        SealedJudgement.model_validate(dict(first.model_dump(mode="json"), day="2026-12-06"))
+    msft_set = fake_judgement_set(load_spec(ShockClass.CUSTOMER_SPEND_CUT), day=date(2026, 12, 7))
+    with pytest.raises(ValidationError):
+        SealedJudgement.model_validate(
+            dict(first.model_dump(mode="json"), judgement_set=msft_set.model_dump(mode="json"))
+        )
 
 
 def test_judgement_slots_hash_numbers_not_wording() -> None:

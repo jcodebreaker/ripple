@@ -4,7 +4,7 @@ from pathlib import Path
 
 from ripple_contracts.enums import SourceTier
 from ripple_contracts.errors import NotFoundError
-from ripple_contracts.models import Document, FilingHit, FilingMeta
+from ripple_contracts.models import AcceptedFiling, Document, FilingHit, FilingMeta
 
 FAKE_BASE_URL = "https://filings.example.test/"
 FAKE_CIK = "0000000000"
@@ -71,7 +71,7 @@ class FakeFilingSource:
 
     async def filings_between(
         self, ciks: list[str], start: datetime, end: datetime, forms: list[str]
-    ) -> list[FilingHit]:
+    ) -> list[AcceptedFiling]:
         found = {
             (accepted, url): meta
             for url, meta in self._meta.items()
@@ -82,15 +82,16 @@ class FakeFilingSource:
             and url in self._files
         }
         return [
-            FilingHit(
+            AcceptedFiling(
                 url=url,
                 title=meta.registrant_name,
                 form_type=meta.form_type,
                 cik=meta.registrant_cik,
                 filed_at=meta.filed,
                 snippet=self._read(url)[:SNIPPET_CHARS],
+                accepted_at=accepted,
             )
-            for (_, url), meta in sorted(found.items(), key=lambda item: item[0])
+            for (accepted, url), meta in sorted(found.items(), key=lambda item: item[0])
         ]
 
     def _read(self, url: str) -> str:

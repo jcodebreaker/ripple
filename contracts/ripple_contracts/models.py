@@ -687,6 +687,10 @@ class FilingHit(Model):
     snippet: str
 
 
+class AcceptedFiling(FilingHit):
+    accepted_at: AwareDatetime
+
+
 class FilingMeta(Model):
     url: str
     form_type: str
