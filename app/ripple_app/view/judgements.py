@@ -20,6 +20,7 @@ from ripple_contracts.judgement import (
 )
 from ripple_contracts.models import JudgementAdded, Model, RunEvent
 from ripple_contracts.protocols import KnowledgeBase
+from ripple_contracts.refs import parse_edge_id
 
 
 class ReadingView(Model):
@@ -63,11 +64,14 @@ class RunJudgements(Model):
     sector: SectorView | None
 
 
-HIDDEN_REASON = "The model's reason is not shown because it would contain a figure."
+HIDDEN_REASON = "The model's reason for this reading is not shown."
 
 
-def shown_rationale(template: str, names: dict[str, str]) -> str:
-    text = render_rationale(template, names)
+def shown_rationale(template: str, names: dict[str, str | None]) -> str:
+    known = {k: v for k, v in names.items() if v}
+    if any("{" + k + "}" in template for k in names if k not in known):
+        return HIDDEN_REASON
+    text = render_rationale(template, known)
     return HIDDEN_REASON if any(ch.isdigit() for ch in text) else text
 
 
@@ -89,22 +93,28 @@ def _reading(judgement: LinkJudgement) -> ReadingView:
 
 class Names:
     def __init__(self, kb: KnowledgeBase, run_id: str) -> None:
+        self._kb = kb
         try:
             spec = kb.load_spec(run_id)
         except NotFoundError:
-            self.hub, self.names, self.ends = "", {}, {}
+            self.hub, self.names = "", {}
             return
         self.hub = spec.shock.target_id
         self.names = {n.entity.entity_id: n.entity.name for n in spec.nodes}
-        self.ends = {e.edge_id: (e.src_id, e.dst_id) for e in spec.edges}
 
-    def name(self, entity_id: str) -> str:
-        return self.names.get(entity_id, entity_id)
+    def name(self, entity_id: str) -> str | None:
+        if entity_id in self.names:
+            return self.names[entity_id]
+        try:
+            return self._kb.get_entity(entity_id).name
+        except NotFoundError:
+            return None
 
 
 def _link(link: JudgedLink, names: Names) -> JudgedLinkView:
     judgement = link.judgement
-    src, dst = names.ends.get(judgement.edge_id, (names.hub, ""))
+    ref = parse_edge_id(judgement.edge_id)
+    src, dst = ("", "") if ref is None else (ref.src_id, ref.dst_id)
     words = {"hub": names.name(src), "dst": names.name(dst)}
     return JudgedLinkView(
         edge_id=judgement.edge_id,

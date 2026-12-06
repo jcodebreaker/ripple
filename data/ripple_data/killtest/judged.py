@@ -44,11 +44,17 @@ class Reading:
 
 
 @dataclass(frozen=True)
+class JudgedEdges:
+    edges: list[Edge]
+    scale: float
+
+
+@dataclass(frozen=True)
 class DayArms:
     values: dict[str, FloatArray]
     b1: FloatArray
     links: FloatArray
-    judged_edges: list[Edge]
+    judged: JudgedEdges
     links_points: tuple[Arm, Points]
 
 
@@ -77,22 +83,30 @@ def reading(record: SealedJudgement) -> Reading:
     return Reading(True, effects, found.judgement, baseline, found.effect.mean)
 
 
-def judged_edge(edge: Edge, effect: LinkEffect) -> Edge:
-    update: dict[str, float] = {"p_exists": edge.p_exists * effect.p_reach * effect.gain_mean}
-    if effect.p_same is not None:
-        update["sign_prior"] = effect.p_same
-    return edge.model_copy(update=update)
+def _judged(edge: Edge, hub: str, effects: Mapping[str, LinkEffect]) -> LinkEffect | None:
+    effect = effects.get(edge.edge_id)
+    if edge.src_id != hub or effect is None or is_neutral_link(effect):
+        return None
+    return effect
 
 
-def judged_edges(edges: Sequence[Edge], hub: str, effects: Mapping[str, LinkEffect]) -> list[Edge]:
-    found = []
-    for edge in edges:
-        effect = effects.get(edge.edge_id)
-        if edge.src_id != hub or effect is None or is_neutral_link(effect):
-            found.append(edge)
-        else:
-            found.append(judged_edge(edge, effect))
-    return found
+def judged_edges(edges: Sequence[Edge], hub: str, effects: Mapping[str, LinkEffect]) -> JudgedEdges:
+    found = [(edge, _judged(edge, hub, effects)) for edge in edges]
+    gains = [effect.gain_mean for _, effect in found if effect is not None]
+    if not gains:
+        return JudgedEdges(list(edges), 1.0)
+    scale = max(1.0, *gains)
+    changed = []
+    for edge, effect in found:
+        if effect is None:
+            changed.append(edge.model_copy(update={"p_exists": edge.p_exists / scale}))
+            continue
+        weight = effect.p_reach * effect.gain_mean / scale
+        update: dict[str, float] = {"p_exists": edge.p_exists * weight}
+        if effect.p_same is not None:
+            update["sign_prior"] = effect.p_same
+        changed.append(edge.model_copy(update=update))
+    return JudgedEdges(changed, scale)
 
 
 def matched_links(edges: Sequence[Edge], hub: str, effects: Mapping[str, LinkEffect]) -> int:
@@ -109,7 +123,7 @@ def day_arms(
     links = (JUDGED_LINKS, table_points(table, hub, JUDGED_LINKS, options))
     plain = arm_values(day, ids, edges, links)[0]
     changed = judged_edges(edges, hub, found.effects)
-    judged = arm_values(day, ids, changed, links)[0]
+    judged = changed.scale * arm_values(day, ids, changed.edges, links)[0]
     m = found.theme_mean
     values = {
         "B1": b1,
@@ -124,4 +138,7 @@ def day_arms(
 def relabelled_links(
     day: DayObs, ids: Sequence[str], arms: DayArms, mappings: Mappings
 ) -> FloatArray:
-    return arm_values(day, ids, arms.judged_edges, arms.links_points, mappings)
+    found: FloatArray = arms.judged.scale * arm_values(
+        day, ids, arms.judged.edges, arms.links_points, mappings
+    )
+    return found

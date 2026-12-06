@@ -27,6 +27,7 @@ from ripple_contracts.judgement import (
     FreezeManifest,
     JudgedLink,
     JudgedSector,
+    JudgeManifest,
     JudgementSet,
     JudgePack,
     LinkJudgement,
@@ -152,6 +153,7 @@ def judged_set(
     readings: Readings,
     found: SectorJudgement | None = None,
     flags: Sequence[JudgementFlag] = (),
+    manifest: JudgeManifest = FAKE_MANIFEST,
 ) -> JudgementSet:
     links = []
     for edge in pack.edges:
@@ -161,15 +163,15 @@ def judged_set(
             links.append(JudgedLink(judgement=judgement, samples=[judgement] * 3, effect=effect))
     digest = pack_hash(pack)
     return JudgementSet(
-        key=judgement_key(digest, FAKE_MANIFEST),
+        key=judgement_key(digest, manifest),
         pack_hash=digest,
-        manifest=FAKE_MANIFEST,
+        manifest=manifest,
         links=links,
         sector=None
         if found is None
         else JudgedSector(judgement=found, effect=theme_effect(found, pack.baseline_sign)),
         flags=list(flags),
-        served_models=[FAKE_MANIFEST.model],
+        served_models=[manifest.model],
         created_at=SEALED_AT,
         cost_usd=0.55,
     )

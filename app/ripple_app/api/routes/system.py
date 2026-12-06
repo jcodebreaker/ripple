@@ -47,19 +47,16 @@ type ProviderName = Literal["parallel", "anthropic", "off"]
 
 
 def search_provider(settings: Settings, mode: ResearchMode) -> ProviderName:
-    if mode is ResearchMode.OFFLINE or settings.search_provider == "off":
+    if mode is ResearchMode.OFFLINE:
         return "off"
+    from ripple_research.search.service import provider_order
+
     key = settings.parallel_api_key
-    ready = {
-        "parallel": key is not None and bool(key.get_secret_value().strip()),
-        "anthropic": mode is ResearchMode.LIVE,
-    }
-    first = settings.search_provider
-    if first == "auto":
-        first = "parallel" if ready["parallel"] else "anthropic"
-    order: list[ProviderName] = ["parallel", "anthropic"]
-    order.sort(key=lambda name: name != first)
-    return next((name for name in order if ready[name]), "off")
+    ready = key is not None and bool(key.get_secret_value().strip())
+    found = provider_order(settings, ready, mode is ResearchMode.LIVE)
+    if not found:
+        return "off"
+    return "parallel" if found[0] == "parallel" else "anthropic"
 
 
 @router.get("/health")

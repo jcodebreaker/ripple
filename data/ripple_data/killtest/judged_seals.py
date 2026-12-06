@@ -1,3 +1,4 @@
+import json
 from collections import defaultdict
 from collections.abc import Sequence
 from dataclasses import dataclass, field
@@ -21,6 +22,7 @@ FORKED = "shares its previous hash with another record"
 BAD_SEAL = "fails its seal check (chain link, seal hash, pack hash, key or effects)"
 REPEATED = "repeats a hub and day already sealed"
 UNREADABLE = "cannot be read as a valid sealed judgement"
+MISNAMED = "is stored under a file name that does not match its hub and day"
 
 
 @dataclass
@@ -47,6 +49,15 @@ def file_key(path: Path) -> DayKey | None:
         return None
 
 
+def content_key(text: str) -> DayKey | None:
+    try:
+        body = json.loads(text)
+        hub, day = body["hub_id"], body["day"]
+        return (hub, date.fromisoformat(day)) if isinstance(hub, str) and hub else None
+    except (ValueError, TypeError, KeyError):
+        return None
+
+
 def read_records(directory: Path) -> tuple[list[SealedJudgement], dict[DayKey, str], list[str]]:
     records: list[SealedJudgement] = []
     broken: dict[DayKey, str] = {}
@@ -55,12 +66,21 @@ def read_records(directory: Path) -> tuple[list[SealedJudgement], dict[DayKey, s
         return records, broken, unreadable
     for path in sorted(directory.glob("*.json")):
         try:
-            records.append(SealedJudgement.model_validate_json(path.read_text("utf-8")))
-        except (ValidationError, ValueError, OSError):
+            text = path.read_text("utf-8")
+        except (OSError, ValueError):
+            text = ""
+        try:
+            record = SealedJudgement.model_validate_json(text)
+        except ValidationError:
             unreadable.append(path.name)
-            key = file_key(path)
+            key = content_key(text) or file_key(path)
             if key is not None:
                 broken[key] = UNREADABLE
+            continue
+        if file_key(path) != (record.hub_id, record.day):
+            broken[(record.hub_id, record.day)] = MISNAMED
+            continue
+        records.append(record)
     return records, broken, unreadable
 
 

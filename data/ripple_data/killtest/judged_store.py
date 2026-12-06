@@ -14,7 +14,6 @@ from ripple_data.killtest.forward_store import (
     FORWARD_VERSION,
     FROZEN_HEADER,
     Json,
-    header_digest,
     load_store,
     store_lock,
     stored_rows,
@@ -37,6 +36,7 @@ MAX_DOC_CHARS = 12_000
 MAX_DOCS = 3
 MAX_EVIDENCE_PER_LINK = 3
 JUDGE_SEED = 20261206
+LIVE_KEYS = ("seals_seen", "days")
 
 
 def registration(judge: JudgeManifest, registered_at: datetime, candidate: bool) -> FreezeManifest:
@@ -74,12 +74,28 @@ def first_day(freeze: FreezeManifest) -> date:
     return freeze.registered_at.astimezone(NEW_YORK).date()
 
 
+def judged_digest(store: Json) -> str:
+    header = {k: v for k, v in store.items() if k not in LIVE_KEYS}
+    text = json.dumps(header, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def seen_seals(store: Json) -> list[Json]:
+    found = store.get("seals_seen")
+    return [s for s in found if isinstance(s, dict)] if isinstance(found, list) else []
+
+
+def _lines(name: str, rows: list[Json]) -> str:
+    lines = [json.dumps(r, separators=(",", ":")) for r in rows]
+    return f'"{name}": [\n' + ",\n".join(lines) + ("\n" if lines else "") + "]"
+
+
 def render_store(body: Json) -> str:
-    header = {k: v for k, v in body.items() if k != "days"}
-    text = json.dumps(header, indent=1)
-    rows = [json.dumps(r, separators=(",", ":")) for r in stored_rows(body)]
-    days = '"days": [\n' + ",\n".join(rows) + ("\n" if rows else "") + "]"
-    return text[:-2] + ",\n " + days + "\n}\n" if header else "{\n " + days + "\n}\n"
+    header = {k: v for k, v in body.items() if k not in LIVE_KEYS}
+    live = ",\n ".join([_lines("seals_seen", seen_seals(body)), _lines("days", stored_rows(body))])
+    if not header:
+        return "{\n " + live + "\n}\n"
+    return json.dumps(header, indent=1)[:-2] + ",\n " + live + "\n}\n"
 
 
 def save_judged(path: Path, body: Json) -> None:
@@ -103,6 +119,7 @@ def create_judged(report_dir: Path, freeze: FreezeManifest) -> Json:
             "file_sha1": hashlib.sha1(forward_path.read_bytes(), usedforsecurity=False).hexdigest(),
         },
         "rules": judged_rules(),
+        "seals_seen": [],
         "days": [],
     }
 
@@ -115,16 +132,30 @@ def freeze_candidate(report_dir: Path, judge: JudgeManifest, now: datetime) -> P
     return path
 
 
+def _resumed(manifest_path: Path, judge: JudgeManifest) -> FreezeManifest | None:
+    found = load_manifest(manifest_path)
+    if found is None:
+        return None
+    if found.registration != JUDGED_VERSION or found.judge != judge:
+        raise DataError(f"{manifest_path} registers another judge; arm J is registered once")
+    return found
+
+
 def freeze_judged(report_dir: Path, judge: JudgeManifest, now: datetime) -> str:
     path, manifest_path = report_dir / JUDGED_FILE, report_dir / MANIFEST_FILE
     with store_lock(path):
-        if path.exists() or manifest_path.exists():
-            raise DataError(f"{manifest_path} exists; arm J is registered once and never again")
-        freeze = registration(judge, now, False)
-        store = create_judged(report_dir, freeze)
-        write_atomic(manifest_path, freeze.model_dump_json(indent=1) + "\n")
+        if path.exists():
+            raise DataError(f"{path} exists; arm J is registered once and never again")
+        freeze = _resumed(manifest_path, judge)
+        if freeze is None:
+            freeze = registration(judge, now, False)
+            store = create_judged(report_dir, freeze)
+            write_atomic(manifest_path, freeze.model_dump_json(indent=1) + "\n")
+        else:
+            store = create_judged(report_dir, freeze)
+            log.warning("judged_registration_resumed", registered_at=str(freeze.registered_at))
         save_judged(path, store)
-    digest = header_digest(store)
+    digest = judged_digest(store)
     log.warning("judged_store_frozen", path=str(path), header_sha256=digest)
     return digest
 
@@ -140,7 +171,7 @@ def load_judged(path: Path, freeze: FreezeManifest, header: str | None) -> Json 
         raise DataError(f"{path} is not valid JSON; the arm J store is never rebuilt") from error
     if not isinstance(loaded, dict) or loaded.get("version") != JUDGED_VERSION:
         raise DataError(f"{path} is not a version {JUDGED_VERSION} store")
-    found = header_digest(loaded)
+    found = judged_digest(loaded)
     if header is not None and found != header:
         raise DataError(f"{path} has frozen header {found}, not the pinned {header}")
     reads = loaded.get("reads")

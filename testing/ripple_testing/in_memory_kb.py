@@ -4,7 +4,7 @@ from datetime import date
 
 from ripple_contracts.errors import NotFoundError, ValidationFailed
 from ripple_contracts.evidence import scored_evidence
-from ripple_contracts.judgement import JudgementSet, JudgePack
+from ripple_contracts.judgement import JudgementSet, JudgePack, pack_hash
 from ripple_contracts.models import (
     Claim,
     Document,
@@ -175,6 +175,11 @@ class InMemoryKB:
     def save_judgement_set(
         self, judgement_set: JudgementSet, pack: JudgePack, spec_hash: str
     ) -> None:
+        if pack_hash(pack) != judgement_set.pack_hash:
+            raise ValidationFailed(f"judgement set {judgement_set.key} was not made from this pack")
+        kept = self._judged_specs.get(spec_hash, judgement_set.key)
+        if kept != judgement_set.key:
+            raise ValidationFailed(f"spec {spec_hash} already has judgement set {kept}")
         self._judgements.setdefault(judgement_set.key, (judgement_set, pack))
         self._judged_specs.setdefault(spec_hash, judgement_set.key)
 

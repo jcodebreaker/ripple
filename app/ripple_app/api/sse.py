@@ -2,18 +2,32 @@ import asyncio
 from collections.abc import AsyncGenerator, AsyncIterator
 
 from anyio import to_thread
+from pydantic.main import IncEx
 
 from ripple_app.runs.events import ends_run
 from ripple_app.runs.ids import parse_count
 from ripple_app.runs.manager import RunManager
 from ripple_app.runs.store import RunStore
-from ripple_contracts.models import RunEvent
+from ripple_contracts.models import JudgementAdded, RunEvent
 
 PING = "event: ping\ndata: {}\n\n"
+type Hidden = dict[str, IncEx | bool]
+
+SAMPLE_HIDDEN: Hidden = {"rationale": True}
+LINK_HIDDEN: Hidden = {"effect": True, "samples": {"__all__": SAMPLE_HIDDEN}}
+LINKS_HIDDEN: Hidden = {"__all__": LINK_HIDDEN}
+EVENT_HIDDEN: Hidden = {"links": LINKS_HIDDEN, "sector": {"effect": True}}
+JUDGEMENT_HIDDEN: Hidden = {"event": EVENT_HIDDEN}
+
+
+def event_json(event: RunEvent) -> str:
+    if isinstance(event.event, JudgementAdded):
+        return event.model_dump_json(exclude=JUDGEMENT_HIDDEN)
+    return event.model_dump_json()
 
 
 def format_event(event: RunEvent) -> str:
-    return f"id: {event.seq}\nevent: {event.event.type}\ndata: {event.model_dump_json()}\n\n"
+    return f"id: {event.seq}\nevent: {event.event.type}\ndata: {event_json(event)}\n\n"
 
 
 def is_terminal(event: RunEvent) -> bool:

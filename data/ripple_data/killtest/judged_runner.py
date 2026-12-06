@@ -7,8 +7,9 @@ from pathlib import Path
 import structlog
 from scipy.stats import rankdata
 
-from ripple_contracts.judgement import SealedJudgement
+from ripple_contracts.judgement import FreezeManifest, SealedJudgement
 from ripple_contracts.models import Edge
+from ripple_data.errors import DataError
 from ripple_data.killtest.dataset import MIN_NAMES, Candidate
 from ripple_data.killtest.forward import FINAL_DAY
 from ripple_data.killtest.forward_runner import ForwardInputs, frozen_from
@@ -16,7 +17,6 @@ from ripple_data.killtest.forward_store import (
     FORWARD_FILE,
     FROZEN_HEADER,
     Json,
-    header_digest,
     load_store,
     store_lock,
     stored_rows,
@@ -38,8 +38,10 @@ from ripple_data.killtest.judged_store import (
     SEALS_DIR,
     final_manifest,
     first_day,
+    judged_digest,
     load_judged,
     save_judged,
+    seen_seals,
 )
 from ripple_data.killtest.judged_verdict import judged_block
 from ripple_data.killtest.metrics import ndcg, spearman
@@ -165,6 +167,36 @@ def walk(
     return added, None
 
 
+def _seal_entry(record: SealedJudgement) -> Json:
+    return {"hub": record.hub_id, "date": record.day.isoformat(), "seal_hash": record.seal_hash}
+
+
+def vanished(store: Json, rows: list[Json], seals: Seals) -> str | None:
+    for entry in [*seen_seals(store), *rows]:
+        hub, day, digest = entry.get("hub"), entry.get("date"), entry.get("seal_hash")
+        try:
+            record = seals.valid.get((str(hub), date.fromisoformat(str(day))))
+        except ValueError:
+            record = None
+        if record is None or record.seal_hash != digest:
+            return (
+                f"the sealed judgement for {day} ({hub}) was seen on an earlier run and is "
+                "no longer on the valid seal chain"
+            )
+    return None
+
+
+def record_seen(store: Json, seals: Seals) -> bool:
+    known = seen_seals(store)
+    hashes = {str(entry.get("seal_hash")) for entry in known}
+    added = [_seal_entry(r) for r in seals.valid.values() if r.seal_hash not in hashes]
+    if added:
+        store["seals_seen"] = sorted(
+            [*known, *added], key=lambda e: (str(e.get("date")), str(e.get("hub")))
+        )
+    return bool(added)
+
+
 def _not_registered(report_dir: Path) -> str:
     if (report_dir / CANDIDATE_FILE).is_file():
         return f"not registered: only a candidate manifest exists; {MANIFEST_FILE} is missing"
@@ -184,15 +216,23 @@ def _extra(store: Json, seals: Seals, status: str | None) -> Json:
     return found
 
 
+def _final(report_dir: Path) -> tuple[FreezeManifest | None, str | None]:
+    try:
+        freeze = final_manifest(report_dir)
+    except DataError as error:
+        return None, f"refused: {error}"
+    return freeze, None if freeze is not None else _not_registered(report_dir)
+
+
 def run_judged(
     report_dir: Path,
     factory: InputsFactory,
     forward_header: str = FROZEN_HEADER,
     header: str | None = JUDGED_HEADER,
 ) -> Json:
-    freeze = final_manifest(report_dir)
+    freeze, refused = _final(report_dir)
     if freeze is None:
-        return judged_block([], {"status": _not_registered(report_dir)})
+        return judged_block([], {"status": refused})
     path = report_dir / JUDGED_FILE
     with store_lock(path):
         store = load_judged(path, freeze, header)
@@ -200,16 +240,21 @@ def run_judged(
             return judged_block([], {"status": f"not registered: {JUDGED_FILE} is missing"})
         rows = stored_rows(store)
         if header is None:
-            pin = f"frozen; pin JUDGED_HEADER {header_digest(store)} before scoring"
+            pin = f"frozen; pin JUDGED_HEADER {judged_digest(store)} before scoring"
             return judged_block(rows, {"status": pin})
         forward = load_store(report_dir / FORWARD_FILE, forward_header)
         if forward is None:
             return judged_block(rows, {"status": "waiting: the v2.1 forward store is missing"})
         seals = load_seals(report_dir / SEALS_DIR, [freeze])
-        added, status = walk(factory(forward), rows, seals, first_day(freeze))
+        status = vanished(store, rows, seals)
+        added = 0
+        if status is None:
+            seen = record_seen(store, seals)
+            added, status = walk(factory(forward), rows, seals, first_day(freeze))
+            if added or seen:
+                store["days"] = sorted(rows, key=lambda r: str(r.get("date")))
+                save_judged(path, store)
         if added:
-            store["days"] = sorted(rows, key=lambda r: str(r.get("date")))
-            save_judged(path, store)
             log.info("judged_days_scored", added=added, total=len(rows))
         if status is not None:
             log.warning("judged_blocked", status=status)
