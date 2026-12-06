@@ -1,6 +1,7 @@
 import json
 import re
 from datetime import date, timedelta
+from itertools import pairwise
 from pathlib import Path
 
 import pytest
@@ -243,3 +244,26 @@ def test_types_features_and_yardsticks_come_from_the_closed_lists(
         assert isinstance(yardsticks, list)
         assert set(yardsticks) <= YARDSTICKS, row["event_id"]
         assert yardsticks == sorted(set(yardsticks)), row["event_id"]
+
+
+def _sessions_between(first: date, later: date) -> int:
+    count, day = 0, first
+    while day < later:
+        day += timedelta(days=1)
+        count += _is_session(day)
+    return count
+
+
+def test_events_of_one_type_are_more_than_20_sessions_apart(
+    rows: list[dict[str, object]],
+) -> None:
+    assert _sessions_between(date(2025, 4, 3), date(2025, 4, 9)) == 4
+    by_type: dict[str, list[date]] = {}
+    for row in rows:
+        day = date.fromisoformat(_text(row, "first_session"))
+        by_type.setdefault(_text(row, "event_type"), []).append(day)
+    for event_type, days in by_type.items():
+        ordered = sorted(days)
+        for earlier, later in pairwise(ordered):
+            gap = _sessions_between(earlier, later)
+            assert gap > 20, f"{event_type}: {earlier} and {later} are {gap} sessions apart"
