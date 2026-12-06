@@ -12,12 +12,14 @@ import structlog
 from ripple_contracts.enums import SourceTier
 from ripple_contracts.errors import ExternalSourceError
 from ripple_contracts.evidence import host_of, tier_from_url
-from ripple_contracts.models import Document, FilingHit, FilingMeta
+from ripple_contracts.models import AcceptedFiling, Document, FilingHit, FilingMeta
 from ripple_contracts.profile import FilingDocumentRef, FilingRef, Registrant
 from ripple_contracts.settings import Settings
 from ripple_data.doc_ids import make_document
+from ripple_data.errors import DataError
 from ripple_data.sources.clock import Clock, SystemClock
 from ripple_data.sources.edgar_index import (
+    EDGAR_ZONE,
     accepted_in,
     documents_in,
     filing_date_in,
@@ -75,6 +77,19 @@ def _to_hit(hit: SearchHit) -> FilingHit:
         cik=hit.source.ciks[0] if hit.source.ciks else "",
         filed_at=hit.source.file_date,
         snippet=f"{name}, {hit.source.form}, period ending {hit.source.period_ending or 'n/a'}",
+    )
+
+
+def window_hit(name: str, ref: FilingRef, cik: str, accepted: datetime) -> AcceptedFiling:
+    period = ref.period_of_report.isoformat() if ref.period_of_report else "n/a"
+    return AcceptedFiling(
+        url=ref.url,
+        title=f"{name} {ref.form_type} filed {ref.filed.isoformat()}",
+        form_type=ref.form_type,
+        cik=cik,
+        filed_at=ref.filed,
+        snippet=f"{name}, {ref.form_type}, period ending {period}",
+        accepted_at=accepted,
     )
 
 
@@ -173,6 +188,32 @@ class EdgarClient:
             sic_description=found.sic_description or None,
             filings=filing_refs(cik, found),
         )
+
+    async def _accepted(
+        self, cik: str, start: datetime, end: datetime, forms: set[str]
+    ) -> list[AcceptedFiling]:
+        found = await self.submissions(cik)
+        first, last = start.astimezone(EDGAR_ZONE).date(), end.astimezone(EDGAR_ZONE).date()
+        kept: list[AcceptedFiling] = []
+        for ref in filing_refs(cik, found):
+            if ref.form_type not in forms or not first <= ref.filed <= last:
+                continue
+            accepted = (await self.filing_times(ref.url)).accepted
+            if accepted is not None and start < accepted <= end:
+                kept.append(window_hit(found.name, ref, cik, accepted))
+        return kept
+
+    async def filings_between(
+        self, ciks: list[str], start: datetime, end: datetime, forms: list[str]
+    ) -> list[AcceptedFiling]:
+        if start.tzinfo is None or end.tzinfo is None:
+            raise DataError("a filing window needs timezone-aware bounds")
+        found: list[AcceptedFiling] = []
+        for cik in dict.fromkeys(ciks):
+            found += await self._accepted(cik, start, end, set(forms))
+        found.sort(key=lambda hit: (hit.accepted_at, hit.url))
+        self._hits.update((h.url, h) for h in found)
+        return found
 
     async def filing_documents(self, url: str) -> list[FilingDocumentRef]:
         page = await self._index_page(url)

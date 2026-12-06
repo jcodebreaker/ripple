@@ -2,6 +2,7 @@ import sqlite3
 from datetime import date
 from pathlib import Path
 
+from ripple_contracts.judgement import JudgementSet, JudgePack
 from ripple_contracts.models import (
     Claim,
     Document,
@@ -20,6 +21,7 @@ from ripple_data.kb.db import Database
 from ripple_data.kb.documents import DocumentStore
 from ripple_data.kb.events import EventStore, ReactionFn
 from ripple_data.kb.graph import GraphStore
+from ripple_data.kb.judgements import JudgementSetStore
 from ripple_data.kb.ledger import Ledger
 from ripple_data.kb.market import MarketStore
 from ripple_data.kb.profiles import ProfileFactStore
@@ -36,6 +38,7 @@ class SqliteKB:
         self.runs = RunArtifactStore(self.database)
         self.ledger = Ledger(self.database)
         self.profiles = ProfileFactStore(self.database)
+        self.judgements = JudgementSetStore(self.database)
 
     @property
     def connection(self) -> sqlite3.Connection:
@@ -112,3 +115,14 @@ class SqliteKB:
 
     def ledger_verify(self) -> bool:
         return self.ledger.verify()
+
+    def save_judgement_set(
+        self, judgement_set: JudgementSet, pack: JudgePack, spec_hash: str
+    ) -> None:
+        self.judgements.save_judgement_set(judgement_set, pack, spec_hash)
+
+    def load_judgement_set(self, key: str) -> JudgementSet | None:
+        return self.judgements.load_judgement_set(key)
+
+    def judgement_set_for_spec(self, spec_hash: str) -> JudgementSet | None:
+        return self.judgements.judgement_set_for_spec(spec_hash)

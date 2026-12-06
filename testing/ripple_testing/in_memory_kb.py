@@ -175,8 +175,8 @@ class InMemoryKB:
     def save_judgement_set(
         self, judgement_set: JudgementSet, pack: JudgePack, spec_hash: str
     ) -> None:
-        self._judgements[judgement_set.key] = (judgement_set, pack)
-        self._judged_specs[spec_hash] = judgement_set.key
+        self._judgements.setdefault(judgement_set.key, (judgement_set, pack))
+        self._judged_specs.setdefault(spec_hash, judgement_set.key)
 
     def load_judgement_set(self, key: str) -> JudgementSet | None:
         found = self._judgements.get(key)

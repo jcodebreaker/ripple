@@ -52,6 +52,7 @@ class KillReport:
     params: list[ModelParam]
     edge_count: int
     amendment: dict[str, object] = field(default_factory=dict)
+    judged: dict[str, object] = field(default_factory=dict)
 
 
 def clean(value: float, digits: int = 4) -> float | None:
@@ -153,6 +154,7 @@ def report_json(report: KillReport) -> dict[str, object]:
         "development_exploratory": block_json(report.development),
         "forward": report.forward,
         "forward_v2_2": report.amendment,
+        "forward_judged": report.judged,
         "fitted_parameters": [p.model_dump(mode="json") for p in report.params],
         "limitations": LIMITATIONS,
     }

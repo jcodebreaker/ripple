@@ -28,6 +28,9 @@ from ripple_data.killtest.holdout_file import (
     reserve_holdout,
     stored_holdout,
 )
+from ripple_data.killtest.judged_offline import PILOT
+from ripple_data.killtest.judged_runner import judged_inputs, pilot_summary, run_judged
+from ripple_data.killtest.judged_store import JUDGED_HEADER
 from ripple_data.killtest.models import Options
 from ripple_data.killtest.params import fitted_params
 from ripple_data.killtest.placebo import PLACEBO_DRAWS, placebo_mappings
@@ -51,6 +54,7 @@ class RunOptions:
     freeze_forward: bool = False
     forward_header: str = FROZEN_HEADER
     amendment_header: str = AMENDMENT_HEADER
+    judged_header: str | None = JUDGED_HEADER
 
 
 @dataclass(frozen=True)
@@ -62,7 +66,7 @@ class Context:
     source: GraphSource
 
 
-def _context(kb: SqliteKB, seed_dir: Path) -> Context:
+def context_of(kb: SqliteKB, seed_dir: Path) -> Context:
     entities = kb.list_entities()
     ids = [e.entity_id for e in entities]
     builder = HubDayBuilder(load_panel(kb.market), entities, SeedFiles(seed_dir).earnings_days())
@@ -117,13 +121,31 @@ def forward_inputs(kb: SqliteKB, context: Context) -> ForwardInputs:
     )
 
 
+@dataclass(frozen=True)
+class ForwardBlocks:
+    forward: dict[str, object]
+    amendment: dict[str, object]
+    judged: dict[str, object]
+
+
+def _judged(inputs: ForwardInputs, report_dir: Path, options: RunOptions) -> dict[str, object]:
+    block = run_judged(
+        report_dir,
+        lambda forward: judged_inputs(inputs, forward),
+        options.forward_header,
+        options.judged_header,
+    )
+    pilot = pilot_summary(report_dir, PILOT.file)
+    return {**block, "pilot": pilot} if pilot is not None else block
+
+
 def _forward(
     kb: SqliteKB, context: Context, report_dir: Path, holdout_done: bool, options: RunOptions
-) -> tuple[dict[str, object], dict[str, object]]:
+) -> ForwardBlocks:
     inputs = forward_inputs(kb, context)
     path = report_dir / FORWARD_FILE
     if options.freeze_forward:
-        return freeze_forward(inputs, path, holdout_done, options.draws), {}
+        return ForwardBlocks(freeze_forward(inputs, path, holdout_done, options.draws), {}, {})
     block = run_forward(inputs, path, holdout_done, options.forward_header)
     amendment = run_amendment(
         report_dir,
@@ -131,7 +153,7 @@ def _forward(
         options.forward_header,
         options.amendment_header,
     )
-    return block, amendment
+    return ForwardBlocks(block, amendment, _judged(inputs, report_dir, options))
 
 
 def holdout_candidates(stored: dict[str, object]) -> list[Candidate]:
@@ -154,7 +176,7 @@ def _score(
     reservation: Reservation | None,
     options: RunOptions,
 ) -> KillReport:
-    context = _context(kb, seed_dir)
+    context = context_of(kb, seed_dir)
     check_development(context.sets.development, report_dir / VERSION_1_FILE)
     development = context.builder.observe_all(context.sets.development)
     mappings = placebo_mappings(context.ids, context.hubs, options.draws or PLACEBO_DRAWS)
@@ -169,17 +191,27 @@ def _score(
         stored = stored_holdout(report_dir / HOLDOUT_FILE)
     if stored is not None:
         context = replace(context, sets=replace(context.sets, holdout=holdout_candidates(stored)))
-    forward, amendment = _forward(kb, context, report_dir, stored is not None, options)
+    found = _forward(kb, context, report_dir, stored is not None, options)
     fitted_at = datetime.now(UTC)
     kb.market.put_params(params, fitted_at.isoformat())
     edges = len(context.source.current)
-    return KillReport(fitted_at, context.sets, dev_block, stored, forward, params, edges, amendment)
+    return KillReport(
+        fitted_at,
+        context.sets,
+        dev_block,
+        stored,
+        found.forward,
+        params,
+        edges,
+        found.amendment,
+        found.judged,
+    )
 
 
 def freeze_forward_amendment(settings: Settings, seed_dir: Path, report_dir: Path) -> str:
     kb = open_sqlite_kb(settings)
     try:
-        context = _context(kb, seed_dir)
+        context = context_of(kb, seed_dir)
         stored = stored_holdout(report_dir / HOLDOUT_FILE)
         if stored is None:
             raise DataError("v2.2 amends the forward set, which starts after the holdout")
