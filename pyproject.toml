@@ -105,7 +105,7 @@ exhaustive = false
 layers = [
     "cli",
     "engine",
-    "backtest | sensitivity | spec",
+    "backtest | sensitivity | spec | world",
     "simulate",
     "plan",
     "kernels",
