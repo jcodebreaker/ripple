@@ -6,7 +6,7 @@ package_mypy = uv run mypy $(1)/ripple_$(1) $(wildcard $(1)/tests)
 COVERAGE_FLOOR = 80
 covered_tests = uv run pytest $(1)/tests --cov=$(2) --cov-fail-under=$(COVERAGE_FLOOR)
 
-.PHONY: setup lint lint-python lint-imports lint-web typecheck test test-python test-web test-coverage test-python-coverage test-web-coverage check bench golden-check search-bakeoff golden-update data killtest run
+.PHONY: setup lint lint-python lint-imports lint-web typecheck test test-python test-web test-coverage test-python-coverage test-web-coverage check bench golden-check search-bakeoff golden-update data killtest killtest-pilot killtest-gauge forward-detect run
 
 setup:
 	uv sync --frozen
@@ -83,6 +83,15 @@ search-bakeoff:
 
 killtest:
 	uv run $(ENV_FILE) ripple-data killtest
+
+killtest-pilot:
+	uv run $(ENV_FILE) ripple-data killtest-pilot
+
+killtest-gauge:
+	uv run $(ENV_FILE) ripple-data killtest-gauge
+
+forward-detect:
+	uv run $(ENV_FILE) ripple-data forward-detect
 
 run:
 	@if [ ! -f var/ripple.db ]; then $(MAKE) data; fi

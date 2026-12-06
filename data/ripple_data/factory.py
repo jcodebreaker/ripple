@@ -1,4 +1,11 @@
-from ripple_contracts.protocols import FilingIndex, FilingSource, KnowledgeBase, ProfileStore
+from ripple_contracts.protocols import (
+    FilingIndex,
+    FilingSource,
+    FilingWindow,
+    JudgementStore,
+    KnowledgeBase,
+    ProfileStore,
+)
 from ripple_contracts.settings import Settings
 from ripple_data.kb.store import SqliteKB
 from ripple_data.market.prices import StoredReactions
@@ -30,3 +37,11 @@ def profile_store(kb: KnowledgeBase) -> ProfileStore | None:
 
 def filing_index(filings: FilingSource) -> FilingIndex | None:
     return filings if isinstance(filings, EdgarClient) else None
+
+
+def filing_window(filings: FilingSource) -> FilingWindow | None:
+    return filings if isinstance(filings, EdgarClient) else None
+
+
+def judgement_store(kb: KnowledgeBase) -> JudgementStore | None:
+    return kb if isinstance(kb, SqliteKB) else None

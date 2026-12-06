@@ -1,7 +1,7 @@
 export const EVENT_TYPES = [
   'run.started', 'shock.parsed', 'slot.status', 'agent.status', 'evidence.added',
   'edge.updated', 'player.policy', 'sim.snapshot', 'sim.diff', 'narrative.delta',
-  'run.error', 'run.done',
+  'judgement.added', 'run.error', 'run.done',
 ];
 
 const isObject = (x) => typeof x === 'object' && x !== null && !Array.isArray(x);

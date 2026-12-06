@@ -298,3 +298,43 @@ CREATE TABLE IF NOT EXISTS graph_change_head (
   seq INTEGER NOT NULL,
   entry_hash TEXT NOT NULL
 );
+
+CREATE TABLE IF NOT EXISTS judgement_set (
+  key TEXT PRIMARY KEY,
+  pack_hash TEXT NOT NULL,
+  manifest_json TEXT NOT NULL,
+  pack_json TEXT NOT NULL,
+  set_json TEXT NOT NULL,
+  created_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS judgement_spec (
+  spec_hash TEXT PRIMARY KEY,
+  key TEXT NOT NULL REFERENCES judgement_set(key)
+);
+
+CREATE INDEX IF NOT EXISTS judgement_spec_key ON judgement_spec (key);
+
+CREATE TRIGGER IF NOT EXISTS judgement_set_no_update
+BEFORE UPDATE ON judgement_set
+BEGIN
+  SELECT RAISE(ABORT, 'judgement_set is append-only');
+END;
+
+CREATE TRIGGER IF NOT EXISTS judgement_set_no_delete
+BEFORE DELETE ON judgement_set
+BEGIN
+  SELECT RAISE(ABORT, 'judgement_set is append-only');
+END;
+
+CREATE TRIGGER IF NOT EXISTS judgement_spec_no_update
+BEFORE UPDATE ON judgement_spec
+BEGIN
+  SELECT RAISE(ABORT, 'judgement_spec is append-only');
+END;
+
+CREATE TRIGGER IF NOT EXISTS judgement_spec_no_delete
+BEFORE DELETE ON judgement_spec
+BEGIN
+  SELECT RAISE(ABORT, 'judgement_spec is append-only');
+END;

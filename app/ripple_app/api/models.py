@@ -32,6 +32,10 @@ class Health(Model):
     entities: int
     edges: int
     prices_as_of: date | None
+    search_provider: Literal["parallel", "anthropic", "off"]
+    cost_cap_usd: float
+    max_searches_per_agent: int
+    judge_reserve_usd: float
 
 
 class AppConfig(Model):

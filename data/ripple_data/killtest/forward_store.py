@@ -97,11 +97,15 @@ def _sync_dir(directory: Path) -> None:
 
 
 def save_store(path: Path, body: Json) -> None:
+    write_atomic(path, json.dumps(body, indent=1) + "\n")
+
+
+def write_atomic(path: Path, text: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     handle, temporary = tempfile.mkstemp(prefix=path.name, suffix=".tmp", dir=path.parent)
     try:
         with os.fdopen(handle, "w", encoding="utf-8") as stream:
-            stream.write(json.dumps(body, indent=1) + "\n")
+            stream.write(text)
             stream.flush()
             os.fsync(stream.fileno())
         os.replace(temporary, path)

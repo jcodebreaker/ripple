@@ -1,3 +1,4 @@
+from ripple_engine.arrays import FloatArray
 from ripple_engine.backtest import (
     Arm,
     Channel,
@@ -42,6 +43,7 @@ __all__ = [
     "Channel",
     "Compiled",
     "EngineError",
+    "FloatArray",
     "HubScenario",
     "InvalidSpecError",
     "JudgementMismatchError",

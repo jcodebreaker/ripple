@@ -67,6 +67,7 @@ def test_fork_changes_numbers_and_is_short(client: TestClient, runs: Runs) -> No
     assert runs.types(runs.frames(fork)) == [
         "run.started",
         "shock.parsed",
+        "judgement.added",
         "sim.snapshot",
         "run.done",
     ]

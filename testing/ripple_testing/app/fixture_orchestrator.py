@@ -2,12 +2,13 @@ import asyncio
 from collections.abc import AsyncIterator, Awaitable, Callable
 
 from ripple_app.runs.clock import Clock, utc_now
-from ripple_contracts.enums import ResearchMode, Stage
+from ripple_contracts.enums import JudgementFlag, ResearchMode, Stage
 from ripple_contracts.errors import NotFoundError, ValidationFailed
 from ripple_contracts.models import (
     Budget,
     EdgeUpdated,
     EventPayload,
+    JudgementAdded,
     RunDone,
     RunError,
     RunEvent,
@@ -27,6 +28,7 @@ from ripple_testing.app.fixture_ledger import ledger_entry
 from ripple_testing.app.fixture_shock import apply_overrides, parse_question
 from ripple_testing.app.fixture_spec import restamp, with_assumptions
 from ripple_testing.app.fixture_steps import Round, slot_status
+from ripple_testing.fake_judgement import fake_judgement_set
 
 type Sleep = Callable[[float], Awaitable[None]]
 type Pair = tuple[ScenarioSpec, Snapshot]
@@ -136,6 +138,7 @@ class FixtureOrchestrator:
         async for event in self._play(gap, out):
             yield event
         final_spec = restamp(gap.spec, request.run_id, 3, spec.created_at)
+        yield await out.emit(self._judgement(final_spec, []), 0.4)
         async for event in self._finish(final_spec, (spec_v2, v1), request, out, gap.searches):
             yield event
 
@@ -191,6 +194,7 @@ class FixtureOrchestrator:
         forked = with_assumptions(parent, shock)
         spec = restamp(forked, request.run_id, parent.spec_version + 1, parent.created_at)
         self._kb.save_spec(spec)
+        yield await out.emit(self._judgement(parent, [JudgementFlag.FROM_PARENT_RUN]), 0.1)
         final = self._simulate(spec, Stage.FINAL, 0, None)
         yield await out.emit(SimSnapshot(snapshot=final), 0.4)
         entry = self._kb.ledger_append(
@@ -205,6 +209,15 @@ class FixtureOrchestrator:
             unfilled_slot_ids=list(final.meta.unfilled_slot_ids),
         )
         yield await out.emit(done)
+
+    def _judgement(self, spec: ScenarioSpec, flags: list[JudgementFlag]) -> JudgementAdded:
+        judged = fake_judgement_set(spec, self._kb)
+        return JudgementAdded(
+            judgement_set_key=judged.key,
+            links=judged.links,
+            sector=judged.sector,
+            flags=[*judged.flags, *flags],
+        )
 
     def _simulate(
         self, spec: ScenarioSpec, stage: Stage, version: int, previous: Snapshot | None

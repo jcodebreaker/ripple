@@ -9,6 +9,12 @@ from ripple_contracts.settings import Settings
 from ripple_data.build import SEED_DIR, run_build
 from ripple_data.factory import open_edgar, open_sqlite_kb
 from ripple_data.kb.stats import collect_stats, render_stats
+from ripple_data.killtest.judged_commands import (
+    detect_tickets,
+    freeze_judge,
+    score_judged_offline,
+)
+from ripple_data.killtest.judged_offline import GAUGE, PILOT, OfflineSet
 from ripple_data.killtest.markdown import verdict_paragraph
 from ripple_data.killtest.runner import freeze_forward_amendment, run_killtest
 from ripple_data.logs import configure_logging
@@ -143,7 +149,71 @@ def killtest(
     if isinstance(amendment, dict) and amendment:
         typer.echo(f"forward v2.2 option A: {amendment.get('option_a_status')}")
         typer.echo(f"forward v2.2 sector ranges: {amendment.get('sector_range_label_status')}")
+    typer.echo(judged_line(body.get("forward_judged")))
     typer.echo(f"report: {REPORT_DIR / 'kill_test.md'}")
+
+
+def judged_line(block: object) -> str:
+    body = block if isinstance(block, dict) else {}
+    status = body.get("status")
+    if status:
+        return f"arm J: {status}"
+    return f"arm J: {body.get('informed_days', 0)} informed days scored"
+
+
+@app.command("freeze-judge")
+def freeze_judge_command(
+    judge_manifest: Annotated[Path, typer.Option(help="JSON judge manifest from research.")],
+    candidate: Annotated[
+        bool, typer.Option(help="Write the replaceable candidate manifest, not the final one.")
+    ] = False,
+) -> None:
+    _settings()
+    try:
+        found = freeze_judge(REPORT_DIR, judge_manifest, candidate)
+    except RippleError as error:
+        raise _fail(error) from error
+    if candidate:
+        typer.echo(f"candidate judge manifest written: {found}")
+    else:
+        typer.echo(f"arm J registered; pin JUDGED_HEADER {found} in judged_store.py")
+
+
+@app.command("forward-detect")
+def forward_detect(
+    pilot: Annotated[bool, typer.Option(help="Write tickets for the eight pilot days.")] = False,
+) -> None:
+    settings = _settings()
+    try:
+        written = detect_tickets(settings, SEED_DIR, pilot)
+    except RippleError as error:
+        raise _fail(error) from error
+    for path in written:
+        typer.echo(f"ticket: {path}")
+    typer.echo(f"tickets written: {len(written)}")
+
+
+def _offline(chosen: OfflineSet) -> None:
+    settings = _settings()
+    try:
+        body = score_judged_offline(settings, SEED_DIR, REPORT_DIR, chosen)
+    except RippleError as error:
+        raise _fail(error) from error
+    typer.echo(str(body.get("heading")))
+    days = body.get("days")
+    typer.echo(
+        f"days: {len(days) if isinstance(days, list) else 0}; summary: {body.get('summary')}"
+    )
+
+
+@app.command("killtest-pilot")
+def killtest_pilot() -> None:
+    _offline(PILOT)
+
+
+@app.command("killtest-gauge")
+def killtest_gauge() -> None:
+    _offline(GAUGE)
 
 
 @app.command("freeze-forward-v2-2")

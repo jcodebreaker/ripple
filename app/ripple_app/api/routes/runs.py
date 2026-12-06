@@ -1,5 +1,6 @@
 from typing import Annotated
 
+from anyio import to_thread
 from fastapi import APIRouter, Depends, Header, Query
 from fastapi.responses import StreamingResponse
 
@@ -8,6 +9,7 @@ from ripple_app.api.models import RunCreate, RunCreated
 from ripple_app.api.sse import event_stream, resume_point
 from ripple_app.errors import ApiError
 from ripple_app.runs.ids import parse_count, spec_version_of
+from ripple_app.view.judgements import RunJudgements, run_judgements
 from ripple_app.view.provenance import provenance
 from ripple_contracts.errors import NotFoundError
 from ripple_contracts.models import RunSummary, SimSnapshot, Snapshot, ValueProvenance
@@ -105,3 +107,10 @@ async def value(
     current = find_snapshot(services, run_id, version)
     spec = container.kb.load_spec(run_id, spec_version_of(current.spec_id))
     return provenance(spec, current, value_id, container.kb)
+
+
+@router.get("/{run_id}/judgements")
+async def judgements(run_id: str, services: ServicesDep) -> RunJudgements:
+    services.store.get_run(run_id)
+    events = await to_thread.run_sync(services.store.events_after, run_id, 0)
+    return run_judgements(run_id, events, services.container.kb)

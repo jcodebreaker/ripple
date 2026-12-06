@@ -1,6 +1,7 @@
 import json
 from datetime import date
 from pathlib import Path
+from typing import Literal
 
 from fastapi import APIRouter, Response
 
@@ -8,9 +9,11 @@ from ripple_app.api.deps import ServicesDep
 from ripple_app.api.models import AppConfig, Health
 from ripple_app.container import EXAMPLE_QUESTIONS
 from ripple_app.errors import ApiError
+from ripple_contracts.enums import ResearchMode
 from ripple_contracts.errors import NotFoundError
 from ripple_contracts.models import CONTRACT_VERSION, PIPELINE_VERSION, MarketState
 from ripple_contracts.protocols import KnowledgeBase
+from ripple_contracts.settings import Settings
 
 router = APIRouter(prefix="/api")
 KILLTEST_FILE = "kill_test.json"
@@ -40,9 +43,28 @@ def killtest_verdict(reports_dir: Path) -> str | None:
     return verdict if isinstance(verdict, str) else None
 
 
+type ProviderName = Literal["parallel", "anthropic", "off"]
+
+
+def search_provider(settings: Settings, mode: ResearchMode) -> ProviderName:
+    if mode is ResearchMode.OFFLINE or settings.search_provider == "off":
+        return "off"
+    key = settings.parallel_api_key
+    ready = {
+        "parallel": key is not None and bool(key.get_secret_value().strip()),
+        "anthropic": mode is ResearchMode.LIVE,
+    }
+    first = settings.search_provider
+    if first == "auto":
+        first = "parallel" if ready["parallel"] else "anthropic"
+    order: list[ProviderName] = ["parallel", "anthropic"]
+    order.sort(key=lambda name: name != first)
+    return next((name for name in order if ready[name]), "off")
+
+
 @router.get("/health")
 async def health(services: ServicesDep) -> Health:
-    kb = services.container.kb
+    kb, settings = services.container.kb, services.container.settings
     entities = kb.list_entities()
     edges = kb.edges_between([e.entity_id for e in entities])
     return Health(
@@ -52,6 +74,10 @@ async def health(services: ServicesDep) -> Health:
         entities=len(entities),
         edges=len(edges),
         prices_as_of=_prices_as_of(_states(kb)),
+        search_provider=search_provider(settings, services.container.research_mode),
+        cost_cap_usd=settings.cost_cap_usd,
+        max_searches_per_agent=settings.max_searches_per_agent,
+        judge_reserve_usd=settings.judge_reserve_usd,
     )
 
 
