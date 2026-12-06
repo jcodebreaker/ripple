@@ -21,15 +21,14 @@ def test_defaults_are_safe() -> None:
     assert settings.sec_user_agent == "Ripple research prototype contact@example.com"
 
 
-def test_environment_overrides(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_environment_overrides_and_empty_values_fall_back(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     monkeypatch.setenv("RIPPLE_PORT", "9000")
+    monkeypatch.setenv("RIPPLE_RECORD_FIXTURE_DIR", "")
     settings = Settings()
     assert settings.port == 9000
-
-
-def test_empty_values_fall_back_to_defaults(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setenv("RIPPLE_RECORD_FIXTURE_DIR", "")
-    assert Settings().record_fixture_dir is None
+    assert settings.record_fixture_dir is None
 
 
 def test_env_example_lists_every_setting_and_loads(tmp_path: Path) -> None:

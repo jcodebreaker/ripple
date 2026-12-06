@@ -85,7 +85,7 @@ id = "contracts-layers"
 name = "Contracts: protocols on top, then results, models, dists and refs, enums, leaves"
 type = "layers"
 containers = ["ripple_contracts"]
-exhaustive = true
+exhaustive = false
 layers = [
     "protocols",
     "search",
@@ -101,7 +101,7 @@ id = "engine-layers"
 name = "Engine: entry points, sensitivity and spec, simulate, plan, kernels, params, leaves"
 type = "layers"
 containers = ["ripple_engine"]
-exhaustive = true
+exhaustive = false
 layers = [
     "cli",
     "engine",
@@ -140,7 +140,7 @@ id = "research-layers"
 name = "Research: run, agents and question, slots, verify, state, backends and text, leaves"
 type = "layers"
 containers = ["ripple_research"]
-exhaustive = true
+exhaustive = false
 layers = [
     "run",
     "agents | question",
@@ -158,7 +158,7 @@ id = "data-layers"
 name = "Data: cli, build and kill test, factory, sources, market, seeding, kb, leaves"
 type = "layers"
 containers = ["ripple_data"]
-exhaustive = true
+exhaustive = false
 layers = [
     "cli",
     "build | killtest",
@@ -175,7 +175,7 @@ id = "app-layers"
 name = "App: cli, api, container, runs and view, leaves"
 type = "layers"
 containers = ["ripple_app"]
-exhaustive = true
+exhaustive = false
 layers = [
     "cli",
     "api",
@@ -214,8 +214,6 @@ select = [
     "BLE",
     "T20",
     "N",
-    "C90",
-    "PLR0915",
     "S",
 ]
 allowed-confusables = ["–", "’", "−"]

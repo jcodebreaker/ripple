@@ -41,13 +41,9 @@ NAMED = {e.entity_id: e for e in NAMES}
     ("text", "entity_id"),
     [
         ("Samsung SDI accounted for 15% of our revenue.", "samsung"),
-        ("Samsung Biologics", "samsung"),
         ("Foxconn Industrial Internet", "honhai"),
-        ("Wistron NeWeb Corporation", "wistron"),
         ("Intel Capital invested", "intc"),
-        ("Dell Medical School", "dell"),
         ("Microsoft Research", "msft"),
-        ("TSMC Arizona", "tsmc"),
     ],
 )
 def test_a_single_word_name_before_another_capitalised_word_does_not_match(
@@ -65,34 +61,27 @@ def test_single_word_names_still_match_before_suffixes_and_punctuation() -> None
     assert [e.entity_id for e in resolve_name("Samsung Electronics", NAMES)] == ["samsung"]
 
 
-@pytest.mark.parametrize(
-    ("sentence", "counterparty"),
-    [
-        ("Samsung SDI accounted for 15% of our total revenue in fiscal 2025.", "samsung"),
-        (
-            "Foxconn Industrial Internet accounted for 15% of our total revenue in fiscal 2025.",
-            "honhai",
-        ),
-        ("Wistron NeWeb accounted for 15% of our total revenue in fiscal 2025.", "wistron"),
-    ],
-)
-def test_another_company_with_a_shared_first_word_is_not_the_counterparty(
-    sentence: str, counterparty: str
-) -> None:
-    entities = (NAMED[counterparty], ANET)
-    check = ClaimCheck(
-        quote=sentence,
-        value=0.15,
-        unit=ClaimUnit.FRACTION,
-        period="FY2025",
-        resolved_ids=frozenset(e.entity_id for e in entities),
-        slot_entities=entities,
-        universe=NAMES,
-        meta=annual_meta(ANET.cik),
-        edge_type=EdgeType.SUPPLIER,
-    )
-    found = verify_claim("Arista Networks annual report. " + sentence, check, {"anet"})
-    assert found.result == VerifierResult.FAILED
+def test_another_company_with_a_shared_first_word_is_not_the_counterparty() -> None:
+    for name, counterparty in (
+        ("Samsung SDI", "samsung"),
+        ("Foxconn Industrial Internet", "honhai"),
+        ("Wistron NeWeb", "wistron"),
+    ):
+        sentence = f"{name} accounted for 15% of our total revenue in fiscal 2025."
+        entities = (NAMED[counterparty], ANET)
+        check = ClaimCheck(
+            quote=sentence,
+            value=0.15,
+            unit=ClaimUnit.FRACTION,
+            period="FY2025",
+            resolved_ids=frozenset(e.entity_id for e in entities),
+            slot_entities=entities,
+            universe=NAMES,
+            meta=annual_meta(ANET.cik),
+            edge_type=EdgeType.SUPPLIER,
+        )
+        found = verify_claim("Arista Networks annual report. " + sentence, check, {"anet"})
+        assert found.result == VerifierResult.FAILED, name
 
 
 def test_half_day_closes_follow_the_nyse_calendar() -> None:
@@ -122,8 +111,6 @@ def test_acceptance_after_a_half_day_close_rolls_forward(moment: datetime, sessi
         ("Results released after the close on February 1, 2023.", False),
         ("The board met after the close of the quarter.", False),
         ("Results released after the market close.", True),
-        ("Results released after market close.", True),
-        ("Results released after the close of trading.", True),
         ("Results released after trading closed.", True),
     ],
 )

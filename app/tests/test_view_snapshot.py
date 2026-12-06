@@ -45,10 +45,7 @@ def test_snapshot_is_contract_valid(any_spec: ScenarioSpec) -> None:
     assert [n.rank for n in snapshot.nodes] == list(range(len(snapshot.nodes)))
     assert all(len(n.effect.p50) == len(any_spec.grid) for n in snapshot.nodes)
     assert snapshot.meta.flags == []
-
-
-def test_early_stages_are_preliminary(key_spec: ScenarioSpec) -> None:
-    assert make_snapshot(key_spec, Stage.V0, 0, 50).preliminary
+    assert make_snapshot(any_spec, Stage.V0, 0, 50).preliminary
 
 
 def test_every_reference_resolves(any_spec: ScenarioSpec) -> None:

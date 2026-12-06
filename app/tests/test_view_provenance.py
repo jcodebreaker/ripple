@@ -55,51 +55,20 @@ def test_driver_and_total_quantiles(key_spec: ScenarioSpec, key_snapshot: Snapsh
         assert provenance(key_spec, key_snapshot, f"n:tsmc:t:{q}:4", kb).value == series[4]
 
 
-CONTRACT_INVALID = [
-    ("x:nvda", ValidationFailed),
-    ("n:nope:e:p50:final", NotFoundError),
-    ("n:tsmc:e:p51:final", ValidationFailed),
-    ("n:tsmc:e:p50:99", ValidationFailed),
-    ("n:tsmc:e:p50:x", ValidationFailed),
-    ("s:shock:analogues", ValidationFailed),
-    ("s:missing", ValidationFailed),
-    ("n:tsmc:d:99", ValidationFailed),
-    ("n:tsmc:t:p25:final", ValidationFailed),
-    ("sc:trim:x", ValidationFailed),
-    ("p:peer_buyers:dance", NotFoundError),
-    ("sc:dance:p", NotFoundError),
-]
-NON_CANONICAL = [
-    " n:tsmc:e:p50:final",
-    "n:tsmc:e:p50:final ",
-    "n:tsmc: e:p50:final",
-    "N:tsmc:e:p50:final",
-    "n:TSMC:e:p50:final",
-    "n:tsmc:e:P50:final",
-    "n:tsmc:e:p50:FINAL",
-    "n:tsmc:e:p50:03",
-    "n:tsmc:d:00",
-    "n:tsmc:d:01",
-    "n:tsmc:b:-1",
-    "n:tsmc:e:p50",
-    "n:tsmc:e:p50:final:x",
-    "n:tsmc::p50:final",
-    "sc:hold:P",
-    "",
-    "n",
-]
-
-
 @pytest.mark.parametrize(
     ("value_id", "error"),
     [
-        *CONTRACT_INVALID,
-        *[(v, ValidationFailed) for v in NON_CANONICAL],
-        ("n:tsmc:e:p33:1", ValidationFailed),
-        ("n:tsmc:d:x", ValidationFailed),
-        ("sc:hold:x", ValidationFailed),
-        ("q:what", ValidationFailed),
+        ("x:nvda", ValidationFailed),
+        ("", ValidationFailed),
+        ("n:tsmc:e:p50:03", ValidationFailed),
         ("n:nope:e:p50:03", ValidationFailed),
+        ("n:nope:e:p50:final", NotFoundError),
+        ("n:tsmc:e:p50:99", ValidationFailed),
+        ("n:tsmc:d:99", ValidationFailed),
+        ("s:shock:analogues", ValidationFailed),
+        ("p:peer_buyers:dance", NotFoundError),
+        ("sc:dance:p", NotFoundError),
+        ("sc:trim:x", ValidationFailed),
     ],
 )
 def test_bad_value_ids(

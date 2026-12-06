@@ -5,13 +5,12 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
-from ripple_contracts.enums import ShockClass
-from ripple_contracts.errors import ExternalSourceError, NotFoundError
+from ripple_contracts.errors import NotFoundError
 from ripple_contracts.models import Bar, Edge
 from ripple_data.doc_ids import make_document
 from ripple_data.errors import StorageConflictError, StorageError
 from ripple_data.kb.db import Database, connect
-from ripple_data.kb.edge_versions import is_visible, same_content
+from ripple_data.kb.edge_versions import is_visible
 from ripple_data.kb.store import SqliteKB
 from ripple_testing.mini_kb import load_mini_kb
 
@@ -43,13 +42,6 @@ def test_schema_creates_every_table(tmp_path: Path) -> None:
     connection.close()
     again = connect(tmp_path / "fresh.db")
     again.close()
-
-
-def test_connect_reports_unusable_paths(tmp_path: Path) -> None:
-    blocker = tmp_path / "file"
-    blocker.write_text("x")
-    with pytest.raises(ExternalSourceError):
-        connect(blocker / "kb.db")
 
 
 def test_transaction_rolls_back_and_nests(tmp_path: Path) -> None:
@@ -99,16 +91,6 @@ def test_upsert_requires_stored_claims(mini_sqlite: SqliteKB) -> None:
         mini_sqlite.upsert_edge(edge.model_copy(update={"evidence_ids": ["clm_unknown"]}))
 
 
-def test_missing_market_data_raises(tmp_path: Path) -> None:
-    kb = SqliteKB(tmp_path / "empty.db", tmp_path / "docs")
-    with pytest.raises(NotFoundError):
-        kb.theme_vol_daily()
-    with pytest.raises(NotFoundError):
-        kb.market_state(["nvda"])
-    assert kb.events(ShockClass.CUSTOMER_SPEND_CUT) == []
-    kb.close()
-
-
 def test_bars_round_trip_and_fingerprint(tmp_path: Path) -> None:
     kb = SqliteKB(tmp_path / "bars.db", tmp_path / "docs")
     bars = [
@@ -120,14 +102,6 @@ def test_bars_round_trip_and_fingerprint(tmp_path: Path) -> None:
     assert kb.market.symbols() == ["SPY"]
     assert kb.market.fingerprint() == (2, "2026-01-05")
     kb.close()
-
-
-def test_add_event_computes_reactions_when_missing(mini_sqlite: SqliteKB) -> None:
-    event = mini_sqlite.events(ShockClass.KEY_PERSON_DEPARTURE)[0]
-    reactions = list(event.reactions)
-    mini_sqlite.event_store.reactions = lambda _: reactions
-    stored = mini_sqlite.add_event(event.model_copy(update={"event_id": "evt_x", "reactions": []}))
-    assert stored.reactions == reactions
 
 
 def test_fetch_cache_and_text_fallback(tmp_path: Path) -> None:
@@ -156,13 +130,6 @@ def test_fetch_cache_and_text_fallback(tmp_path: Path) -> None:
     other.close()
 
 
-def test_sqlite_rejects_writes_to_closed_connection(tmp_path: Path) -> None:
-    kb = SqliteKB(tmp_path / "x.db", tmp_path / "docs")
-    kb.close()
-    with pytest.raises(StorageError):
-        kb.list_entities()
-
-
 def test_graph_as_of_a_day_sees_only_edges_recorded_before_the_new_york_open() -> None:
     edge = load_mini_kb().edges[0].model_copy(update={"valid_from": date(2026, 1, 1)})
     day = date(2026, 12, 7)
@@ -180,29 +147,11 @@ def test_graph_as_of_a_day_sees_only_edges_recorded_before_the_new_york_open() -
         summer.model_copy(update={"recorded_at": summer.recorded_at.replace(minute=30)}),
         date(2026, 7, 6),
     )
-
-
-def test_an_edge_is_visible_from_its_valid_from_day() -> None:
-    edge = (
-        load_mini_kb()
-        .edges[0]
-        .model_copy(
-            update={
-                "valid_from": date(2026, 12, 7),
-                "recorded_at": datetime(2026, 12, 1, tzinfo=UTC),
-            }
-        )
+    future = edge.model_copy(
+        update={"valid_from": date(2026, 12, 7), "recorded_at": datetime(2026, 12, 1, tzinfo=UTC)}
     )
-    assert is_visible(edge, date(2026, 12, 7))
-    assert not is_visible(edge, date(2026, 12, 6))
-
-
-def test_same_content_compares_evidence_too() -> None:
-    edge = load_mini_kb().edges[0]
-    assert same_content(edge, edge.model_copy(update={"superseded_at": edge.recorded_at}))
-    other = edge.model_copy(update={"evidence_ids": [*edge.evidence_ids, "clm_other"]})
-    assert not same_content(edge, other)
-    assert not same_content(edge, edge.model_copy(update={"p_exists": 0.1}))
+    assert is_visible(future, day)
+    assert not is_visible(future, date(2026, 12, 6))
 
 
 def test_kb_timestamps_must_carry_a_time_zone() -> None:

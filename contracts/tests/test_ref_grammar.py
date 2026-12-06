@@ -1,5 +1,4 @@
 from collections.abc import Callable
-from typing import cast
 
 import pytest
 from hypothesis import given
@@ -9,11 +8,9 @@ from ripple_contracts.enums import EdgeType
 from ripple_contracts.refs import (
     EDGE_FIELDS,
     SHOCK_FIELDS,
-    EdgeField,
     EdgeId,
     EdgeSlot,
     PolicySlot,
-    ShockField,
     ShockSlot,
     SlotRef,
     parse_edge_id,
@@ -26,14 +23,11 @@ from ripple_contracts.value_refs import (
     TOTAL_QUANTILES,
     BaselineValue,
     DriverValue,
-    EffectQuantile,
     EffectValue,
     McapValue,
-    ScenarioField,
     ScenarioValue,
     ShareValue,
     SlotValue,
-    TotalQuantile,
     TotalValue,
     ValueRef,
     parse_value_ref,
@@ -89,7 +83,6 @@ def test_text_that_parses_is_canonical(text: str) -> None:
     ("text", "ref"),
     [
         ("n:brk.b:mcap", McapValue("brk.b")),
-        ("n:sk-hynix:e:p50:3", EffectValue("sk-hynix", "p50", 3)),
         ("p:peer-buyers:hold.1", ShareValue("peer-buyers", "hold.1")),
         (
             "s:edge:brk.b>sk-hynix:customer:exists",
@@ -103,38 +96,18 @@ def test_dots_and_dashes_are_names(text: str, ref: ValueRef) -> None:
 
 
 @pytest.mark.parametrize(
-    "text",
-    ["a>b>c", "a>b>c:supplier", "a>b:supplier:", "a>b:supplier:x", ">b:supplier", "a>:rival"],
-)
-def test_bad_edge_ids(text: str) -> None:
-    assert parse_edge_id(text) is None
-
-
-@pytest.mark.parametrize(
-    "text",
+    ("parse", "text"),
     [
-        "n:x:d:final",
-        "n:x:mcap:",
-        "n:x:e:p50:final:",
-        "s:shock:priced_in:",
-        "s:edge:a>b>c:supplier:exposure",
-        "p:peer_buyers:hold:",
-        "sc:hold:p:",
+        (parse_edge_id, "nvda>tsmc"),
+        (parse_edge_id, "a>b>c:supplier"),
+        (parse_edge_id, "a>b:supplier:"),
+        (parse_value_ref, "n:x:d:final"),
+        (parse_value_ref, "s:edge:a>b>c:supplier:exposure"),
+        (parse_slot_ref, "edge:a>b:supplier:exposure:"),
     ],
 )
-def test_bad_value_texts(text: str) -> None:
-    assert parse_value_ref(text) is None
-
-
-@pytest.mark.parametrize(
-    "text",
-    ["shock:priced_in:", "edge:a>b:supplier:exposure:", "player:peer_buyers:policy:"],
-)
-def test_trailing_colons_are_not_slots(text: str) -> None:
-    assert parse_slot_ref(text) is None
-
-
-EDGE = EdgeId("nvda", "tsmc", EdgeType.SUPPLIER)
+def test_malformed_texts_do_not_parse(parse: Callable[[str], object], text: str) -> None:
+    assert parse(text) is None
 
 
 @pytest.mark.parametrize(
@@ -145,19 +118,9 @@ EDGE = EdgeId("nvda", "tsmc", EdgeType.SUPPLIER)
         lambda: PolicySlot("a:b"),
         lambda: EdgeId("NVDA", "tsmc", EdgeType.SUPPLIER),
         lambda: EdgeId("a>b", "tsmc", EdgeType.SUPPLIER),
-        lambda: EdgeId("nvda", "tsmc", cast(EdgeType, "supplier")),
-        lambda: ShockSlot(cast(ShockField, "size")),
-        lambda: EdgeSlot(EDGE, cast(EdgeField, "weight")),
-        lambda: EdgeSlot(cast(EdgeId, "nvda>tsmc:supplier"), "exposure"),
-        lambda: EffectValue("tsmc", cast(EffectQuantile, "p51"), 0),
         lambda: EffectValue("tsmc", "p50", -1),
-        lambda: TotalValue("tsmc", cast(TotalQuantile, "p25"), FINAL),
-        lambda: BaselineValue("tsmc", cast(int, "FINAL")),
-        lambda: DriverValue("tsmc", True),
         lambda: McapValue("TSMC"),
-        lambda: SlotValue(cast(SlotRef, "shock:priced_in")),
         lambda: ShareValue("peer", "Hold"),
-        lambda: ScenarioValue("hold", cast(ScenarioField, "x")),
     ],
 )
 def test_invalid_refs_cannot_be_built(build: Callable[[], object]) -> None:

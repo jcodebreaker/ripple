@@ -9,7 +9,8 @@
   },
   "scripts": {
     "lint": "eslint web tests/web lint eslint.config.js",
-    "test": "node --test --experimental-test-coverage --test-coverage-include=web/js/format.js --test-coverage-include=web/js/time.js --test-coverage-include=web/js/values.js --test-coverage-include=web/js/interpolate.js --test-coverage-include=web/js/layout.js --test-coverage-include=web/js/sse-parse.js --test-coverage-include=web/js/sse.js --test-coverage-include=web/js/slot-cache.js --test-coverage-include=web/js/latest.js --test-coverage-include=web/js/dom.js --test-coverage-lines=80 \"tests/web/*.test.js\""
+    "test": "node --test \"tests/web/*.test.js\"",
+    "test:coverage": "node --test --experimental-test-coverage --test-coverage-include=web/js/format.js --test-coverage-include=web/js/time.js --test-coverage-include=web/js/values.js --test-coverage-include=web/js/interpolate.js --test-coverage-include=web/js/layout.js --test-coverage-include=web/js/sse-parse.js --test-coverage-include=web/js/sse.js --test-coverage-include=web/js/slot-cache.js --test-coverage-include=web/js/latest.js --test-coverage-include=web/js/dom.js --test-coverage-lines=80 \"tests/web/*.test.js\""
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

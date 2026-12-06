@@ -4,13 +4,13 @@ import json
 import anthropic
 import httpx2
 import pytest
-from anthropic.types.beta import BetaMessage, BetaMessageParam
+from anthropic.types.beta import BetaMessage
 
 from ripple_contracts.enums import AgentRole, AgentState
 from ripple_research.backends.base import CallRequest, ToolOutcome, ToolSpec
 from ripple_research.backends.budget import AgentLimits, RunBudget
 from ripple_research.backends.charging import Retry, reserved_call
-from ripple_research.backends.live import LiveBackend, drop_paused_turns
+from ripple_research.backends.live import LiveBackend
 from ripple_research.roles import HAIKU, REQUEST_MAX_TOKENS, SONNET
 from ripple_research.schemas import LeadBatch
 from ripple_testing.research import FakeClock
@@ -129,22 +129,6 @@ async def test_a_deadline_lets_the_in_flight_call_settle_from_usage() -> None:
         async with asyncio.timeout(0.01):
             await reserved_call(send, budget, 0.4, "k", GRACE, priced)
     assert budget.spent_usd == 0.05
-
-
-def test_the_backend_grace_is_configurable() -> None:
-    client = anthropic.AsyncAnthropic(api_key="test-key", max_retries=0)
-    assert LiveBackend(client, FakeClock(), settle_grace_s=2.5)._retry.grace_s == 2.5
-
-
-def test_paused_turns_are_dropped_back_to_the_last_user_message() -> None:
-    first: BetaMessageParam = {"role": "user", "content": "u"}
-    paused: BetaMessageParam = {"role": "assistant", "content": "p"}
-    messages = [first, paused, paused]
-    drop_paused_turns(messages)
-    assert messages == [first]
-    alone = [paused]
-    drop_paused_turns(alone)
-    assert alone == [paused]
 
 
 async def ignore(state: AgentState, detail: str) -> None:

@@ -3,6 +3,7 @@ import pytest
 from ripple_data.seeding.redact import REDACTED, personal_data, redact
 
 R = REDACTED
+CLOSING = "A long closing paragraph that has nothing to do with the contact block at all."
 CASES = [
     (
         "Our telephone number at that office is (886-3) 555-0123.",
@@ -50,6 +51,16 @@ CASES = [
     ("phone 408\u202f555\u202f0100", f"phone {R}"),
     ("(02) 9876 5432", R),
     ("Sydney office (02) 5550-0101", f"Sydney office {R}"),
+    (
+        "Write to someone.name@example.co.uk or call +1 408 555 0100, (408) 555-0199, "
+        "408-555-0123 ext. 42.",
+        f"Write to {R} or call {R}, {R}, {R} {R}.",
+    ),
+    (
+        "Results were strong.\n\nMedia Contact: Pat Example\nExample Corp\n+1 650 555 0101\n"
+        f"pat@example.com\n\n{CLOSING}",
+        f"Results were strong.\n\nMedia Contact: {R}\n{R}\n{R}\n{R}\n\n{CLOSING}",
+    ),
 ]
 KEPT = [
     "On 2024-01-15 the company ...",
@@ -62,6 +73,7 @@ KEPT = [
     "Example Corp, Press release follows",
     "Note (12) 2026 2025 2024",
     "Fiscal years 2024\u20132026 and 2025\u20142026",
+    "Revenue was $1,234.5 million on 2024-01-18, up 12.3-14.5% across 10-K items 1-1A.",
 ]
 
 

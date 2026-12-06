@@ -1,6 +1,6 @@
 import test, { afterEach, beforeEach, mock } from 'node:test';
 import assert from 'node:assert/strict';
-import { RETRY_CAP_MS, backoff, failureOutcome, nextStep, outcomeOf } from '../../web/js/sse-parse.js';
+import { RETRY_CAP_MS, backoff } from '../../web/js/sse-parse.js';
 import { openStream } from '../../web/js/sse.js';
 
 class FakeSource {
@@ -39,18 +39,7 @@ beforeEach(() => {
 
 afterEach(() => mock.timers.reset());
 
-test('backoff doubles up to a cap', () => {
-  assert.deepEqual([0, 1, 2, 3].map(backoff), [1000, 2000, 4000, 8000]);
-  assert.equal(backoff(50), RETRY_CAP_MS);
-  assert.deepEqual(nextStep('gone', 0, true), { stop: true, gone: true });
-  assert.deepEqual(nextStep('finished', 0, false), { stop: true, gone: false });
-  assert.deepEqual(nextStep('finished', 1, true), { stop: false, delay: 2000 });
-  assert.deepEqual(nextStep('unknown', 2, false), { stop: false, delay: 4000 });
-  assert.equal(outcomeOf({ status: 'done' }), 'finished');
-  assert.equal(failureOutcome({ status: 500 }), 'unknown');
-});
-
-test('a dropped live stream reconnects with growing delays from the last event', async () => {
+test('a dropped live stream reconnects from the last event with doubling, capped delays', async () => {
   const seen = [];
   openStream('run_a', 0, (ev) => seen.push(ev.seq));
   FakeSource.made[0].fire('narrative.delta', frame(1));
@@ -67,6 +56,7 @@ test('a dropped live stream reconnects with growing delays from the last event',
   mock.timers.tick(1);
   assert.equal(FakeSource.made.length, 3);
   assert.deepEqual(seen, [1]);
+  assert.equal(backoff(50), RETRY_CAP_MS);
 });
 
 test('a run that no longer exists stops retrying and reports it', async () => {

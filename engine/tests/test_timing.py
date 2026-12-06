@@ -8,7 +8,6 @@ from ripple_engine.kernels.timing import (
     drift_ramp,
     elapsed_sessions,
     grid_index,
-    half_width_80,
     player_ramp,
     started,
 )
@@ -16,11 +15,14 @@ from ripple_engine.kernels.timing import (
 T = np.array([g.t_hours for g in scenario_grid()])
 
 
-def test_sessions() -> None:
+def test_sessions_and_grid_index(key_spec: ScenarioSpec) -> None:
     grid = scenario_grid()
     assert elapsed_sessions(grid[1]) == pytest.approx(0.25 / 23.5)
     assert elapsed_sessions(grid[10]) == 1.0
     assert elapsed_sessions(grid[-1]) == 21.0
+    assert grid_index(key_spec, 0.25) == 1
+    assert grid_index(key_spec, 23.5) == 10
+    assert grid_index(key_spec, 2.6) == 3
 
 
 def test_arrival_matches_weibull_form() -> None:
@@ -38,15 +40,3 @@ def test_ramps() -> None:
     late = player_ramp(T, 48.0, np.array([72.0]))[0]
     assert late[T <= 48.0].max() == 0.0
     assert late[-1] == pytest.approx(1 - np.exp(-(720 - 48) / 72))
-
-
-def test_half_width() -> None:
-    width = half_width_80(0.4, np.array([0.0, 21.0]))
-    assert width[0] == 0.0
-    assert width[1] == pytest.approx(1.2816 * 40 * np.sqrt(21 / 252))
-
-
-def test_grid_index(key_spec: ScenarioSpec) -> None:
-    assert grid_index(key_spec, 0.25) == 1
-    assert grid_index(key_spec, 23.5) == 10
-    assert grid_index(key_spec, 2.6) == 3

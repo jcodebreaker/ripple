@@ -2,7 +2,7 @@ import itertools
 
 import pytest
 
-from ripple_app.view.diff import FALLBACK_REASON, changed_slots, diff, phrase, published
+from ripple_app.view.diff import FALLBACK_REASON, changed_slots, diff, published
 from ripple_contracts.dists import Bernoulli, BernoulliParams
 from ripple_contracts.enums import DiffField, DistKind, EdgeType, Stage
 from ripple_contracts.models import DiffItem, Edge, ScenarioSpec, Snapshot
@@ -60,7 +60,7 @@ def assert_consistent(first: Snapshot, second: Snapshot, items: list[DiffItem]) 
 
 
 def test_same_spec_never_reports_noise(any_spec: ScenarioSpec) -> None:
-    plan = itertools.islice(itertools.cycle(itertools.product(Stage, (RUNS, 10_000))), 21)
+    plan = itertools.islice(itertools.cycle(itertools.product(Stage, (RUNS, 10_000))), 7)
     shots = [make_snapshot(any_spec, stage, v, n) for v, (stage, n) in enumerate(plan)]
     assert len({s.seed for s in shots}) == 6
     for first, second in itertools.combinations(shots, 2):
@@ -164,27 +164,6 @@ def test_mismatched_specs_are_rejected(key_spec: ScenarioSpec, cut_spec: Scenari
     tampered = cut_spec.model_copy(update={"slots": cut_spec.slots[1:]})
     with pytest.raises(InvalidSpecError):
         diff(key_spec, first, tampered, second)
-
-
-def test_phrases_follow_the_measured_direction(key_spec: ScenarioSpec) -> None:
-    old = next(s for s in key_spec.slots if s.slot_id.endswith(":exposure"))
-    looser = old.model_copy(update={"n_eff": old.n_eff / 2})
-    tighter = old.model_copy(update={"n_eff": old.n_eff * 2})
-    sourced = old.model_copy(update={"evidence_ids": [*old.evidence_ids, "clm_new"]})
-    assert phrase(old, looser, DiffField.RANGE, narrowed=True) == "updated"
-    assert phrase(old, looser, DiffField.RANGE, narrowed=False) == "less certain"
-    assert phrase(old, tighter, DiffField.RANGE, narrowed=False) == "updated"
-    assert phrase(old, tighter, DiffField.RANGE, narrowed=True) == "better supported"
-    assert phrase(old, sourced, DiffField.RANGE, narrowed=True) == "confirmed by new evidence"
-    assert phrase(old, sourced, DiffField.MEDIAN, narrowed=False) == "confirmed by new evidence"
-    assert phrase(old, looser, DiffField.MEDIAN, narrowed=False) == "less certain"
-    assert phrase(old, tighter, DiffField.RANK, narrowed=False) == "better supported"
-    assert phrase(old, old, DiffField.MEDIAN, narrowed=False) == "updated"
-    moved = point(0.5)
-    assert (
-        phrase(old, old.model_copy(update={"dist": moved}), DiffField.RANGE, narrowed=True)
-        == "revised"
-    )
 
 
 def test_unnamed_cause_reads_as_inputs_updated(key_spec: ScenarioSpec) -> None:

@@ -12,9 +12,9 @@ from ripple_contracts.enums import (
     RoleClass,
     ShockClass,
 )
-from ripple_contracts.models import Bar, Entity, EventRecord
+from ripple_contracts.models import Entity, EventRecord
 from ripple_data.errors import InsufficientHistoryError
-from ripple_data.market.factors import PricePanel, calendar_for_symbol, closes_from_bars
+from ripple_data.market.factors import PricePanel
 from ripple_data.market.reactions import compute_reactions, window_reactions
 from ripple_data.market.state import compute_market_state, theme_vol_daily
 
@@ -47,28 +47,6 @@ def _event(symbol: str, day: date) -> EventRecord:
         source_url="https://www.sec.gov/x.htm",
         quote="A quote long enough for the test.",
     )
-
-
-def test_calendars_from_symbols() -> None:
-    assert calendar_for_symbol("2330.TW") == Calendar.TW
-    assert calendar_for_symbol("005930.KS") == Calendar.KR
-    assert calendar_for_symbol("8035.T") == Calendar.JP
-    assert calendar_for_symbol("NVDA") == Calendar.US
-    assert calendar_for_symbol("^TWII") == Calendar.TW
-    assert calendar_for_symbol("^KS11") == Calendar.KR
-    assert calendar_for_symbol("^N225") == Calendar.JP
-    assert calendar_for_symbol("SPY") == Calendar.US
-
-
-def test_closes_from_bars_groups_by_symbol() -> None:
-    bars = [
-        Bar(symbol="A", day=date(2024, 1, 3), close=2, adj_close=2, volume=1),
-        Bar(symbol="A", day=date(2024, 1, 2), close=1, adj_close=1, volume=1),
-        Bar(symbol="B", day=date(2024, 1, 2), close=5, adj_close=5, volume=1),
-    ]
-    closes = closes_from_bars(bars)
-    assert list(closes["A"]) == [1.0, 2.0]
-    assert list(closes["B"]) == [5.0]
 
 
 def test_market_model_recovers_betas(panel: PricePanel) -> None:

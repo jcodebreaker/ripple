@@ -108,27 +108,24 @@ def test_create_app_wires_the_four_factories(recorder: Recorder, tmp_path: Path)
     assert isinstance(viewer, SnapshotViewer)
 
 
-def test_explicit_mode_wins(recorder: Recorder) -> None:
+def test_explicit_mode_wins_and_auto_needs_a_resolver(
+    recorder: Recorder, monkeypatch: pytest.MonkeyPatch
+) -> None:
     assert resolve_mode(Settings(_env_file=None, research_mode="offline")) == "offline"
     assert resolve_mode(Settings(_env_file=None, research_mode="auto")) == "live"
-
-
-def test_auto_mode_without_resolver_is_offline(monkeypatch: pytest.MonkeyPatch) -> None:
     stub_package(monkeypatch, "ripple_research")
     assert resolve_mode(Settings(_env_file=None, research_mode="auto")) == "offline"
 
 
-def test_missing_factory_is_a_typed_error(
+def test_missing_package_or_factory_is_a_typed_error(
     recorder: Recorder, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    monkeypatch.delattr(sys.modules["ripple_data"], "open_kb")
-    with pytest.raises(ContainerError):
-        build_real_container(Settings(_env_file=None))
-
-
-def test_missing_package_is_a_typed_error(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setitem(sys.modules, "ripple_engine", None)
     with pytest.raises(ContainerError, match="ripple_engine"):
+        build_real_container(Settings(_env_file=None))
+    stub_package(monkeypatch, "ripple_engine", create_engine=recorder.create_engine)
+    monkeypatch.delattr(sys.modules["ripple_data"], "open_kb")
+    with pytest.raises(ContainerError, match="ripple_data"):
         build_real_container(Settings(_env_file=None))
 
 

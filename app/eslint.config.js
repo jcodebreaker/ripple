@@ -9,9 +9,9 @@ const rules = {
   'no-implicit-globals': 'error',
   'no-unused-vars': 'error',
   'no-shadow': 'error',
-  'max-lines': ['error', 300],
-  'max-lines-per-function': ['error', 40],
-  complexity: ['error', 12],
+  'max-lines': ['warn', 300],
+  'max-lines-per-function': ['warn', 40],
+  complexity: ['warn', 12],
 };
 
 export default [

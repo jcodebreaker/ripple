@@ -24,18 +24,25 @@ def test_edge_weights_combine_sign_kappa_exposure_and_existence(key_spec: Scenar
     assert weights[0, rival] < 0.0
 
 
-def test_push_and_spread_on_a_known_graph(key_spec: ScenarioSpec) -> None:
+def test_push_and_spread_weight_each_hop_by_delta(key_spec: ScenarioSpec) -> None:
     layout = compile_model(key_spec, LEGACY).layout
+    ids = [(e.src_id, e.dst_id) for e in layout.edges]
     weights = np.zeros((1, len(layout.edges)))
-    tsmc_asml = [e.edge_id for e in layout.edges].index("tsmc>asml:supplier")
-    weights[0, tsmc_asml] = 0.5
+    weights[0, ids.index(("tsmc", "asml"))] = 0.5
     first = np.zeros((1, layout.n_nodes))
     first[0, layout.index("tsmc")] = 2.0
-    pushed = pass_through.push(weights, first, layout)
-    assert pushed[0, layout.index("asml")] == 1.0
+    assert pass_through.push(weights, first, layout)[0, layout.index("asml")] == 1.0
     total = pass_through.propagate(weights, first, np.array([0.5]), layout, 3)
     assert total[0, layout.index("asml")] == 0.5
     assert total[0, layout.index("tsmc")] == 2.0
+    for pair, weight in ((("meta", "nvda"), 0.5), (("nvda", "tsmc"), 0.4)):
+        weights[0, ids.index(pair)] = weight
+    first = np.zeros((1, layout.n_nodes))
+    first[0, layout.index("meta")] = 1.0
+    total = pass_through.propagate(weights, first, np.array([0.5]), layout, 3)
+    expected = {"meta": 1.0, "nvda": 0.5 * 0.5, "tsmc": 0.5**2 * 0.5 * 0.4, "asml": 0.0}
+    for entity_id, value in expected.items():
+        assert total[0, layout.index(entity_id)] == pytest.approx(value)
 
 
 def test_hub_is_cut_out_and_demand_targets_suppliers(cut_spec: ScenarioSpec) -> None:
@@ -52,20 +59,6 @@ def test_hub_is_cut_out_and_demand_targets_suppliers(cut_spec: ScenarioSpec) -> 
     base = np.ones((1, len(layout.edges)))
     impulse = pass_through.from_hub(layout, base, np.array([2.0]))
     assert impulse[0, layout.index("amd")] == 2.0
-
-
-def test_third_hop_is_weighted_by_delta_squared(key_spec: ScenarioSpec) -> None:
-    layout = compile_model(key_spec, LEGACY).layout
-    ids = [(e.src_id, e.dst_id) for e in layout.edges]
-    weights = np.zeros((1, len(layout.edges)))
-    for pair, weight in ((("meta", "nvda"), 0.5), (("nvda", "tsmc"), 0.4), (("tsmc", "asml"), 0.5)):
-        weights[0, ids.index(pair)] = weight
-    first = np.zeros((1, layout.n_nodes))
-    first[0, layout.index("meta")] = 1.0
-    total = pass_through.propagate(weights, first, np.array([0.5]), layout, 3)
-    expected = {"meta": 1.0, "nvda": 0.5 * 0.5, "tsmc": 0.5**2 * 0.5 * 0.4, "asml": 0.0}
-    for entity_id, value in expected.items():
-        assert total[0, layout.index(entity_id)] == pytest.approx(value)
 
 
 def test_hop_loop_matches_the_closed_forms_bit_for_bit(key_spec: ScenarioSpec) -> None:

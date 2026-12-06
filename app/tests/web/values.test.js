@@ -28,7 +28,7 @@ test('malformed ids do not parse', () => {
   }
 });
 
-test('resolves node, slot, player and scenario values', () => {
+test('resolves node, slot, player and scenario values, and null for unknown ones', () => {
   assert.deepEqual(resolve(ctx, 'n:tsmc:e:p50:final'), { value: tsmc.effect.p50.at(-1), unit: 'pct' });
   assert.equal(resolve(ctx, 'n:tsmc:t:p10:5').value, tsmc.total.p10[5]);
   assert.equal(resolve(ctx, 'n:tsmc:b:final').value, tsmc.baseline.half_width_80.at(-1));
@@ -39,36 +39,24 @@ test('resolves node, slot, player and scenario values', () => {
   assert.deepEqual(resolve(ctx, 'sc:hold:hub'), { value: snapshot.scenarios[0].hub_p50_final, unit: 'pct' });
   assert.deepEqual(resolve(ctx, 'n:tsmc:d:0'), { value: tsmc.drivers[0].share, unit: 'fraction' });
   assert.equal(resolve(ctx, 'n:tsmc:t:p95:final').value, tsmc.total.p95.at(-1));
-});
-
-test('unknown ids resolve to null', () => {
   assert.equal(resolve(ctx, 'n:nope:mcap'), null);
   assert.equal(resolve(ctx, 'n:tsmc:e:p50:999'), null);
   assert.equal(resolve(ctx, 'p:peer_buyers:dance'), null);
-  assert.equal(resolve(ctx, 'p:nobody:hold'), null);
   assert.equal(resolve(ctx, 'sc:none:p'), null);
-  assert.equal(resolve(ctx, 'n:tsmc:d:99'), null);
   assert.equal(resolve(ctx, 's:unknown'), null);
   assert.equal(resolve({ snapshot: null }, 'n:tsmc:mcap'), null);
-  assert.equal(resolve(ctx, 'garbage'), null);
-  const noCap = { snapshot: { ...snapshot, nodes: [{ ...tsmc, mcap_usd: null }] } };
-  assert.equal(resolve(noCap, 'n:tsmc:mcap'), null);
+  assert.equal(resolve({ snapshot: { ...snapshot, nodes: [{ ...tsmc, mcap_usd: null }] } }, 'n:tsmc:mcap'), null);
 });
 
-test('formats by unit', () => {
-  assert.equal(formatValue({ value: -2.34, unit: 'pct' }), '−2.3%');
-  assert.equal(formatValue({ value: 0.71, unit: 'fraction' }), '71%');
-  assert.equal(formatValue({ value: 2e12, unit: 'usd' }), '+$2<span class="sup">.00</span>T');
-  assert.equal(formatValue(null), '…');
-});
-
-test('templates render figures with data-vid and flag unknown ids', () => {
+test('templates render figures by unit with data-vid and flag unknown ids', () => {
   const tpl = { text: 'About {{s:edge:nvda>tsmc:supplier:exposure}} of sales; {{p:peer_buyers:hold}} hold; {{s:missing}}.', refs: [] };
   const html = renderTemplate(tpl, ctx);
   assert.match(html, /data-vid="s:edge:nvda&gt;tsmc:supplier:exposure"/);
   assert.match(html, />12%</);
   assert.match(html, /class="num pending" data-vid="s:missing">…</);
   assert.deepEqual(missingRefs(tpl, ctx), ['s:missing']);
+  assert.equal(formatValue({ value: -2.34, unit: 'pct' }), '−2.3%');
+  assert.equal(formatValue({ value: 2e12, unit: 'usd' }), '+$2<span class="sup">.00</span>T');
   assert.equal(renderTemplate(null, ctx), '');
   assert.deepEqual(missingRefs({}, ctx), []);
   assert.equal(fig('a"b', 'x'), '<span class="num" data-vid="a&quot;b">x</span>');

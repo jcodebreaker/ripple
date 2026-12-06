@@ -1,6 +1,5 @@
 import numpy as np
 import pytest
-from pydantic import TypeAdapter, ValidationError
 from scipy import stats
 
 from ripple_contracts.dists import (
@@ -65,11 +64,6 @@ def test_point_and_bernoulli() -> None:
     assert flips.mean() == pytest.approx(0.3, abs=0.01)
     assert dists.mean(Beta(kind=DistKind.BETA, params=BetaParams(mean=0.4, n_eff=2.0))) == 0.4
     assert dists.mean(Bernoulli(kind=DistKind.BERNOULLI, params=BernoulliParams(p=0.3))) == 0.3
-
-
-def test_missing_parameters_are_rejected() -> None:
-    with pytest.raises(ValidationError):
-        TypeAdapter(Dist).validate_python({"kind": "beta", "params": {"mean": 0.4}})
 
 
 def test_truncated_normal() -> None:

@@ -17,17 +17,11 @@ from ripple_contracts.refs import PRICED_IN
 from ripple_testing.factories import make_shock, make_spec
 
 
-def test_canonical_json_sorts_keys_without_whitespace() -> None:
+def test_canonical_json_is_sorted_compact_repr_floats_and_excludes_fields() -> None:
     dist = Normal(kind=DistKind.NORMAL, params=NormalParams(sigma=0.1, mu=0.5))
     assert canonical_json(dist) == '{"kind":"normal","params":{"mu":0.5,"sigma":0.1}}'
-
-
-def test_canonical_json_writes_floats_by_repr() -> None:
-    dist = Point(kind=DistKind.POINT, params=PointParams(value=0.1 + 0.2))
-    assert repr(0.1 + 0.2) in canonical_json(dist)
-
-
-def test_canonical_json_can_exclude_fields() -> None:
+    point = Point(kind=DistKind.POINT, params=PointParams(value=0.1 + 0.2))
+    assert canonical_json(point) == '{"kind":"point","params":{"value":0.30000000000000004}}'
     driver = Driver(slot_id=None, label="x", share=0.5)
     assert canonical_json(driver, {"label", "evidence_ids"}) == '{"share":0.5,"slot_id":null}'
 

@@ -1,8 +1,6 @@
 import ast
 from pathlib import Path
 
-import pytest
-
 REPO = Path(__file__).resolve().parents[2]
 RUNTIME = ("contracts", "data", "engine", "research", "app")
 DYNAMIC = frozenset({"__import__", "import_module"})
@@ -19,29 +17,22 @@ def dynamic_imports(source: str) -> list[int]:
     return found
 
 
-@pytest.mark.parametrize(
-    "source",
-    [
-        "m = __import__('ripple_data')",
-        "import importlib\nm = importlib.import_module('ripple_data')",
-        "from importlib import import_module",
-        "import builtins\nm = builtins.__import__('ripple_data')",
-    ],
-)
-def test_a_dynamic_import_is_found(source: str) -> None:
-    assert dynamic_imports(source)
-
-
-def test_a_static_import_is_not_flagged() -> None:
+def test_the_scanner_catches_every_dynamic_import() -> None:
+    assert dynamic_imports("import ripple_contracts\nm = __import__('x')") == [2]
+    assert dynamic_imports("import importlib\nm = importlib.import_module('x')") == [2]
+    assert dynamic_imports("from importlib import import_module") == [1]
+    assert dynamic_imports("import builtins\nm = builtins.__import__('x')") == [2]
     assert dynamic_imports("import ripple_contracts\nfrom importlib import resources") == []
 
 
-@pytest.mark.parametrize("package", RUNTIME)
-def test_runtime_packages_import_only_statically(package: str) -> None:
-    root = REPO / package / f"ripple_{package}"
+def test_runtime_packages_import_only_statically() -> None:
+    roots = [REPO / package / f"ripple_{package}" for package in RUNTIME]
+    paths = [path for root in roots for path in sorted(root.rglob("*.py"))]
+    assert all(root.is_dir() for root in roots)
+    assert paths
     found = [
         f"{path.relative_to(REPO)}:{line}"
-        for path in sorted(root.rglob("*.py"))
+        for path in paths
         for line in dynamic_imports(path.read_text("utf-8"))
     ]
     assert found == []

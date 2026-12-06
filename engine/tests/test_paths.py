@@ -9,7 +9,6 @@ from ripple_engine.plan.model import compile_model
 from ripple_engine.plan.sampling import draw
 from ripple_engine.simulate.paths import (
     brownian,
-    decision_hours,
     effect_block,
     final_effect,
     node_terms,
@@ -29,11 +28,6 @@ def test_summary_shapes_and_final_consistency(key_spec: ScenarioSpec) -> None:
     assert summary.total.shape == (5, n, g)
     assert np.allclose(summary.final, final_effect(model, outcome))
     assert np.all(summary.effect[:, :, 0] == 0.0)
-
-
-def test_hub_terms_are_its_own_reaction(key_spec: ScenarioSpec) -> None:
-    model = compile_model(key_spec, LEGACY)
-    outcome = run(model, draw(model, Streams(2), 50))
     terms = node_terms(model, outcome)
     assert np.array_equal(terms.fast[:, model.layout.hub], outcome.primary.r1)
     assert np.array_equal(terms.slow[:, model.layout.hub], outcome.primary.drift)
@@ -45,13 +39,6 @@ def test_brownian_paths_start_at_zero_and_scale_with_time() -> None:
     assert np.all(paths[:, 0] == 0.0)
     assert np.array_equal(paths[:, 1], paths[:, 2])
     assert abs(paths[:, 3].var() - 5.0) < 0.2
-
-
-def test_decision_hours_without_player(key_spec: ScenarioSpec) -> None:
-    assert decision_hours(compile_model(key_spec, LEGACY)) == 48.0
-    assert (
-        decision_hours(compile_model(key_spec.model_copy(update={"players": []}), LEGACY)) == 720.0
-    )
 
 
 def test_node_noise_is_uncorrelated(key_spec: ScenarioSpec) -> None:

@@ -111,7 +111,7 @@ def plan_request(model: str = OPUS, budget: RunBudget | None = None) -> CallRequ
     )
 
 
-async def test_request_construction(clock: FakeClock) -> None:
+async def test_request_construction_and_haiku_has_no_fallback(clock: FakeClock) -> None:
     stub = Stub([(200, message([text(PLAN)]))])
     budget = RunBudget(5.0)
     result = await backend(stub, clock).call(plan_request(budget=budget), ignore)
@@ -134,10 +134,7 @@ async def test_request_construction(clock: FakeClock) -> None:
     assert result.model == OPUS
     assert result.cost_usd == pytest.approx(1000 * 4 / 1e6 + 50 * 20 / 1e6)
     assert budget.spent_usd == pytest.approx(result.cost_usd)
-
-
-async def test_haiku_has_no_fallback(clock: FakeClock) -> None:
-    stub = Stub([(200, message([text({"claims": []})]))])
+    haiku = Stub([(200, message([text({"claims": []})]))])
     request = CallRequest(
         key="extractor:1:abc:0",
         role=AgentRole.EXTRACTOR,
@@ -149,10 +146,10 @@ async def test_haiku_has_no_fallback(clock: FakeClock) -> None:
         limits=limits(0),
         max_tokens=REQUEST_MAX_TOKENS,
     )
-    await backend(stub, clock).call(request, ignore)
-    assert "fallbacks" not in stub.bodies[0]
-    assert "server-side-fallback" not in stub.betas[0]
-    assert path(stub.bodies[0], "output_config", "effort") == "low"
+    await backend(haiku, clock).call(request, ignore)
+    assert "fallbacks" not in haiku.bodies[0]
+    assert "server-side-fallback" not in haiku.betas[0]
+    assert path(haiku.bodies[0], "output_config", "effort") == "low"
 
 
 FILING_URL = "https://www.sec.gov/Archives/edgar/data/1596532/filing.htm"

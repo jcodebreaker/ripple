@@ -1,10 +1,7 @@
-import json
-
 from app_support import Runs
 from fastapi.testclient import TestClient
 
-from ripple_app.api.sse import format_event, is_terminal, resume_point
-from ripple_contracts.models import RunError, RunEvent
+from ripple_contracts.models import RunEvent
 
 
 def test_events_arrive_in_order_with_ids(runs: Runs) -> None:
@@ -35,37 +32,15 @@ def test_resume_with_after_query(runs: Runs) -> None:
     assert int(tail[0]["id"]) == 41
 
 
-def test_late_subscriber_gets_full_log_and_stream_closes(runs: Runs) -> None:
-    run_id = runs.finished()
-    frames = runs.frames(run_id)
-    assert runs.types(frames)[-1] == "run.done"
-    assert len(frames) == 45
-
-
-def test_live_subscriber_during_run(client: TestClient, runs: Runs) -> None:
+def test_live_and_late_subscribers_see_the_whole_run(client: TestClient, runs: Runs) -> None:
     run_id = runs.start()
-    frames = runs.frames(run_id)
-    assert runs.types(frames)[-1] == "run.done"
+    live = runs.frames(run_id)
+    assert runs.types(live)[-1] == "run.done"
     assert client.get(f"/api/runs/{run_id}").json()["status"] == "done"
+    late = runs.frames(run_id)
+    assert [f["id"] for f in late] == [f["id"] for f in live]
+    assert runs.types(late)[-1] == "run.done"
 
 
 def test_unknown_run_stream_is_404(client: TestClient) -> None:
     assert client.get("/api/runs/run_nothere/events").status_code == 404
-
-
-def test_format_and_helpers() -> None:
-    line = (
-        '{"run_id":"run_1","seq":3,"ts":"2026-12-04T18:31:07Z",'
-        '"event":{"type":"run.error","code":"x","message":"m","recoverable":true}}'
-    )
-    event = RunEvent.model_validate_json(line)
-    text = format_event(event)
-    assert text.startswith("id: 3\nevent: run.error\ndata: {")
-    assert text.endswith("\n\n")
-    assert json.loads(text.split("data: ", 1)[1])["seq"] == 3
-    assert not is_terminal(event)
-    fatal = event.model_copy(update={"event": RunError(code="x", message="m", recoverable=False)})
-    assert is_terminal(fatal)
-    assert resume_point("7", 2) == 7
-    assert resume_point(None, 2) == 2
-    assert resume_point("junk", None) == 0

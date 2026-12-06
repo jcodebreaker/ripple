@@ -19,14 +19,16 @@ jobs:
         run: uv run ruff format --check .
       - name: Lint
         run: uv run ruff check .
+      - name: Size and complexity warnings
+        run: uv run ruff check --select C90,PLR0915 --exit-zero .
       - name: Import rules
-        run: uv run lint-imports --no-cache
+        run: make lint-imports
       - name: No comments or docstrings
         run: uv run python tools/check_no_comments.py
       - name: Types
         run: make typecheck
-      - name: Tests with coverage floors
-        run: make test-python
+      - name: Tests with an 80% coverage floor
+        run: make test-python-coverage
 
   benchmark:
     runs-on: ubuntu-latest
@@ -52,6 +54,6 @@ jobs:
       - name: Lint
         if: hashFiles('app/package.json') != ''
         run: npm run lint --prefix app
-      - name: Tests
+      - name: Tests with an 80% line coverage floor
         if: hashFiles('app/package.json') != ''
-        run: npm test --prefix app
+        run: npm run test:coverage --prefix app

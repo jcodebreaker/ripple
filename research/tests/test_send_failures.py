@@ -23,7 +23,7 @@ from ripple_research.backends.charging import (
 )
 from ripple_research.backends.fixtures import load_manifest
 from ripple_research.backends.live import LiveBackend
-from ripple_research.errors import AgentFailedError, CallOverBudgetError
+from ripple_research.errors import AgentFailedError
 from ripple_research.roles import HAIKU
 from ripple_testing import FakeFilingSource
 from ripple_testing.research import FIXTURES, NVDA_QUESTION, FakeClock, research_kb
@@ -153,7 +153,7 @@ async def test_a_rate_limited_call_retries_after_the_header() -> None:
     assert budget.spent_usd == budget.measured_usd
 
 
-async def test_one_backend_attempt_is_one_http_request() -> None:
+async def test_the_backend_retries_itself_and_one_attempt_is_one_http_request() -> None:
     seen: list[str] = []
 
     async def overloaded(request: httpx2.Request) -> httpx2.Response:
@@ -171,6 +171,7 @@ async def test_one_backend_attempt_is_one_http_request() -> None:
             model=HAIKU, max_tokens=10, messages=[{"role": "user", "content": "hi"}]
         )
     assert len(seen) == 1
+    assert backend._retry == Retry(attempts=3)
 
 
 async def test_budget_waiters_are_served_first_in_first_out() -> None:
@@ -203,15 +204,6 @@ async def test_a_cancelled_waiter_hands_its_turn_on() -> None:
     await asyncio.wait_for(small, 1.0)
     assert big.cancelled()
     assert budget.reserved_usd == pytest.approx(0.7)
-
-
-async def test_a_call_that_can_never_fit_fails_without_waiting() -> None:
-    budget = RunBudget(1.0)
-    budget.charge(0.6)
-    await budget.reserve(0.1)
-    with pytest.raises(CallOverBudgetError):
-        await asyncio.wait_for(budget.reserve(0.5), 1.0)
-    assert (budget.outstanding, budget.waiting) == (1, 0)
 
 
 async def test_run_done_reports_measured_cost_not_the_held_ceiling(tmp_path: Path) -> None:

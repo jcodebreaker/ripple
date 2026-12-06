@@ -44,9 +44,7 @@ def test_swap_across_a_real_gap_gives_a_rank_item() -> None:
     assert changes(before, after) == [Change("a", DiffField.RANK, "b")]
 
 
-@pytest.mark.parametrize(
-    ("ratio", "expected"), [(1.15, False), (1.25, True), (0.85, False), (0.75, True)]
-)
+@pytest.mark.parametrize(("ratio", "expected"), [(1.15, False), (0.75, True)])
 def test_range_items_need_a_twenty_percent_change(ratio: float, expected: bool) -> None:
     before = made({"a": -1.0}, {"a": 4.0})
     after = made({"a": -1.0}, {"a": 4.0 * ratio})

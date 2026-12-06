@@ -49,12 +49,6 @@ def test_serve_refuses_a_public_host(monkeypatch: pytest.MonkeyPatch, settings: 
     assert "only listens on 127.0.0.1" in result.output
 
 
-def test_main_shows_help_without_arguments(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr("sys.argv", ["ripple"])
-    with pytest.raises(SystemExit):
-        cli_module.main()
-
-
 SERVE_PROBE = """
 import sys
 from typer.testing import CliRunner

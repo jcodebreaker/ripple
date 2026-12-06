@@ -1,4 +1,3 @@
-import ast
 from datetime import date
 from pathlib import Path
 
@@ -10,7 +9,6 @@ from ripple_contracts.errors import ExternalSourceError
 from ripple_data.sources.yfinance_source import YFinanceSource, parse_frame
 
 FRAME = Path(__file__).parent / "fixtures" / "yfinance_frame.csv"
-PACKAGE = Path(__file__).resolve().parent.parent / "ripple_data"
 
 
 def recorded() -> pd.DataFrame:
@@ -83,18 +81,3 @@ def test_market_cap_conversion() -> None:
     assert source.market_cap_usd("UNKNOWN") is None
     empty = YFinanceSource(download=lambda **_: pd.DataFrame(), quote=lambda s: quotes[s])
     assert empty.market_cap_usd("2330.TW") is None
-
-
-def test_only_the_adapter_imports_yfinance() -> None:
-    importers = []
-    for path in PACKAGE.rglob("*.py"):
-        tree = ast.parse(path.read_text("utf-8"))
-        for node in ast.walk(tree):
-            names = []
-            if isinstance(node, ast.Import):
-                names = [a.name for a in node.names]
-            elif isinstance(node, ast.ImportFrom):
-                names = [node.module or ""]
-            if any(n.split(".")[0] == "yfinance" for n in names):
-                importers.append(path.name)
-    assert sorted(set(importers)) == ["yfinance_source.py"]

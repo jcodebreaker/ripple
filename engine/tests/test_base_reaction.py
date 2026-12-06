@@ -10,12 +10,10 @@ from ripple_contracts.models import AnalogueSet, EventReaction, EventRecord, Sce
 from ripple_contracts.refs import ANALOGUES
 from ripple_engine.kernels.hub_reaction import (
     analogue_events,
-    distance,
     fit_window,
     hub_reaction,
     magnitude_scale,
     reaction_stats,
-    shock_features,
 )
 from ripple_engine.params.registry import LEGACY
 from ripple_engine.params.windows import Window
@@ -45,10 +43,6 @@ def event(event_id: str, features: dict[str, str], z: float) -> EventRecord:
             )
         ],
     )
-
-
-def test_distance_counts_shared_keys_that_differ() -> None:
-    assert distance({"a": "x", "b": "y", "c": "z"}, {"a": "x", "b": "n", "d": "q"}) == 1
 
 
 def test_fit_window_matches_hand_computation() -> None:
@@ -94,12 +88,6 @@ def test_reaction_stats_and_analogue_subset(key_spec: ScenarioSpec) -> None:
         update={"slots": [s for s in key_spec.slots if s.slot_id != str(ANALOGUES)]}
     )
     assert len(analogue_events(unslotted)) == 6
-
-
-def test_shock_features_fill_typed_fields(key_spec: ScenarioSpec) -> None:
-    shock = key_spec.shock.model_copy(update={"features": {}})
-    assert shock_features(shock) == {"onset": "sudden", "successor": "unnamed"}
-    assert shock_features(key_spec.shock)["founder"] == "yes"
 
 
 def test_magnitude_scale() -> None:

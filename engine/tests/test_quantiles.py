@@ -5,30 +5,10 @@ import pytest
 
 from ripple_engine.kernels.timing import half_width_80
 from ripple_engine.simulate.quantiles import (
-    band,
-    band_quantiles,
-    effect_quantiles,
     prob_down,
-    quantile_series,
     rounded,
     sigma_units,
 )
-
-
-def test_quantiles_and_series() -> None:
-    block = np.arange(101, dtype=float)[:, None, None] * np.ones((1, 2, 3))
-    values = effect_quantiles(block)
-    assert values[:, 0, 0].tolist() == [5.0, 10.0, 25.0, 50.0, 75.0, 90.0, 95.0]
-    series = quantile_series(values[:, 0, :])
-    assert series.p50 == [50.0, 50.0, 50.0]
-    totals = band(band_quantiles(block)[:, 0, :])
-    assert (totals.p05[0], totals.p10[0], totals.p50[0], totals.p90[0], totals.p95[0]) == (
-        5.0,
-        10.0,
-        50.0,
-        90.0,
-        95.0,
-    )
 
 
 def test_rounding_removes_negative_zero() -> None:

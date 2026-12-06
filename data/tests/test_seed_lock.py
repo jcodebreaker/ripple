@@ -36,13 +36,15 @@ def _lock_head(files: SeedFiles) -> str:
 def test_seed_appends_a_chain_of_versions(tmp_path: Path) -> None:
     files = copy_seed(tmp_path)
     kb = SqliteKB(tmp_path / "kb.db", tmp_path / "docs")
-    assert load_edges(files, kb) == 237
+    seeded = files.edges()
+    assert load_edges(files, kb) == len(seeded)
     append_seed(files, EDGE, "FY2025", recorded(30, 0.8))
     append_seed(files, EDGE, "FY2025", recorded(40, 0.85))
     report = verify_seed(files)
     assert report.ok, report.problems
     assert len(report.unlocked) == 2
-    assert report.counts["edges"] == 157
+    assert report.counts["edges"] == len({e.edge_id for e in seeded if e.valid_to is None})
+    assert report.counts["edge_versions"] == len(seeded) + 2
     assert load_edges(files, kb) == 2
     versions = kb.database.execute(
         "SELECT recorded_at, superseded_at, p_exists FROM edge WHERE edge_id = ? "
@@ -104,7 +106,7 @@ def test_a_rebuilt_chain_fails_the_pinned_head(tmp_path: Path) -> None:
     with pytest.raises(ValueError, match="--init"):
         extend_lock(files.root, files.edges())
     added, head = extend_lock(files.root, files.edges(), init=True)
-    assert added == 237
+    assert added == len(files.edges())
     assert any("not the pinned head" in p for p in verify_seed(files).problems)
     with pytest.raises(ValueError, match="already exists"):
         extend_lock(files.root, files.edges(), init=True)

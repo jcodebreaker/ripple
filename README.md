@@ -32,7 +32,7 @@ Optional: copy `.env.example` to `.env` to change a setting. Every setting has a
 make check
 ```
 
-Runs formatting and lint checks, the import rules between packages, the no-comments check, strict type checking and every test suite with its coverage floor. The import rules, checked by `lint-imports`, are: the app may use every package; data, engine and research use only contracts and never each other; contracts uses nothing else in the repository; and no runtime package uses `testing`. Tests never touch the network. Continuous integration runs the same steps on every push and pull request.
+Runs formatting and lint checks, the import rules between packages, the no-comments check, strict type checking and every test suite, without coverage. Size and complexity limits print warnings and never fail. The import rules, checked by `lint-imports`, are: the app may use every package; data, engine and research use only contracts and never each other; contracts uses nothing else in the repository; and no runtime package uses `testing`. Tests never touch the network. Continuous integration runs the same steps on every push and pull request, with the tests run by `make test-coverage`: every package, the web code included, must keep at least 80% coverage.
 
 ```sh
 make golden-check

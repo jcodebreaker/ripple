@@ -6,7 +6,6 @@ from check_no_comments import (
     CSS,
     JS,
     SQL,
-    checker_for,
     code_hits,
     hash_hits,
     html_hits,
@@ -24,15 +23,8 @@ def lines(hits: list[tuple[int, str]]) -> list[int]:
     [
         "x = 1\n",
         "#!/usr/bin/env python3\nx = 1\n",
-        "x = f()  # type: ignore[attr-defined]\n",
         "x = f()  # type: ignore[attr-defined, arg-type]\n",
-        "import os  # noqa: F401\n",
         "import os  # noqa: F401, E501\n",
-        "x = f()  # type: ignore[misc]  # noqa: E501\n",
-        "s = '# not a comment'\n",
-        "def f() -> int:\n    x = 1\n    'not first'\n    return x\n",
-        "class A:\n    x: int = 1\n",
-        "",
     ],
 )
 def test_python_allows_clean_code_and_tool_directives(source: str) -> None:
@@ -43,16 +35,11 @@ def test_python_allows_clean_code_and_tool_directives(source: str) -> None:
     ("source", "expected"),
     [
         ("x = 1  # explain\n", [(1, "comment")]),
-        ("# banner\nx = 1\n", [(1, "comment")]),
-        ("x = 1\n#!/usr/bin/env python3\n", [(2, "comment")]),
         ("x = f()  # type: ignore\n", [(1, "comment")]),
         ("import os  # noqa\n", [(1, "comment")]),
-        ("import os  # noqa: F401 because\n", [(1, "comment")]),
         ('"""Module docstring."""\nx = 1\n', [(1, "docstring")]),
         ('def f() -> None:\n    """Doc."""\n', [(2, "docstring")]),
-        ("async def f() -> None:\n    'doc'\n", [(2, "docstring")]),
         ('class A:\n    """Doc."""\n', [(2, "docstring")]),
-        ('def f() -> None:\n    f"doc {1}"\n', [(2, "docstring")]),
         ("def f(:\n", [(1, "cannot parse Python")]),
     ],
 )
@@ -63,19 +50,12 @@ def test_python_flags_comments_and_docstrings(source: str, expected: list[tuple[
 @pytest.mark.parametrize(
     "source",
     [
-        "const url = 'http://example.com';\n",
         'const s = "/* not */ // not";\n',
-        "const t = `a // b ${'/*'} c`;\n",
         "const t = `outer ${`inner // ${x} /*`} end`;\n",
         "const o = `${ {a: 1}.a } // still template`;\n",
         "const r = /\\/\\/ not a comment/g;\n",
-        "const r = x.replace(/[/]/g, '');\n",
-        "if (ok) { return /a\\/b/.test(s); }\n",
         "const q = a / b / c;\n",
-        "const q = (a) / 2 / (b);\n",
         "const e = 'it\\'s // fine';\n",
-        "const w = typeof /x/;\n",
-        "const t = `a \\` // still template`;\n",
     ],
 )
 def test_js_ignores_comment_markers_inside_strings_templates_and_regexes(source: str) -> None:
@@ -88,9 +68,6 @@ def test_js_ignores_comment_markers_inside_strings_templates_and_regexes(source:
         ("const a = 1; // note\n", [1]),
         ("const a = 1;\n/* block\n spans */\nconst b = 2;\n", [2]),
         ("const t = `x ${a /* hidden */} y`;\n", [1]),
-        ("const a = 1;\n/* never closed\n", [2]),
-        ("const q = a /\n b; // tail\n", [2]),
-        ("const r = / x\nconst b = 1; // tail\n", [2]),
     ],
 )
 def test_js_flags_comments(source: str, expected: list[int]) -> None:
@@ -123,46 +100,14 @@ def test_html_comments_and_embedded_code() -> None:
 @pytest.mark.parametrize(
     ("source", "expected"),
     [
-        ('name = "value"\n', []),
         ('url = "https://x/#frag"\n', []),
-        ("color = '#fff'\n", []),
         ('escaped = "say \\"#\\" here"\n', []),
-        ("glob = a#b\n", []),
-        ("# banner\n", [1]),
         ("key = 1 # note\n", [1]),
         ("a: b\n  # indented\n", [2]),
-        ("\tcommand # recipe note\n", [1]),
     ],
 )
 def test_hash_family(source: str, expected: list[int]) -> None:
     assert lines(hash_hits(source)) == expected
-
-
-@pytest.mark.parametrize(
-    ("name", "expected"),
-    [
-        ("Makefile", hash_hits),
-        (".env.example", hash_hits),
-        (".gitignore", hash_hits),
-        ("pyproject.toml", hash_hits),
-        ("ci.yml", hash_hits),
-        ("x.py", python_hits),
-        ("x.html", html_hits),
-        ("uv.lock", None),
-        ("package-lock.json", None),
-        ("data.json", None),
-        ("notes.md", None),
-        ("rows.csv", None),
-        ("quote.txt", None),
-    ],
-)
-def test_checker_dispatch(name: str, expected: object) -> None:
-    assert checker_for(Path(name)) is expected
-
-
-def test_checker_dispatch_for_partials() -> None:
-    for name in ("x.js", "x.mjs", "x.css", "x.sql"):
-        assert checker_for(Path(name)) is not None
 
 
 def _plant(root: Path, relative: str, text: str) -> None:

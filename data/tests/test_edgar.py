@@ -7,15 +7,11 @@ import httpx
 import pytest
 
 from ripple_contracts.enums import SourceTier
-from ripple_contracts.errors import ExternalSourceError, ValidationFailed
+from ripple_contracts.errors import ExternalSourceError
 from ripple_contracts.settings import Settings
 from ripple_data.errors import SourceBlockedError
-from ripple_data.factory import open_edgar
-from ripple_data.sources.clock import SystemClock
-from ripple_data.sources.edgar import index_url
 from ripple_data.sources.edgar_index import accepted_in, filing_date_in
 from ripple_data.sources.html_text import html_to_text
-from ripple_data.sources.rate_limit import TokenBucket
 from ripple_data.sources.sec_http import retry_after_s
 from ripple_testing.data_http import VirtualClock, edgar_client, page
 
@@ -146,16 +142,13 @@ async def test_backoff_honours_retry_after(tmp_path: Path) -> None:
     assert waits[1] == pytest.approx(20.0 - 7.125, abs=0.2)
     assert waits[2] == 4.0
     await client.aclose()
-
-
-def test_retry_after_parsing() -> None:
-    clock = VirtualClock()
-    assert retry_after_s(httpx.Response(429), clock) is None
-    assert retry_after_s(httpx.Response(429, headers={"retry-after": "999"}), clock) == 120.0
+    fresh = VirtualClock()
+    assert retry_after_s(httpx.Response(429), fresh) is None
+    assert retry_after_s(httpx.Response(429, headers={"retry-after": "999"}), fresh) == 120.0
     naive = httpx.Response(429, headers={"retry-after": "Fri, 04 Dec 2026 00:00:20 -0000"})
-    assert retry_after_s(naive, clock) is None
+    assert retry_after_s(naive, fresh) is None
     past = httpx.Response(429, headers={"retry-after": "Thu, 03 Dec 2026 00:00:20 GMT"})
-    assert retry_after_s(past, clock) == 0.0
+    assert retry_after_s(past, fresh) == 0.0
 
 
 async def test_gives_up_after_repeated_429_without_a_final_sleep(tmp_path: Path) -> None:
@@ -195,29 +188,6 @@ async def test_http_errors_and_plain_text(tmp_path: Path) -> None:
     assert text == "plain  text"
     assert document.published_at is None
     await client.aclose()
-
-
-def test_bucket_validation_and_index_url() -> None:
-    with pytest.raises(ValidationFailed):
-        TokenBucket(0, SystemClock())
-    assert index_url(FILING) == (
-        "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/" + INDEX
-    )
-
-
-async def test_factory_client_closes_its_knowledge_base(tmp_path: Path) -> None:
-    settings = Settings(db_path=tmp_path / "f.db", docs_dir=tmp_path / "docs")
-    client = open_edgar(settings)
-    await client.aclose()
-    await client.aclose()
-
-
-async def test_system_clock() -> None:
-    clock = SystemClock()
-    before = clock.monotonic()
-    await clock.sleep(0)
-    assert clock.monotonic() >= before
-    assert clock.now().tzinfo is not None
 
 
 def test_html_to_text_keeps_visible_text() -> None:

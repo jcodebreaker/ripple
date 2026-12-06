@@ -69,20 +69,14 @@ async def test_unknown_fixture_takes_the_no_research_path(run_question: Runner) 
     assert RESEARCH_SKIPPED in final.snapshot.meta.flags
 
 
-async def test_unsupported_question_stops_at_the_error(run_question: Runner) -> None:
-    events = await run_question("What if oil hits $120?")
-    assert [e.event.type for e in events] == ["run.started", "run.error"]
-    error = events[-1].event
-    assert isinstance(error, RunError)
-    assert error.code == "unsupported_question"
-    assert not error.recoverable
-
-
-async def test_question_without_a_universe_company_is_unsupported(run_question: Runner) -> None:
-    events = await run_question("What if the CEO of a small bakery left?")
-    error = events[-1].event
-    assert isinstance(error, RunError)
-    assert error.code == "unsupported_question"
+async def test_unsupported_questions_stop_at_the_error(run_question: Runner) -> None:
+    for question in ("What if oil hits $120?", "What if the CEO of a small bakery left?"):
+        events = await run_question(question)
+        assert [e.event.type for e in events] == ["run.started", "run.error"]
+        error = events[-1].event
+        assert isinstance(error, RunError)
+        assert error.code == "unsupported_question"
+        assert not error.recoverable
 
 
 @pytest.mark.parametrize(

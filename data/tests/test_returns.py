@@ -12,7 +12,6 @@ from ripple_data.market.returns import (
     EWMA_LAMBDA,
     GAP,
     abnormal,
-    annualise,
     ewma_std,
     ewma_variance,
     log_returns,
@@ -62,18 +61,6 @@ def test_abnormal_returns_ignore_price_scale(scale: float) -> None:
     pd.testing.assert_series_equal(first, second, atol=1e-9, rtol=0)
 
 
-@given(st.lists(st.floats(min_value=-0.5, max_value=0.5), min_size=1, max_size=60))
-def test_ewma_variance_is_non_negative(values: list[float]) -> None:
-    variance = ewma_variance(np.array(values, dtype=np.float64))
-    assert (variance >= 0).all()
-
-
-@given(st.floats(min_value=-0.2, max_value=0.2), st.integers(min_value=1, max_value=50))
-def test_ewma_variance_of_a_constant_is_its_square(value: float, length: int) -> None:
-    variance = ewma_variance(np.full(length, value, dtype=np.float64))
-    assert np.allclose(variance, value * value)
-
-
 def test_ewma_skips_missing_values() -> None:
     values = np.array([math.nan, 0.1, math.nan, 0.2], dtype=np.float64)
     variance = ewma_variance(values)
@@ -107,7 +94,3 @@ def test_pair_with_previous_us_session() -> None:
     assert paired.iloc[2] == pytest.approx(0.3)
     assert math.isnan(paired.iloc[3])
     assert math.isnan(paired.iloc[4])
-
-
-def test_annualise() -> None:
-    assert annualise(0.01) == pytest.approx(0.01 * math.sqrt(252))

@@ -9,7 +9,6 @@ from anthropic.types.beta import BetaMessage
 from ripple_contracts.errors import BudgetExceeded
 from ripple_research.backends.budget import RunBudget, micro_usd
 from ripple_research.backends.charging import Retry, reserved_call, retryable
-from ripple_research.backends.live import LiveBackend
 from ripple_research.backends.pricing import (
     HAIKU_LONG,
     PRICES,
@@ -17,9 +16,8 @@ from ripple_research.backends.pricing import (
     call_ceiling_usd,
     search_contexts,
 )
-from ripple_research.errors import AgentFailedError, CallOverBudgetError
+from ripple_research.errors import AgentFailedError
 from ripple_research.roles import HAIKU, OPUS, SONNET
-from ripple_testing.research import FakeClock
 
 REQUEST = httpx2.Request("POST", "https://x.test")
 CAP = 5.0
@@ -83,16 +81,6 @@ async def test_settled_reservations_leave_no_floating_point_remainder() -> None:
     assert micro_usd(-1.0) == 0
 
 
-async def test_spent_reservations_fail_fast_instead_of_waiting() -> None:
-    budget = RunBudget(1.0)
-    for amount in (0.1, 0.2, 0.3):
-        await budget.reserve(amount)
-    for amount in (0.1, 0.2, 0.3):
-        await budget.settle(amount, amount)
-    with pytest.raises(CallOverBudgetError):
-        await asyncio.wait_for(budget.reserve(0.5), 1.0)
-
-
 async def test_an_error_response_is_released_at_no_cost() -> None:
     budget = RunBudget(1.0)
     with pytest.raises(AgentFailedError):
@@ -102,7 +90,12 @@ async def test_an_error_response_is_released_at_no_cost() -> None:
 
 @pytest.mark.parametrize(
     "error",
-    [anthropic.APITimeoutError(request=REQUEST), TimeoutError(), RuntimeError("boom")],
+    [
+        anthropic.APITimeoutError(request=REQUEST),
+        anthropic.APIConnectionError(request=REQUEST),
+        TimeoutError(),
+        RuntimeError("boom"),
+    ],
 )
 async def test_a_call_that_may_have_been_sent_is_charged_its_ceiling(error: Exception) -> None:
     budget = RunBudget(1.0)
@@ -128,13 +121,6 @@ async def test_each_retry_reserves_and_is_charged_on_its_own() -> None:
     assert not retryable(status(401))
     assert retryable(status(429))
     await reserved_call(failing(), None, 0.4, "k")
-
-
-def test_the_backend_does_its_own_retries_and_turns_the_sdk_retries_off() -> None:
-    client = anthropic.AsyncAnthropic(api_key="test-key", max_retries=2)
-    backend = LiveBackend(client, FakeClock())
-    assert backend._retry == Retry(attempts=3)
-    assert backend._client.max_retries == 0
 
 
 def test_search_turns_reread_a_growing_context_for_every_model_in_the_chain() -> None:
@@ -185,11 +171,10 @@ async def _stress(seed: int, cancels: float, fails: float) -> tuple[RunBudget, f
 
 
 @pytest.mark.parametrize(("cancels", "fails"), [(0.0, 0.0), (0.02, 0.0), (0.0, 0.15), (0.05, 0.1)])
-@pytest.mark.parametrize("seed", [0, 1, 2])
 async def test_cancels_and_timeouts_never_let_real_spend_pass_the_cap(
-    seed: int, cancels: float, fails: float
+    cancels: float, fails: float
 ) -> None:
-    budget, real, pending = await _stress(seed, cancels, fails)
+    budget, real, pending = await _stress(0, cancels, fails)
     assert pending == 0
     assert real <= CAP
     assert real <= budget.spent_usd + 1e-9

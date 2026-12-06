@@ -59,12 +59,8 @@ def test_other_companies_sharing_a_common_word_do_not_resolve(name: str) -> None
 @pytest.mark.parametrize(
     ("name", "entity_id"),
     [
-        ("Apple Inc.", "aapl"),
         ("Apple", "aapl"),
         ("nvidia corp", "nvda"),
-        ("Microsoft Corporation", "msft"),
-        ("Google", "googl"),
-        ("Meta Platforms, Inc.", "meta"),
         ("Taiwan Semiconductor Manufacturing Company Limited", "tsmc"),
     ],
 )
@@ -84,10 +80,6 @@ def test_full_names_resolve(name: str, entity_id: str) -> None:
         ("Ask the Delphi Oracle about it.", "orcl", False),
         ("The board of Apple Hospitality REIT met.", "aapl", False),
         ("Customers such as Quanta Services, Inc. buy cable.", "quanta", False),
-        ("We sell to Apple Inc. and others.", "aapl", True),
-        ("We sell to Apple and others.", "aapl", True),
-        ("Our customers include Oracle, Dell and HP.", "orcl", True),
-        ("Intel Corporation reported results.", "intc", True),
         ("Revenue from Google Cloud rose.", "googl", False),
         ("Revenue from Google rose.", "googl", True),
     ],

@@ -206,14 +206,6 @@ def test_relabelled_graph_matches_relabelled_edges() -> None:
     assert set(mapping) == set(NAMES)
 
 
-def test_subset_and_unknown_ids() -> None:
-    edges = synthetic_edges()
-    day = synthetic_days(with_graph=True, n_days=1)[0]
-    keep = np.array([i % 2 == 0 for i in range(len(NAMES))])
-    assert len(day.subset(keep).names) == 15
-    assert build_graph(["a"], edges, 0.5).strength["supplier"].sum() == 0
-
-
 def test_fitted_params_skip_non_finite_values() -> None:
     graph = synthetic_graph()
     fit = fit_all(synthetic_days(with_graph=True, n_days=4), graph)

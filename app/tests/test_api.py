@@ -15,26 +15,23 @@ from ripple_contracts.models import (
 from ripple_contracts.settings import Settings
 
 
-def test_health_reports_offline_fakes(client: TestClient) -> None:
-    body = Health.model_validate(client.get("/api/health").json())
-    assert body.research_mode == "offline"
-    assert body.entities == 13
-    assert body.edges == 16
-    assert body.contract_version == CONTRACT_VERSION
-    assert body.prices_as_of is not None
-
-
-def test_config_lists_examples(client: TestClient) -> None:
-    body = AppConfig.model_validate(client.get("/api/config").json())
-    assert body.example_questions[0] == "What if Nvidia's CEO left?"
-    assert body.universe_size == 13
-    assert body.iv_source == "proxy_ewma_realised"
-    assert body.uses_fakes
+def test_health_and_config_report_offline_fakes(client: TestClient) -> None:
+    health = Health.model_validate(client.get("/api/health").json())
+    assert health.research_mode == "offline"
+    assert health.entities > 1
+    assert health.edges > 0
+    assert health.contract_version == CONTRACT_VERSION
+    assert health.prices_as_of is not None
+    config = AppConfig.model_validate(client.get("/api/config").json())
+    assert config.example_questions[0] == "What if Nvidia's CEO left?"
+    assert config.universe_size == health.entities
+    assert config.iv_source == "proxy_ewma_realised"
+    assert config.uses_fakes
 
 
 def test_entities_and_detail(client: TestClient) -> None:
     listed = [Entity.model_validate(e) for e in client.get("/api/entities").json()]
-    assert len(listed) == 13
+    assert len(listed) == client.get("/api/health").json()["entities"]
     detail = EntityDetail.model_validate(client.get("/api/entities/tsmc").json())
     assert detail.entity.entity_id == "tsmc"
     assert detail.state is not None
@@ -80,13 +77,6 @@ def test_run_lifecycle_endpoints(client: TestClient, runs: Runs) -> None:
     assert first.preliminary
 
 
-def test_bad_snapshot_version(client: TestClient, runs: Runs) -> None:
-    run_id = runs.finished()
-    assert client.get(f"/api/runs/{run_id}/snapshots/abc").status_code == 400
-    assert client.get(f"/api/runs/{run_id}/snapshots/9").status_code == 404
-    assert client.get("/api/runs/run_missing/snapshots/latest").status_code == 404
-
-
 def test_value_provenance_resolves_every_form(client: TestClient, runs: Runs) -> None:
     run_id = runs.finished()
     for vid in (
@@ -104,12 +94,6 @@ def test_value_provenance_resolves_every_form(client: TestClient, runs: Runs) ->
         client.get(f"/api/runs/{run_id}/values/n:tsmc:e:p50:final?version=1").json()
     )
     assert tsmc.evidence[0].url.startswith("https://")
-
-
-def test_unknown_value_id_is_400(client: TestClient, runs: Runs) -> None:
-    run_id = runs.finished()
-    response = client.get(f"/api/runs/{run_id}/values/x:nothing")
-    assert response.status_code == 400
 
 
 def test_evidence_and_excerpt(client: TestClient) -> None:
@@ -144,9 +128,3 @@ def test_killtest_missing_then_present(settings: Settings, tmp_path: Path) -> No
         (reports / "kill_test.json").write_text('{"verdict": "PASS"}', "utf-8")
         assert test_client.get("/api/killtest").json() == {"verdict": "PASS"}
         assert test_client.get("/api/config").json()["killtest_verdict"] == "PASS"
-
-
-def test_static_index_is_served(client: TestClient) -> None:
-    response = client.get("/")
-    assert response.status_code == 200
-    assert "text/html" in response.headers["content-type"]

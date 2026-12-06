@@ -1,9 +1,7 @@
 from collections.abc import Callable
 from pathlib import Path
 
-from ripple_data.build import SEED_DIR
 from ripple_data.kb.store import SqliteKB
-from ripple_data.seeding.files import SeedFiles
 from ripple_data.seeding.verify import verify_seed
 from ripple_testing.data_seed import Record, append_seed, copy_seed, edit_seed, load_edges
 
@@ -18,15 +16,6 @@ def _table(record: Record) -> dict[str, object]:
     table = _claims(record)[0]["table"]
     assert isinstance(table, dict)
     return table
-
-
-def test_committed_seed_lists_pending_claims() -> None:
-    report = verify_seed(SeedFiles(SEED_DIR))
-    assert report.ok
-    assert len(report.pending) == 10
-    assert sum("column mapping" in p for p in report.pending) == 4
-    assert sum("not named in the quote" in p for p in report.pending) == 9
-    assert not any("aapl>amkr" in p for p in report.pending)
 
 
 def test_unnamed_counterparty_needs_an_inferred_edge(tmp_path: Path) -> None:

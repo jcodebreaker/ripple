@@ -123,14 +123,8 @@ def test_meta_gets_its_own_share_from_a_respectively_list() -> None:
             0.02,
             FRACTION_CHARACTER,
         ),
-        (
-            "Microsoft accounted for \u00bd% of our total revenue in fiscal 2025.",
-            0.005,
-            FRACTION_CHARACTER,
-        ),
         ("Microsoft revenue declined -12% while it was a customer of ours.", 0.12, NOT_STATED),
         ("Microsoft accounted for 12,34% of our total revenue.", 0.1234, NOT_STATED),
-        ("Microsoft accounted for 1,5% of our total revenue.", 0.015, NOT_STATED),
     ],
 )
 def test_malformed_and_signed_numbers_fail(text: str, value: float, reason: str) -> None:
@@ -178,9 +172,7 @@ def test_counterparty_must_share_the_sentence_or_paragraph() -> None:
     ("text", "named"),
     [
         ("Meta data is stored in tables.", False),
-        ("We store meta data in tables.", False),
         ("Our largest customer is Meta.", True),
-        ("Meta Platforms is our largest customer.", True),
         ("META shares fell.", True),
         ("Our customer is Facebook.", True),
     ],

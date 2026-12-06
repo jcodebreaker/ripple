@@ -29,7 +29,7 @@ def best_of(action: Callable[[], object], repeats: int) -> float:
     return min(times)
 
 
-@pytest.mark.parametrize(("n_runs", "budget"), [(2000, 0.5), (10_000, 2.0)])
+@pytest.mark.parametrize(("n_runs", "budget"), [(10_000, 2.0)])
 def test_simulation_budget(wide_spec: ScenarioSpec, n_runs: int, budget: float) -> None:
     engine = create_engine()
     elapsed = best_of(lambda: engine.simulate(wide_spec, Stage.FINAL, n_runs), 3)

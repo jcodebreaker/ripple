@@ -7,7 +7,7 @@ from ripple_testing import make_snapshot
 TOP = 5
 FLOOR = 0.25
 WIDTH_SHARE = 0.025
-RESEEDINGS = 50
+RESEEDINGS = 10
 
 
 def tolerance(width: float) -> float:

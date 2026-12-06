@@ -16,7 +16,7 @@ from lifecycle_support import (
 )
 
 from ripple_app.api.sse import PING, event_stream, live_events
-from ripple_app.errors import ApiError, RunLimitError
+from ripple_app.errors import RunLimitError
 from ripple_app.runs.manager import RunManager
 from ripple_app.runs.store import RunStore
 from ripple_contracts.enums import ResearchMode
@@ -118,13 +118,6 @@ async def test_shutdown_with_an_attached_viewer_interrupts_the_run(store: RunSto
     assert manager.active_count() == 0
 
 
-async def test_a_bad_parent_is_404_even_with_a_question(store: RunStore) -> None:
-    manager = _manager(store, Stepper(TOTAL))
-    with pytest.raises(ApiError) as caught:
-        manager.start("What if Nvidia's CEO left?", "run_missing", {})
-    assert caught.value.status == 404
-
-
 async def test_live_events_drop_already_sent_and_stop_at_the_sentinel() -> None:
     queue: asyncio.Queue[RunEvent | None] = asyncio.Queue()
     for seq in (2, 3, 4):
@@ -132,14 +125,6 @@ async def test_live_events_drop_already_sent_and_stop_at_the_sentinel() -> None:
     queue.put_nowait(None)
     seen = [item.seq async for item in live_events(queue, 3, 5.0) if item is not None]
     assert seen == [4]
-
-
-async def test_live_events_heartbeat_when_idle() -> None:
-    queue: asyncio.Queue[RunEvent | None] = asyncio.Queue()
-    stream = live_events(queue, 0, 0.01)
-    assert await anext(stream) is None
-    queue.put_nowait(None)
-    assert [item async for item in stream] == []
 
 
 async def test_finished_run_without_terminal_event_stream_ends(store: RunStore) -> None:

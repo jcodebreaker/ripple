@@ -17,13 +17,7 @@ def test_routes_pick_the_strongest_path() -> None:
     )
     assert "msft" in routes
     assert all(r.hop <= 2 for r in routes.values())
-
-
-def test_routes_respect_allowed_nodes() -> None:
-    kb = InMemoryKB()
-    edges = kb.edges_between([e.entity_id for e in kb.list_entities()])
-    routes = find_routes("nvda", edges, {"nvda", "tsmc"})
-    assert set(routes) == {"nvda", "tsmc"}
+    assert set(find_routes("nvda", edges, {"nvda", "tsmc"})) == {"nvda", "tsmc"}
 
 
 def _edge(spec: ScenarioSpec, basis: ExposureBasis) -> Edge:

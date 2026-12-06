@@ -33,18 +33,11 @@ def _chain() -> list[LedgerEntry]:
     return [first, chain_entry(_entry("two"), 2, first.entry_hash)]
 
 
-def test_valid_chain() -> None:
-    assert chain_is_valid(_chain())
+def test_chain_validity_detects_tampering_and_broken_links() -> None:
+    first, second = _chain()
+    assert chain_is_valid([first, second])
     assert chain_is_valid([])
-
-
-def test_tampered_content_is_detected() -> None:
-    first, second = _chain()
     assert not chain_is_valid([first, second.model_copy(update={"question": "edited"})])
-
-
-def test_broken_links_and_ids_are_detected() -> None:
-    first, second = _chain()
     assert not chain_is_valid([second])
     assert not chain_is_valid([first, second.model_copy(update={"prev_hash": GENESIS_HASH})])
     assert not chain_is_valid([first.model_copy(update={"ledger_id": "led_x"}), second])

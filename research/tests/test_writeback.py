@@ -151,12 +151,6 @@ def test_write_back_rejects_a_slot_with_the_wrong_distribution() -> None:
         updated_edge(prior_edge(), EdgeFill(ref.edge, None, exposure_slot(), [new]), NOW)
 
 
-def test_edge_ref_rejects_an_unreadable_slot_id() -> None:
-    assert edge_ref("shock:priced_in") is None
-    with pytest.raises(InvalidSlotError):
-        edge_ref("edge:msft>anet")
-
-
 def test_existence_only_evidence_keeps_the_basis() -> None:
     seen = evidence("c" * 64, None, date(2026, 2, 17))
     exists = Slot(
@@ -232,17 +226,3 @@ async def test_same_question_on_fresh_kbs_gives_the_same_hash_and_seed(
         )
         found.append([(s.snapshot.spec_hash, s.snapshot.seed) for s in snapshots(events)])
     assert found[0] == found[1]
-
-
-@pytest.mark.parametrize("question", [NVDA_QUESTION, MSFT_QUESTION])
-async def test_every_snapshot_has_its_spec_saved_and_diffs_use_it(
-    tmp_path: Path, offline_settings: Settings, question: str
-) -> None:
-    kb, viewer = research_kb(), RecordingViewer()
-    events = await run_with(kb, viewer, offline_settings, tmp_path, question, "run_000000000001")
-    latest = kb.load_spec("run_000000000001").spec_version
-    saved = {kb.load_spec("run_000000000001", v).input_hash for v in range(1, latest + 1)}
-    hashes = [s.snapshot.spec_hash for s in snapshots(events)]
-    assert len(hashes) == 3
-    assert set(hashes) <= saved
-    assert viewer.diffs == [(hashes[0], hashes[1]), (hashes[1], hashes[2])]

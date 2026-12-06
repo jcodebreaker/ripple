@@ -5,7 +5,6 @@ from pathlib import Path
 import anthropic
 import httpx2
 import pytest
-from anthropic.types.beta import BetaMessage
 
 from ripple_app.view.viewer import SnapshotViewer
 from ripple_contracts.models import RunDone, RunError, RunRequest
@@ -13,7 +12,6 @@ from ripple_contracts.settings import Settings
 from ripple_engine import create_engine
 from ripple_research import create_orchestrator
 from ripple_research.backends.budget import RunBudget
-from ripple_research.backends.charging import Retry, reserved_call
 from ripple_research.backends.fixtures import load_manifest
 from ripple_research.backends.pricing import (
     HAIKU_LONG,
@@ -21,11 +19,10 @@ from ripple_research.backends.pricing import (
     SEARCH_RESULT_TOKENS,
     TokenUsage,
     call_ceiling_usd,
-    cost_usd,
     reachable_models,
 )
-from ripple_research.errors import AgentFailedError, CallOverBudgetError
-from ripple_research.roles import EXTRACTION_CONCURRENCY, HAIKU, OPUS, SONNET
+from ripple_research.errors import CallOverBudgetError
+from ripple_research.roles import HAIKU, OPUS, SONNET
 from ripple_testing import FakeFilingSource
 from ripple_testing.research import FIXTURES, NVDA_QUESTION, FakeClock, research_kb
 
@@ -74,60 +71,21 @@ async def test_a_reservation_waits_for_headroom_and_never_deadlocks() -> None:
 
 async def test_a_call_that_can_never_fit_fails_fast() -> None:
     budget = RunBudget(1.0)
-    budget.charge(0.6)
-    with pytest.raises(CallOverBudgetError):
-        await budget.reserve(0.5)
+    for amount in (0.1, 0.2, 0.3):
+        await budget.reserve(amount)
+    for amount in (0.1, 0.2, 0.3):
+        await budget.settle(amount, amount)
     await budget.reserve(0.3)
-    waiting = asyncio.create_task(budget.reserve(0.5))
+    with pytest.raises(CallOverBudgetError):
+        await asyncio.wait_for(budget.reserve(0.5), 1.0)
+    assert (budget.outstanding, budget.waiting) == (1, 0)
+    waiting = asyncio.create_task(budget.reserve(0.35))
     await asyncio.sleep(0)
+    assert not waiting.done()
     await budget.settle(0.3, 0.1)
     with pytest.raises(CallOverBudgetError):
         await asyncio.wait_for(waiting, 1.0)
     assert budget.reserved_usd == 0.0
-
-
-async def test_many_haiku_calls_fit_under_the_cap_after_three_dollars_of_spend() -> None:
-    budget = RunBudget(5.0)
-    budget.charge(3.0)
-    ceiling = call_ceiling_usd(EXTRACTOR_PROMPT_CHARS, 16_000, 0, [HAIKU])
-    gate = asyncio.Semaphore(EXTRACTION_CONCURRENCY)
-
-    async def call() -> None:
-        async with gate:
-            await budget.reserve(ceiling)
-            await asyncio.sleep(0)
-            await budget.settle(ceiling, cost_usd(HAIKU, HAIKU_CALL), HAIKU_CALL.output_tokens)
-
-    await asyncio.wait_for(asyncio.gather(*(call() for _ in range(200))), 5.0)
-    assert budget.spent_usd < 5.0
-    assert budget.reserved_usd == pytest.approx(0.0)
-
-
-async def test_a_failed_or_cancelled_call_is_charged_its_ceiling() -> None:
-    budget = RunBudget(1.0)
-
-    async def broken() -> BetaMessage:
-        raise anthropic.APIConnectionError(request=httpx2.Request("POST", "https://x.test"))
-
-    with pytest.raises(AgentFailedError):
-        await reserved_call(broken, budget, 0.4, "extractor:1:x:0")
-    assert budget.reserved_usd == 0.0
-    assert budget.spent_usd == pytest.approx(0.4)
-    started = asyncio.Event()
-
-    async def slow() -> BetaMessage:
-        started.set()
-        await asyncio.sleep(10)
-        raise AssertionError
-
-    quick = Retry(grace_s=0.01)
-    task = asyncio.create_task(reserved_call(slow, budget, 0.4, "extractor:1:y:0", quick))
-    await started.wait()
-    task.cancel()
-    with pytest.raises(asyncio.CancelledError):
-        await task
-    assert budget.reserved_usd == 0.0
-    assert budget.spent_usd == pytest.approx(0.8)
 
 
 def reply(payload: Json, content: object, tokens: tuple[int, int]) -> httpx2.Response:

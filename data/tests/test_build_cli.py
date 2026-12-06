@@ -11,11 +11,10 @@ from ripple_contracts.enums import IvSource, SourceTier
 from ripple_contracts.errors import ExternalSourceError
 from ripple_contracts.models import Bar, Document, ImpliedVol
 from ripple_contracts.settings import Settings
-from ripple_data import cli, open_filing_source, open_kb
+from ripple_data import cli, open_kb
 from ripple_data.build import SEED_DIR, run_build
 from ripple_data.doc_ids import make_document
 from ripple_data.errors import DataError
-from ripple_data.factory import open_sqlite_kb
 from ripple_data.killtest import runner as killtest_runner
 from ripple_data.killtest.forward_runner import NOT_FROZEN, NOT_STARTED
 from ripple_data.killtest.forward_store import FORWARD_FILE
@@ -30,6 +29,7 @@ from ripple_data.seeding.files import EDGES_FILE, SeedFiles
 from ripple_testing.data import synthetic_closes
 
 runner = CliRunner()
+ENTITIES = len(SeedFiles(SEED_DIR).entities())
 
 
 class FakeSource:
@@ -78,7 +78,7 @@ def built(tmp_path_factory: pytest.TempPathFactory) -> Settings:
     root = tmp_path_factory.mktemp("built")
     settings = Settings(db_path=root / "ripple.db", docs_dir=root / "docs")
     summary = run_build(settings, source=FakeSource(), refresh=False)
-    assert summary.market_states == 42
+    assert summary.market_states == ENTITIES
     return settings
 
 
@@ -89,7 +89,7 @@ def test_build_writes_states_reactions_and_caches_prices(built: Settings) -> Non
     assert again.bars_written == 0
     assert again.seed.edges == 0
     offline = run_build(built, source=None, refresh=False)
-    assert offline.market_states == 42
+    assert offline.market_states == ENTITIES
     kb = open_kb(built)
     states = kb.market_state(["nvda", "tsmc"])
     assert all(s.mcap_usd == 1e9 for s in states)
@@ -176,9 +176,9 @@ def test_cli_commands(settings: Settings, tmp_path: Path, monkeypatch: pytest.Mo
     assert runner.invoke(cli.app, ["verify-seed"]).exit_code == 0
     result = runner.invoke(cli.app, ["build"])
     assert result.exit_code == 0, result.output
-    assert "market states: 42" in result.output
+    assert f"market states: {ENTITIES}" in result.output
     stats = runner.invoke(cli.app, ["stats"])
-    assert "entities: 42" in stats.output
+    assert f"entities: {ENTITIES}" in stats.output
     assert "current_edges_by_basis" in stats.output
     killtest = runner.invoke(cli.app, ["killtest"])
     assert killtest.exit_code == 0
@@ -190,16 +190,12 @@ def test_cli_commands(settings: Settings, tmp_path: Path, monkeypatch: pytest.Mo
     monkeypatch.setattr(cli, "YFinanceSource", lambda: FakeSource(fail=True))
     failed = runner.invoke(cli.app, ["build", "--refresh-prices"])
     assert failed.exit_code == 1
-
-
-def test_cli_verify_seed_reports_problems(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     broken = tmp_path / "seed"
     shutil.copytree(SEED_DIR, broken)
     edges = broken / EDGES_FILE
     edges.write_text(edges.read_text("utf-8").replace("Taiwan Semiconductor", "Nobody"), "utf-8")
     monkeypatch.setattr(cli, "SEED_DIR", broken)
-    result = runner.invoke(cli.app, ["verify-seed"])
-    assert result.exit_code == 1
+    assert runner.invoke(cli.app, ["verify-seed"]).exit_code == 1
 
 
 class FakeEdgar:
@@ -234,15 +230,7 @@ def test_cli_snapshot_seed(
     monkeypatch.setattr(cli, "open_edgar", lambda s: FakeEdgar(SeedFiles(copy)))
     result = runner.invoke(cli.app, ["snapshot-seed"])
     assert result.exit_code == 0, result.output
-    assert "snapshotted 85 documents" in result.output
-
-
-def test_factories_open_the_configured_kb(settings: Settings) -> None:
-    kb = open_sqlite_kb(settings)
-    assert kb.event_store.reactions is not None
-    kb.close()
-    source = open_filing_source(settings)
-    assert hasattr(source, "fetch")
+    assert f"snapshotted {len(SeedFiles(copy).documents())} documents" in result.output
 
 
 def test_failed_holdout_run_releases_its_reservation(

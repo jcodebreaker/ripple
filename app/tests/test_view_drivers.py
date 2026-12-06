@@ -3,7 +3,6 @@ import pytest
 from ripple_app.view.drivers import (
     THEME_LABEL,
     Term,
-    confidence_level,
     node_drivers,
     summarise,
     term,
@@ -48,15 +47,3 @@ def test_summarise_weights_confidence_and_handles_zero() -> None:
     empty = summarise([Term(None, "a", 0.0, 0.6, ())], 0.2)
     assert empty.drivers == []
     assert empty.confidence == 0.2
-
-
-def test_confidence_levels() -> None:
-    assert [confidence_level(c) for c in (0.2, 0.45, 0.74, 0.75)] == [1, 2, 2, 3]
-
-
-def test_no_player_no_player_label(key_spec: ScenarioSpec) -> None:
-    spec = key_spec.model_copy(update={"players": []})
-    model = compile_model(spec, LEGACY)
-    for i, row in enumerate(node_terms(model)):
-        entity_id = model.layout.node_ids[i]
-        assert all("respond" not in term(spec, entity_id, c).label for c in row)

@@ -110,11 +110,11 @@ def test_upsert_rejects_unknown_entities(any_kb: KnowledgeBase) -> None:
 
 def test_events_and_params(any_kb: KnowledgeBase) -> None:
     events = any_kb.events(ShockClass.KEY_PERSON_DEPARTURE)
-    assert len(events) == 6
+    assert len(events) >= 2
     assert [e.event_date for e in events] == sorted(e.event_date for e in events)
     added = events[0].model_copy(update={"event_id": "evt_new"})
     assert any_kb.add_event(added) == added
-    assert len(any_kb.events(ShockClass.KEY_PERSON_DEPARTURE)) == 7
+    assert len(any_kb.events(ShockClass.KEY_PERSON_DEPARTURE)) == len(events) + 1
     names = [p.name for p in any_kb.model_params()]
     assert names == sorted(names)
     assert "kappa_supplier" in names

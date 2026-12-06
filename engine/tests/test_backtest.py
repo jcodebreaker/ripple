@@ -1,3 +1,4 @@
+from collections.abc import Callable
 from dataclasses import replace
 
 import numpy as np
@@ -17,7 +18,6 @@ from ripple_engine.backtest import (
 )
 from ripple_engine.errors import InvalidSpecError
 from ripple_engine.kernels import pass_through
-from ripple_engine.kernels.hub_reaction import observed_move
 from ripple_engine.kernels.sector import sector_exposure
 from ripple_engine.params.draws import Draws
 from ripple_engine.params.registry import LEGACY, SignRule
@@ -98,10 +98,6 @@ def test_evaluate_is_the_products_sector_and_link_moves(key_spec: ScenarioSpec) 
     assert np.array_equal(found, (betas * shock.f1[:, None] + shock.g)[:, rows])
 
 
-def test_the_observed_move_is_the_impulse_on_every_row() -> None:
-    assert np.array_equal(observed_move(-2.5, 3), np.full(3, -2.5))
-
-
 def test_one_hop_from_input_and_same_signs_scale_by_the_sign_prior() -> None:
     same = _values(_arm("same", 1, ("links",)))
     given = _values(_arm("from_input", 1, ("links",)))
@@ -145,44 +141,33 @@ def test_a_relabelling_reads_each_row_at_its_preimage() -> None:
     assert np.array_equal(shared, found)
 
 
-def test_an_arm_needs_a_channel_and_a_registered_link_kind() -> None:
-    with pytest.raises(InvalidSpecError, match="channel"):
-        compile_scenario(_scenario(), _arm(channels=()))
+def test_bad_arms_scenarios_points_and_relabellings_are_refused() -> None:
+    compiled = compile_scenario(_scenario(), _arm())
     kinds = tuple(k for k in _arm().registry.link_kinds if k.id != RIVAL)
     narrow = Arm(registry=Registry(link_kinds=kinds, templates={}, hops=2), channels=BOTH)
-    with pytest.raises(InvalidSpecError, match="rival"):
-        compile_scenario(_scenario(), narrow)
-
-
-def test_a_scenario_needs_one_beta_per_known_name() -> None:
-    with pytest.raises(InvalidSpecError, match="beta"):
-        compile_scenario(replace(_scenario(), beta_sector=BETA[:2]), _arm())
-    with pytest.raises(InvalidSpecError, match="not in the scenario"):
-        compile_scenario(replace(_scenario(), names=("a", "b", "z")), _arm())
-
-
-def test_points_need_every_kappa_matching_rows_and_phi_for_the_sector() -> None:
-    compiled = compile_scenario(_scenario(), _arm())
-    with pytest.raises(InvalidSpecError, match="no values"):
-        compiled.evaluate(replace(_points(), kappas={"kappa_supplier": np.ones(1)}))
-    with pytest.raises(InvalidSpecError, match="same number of rows"):
-        compiled.evaluate(replace(_points(2), phi=np.ones(3)))
-    with pytest.raises(InvalidSpecError, match="needs phi"):
-        compiled.evaluate(_points(phi=None))
+    moved = compiled.relabel([{"h": "a", "a": "h"}])
+    refused: list[tuple[Callable[[], object], str]] = [
+        (lambda: compile_scenario(_scenario(), _arm(channels=())), "channel"),
+        (lambda: compile_scenario(_scenario(), narrow), "rival"),
+        (lambda: compile_scenario(replace(_scenario(), beta_sector=BETA[:2]), _arm()), "beta"),
+        (
+            lambda: compile_scenario(replace(_scenario(), names=("a", "b", "z")), _arm()),
+            "not in the scenario",
+        ),
+        (
+            lambda: compiled.evaluate(replace(_points(), kappas={"kappa_supplier": np.ones(1)})),
+            "no values",
+        ),
+        (lambda: compiled.evaluate(replace(_points(2), phi=np.ones(3))), "same number of rows"),
+        (lambda: compiled.evaluate(_points(phi=None)), "needs phi"),
+        (lambda: compiled.relabel([{"a": "b"}]), "one to one"),
+        (lambda: compiled.relabel([{"a": "z"}]), "not in the scenario"),
+        (lambda: compiled.evaluate(_points(), moved), "hub"),
+        (lambda: compiled.evaluate(_points(2), np.tile(compiled.relabel([{}]), (3, 1))), "rows"),
+        (lambda: compiled.evaluate(_points(), np.zeros((1, 4), dtype=np.int64)), "permutation"),
+    ]
+    for call, problem in refused:
+        with pytest.raises(InvalidSpecError, match=problem):
+            call()
     links = compile_scenario(_scenario(), _arm(channels=("links",)))
     assert links.evaluate(_points(phi=None)).shape == (1, 3)
-
-
-def test_a_relabelling_must_be_one_to_one_and_keep_the_hub() -> None:
-    compiled = compile_scenario(_scenario(), _arm())
-    with pytest.raises(InvalidSpecError, match="one to one"):
-        compiled.relabel([{"a": "b"}])
-    with pytest.raises(InvalidSpecError, match="not in the scenario"):
-        compiled.relabel([{"a": "z"}])
-    moved = compiled.relabel([{"h": "a", "a": "h"}])
-    with pytest.raises(InvalidSpecError, match="hub"):
-        compiled.evaluate(_points(), moved)
-    with pytest.raises(InvalidSpecError, match="rows"):
-        compiled.evaluate(_points(2), np.tile(compiled.relabel([{}]), (3, 1)))
-    with pytest.raises(InvalidSpecError, match="permutation"):
-        compiled.evaluate(_points(), np.zeros((1, 4), dtype=np.int64))

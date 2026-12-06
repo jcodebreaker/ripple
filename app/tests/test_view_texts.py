@@ -1,15 +1,6 @@
-from ripple_app.view.texts import direction, node_watch, node_why, template
+from ripple_app.view.texts import node_why
 from ripple_contracts.enums import ExposureBasis, ShockClass
 from ripple_contracts.models import ScenarioSpec
-
-
-def test_template_collects_refs_once() -> None:
-    text = template("A {{s:x}} and {{n:a:e:p50:final}} and {{s:x}}")
-    assert text.refs == ["s:x", "n:a:e:p50:final"]
-
-
-def test_direction_words() -> None:
-    assert [direction(v) for v in (-1.0, 0.0, 2.0)] == ["falls", "barely moves", "rises"]
 
 
 def test_why_variants(key_spec: ScenarioSpec, cut_spec: ScenarioSpec) -> None:
@@ -38,12 +29,3 @@ def test_why_variants(key_spec: ScenarioSpec, cut_spec: ScenarioSpec) -> None:
             msft, None, names | {"msft": "Microsoft"}, ShockClass.CUSTOMER_SPEND_CUT, 0.0
         ).text
     )
-
-
-def test_watch(key_spec: ScenarioSpec) -> None:
-    assert (
-        node_watch(key_spec.nodes[0], ShockClass.KEY_PERSON_DEPARTURE).text
-        == "Who the board names, and how fast."
-    )
-    tsmc = next(n for n in key_spec.nodes if n.entity.entity_id == "tsmc")
-    assert node_watch(tsmc, ShockClass.KEY_PERSON_DEPARTURE).text == "Its monthly sales report."

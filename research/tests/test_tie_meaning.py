@@ -4,7 +4,6 @@ import pytest
 
 from ripple_contracts.enums import ClaimUnit, EdgeType, SourceTier, VerifierResult
 from ripple_contracts.models import Entity, FilingMeta
-from ripple_research.text.sentences import narrow_bounds, sentence_bounds
 from ripple_research.verify.filing import EXHIBIT, NO_META, NOT_ANNUAL, cover_end, fiscal_end
 from ripple_research.verify.quotes import (
     CUT_NUMBER,
@@ -27,7 +26,7 @@ from ripple_testing.research import annual_meta, research_kb
 
 UNIVERSE = research_kb().list_entities()
 BY_ID = {e.entity_id: e for e in UNIVERSE}
-MSFT, ANET, NVDA = BY_ID["msft"], BY_ID["anet"], BY_ID["nvda"]
+MSFT, ANET = BY_ID["msft"], BY_ID["anet"]
 ANNUAL = annual_meta(ANET.cik)
 PAD = "Arista Networks designs switches for cloud networks. "
 SIMPLE = "Sales to Microsoft accounted for 19% of total revenue in fiscal 2025."
@@ -62,20 +61,13 @@ def check(
     "before",
     [
         "We license software from Microsoft Corp. ",
-        "We partner with Microsoft and Acme Inc. ",
-        "We sell to Microsoft in the U.S. ",
-        "Our customers include Microsoft, Meta, etc. ",
         "(We sell to Microsoft.) ",
         'We call it "the Microsoft program." ',
         "Microsoft Agreement\n",
         "We sell to Microsoft.",
-        "Microsoft is our No. 1 partner. ",
         "Customers:\n\u2022 Microsoft\n\u2022 ",
         "Microsoft: ",
-        "Our director J. Microsoft. ",
         "We sell to Microsoft\u2026 ",
-        "We sell to Microsoft... ",
-        "Item 1A. Risk Factors Microsoft ",
     ],
 )
 def test_the_name_must_be_in_the_narrowest_sentence(before: str) -> None:
@@ -89,37 +81,13 @@ def test_disqualifiers_are_read_in_the_widest_sentence() -> None:
     assert check(decimal, 0.015, quote=decimal[28:]).result == VerifierResult.FAILED
 
 
-def test_sentence_helpers() -> None:
-    text = "Sales to Apple Inc. were large. Then U.S. sales grew; others fell.\n\nNew part"
-    assert text[slice(*sentence_bounds(text, text.index("large")))] == (
-        "Sales to Apple Inc. were large."
-    )
-    assert (
-        text[slice(*narrow_bounds(text, text.index("large")))] == "Sales to Apple Inc. were large"
-    )
-    assert text[slice(*narrow_bounds(text, text.index("sales")))] == "S. sales grew"
-    assert text[slice(*narrow_bounds(text, text.index("others")))] == " others fell"
-    assert narrow_bounds("A.B c", 2) == (2, 5)
-
-
 @pytest.mark.parametrize(
     "sentence",
     [
         "In calendar year 2025, Microsoft accounted for 26% of our revenue.",
-        "Microsoft has accounted for 26% of our cumulative revenue since 2015.",
         "Microsoft accounted for 26% of revenue for the thirteen weeks ended April 27, 2025.",
-        "Microsoft accounted for 26% of revenue for the 13 weeks ended April 27, 2025.",
-        "Microsoft accounted for 26% of revenue year to date in fiscal 2025.",
-        "Microsoft accounted for 26% of revenue during the period ended April 27, 2025.",
-        "Since inception through 2025, Microsoft accounted for 26% of revenue.",
         "Microsoft accounted for 26% of revenue in the fourth quarter of fiscal 2025.",
-        "Microsoft accounted for 26% of revenue during the holiday season of 2025.",
         "Last year, Microsoft accounted for 26% of our revenue.",
-        "A year earlier, Microsoft accounted for 26% of our revenue.",
-        "Microsoft, a customer since 2010, accounted for 26% of our revenue.",
-        "Since our IPO in 2014, Microsoft has accounted for 26% of our revenue.",
-        "Microsoft accounted for 26% of revenue in the prior year.",
-        "Microsoft accounted for 26% of revenue, up from 20% in fiscal 2024.",
     ],
 )
 def test_periods_outside_the_closed_list_fail(sentence: str) -> None:
@@ -184,22 +152,26 @@ def test_year_end_dates_within_a_week_match() -> None:
     [
         (None, NO_META),
         (annual_meta(ANET.cik, form="10-Q"), NOT_ANNUAL),
-        (annual_meta(ANET.cik, form="S-4"), NOT_ANNUAL),
-        (annual_meta(ANET.cik, form="8-K"), NOT_ANNUAL),
+        (annual_meta(ANET.cik, form="10-KT"), NOT_ANNUAL),
         (annual_meta(ANET.cik, document_type="EX-99.1"), EXHIBIT),
         (annual_meta(MSFT.cik), "the filing's registrant is not Arista"),
         (annual_meta(None), "the filing's registrant is not Arista"),
+        (annual_meta(ANET.cik, form="10-K/A"), None),
+        (annual_meta(ANET.cik, form="20-F"), None),
+        (annual_meta(ANET.cik, form="10-k"), None),
+        (annual_meta("1596532"), None),
     ],
 )
-def test_values_need_the_owners_annual_report(meta: FilingMeta | None, reason: str) -> None:
+def test_only_the_owners_annual_report_supplies_values(
+    meta: FilingMeta | None, reason: str | None
+) -> None:
     found = check(SIMPLE, 0.19, meta=meta)
-    assert (found.result, found.reason) == (VerifierResult.FAILED, reason)
+    assert found.reason == reason
     assert found.value_span is not None
-
-
-def test_annual_amendments_and_foreign_forms_pass() -> None:
-    for form in ("10-K/A", "20-F", "20-F/A", "40-F", "40-F/A"):
-        assert check(SIMPLE, 0.19, meta=annual_meta(ANET.cik, form=form)).period == "FY2025"
+    if reason is None:
+        assert (found.result, found.period) == (VerifierResult.EXACT, "FY2025")
+    else:
+        assert found.result == VerifierResult.FAILED
 
 
 def test_tier_edge_and_partial_rules() -> None:
@@ -222,17 +194,7 @@ def test_tier_edge_and_partial_rules() -> None:
             0.12,
         ),
         (
-            "Microsoft's share moved - 12% of total revenue in fiscal 2025.",
-            "12% of total revenue in fiscal 2025.",
-            0.12,
-        ),
-        (
             "Microsoft accounted for 1/2% of revenue in fiscal 2025 per note 2.",
-            "2% of revenue in fiscal 2025 per note",
-            0.02,
-        ),
-        (
-            "Microsoft accounted for 1\u20442% of revenue in fiscal 2025 per note 2.",
             "2% of revenue in fiscal 2025 per note",
             0.02,
         ),

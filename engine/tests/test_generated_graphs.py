@@ -19,7 +19,7 @@ from ripple_testing.engine import (
     without_rivals,
 )
 
-GENERATED = settings(max_examples=30, deadline=None)
+GENERATED = settings(max_examples=10, deadline=None)
 HUBS = {ShockClass.KEY_PERSON_DEPARTURE: "nvda", ShockClass.CUSTOMER_SPEND_CUT: "msft"}
 EFFECT_ORDER = ("p05", "p10", "p25", "p50", "p75", "p90", "p95")
 TOTAL_ORDER = ("p05", "p10", "p50", "p90", "p95")

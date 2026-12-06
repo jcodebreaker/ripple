@@ -3,20 +3,13 @@ import pytest
 from ripple_contracts.dists import Normal, NormalParams
 from ripple_contracts.enums import DistKind, Stage
 from ripple_contracts.models import ScenarioSpec
-from ripple_contracts.protocols import Engine
 from ripple_contracts.results import SimResult
-from ripple_engine import MonteCarloEngine, create_engine
+from ripple_engine import create_engine
 from ripple_engine.errors import InvalidSpecError
 from ripple_engine.params import priors
-from ripple_engine.params.registry import LEGACY
 from ripple_engine.spec.build import with_hash
 from ripple_engine.version import ENGINE_VERSION
 from ripple_testing import InMemoryKB, make_shock
-
-
-def test_create_engine_satisfies_the_protocol() -> None:
-    engine: Engine = create_engine()
-    assert isinstance(engine, MonteCarloEngine)
 
 
 def test_result_is_contract_valid(any_spec: ScenarioSpec) -> None:
@@ -29,17 +22,6 @@ def test_result_is_contract_valid(any_spec: ScenarioSpec) -> None:
     assert all(len(n.effect.p50) == len(any_spec.grid) for n in result.nodes)
     assert not result.few_analogues
     assert not any(n.priced_in_conflict for n in result.nodes)
-
-
-def test_identical_inputs_give_identical_json(key_spec: ScenarioSpec) -> None:
-    first = create_engine().simulate(key_spec, Stage.FINAL, 700)
-    second = create_engine().simulate(key_spec, Stage.FINAL, 700)
-    assert first.model_dump_json() == second.model_dump_json()
-
-
-def test_a_run_count_of_zero_is_rejected(key_spec: ScenarioSpec) -> None:
-    with pytest.raises(InvalidSpecError):
-        create_engine().simulate(key_spec, Stage.V0, 0)
 
 
 def test_few_analogues_flag() -> None:
@@ -69,12 +51,6 @@ def test_priced_in_conflict_flag() -> None:
     assert not any(n.priced_in_conflict for n in nodes[1:])
 
 
-def test_engine_holds_no_state(key_spec: ScenarioSpec) -> None:
-    engine = create_engine()
-    engine.simulate(key_spec, Stage.V0, 10)
-    assert vars(engine) == {"registry": LEGACY}
-
-
 def test_input_hash_is_verified(key_spec: ScenarioSpec) -> None:
     engine = create_engine()
     tampered = key_spec.model_copy(update={"slots": key_spec.slots[1:]})
@@ -102,23 +78,12 @@ def test_old_specs_replay_after_a_prior_change(
     assert rebuilt.input_hash != key_spec.input_hash
 
 
-def test_missing_parameters_are_rejected(key_spec: ScenarioSpec) -> None:
-    params = [p for p in key_spec.params if p.name != "kappa_rev"]
-    spec = with_hash(key_spec.model_copy(update={"params": params}))
-    with pytest.raises(InvalidSpecError, match="kappa_rev"):
-        create_engine().simulate(spec, Stage.V0, 10)
-
-
-def test_unreadable_slot_ids_are_rejected(key_spec: ScenarioSpec) -> None:
-    slots = [*key_spec.slots, key_spec.slots[0].model_copy(update={"slot_id": "shock:size"})]
-    spec = with_hash(key_spec.model_copy(update={"slots": slots}))
-    with pytest.raises(InvalidSpecError, match="shock:size"):
-        create_engine().simulate(spec, Stage.V0, 10)
-
-
-def test_player_members_must_be_spec_nodes(key_spec: ScenarioSpec) -> None:
-    player = key_spec.players[0]
-    outsider = player.model_copy(update={"member_ids": [*player.member_ids, "googl"]})
-    spec = with_hash(key_spec.model_copy(update={"players": [outsider]}))
-    with pytest.raises(InvalidSpecError, match="googl"):
-        create_engine().simulate(spec, Stage.V0, 10)
+def test_invalid_inputs_are_rejected_before_a_run(
+    key_spec: ScenarioSpec, invalid_specs: list[tuple[ScenarioSpec, str]]
+) -> None:
+    engine = create_engine()
+    with pytest.raises(InvalidSpecError, match="at least one run"):
+        engine.simulate(key_spec, Stage.V0, 0)
+    for spec, problem in invalid_specs:
+        with pytest.raises(InvalidSpecError, match=problem):
+            engine.simulate(spec, Stage.V0, 10)

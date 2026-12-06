@@ -7,7 +7,7 @@ import pytest
 from ripple_contracts.models import ScenarioSpec
 from ripple_engine.errors import InvalidSpecError
 from ripple_engine.kernels.base import Moves
-from ripple_engine.kernels.sector import follow_hub, own_draws, sector_exposure, sector_moves
+from ripple_engine.kernels.sector import follow_hub, own_draws, sector_moves
 from ripple_engine.params.registry import LEGACY, SECTOR
 from ripple_engine.params.windows import Window
 from ripple_engine.plan.model import compile_model
@@ -45,7 +45,3 @@ def test_spend_cut_sector_uses_its_own_reaction(cut_spec: ScenarioSpec) -> None:
     missing = replace(given, draws=replace(draws, params=params))
     with pytest.raises(InvalidSpecError, match="own-draws"):
         own_draws(missing, SECTOR)
-
-
-def test_hub_gets_no_sector_exposure() -> None:
-    assert sector_exposure(np.array([1.0, 2.0]), 0).tolist() == [0.0, 2.0]

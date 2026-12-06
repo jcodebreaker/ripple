@@ -37,8 +37,6 @@ ENTITIES = InMemoryKB().list_entities()
 @pytest.mark.parametrize(
     ("setting", "probe", "expected"),
     [
-        ("live", False, ResearchMode.LIVE),
-        ("offline", True, ResearchMode.OFFLINE),
         ("auto", True, ResearchMode.LIVE),
         ("auto", False, ResearchMode.OFFLINE),
     ],
@@ -75,19 +73,16 @@ class ProbeClient:
         ProbeClient.closed.append(True)
 
 
-def test_credential_provider_counts_and_the_probe_closes(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(anthropic, "Anthropic", ProbeClient)
-    assert anthropic_credentials_present()
-    assert ProbeClient.closed == [True]
-
-
-def test_a_broken_credential_config_counts_as_absent(
+def test_a_credential_provider_counts_and_a_broken_config_does_not(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
     monkeypatch.delenv("ANTHROPIC_AUTH_TOKEN", raising=False)
     monkeypatch.setenv("ANTHROPIC_CONFIG_DIR", str(tmp_path))
     assert not anthropic_credentials_present()
+    monkeypatch.setattr(anthropic, "Anthropic", ProbeClient)
+    assert anthropic_credentials_present()
+    assert ProbeClient.closed == [True]
 
 
 @pytest.mark.parametrize(

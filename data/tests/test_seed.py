@@ -6,24 +6,16 @@ from pathlib import Path
 
 import pytest
 
-from ripple_contracts.enums import (
-    Calendar,
-    EdgeType,
-    ExposureBasis,
-    LagClass,
-    ShockClass,
-    SlotKind,
-)
+from ripple_contracts.enums import ExposureBasis, ShockClass
 from ripple_contracts.errors import ValidationFailed
 from ripple_contracts.evidence import find_span, normalise
 from ripple_contracts.models import Document
-from ripple_contracts.refs import EdgeId
 from ripple_data.build import SEED_DIR
 from ripple_data.doc_ids import make_document
 from ripple_data.errors import SeedInvalidError
 from ripple_data.kb.store import SqliteKB
 from ripple_data.seeding.files import EDGES_FILE, EVENTS_FILE, SeedFiles
-from ripple_data.seeding.load import lag_class_for, load_seed, slot_id_for
+from ripple_data.seeding.load import load_seed
 from ripple_data.seeding.numbers import percent_fractions, quote_supports
 from ripple_data.seeding.snapshot import snapshot_seed, trim
 from ripple_data.seeding.verify import verify_seed
@@ -41,10 +33,13 @@ def committed() -> SeedFiles:
 def test_committed_seed_verifies(committed: SeedFiles) -> None:
     report = verify_seed(committed)
     assert report.problems == []
-    assert report.counts["entities"] == 42
+    assert report.counts["entities"] >= 42
     assert 130 <= report.counts["edges"] <= 170
     assert report.counts["events"] >= 27
     assert report.ok
+    assert any("column mapping" in p for p in report.pending)
+    assert any("not named in the quote" in p for p in report.pending)
+    assert not any("aapl>amkr" in p for p in report.pending)
 
 
 def test_every_edge_quote_sits_in_its_snapshot(committed: SeedFiles) -> None:
@@ -190,25 +185,17 @@ def test_numbers_and_normalisation() -> None:
     assert find_span(f"Alpha  {APOS}beta{APOS}\n gamma", "'BETA' gamma") == (7, 20)
 
 
-def test_claim_ids_and_lag_classes() -> None:
-    supplier, rival = EdgeId("a", "b", EdgeType.SUPPLIER), EdgeId("a", "b", EdgeType.RIVAL)
-    assert slot_id_for(supplier, SlotKind.EDGE_EXPOSURE) == "edge:a>b:supplier:exposure"
-    assert slot_id_for(rival, SlotKind.EDGE_SIGN) == "edge:a>b:rival:sign"
-    assert lag_class_for(ExposureBasis.CLASS_PRIOR, Calendar.US) == LagClass.DRIFT
-    assert lag_class_for(ExposureBasis.DISCLOSED, Calendar.US) == LagClass.IMMEDIATE
-    assert lag_class_for(ExposureBasis.DISCLOSED, Calendar.TW) == LagClass.NEXT_SESSION
-
-
 def test_loader_builds_the_graph_and_is_idempotent(tmp_path: Path, committed: SeedFiles) -> None:
     kb = SqliteKB(tmp_path / "kb.db", tmp_path / "docs")
     first = load_seed(kb, committed)
-    assert first.entities == 42
+    assert first.entities == len(committed.entities()) >= 42
     assert first.edges == len(committed.edges())
     second = load_seed(kb, committed)
     assert second.edges == 0
     ids = [e.entity_id for e in kb.list_entities()]
     current = kb.edges_between(ids)
     assert 130 <= len(current) <= 170
+    assert len({e.edge_id for e in current}) == len(current)
     for edge in current[:20]:
         for evidence in kb.evidence(edge.evidence_ids):
             text = kb.document_text(evidence.claim.doc_id)

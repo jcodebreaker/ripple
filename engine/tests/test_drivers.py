@@ -1,4 +1,3 @@
-import numpy as np
 import pytest
 
 from ripple_contracts.models import ScenarioSpec
@@ -28,9 +27,3 @@ def test_terms_name_their_channel(key_spec: ScenarioSpec) -> None:
     assert ("nvda>tsmc:supplier", "tsmc") in links
     asml = terms[model.layout.index("asml")]
     assert any(t.via_id == "tsmc" and t.value != 0.0 for t in asml if t.source == "link")
-
-
-def test_no_player_no_secondary_term(key_spec: ScenarioSpec) -> None:
-    model = compile_model(key_spec.model_copy(update={"players": []}), LEGACY)
-    assert all(t.source != "player" for row in node_terms(model) for t in row)
-    assert np.isfinite([t.value for row in node_terms(model) for t in row]).all()

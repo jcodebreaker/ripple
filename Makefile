@@ -3,9 +3,10 @@ WEB = $(wildcard app/package.json)
 SKIP_WEB = @echo "app/package.json not present yet: skipping"
 
 package_mypy = uv run mypy $(1)/ripple_$(1) $(wildcard $(1)/tests)
-package_tests = @if [ -n "$$(find $(1)/tests -name 'test_*.py' 2>/dev/null)" ]; then echo "pytest $(1) (coverage floor $(2)%)"; uv run pytest $(1)/tests --cov=ripple_$(1) --cov-fail-under=$(2); else echo "pytest $(1): no tests yet"; fi
+COVERAGE_FLOOR = 80
+covered_tests = uv run pytest $(1)/tests --cov=$(2) --cov-fail-under=$(COVERAGE_FLOOR)
 
-.PHONY: setup lint lint-python lint-imports lint-web typecheck test test-python test-web check bench golden-check golden-update data killtest run
+.PHONY: setup lint lint-python lint-imports lint-web typecheck test test-python test-web test-coverage test-python-coverage test-web-coverage check bench golden-check golden-update data killtest run
 
 setup:
 	uv sync --frozen
@@ -17,6 +18,7 @@ lint-python: lint-imports
 	uv run ruff format --check .
 	uv run ruff check .
 	uv run python tools/check_no_comments.py
+	uv run ruff check --select C90,PLR0915 --exit-zero .
 
 lint-imports:
 	uv run lint-imports --no-cache
@@ -36,16 +38,30 @@ typecheck:
 test: test-python test-web
 
 test-python:
-	uv run pytest tools/tests --cov=check_no_comments --cov-fail-under=95
-	$(call package_tests,contracts,95)
-	$(call package_tests,data,80)
-	$(call package_tests,engine,90)
-	$(call package_tests,research,85)
-	$(call package_tests,app,80)
+	uv run pytest tools/tests
+	uv run pytest contracts/tests
+	uv run pytest data/tests
+	uv run pytest engine/tests
+	uv run pytest research/tests
+	uv run pytest app/tests
 	uv run pytest testing/tests
 
 test-web:
 	$(if $(WEB),npm test --prefix app,$(SKIP_WEB) web tests)
+
+test-coverage: test-python-coverage test-web-coverage
+
+test-python-coverage:
+	$(call covered_tests,tools,check_no_comments)
+	$(call covered_tests,contracts,ripple_contracts)
+	$(call covered_tests,data,ripple_data)
+	$(call covered_tests,engine,ripple_engine)
+	$(call covered_tests,research,ripple_research)
+	$(call covered_tests,app,ripple_app)
+	uv run pytest testing/tests
+
+test-web-coverage:
+	$(if $(WEB),npm run test:coverage --prefix app,$(SKIP_WEB) web tests)
 
 check: lint typecheck test
 

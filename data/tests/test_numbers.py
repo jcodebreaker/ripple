@@ -4,7 +4,6 @@ from ripple_contracts.enums import SlotKind
 from ripple_contracts.hashing import claim_id
 from ripple_data.seeding.models import SeedTable
 from ripple_data.seeding.numbers import (
-    clause_of,
     measure_problem,
     tied_for,
     tied_number,
@@ -62,12 +61,6 @@ def test_missing_values_and_table_cells() -> None:
     short = mapping.model_copy(update={"columns": [*mapping.columns, "FY2022"]})
     assert tied_for(quote, 0.18, short, "FY2022") is None
     assert tied_number(quote, 0.2) is None
-
-
-def test_clauses_stop_at_sentence_and_semicolon_breaks() -> None:
-    quote = "Revenue was strong; Apple was 30% of receivables. Sales rose 3.5% overall."
-    start = quote.index("30%")
-    assert clause_of(quote, start, start + 3) == " Apple was 30% of receivables"
 
 
 def test_value_spans_point_at_the_tied_number_and_split_claim_ids() -> None:

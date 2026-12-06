@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  layoutNetwork, pickNodes, radiusFor, largestRadius, boxOf, nameWidth, labelWidth, BOUNDS, R_MIN, R_MAX, CENTER, VALUE_W,
+  layoutNetwork, pickNodes, largestRadius, boxOf, nameWidth, labelWidth, BOUNDS, R_MIN, R_MAX, CENTER, VALUE_W,
 } from '../../web/js/layout.js';
 import { finalSnapshot } from './fixture.js';
 
@@ -74,14 +74,7 @@ const nearestFirstRing = (pos, nodes, id) => {
   return firsts.map((f) => f[0]);
 };
 
-test('radius is clamped', () => {
-  assert.equal(radiusFor(0, 10), R_MIN);
-  assert.equal(radiusFor(10, 10), R_MAX);
-  assert.equal(radiusFor(1e30, 10), R_MAX);
-  assert.ok(radiusFor(2, 10) > R_MIN);
-});
-
-test('13 nodes from the fixture: no overlap, hub centred, children nearest their parent', () => {
+test('the fixture and a crowded 25-node network: no overlap, hub centred, children near their parent', () => {
   const nodes = finalSnapshot().nodes;
   const pos = layoutNetwork(nodes);
   assert.equal(pos.size, 13);
@@ -91,17 +84,16 @@ test('13 nodes from the fixture: no overlap, hub centred, children nearest their
   for (const n of nodes.filter((x) => x.hop === 2)) {
     assert.equal(nearestFirstRing(pos, nodes, n.entity_id)[0], n.via_id, n.entity_id);
   }
-});
-
-test('25 nodes: no overlap and children close to their parent', () => {
-  const nodes = synthetic(25);
-  const pos = layoutNetwork(nodes);
-  assert.equal(pos.size, 25);
-  assert.deepEqual(overlaps(pos), []);
-  assert.deepEqual(labelClashes(pos), []);
-  for (const n of nodes.filter((x) => x.hop === 2)) {
-    assert.ok(nearestFirstRing(pos, nodes, n.entity_id).slice(0, 3).includes(n.via_id), n.entity_id);
+  const crowd = synthetic(25);
+  const crowded = layoutNetwork(crowd);
+  assert.equal(crowded.size, 25);
+  assert.deepEqual(overlaps(crowded), []);
+  for (const n of crowd.filter((x) => x.hop === 2)) {
+    assert.ok(nearestFirstRing(crowded, crowd, n.entity_id).slice(0, 3).includes(n.via_id), n.entity_id);
   }
+  assert.equal(largestRadius(13), R_MAX);
+  assert.ok(largestRadius(25) < R_MAX);
+  assert.equal(largestRadius(10000), R_MIN);
 });
 
 test('labels never clash from 2 to 25 nodes', () => {
@@ -115,13 +107,6 @@ test('labels never clash from 2 to 25 nodes', () => {
     const count = 13 + (k % 13);
     assert.deepEqual(labelClashes(layoutNetwork(randomTree(count, next))), [], `random ${k} with ${count} nodes`);
   }
-});
-
-test('crowded networks draw smaller circles', () => {
-  assert.equal(largestRadius(13), R_MAX);
-  assert.ok(largestRadius(25) < R_MAX);
-  assert.equal(largestRadius(10000), R_MIN);
-  assert.equal(radiusFor(10, 10, 20), 20);
 });
 
 const MEASURED = {
@@ -165,17 +150,14 @@ test('label widths cover the measured text', () => {
   assert.equal(nameWidth(null), 0);
 });
 
-test('real names never overlap on random trees of 8 to 15 nodes', () => {
+test('real names never overlap on the fixture or on random trees of 8 to 15 nodes', () => {
   const next = seeded(12345);
   for (let k = 0; k < 400; k++) {
     const nodes = namedTree(next);
     assert.equal(textClashes(nodes, layoutNetwork(nodes)), 0, `tree ${k}`);
   }
-});
-
-test('the fixture run lays out its real names without overlap', () => {
-  const nodes = finalSnapshot().nodes;
-  assert.equal(textClashes(nodes, layoutNetwork(nodes)), 0);
+  const fixture = finalSnapshot().nodes;
+  assert.equal(textClashes(fixture, layoutNetwork(fixture)), 0);
 });
 
 test('pickNodes keeps the top ranked and their ancestors', () => {

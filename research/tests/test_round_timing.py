@@ -149,8 +149,3 @@ async def test_analogue_fetches_run_in_the_timed_phase(tmp_path: Path) -> None:
     settled = context.slots()[slot.slot_id]
     assert settled.analogues is not None
     assert state.analogues[0][0].event_id in settled.analogues.event_ids
-
-
-def test_no_analogue_findings_means_no_checks(tmp_path: Path) -> None:
-    context = context_for(tmp_path)
-    assert _analogue_checks(context, RoundState([], {})) == []

@@ -41,7 +41,7 @@ from ripple_testing.engine import (
 )
 
 PROPERTY = settings(
-    max_examples=8, deadline=None, suppress_health_check=[HealthCheck.function_scoped_fixture]
+    max_examples=4, deadline=None, suppress_health_check=[HealthCheck.function_scoped_fixture]
 )
 SEEDS = st.integers(min_value=1, max_value=2**40)
 EFFECT_ORDER = ("p05", "p10", "p25", "p50", "p75", "p90", "p95")

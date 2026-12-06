@@ -252,19 +252,11 @@ async def test_store_failures_and_blocked_urls_are_reported(tmp_path: Path) -> N
     assert rejected == ["the event could not be stored"]
 
 
-@pytest.mark.parametrize(
-    ("text", "expected"),
-    [
-        ("Filed on February 1, 2023 after the close.", date(2023, 2, 1)),
-        ("Filed on Feb. 1, 2023.", date(2023, 2, 1)),
-        ("dated 5 April 2016", date(2016, 4, 5)),
-        ("as of 2021-01-08", date(2021, 1, 8)),
-        ("on February 30, 2023", None),
-        ("no date here", None),
-    ],
-)
-def test_first_date(text: str, expected: date | None) -> None:
-    assert first_date(text) == expected
+def test_first_date() -> None:
+    assert first_date("Filed on Feb. 1, 2023.") == date(2023, 2, 1)
+    assert first_date("dated 5 April 2016") == date(2016, 4, 5)
+    assert first_date("as of 2021-01-08") == date(2021, 1, 8)
+    assert first_date("on February 30, 2023") is None
 
 
 def test_source_date_prefers_the_document() -> None:

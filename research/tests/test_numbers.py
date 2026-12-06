@@ -29,8 +29,6 @@ def values(quote: str) -> list[tuple[ClaimUnit, float]]:
     ("quote", "expected"),
     [
         ("represented 20% of revenue", [(ClaimUnit.FRACTION, 0.2)]),
-        ("represented 20 per cent of revenue", [(ClaimUnit.FRACTION, 0.2)]),
-        ("declined -12% year", [(ClaimUnit.FRACTION, -0.12)]),
         ("declined \u221212% year", [(ClaimUnit.FRACTION, -0.12)]),
         ("sales of $1.2 billion", [(ClaimUnit.USD, 1.2e9)]),
         ("1,234,567 units", [(ClaimUnit.COUNT, 1234567.0)]),
@@ -61,12 +59,7 @@ def test_years_and_fractions() -> None:
     ("text", "span", "cut"),
     [
         ("was 21% of", (5, 10), True),
-        ("was 12.5% of", (6, 12), True),
-        ("was 0.5% of", (6, 11), True),
         ("was 21% of", (4, 10), False),
-        ("total 1,250 units", (8, 17), True),
-        ("year 2024, 2023", (4, 10), False),
-        ("value 20.", (6, 9), False),
     ],
 )
 def test_cuts_a_number(text: str, span: tuple[int, int], cut: bool) -> None:

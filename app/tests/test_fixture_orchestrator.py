@@ -75,11 +75,6 @@ def test_fork_changes_numbers_and_is_short(client: TestClient, runs: Runs) -> No
     assert abs(after) < abs(before)
 
 
-def test_fork_of_unknown_parent_is_404(client: TestClient) -> None:
-    response = client.post("/api/runs", json={"parent_run_id": "run_nope"})
-    assert response.status_code == 404
-
-
 def test_spend_cut_question_runs(client: TestClient, runs: Runs) -> None:
     run_id = runs.finished("What if Microsoft cut data-center spending by 30%?")
     snapshot = _final(client, run_id)

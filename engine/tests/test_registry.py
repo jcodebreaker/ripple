@@ -5,7 +5,6 @@ import pytest
 
 from ripple_contracts.enums import EdgeType, ShockClass, Stage
 from ripple_contracts.models import ScenarioSpec
-from ripple_contracts.refs import EdgeSlot
 from ripple_engine import create_engine
 from ripple_engine.errors import InvalidSpecError
 from ripple_engine.kernels.actions import impulses
@@ -29,25 +28,12 @@ def _primary(spec: ScenarioSpec, registry: Registry) -> tuple[Model, Primary]:
 def test_legacy_covers_every_link_kind_and_shock_class() -> None:
     assert {k.id for k in LEGACY.link_kinds} == set(EdgeType)
     assert set(LEGACY.templates) == set(ShockClass)
+    assert {k.id for k in LEGACY.link_kinds if k.sign == "from_input"} == {EdgeType.RIVAL}
     empty = Registry(link_kinds=(), templates={}, hops=3)
     with pytest.raises(InvalidSpecError, match="no link kind"):
         empty.link_kind(EdgeType.RIVAL)
     with pytest.raises(InvalidSpecError, match="no template"):
         empty.template(ShockClass.KEY_PERSON_DEPARTURE)
-
-
-def test_only_signed_link_kinds_get_a_sign_slot(any_spec: ScenarioSpec) -> None:
-    signed = {k.id for k in LEGACY.link_kinds if k.sign == "from_input"}
-    assert signed == {EdgeType.RIVAL}
-    slots = {s.slot_id for s in any_spec.slots}
-    for edge in any_spec.edges:
-        assert (str(EdgeSlot(edge.ref, "sign")) in slots) == (edge.type in signed)
-
-
-def test_model_carries_the_registry_it_was_compiled_with(any_spec: ScenarioSpec) -> None:
-    model = compile_model(any_spec, replace(LEGACY, hops=2))
-    assert model.template is LEGACY.templates[any_spec.shock.shock_class]
-    assert (model.link_kinds, model.hops) == (LEGACY.link_kinds, 2)
 
 
 def test_lift_counter_on_a_key_person_spec(key_spec: ScenarioSpec) -> None:

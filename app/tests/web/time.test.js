@@ -10,10 +10,16 @@ test('T and U are inverse on the playback curve', () => {
   assert.equal(U(9999), 1);
 });
 
-test('human labels minutes, hours and days', () => {
+test('human and relative labels step through minutes, hours and days', () => {
   assert.equal(human(0.5), 'Minute 30');
   assert.equal(human(17.2), 'Hour 17');
   assert.equal(human(72), 'Day 4');
+  assert.equal(inTime(0.001), '1m');
+  assert.equal(inTime(5), '5h');
+  assert.equal(inTime(96), '4d');
+  assert.equal(rel(0.5), '+30m');
+  assert.equal(rel(6), '+6h');
+  assert.equal(rel(240), '+10d');
 });
 
 test('wall clock starts Monday 16:30', () => {
@@ -21,13 +27,4 @@ test('wall clock starts Monday 16:30', () => {
   assert.equal(wallOf(17), 'Tue 09:30');
   assert.equal(wallOf(23.5), 'Tue 16:00');
   assert.equal(two(7), '07');
-});
-
-test('relative times', () => {
-  assert.equal(inTime(0.001), '1m');
-  assert.equal(inTime(5), '5h');
-  assert.equal(inTime(96), '4d');
-  assert.equal(rel(0.5), '+30m');
-  assert.equal(rel(6), '+6h');
-  assert.equal(rel(240), '+10d');
 });

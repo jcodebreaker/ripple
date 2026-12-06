@@ -62,31 +62,25 @@ def test_adding_a_slot_leaves_other_draws_unchanged(key_spec: ScenarioSpec) -> N
     assert np.array_equal(full.z[Window.FIRM_REACTION], short.z[Window.FIRM_REACTION])
 
 
-def test_draw_shapes_and_ranges(cut_spec: ScenarioSpec) -> None:
+def test_draws_stay_in_range_and_mean_draws_use_clipped_means(
+    key_spec: ScenarioSpec, cut_spec: ScenarioSpec
+) -> None:
     model = compile_model(cut_spec, LEGACY)
     draws = draw(model, Streams(3), 200)
-    edges = len(model.layout.edges)
-    assert draws.exposure.shape == (200, edges)
+    assert draws.exposure.shape == (200, len(model.layout.edges))
     assert np.all((draws.exposure >= 0.0) & (draws.exposure <= 1.0))
     assert set(np.unique(draws.exists)) <= {0.0, 1.0}
     assert set(np.unique(draws.sign)) <= {-1.0, 1.0}
-    assert np.all(draws.params.network.kappas[EdgeType.SUPPLIER] >= 0.0)
     assert np.all((draws.params.network.delta_hop >= 0.1) & (draws.params.network.delta_hop <= 0.9))
     assert np.all(draws.magnitude == 0.2)
-
-
-def test_mean_draws_use_means(key_spec: ScenarioSpec) -> None:
-    model = compile_model(key_spec, LEGACY)
-    means = mean_draws(model)
+    key = compile_model(key_spec, LEGACY)
+    means = mean_draws(key)
     assert means.n == 1
     assert means.policy_expected
     assert means.priced_in[0] == pytest.approx(0.05)
-    assert means.z[Window.FIRM_REACTION][0] == model.reaction.windows[Window.FIRM_REACTION].mu
-    rival = [i for i, e in enumerate(model.layout.edges) if e.type == "rival"]
+    assert means.z[Window.FIRM_REACTION][0] == key.reaction.windows[Window.FIRM_REACTION].mu
+    rival = [i for i, e in enumerate(key.layout.edges) if e.type == "rival"]
     assert means.sign[0, rival[0]] == pytest.approx(-0.2)
-
-
-def test_mean_draws_truncate_and_clip_through_the_handles(key_spec: ScenarioSpec) -> None:
     moved = {"kappa_supplier": normal(-0.5, 1.0), "delta_hop": normal(2.0, 0.1)}
     params = [p.model_copy(update={"dist": moved.get(p.name, p.dist)}) for p in key_spec.params]
     spec = with_hash(key_spec.model_copy(update={"params": params}))
