@@ -81,6 +81,13 @@ source_modules = [
 forbidden_modules = ["ripple_testing"]
 
 [[tool.importlinter.contracts]]
+id = "world-replay-internal"
+name = "The world replay gauge is internal: no product code reads it"
+type = "forbidden"
+source_modules = ["ripple_app", "ripple_engine", "ripple_research"]
+forbidden_modules = ["ripple_data.worldreplay"]
+
+[[tool.importlinter.contracts]]
 id = "contracts-layers"
 name = "Contracts: protocols on top, then results, models, dists and refs, enums, leaves"
 type = "layers"
@@ -147,6 +154,7 @@ containers = ["ripple_data"]
 exhaustive = false
 layers = [
     "cli",
+    "worldreplay",
     "build | killtest | world",
     "factory",
     "sources",

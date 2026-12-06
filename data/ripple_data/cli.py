@@ -24,12 +24,15 @@ from ripple_data.seeding.snapshot import snapshot_seed
 from ripple_data.seeding.verify import verify_seed
 from ripple_data.sources.yfinance_source import YFinanceSource
 from ripple_data.world.cli import world_build_command, world_catalogue_command
+from ripple_data.worldreplay.cli import world_replay_command, world_replay_freeze_command
 
 REPORT_DIR = Path(__file__).resolve().parent.parent / "reports"
 
 app = typer.Typer(no_args_is_help=True, add_completion=False)
 app.command("world-build")(world_build_command)
 app.command("world-catalogue")(world_catalogue_command)
+app.command("world-replay")(world_replay_command)
+app.command("world-replay-freeze")(world_replay_freeze_command)
 
 
 def _settings() -> Settings:
