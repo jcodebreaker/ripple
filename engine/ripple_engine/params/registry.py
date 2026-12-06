@@ -71,7 +71,7 @@ class Registry(Rule):
 
     def words(self) -> Wording:
         if self.wording is None:
-            raise InvalidSpecError("this registry has no wording, so it cannot build specs")
+            raise InvalidSpecError("this registry has no wording, so its specs cannot be labelled")
         return self.wording
 
 

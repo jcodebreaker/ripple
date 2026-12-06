@@ -1,6 +1,7 @@
 from datetime import date
 
 from ripple_app.view.snapshot import compose
+from ripple_app.view.viewer import SnapshotViewer
 from ripple_contracts.enums import Onset, ShockClass, Stage, Successor
 from ripple_contracts.models import (
     Assumption,
@@ -95,7 +96,8 @@ def make_spec(
     run_id: str = DEFAULT_RUN_ID,
 ) -> ScenarioSpec:
     chosen_kb = kb if kb is not None else InMemoryKB()
-    return create_engine().build_spec(shock or make_shock(), chosen_kb, run_id)
+    built = create_engine().build_spec(shock or make_shock(), chosen_kb, run_id)
+    return SnapshotViewer().label(built)
 
 
 def make_snapshot(

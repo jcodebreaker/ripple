@@ -61,9 +61,9 @@ def build_real_container(settings: Settings) -> Container:
     profiles = None
     if store is not None and index is not None:
         profiles = ProfileServices(kb, store, filings, index, utc_now)
-    orchestrator = create_orchestrator(
-        kb, create_engine(), SnapshotViewer(), filings, settings, profiles=profiles
-    )
+    engine = create_engine()
+    viewer = SnapshotViewer(engine.registry)
+    orchestrator = create_orchestrator(kb, engine, viewer, filings, settings, profiles=profiles)
     return Container(
         settings=settings,
         kb=kb,

@@ -2,11 +2,11 @@ import asyncio
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
 
-from ripple_contracts.enums import AgentRole
+from ripple_contracts.enums import AgentRole, AgentState
 from ripple_contracts.errors import RippleError
 from ripple_contracts.models import Document, Entity, EvidenceAdded, FilingMeta, RunError
 from ripple_research.agents.common import agent_request
-from ripple_research.agents.runner import AgentTask, run_agent
+from ripple_research.agents.runner import AgentTask, run_agent, status
 from ripple_research.concurrency import Job, run_together
 from ripple_research.errors import error_code
 from ripple_research.roles import EXTRACTION_CONCURRENCY, MAX_EXTRACTION_WINDOWS
@@ -14,8 +14,10 @@ from ripple_research.schemas import ExtractedClaims, Lead
 from ripple_research.slotref import slot_entity_ids
 from ripple_research.slots.pools import stored_evidence
 from ripple_research.state.context import RunContext
+from ripple_research.state.documents import StoredPage
 from ripple_research.text.names import document_filers
 from ripple_research.text.windows import extraction_windows
+from ripple_research.verify.as_of import AFTER_AS_OF_CODE, as_of_cut
 from ripple_research.verify.claims import Checked, ClaimInput, check_claim, target_slot
 from ripple_research.verify.filing import registrants
 
@@ -67,12 +69,21 @@ def extractor_brief(context: RunContext, slot_ids: Sequence[str], window: str) -
     return "\n".join(lines) + "\n\n<document_window>\n" + window + "\n</document_window>"
 
 
-async def _fetch(context: RunContext, url: str) -> tuple[Document, str] | None:
+async def _fetch(context: RunContext, url: str) -> StoredPage | None:
     try:
-        return await context.store().fetch(url)
+        return await context.store().read(url, as_of=as_of_cut(context).as_of)
     except RippleError as error:
         context.log.emit(RunError(code=error_code(error), message=str(error), recoverable=True))
         return None
+
+
+def charge_read(context: RunContext, round_no: int, job: DocumentJob, page: StoredPage) -> None:
+    if page.cost_usd <= 0:
+        return
+    key = f"{page.document.sha256[:16]}:read"
+    task = AgentTask(AgentRole.EXTRACTOR, round_no, key, job.slot_ids)
+    detail = "Paid for the search provider's extract of an unreadable page"
+    context.log.emit(status(task, AgentState.DONE, detail, page.cost_usd))
 
 
 @dataclass(frozen=True)
@@ -124,9 +135,14 @@ async def extract_job(
     found = await _fetch(context, job.url)
     if found is None:
         return
-    document, text = found
-    entities = _job_entities(context, job)
+    charge_read(context, round_no, job, found)
+    document, text = found.document, found.text
     meta = await context.store().filing_meta(document)
+    late = as_of_cut(context).refusal(document, meta)
+    if late is not None:
+        context.log.emit(RunError(code=AFTER_AS_OF_CODE, message=late, recoverable=True))
+        return
+    entities = _job_entities(context, job)
     filers = registrants(meta, entities) if meta else document_filers(document, entities)
     for index, window in enumerate(extraction_windows(text, entities, filers, job.hints)):
         if not counter.take():

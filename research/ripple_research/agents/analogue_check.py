@@ -31,6 +31,7 @@ from ripple_research.text.names import (
     is_mentioned,
     resolve_name,
 )
+from ripple_research.verify.as_of import as_of_cut
 from ripple_research.verify.events import event_session, known_event, tag_follows_name
 from ripple_research.verify.filing import registrants
 from ripple_research.verify.quotes import CONTEXT_CHARS, MAX_QUOTE_CHARS, MIN_QUOTE_CHARS
@@ -42,6 +43,7 @@ NOT_FOUND = "quote not found in the stored document"
 NO_TICKER = "the company is outside the universe and the source does not state its ticker"
 NO_DATE = "the source has no date to check the event against"
 WRONG_DATE = "the event date does not match the source's date"
+PROVIDER_TEXT = "text from a search provider's extract cannot date an event"
 
 
 @dataclass(frozen=True)
@@ -56,6 +58,7 @@ class Source:
     document: Document
     text: str
     meta: FilingMeta | None = None
+    extracted_by: str | None = None
 
 
 def source_filers(source: Source, entity: Entity) -> set[str]:
@@ -168,11 +171,19 @@ def _report(context: RunContext, error: RippleError) -> None:
 
 async def _source(context: RunContext, url: str) -> Source | None:
     try:
-        document, text = await context.store().fetch(url)
+        page = await context.store().read(url, fallback=False)
     except RippleError as error:
         _report(context, error)
         return None
-    return Source(document, text, await context.store().filing_meta(document))
+    document = page.document
+    meta = await context.store().filing_meta(document)
+    return Source(document, page.text, meta, page.extracted_by)
+
+
+def source_refusal(context: RunContext, source: Source) -> str | None:
+    if source.extracted_by is not None:
+        return PROVIDER_TEXT
+    return as_of_cut(context).refusal(source.document, source.meta)
 
 
 def _stored_event(context: RunContext, record: EventRecord) -> EventRecord | None:
@@ -206,7 +217,8 @@ async def _one(
     source = await _source(context, proposed.source_url)
     if source is None:
         return None
-    check = check_event(context, proposed, source)
+    refused = source_refusal(context, source)
+    check = EventCheck(None, None, refused) if refused else check_event(context, proposed, source)
     stored = _stored_event(context, check.record) if check.record is not None else None
     if check.record is not None and stored is None:
         check = EventCheck(None, check.span, "the event could not be stored")

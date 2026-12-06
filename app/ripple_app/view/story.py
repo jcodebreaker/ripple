@@ -15,7 +15,7 @@ from ripple_contracts.models import (
 )
 from ripple_contracts.refs import MAGNITUDE
 from ripple_contracts.value_refs import FINAL, EffectValue, ShareValue, SlotValue
-from ripple_engine.kernels.timing import FIRST_CLOSE_HOURS, grid_index
+from ripple_engine import FIRST_CLOSE_HOURS, grid_index
 
 CLOCK_LABEL = "Monday's close"
 CHECK_HOURS = 17.0

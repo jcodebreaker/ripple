@@ -7,6 +7,7 @@ from ripple_contracts.refs import EDGE_FIELDS, EdgeId, EdgeSlot
 from ripple_research.slotref import edge_ref
 from ripple_research.slots.merge import evidence_pool
 from ripple_research.state.context import RunContext
+from ripple_research.verify.as_of import as_of_cut
 
 
 def known_evidence(kb: KnowledgeBase, ids: Iterable[str]) -> list[Evidence]:
@@ -48,6 +49,7 @@ def edge_pools(
     context: RunContext, slot_ids: Iterable[str], new: Mapping[str, Sequence[Evidence]]
 ) -> dict[str, list[Evidence]]:
     slots = context.slots()
+    cut = as_of_cut(context)
     refs = {str(r.edge): r.edge for s in slot_ids if (r := edge_ref(s)) is not None}
     pools: dict[str, list[Evidence]] = {}
     for edge_id, ref in sorted(refs.items()):
@@ -58,5 +60,5 @@ def edge_pools(
             for e in items
         ]
         old = known_evidence(context.kb, _linked_ids(context, ref, slots))
-        pools[edge_id] = evidence_pool(old, fresh)
+        pools[edge_id] = evidence_pool([e for e in old if cut.admits(e)], fresh)
     return pools

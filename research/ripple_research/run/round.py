@@ -1,5 +1,5 @@
 import asyncio
-from collections.abc import Sequence
+from collections.abc import Awaitable, Callable, Sequence
 from dataclasses import dataclass, field
 
 from ripple_contracts.enums import AgentRole, SlotKind, SlotStatus
@@ -38,6 +38,8 @@ from ripple_research.state.event_log import slot_status
 from ripple_research.verify.claims import Checked
 
 ROUND_DEADLINE_CODE = "round_deadline"
+
+type Merged = tuple[dict[str, Slot | None], dict[str, list[Evidence]]]
 
 
 @dataclass
@@ -82,9 +84,7 @@ def mark_researching(context: RunContext, tasks: Sequence[AgentTask]) -> None:
     context.log.emit(slot_status(context.spec.slots))
 
 
-def _merge_claims(
-    context: RunContext, state: RoundState
-) -> tuple[dict[str, Slot | None], dict[str, list[Evidence]]]:
+def merge_claims(context: RunContext, state: RoundState) -> Merged:
     slots = context.slots()
     new: dict[str, list[Evidence]] = {}
     for item in state.checked:
@@ -175,8 +175,44 @@ def _roll_back(settled: list[Slot], refused: set[str], state: RoundState) -> lis
     return [_pre_round(state, s) if s.slot_id in refused else s for s in settled]
 
 
-def finalize_round(context: RunContext, state: RoundState) -> None:
-    claims, pools = _merge_claims(context, state)
+def _analogue_checks(context: RunContext, state: RoundState) -> list[Job]:
+    findings = state.findings.analogues
+    tasks = [t for t in state.tasks if t.role == AgentRole.ANALOGUE_RESEARCHER]
+    if findings is None or not tasks:
+        return []
+    slot = context.slots()[tasks[0].slot_ids[0]]
+
+    async def check() -> None:
+        await check_analogues(context, slot, findings, state.analogues)
+
+    return [check]
+
+
+async def research_step(context: RunContext, round_no: int, state: RoundState) -> None:
+    await run_together([_job(context, t, state.findings) for t in state.tasks])
+    leads = state.findings.all_leads(state.tasks)
+
+    async def extract() -> None:
+        await extract_leads(context, round_no, leads, state.checked)
+
+    await run_together([extract, *_analogue_checks(context, state)])
+
+
+type MergeClaims = Callable[[RunContext, RoundState], Merged]
+type ResearchStep = Callable[[RunContext, int, RoundState], Awaitable[None]]
+
+
+@dataclass(frozen=True)
+class RoundSteps:
+    merge_claims: MergeClaims = merge_claims
+    research: ResearchStep = research_step
+
+
+DEFAULT = RoundSteps()
+
+
+def finalize_round(context: RunContext, state: RoundState, steps: RoundSteps = DEFAULT) -> None:
+    claims, pools = steps.merge_claims(context, state)
     special, added = _special_merges(context, state)
     settled = _settle(state, {**claims, **special}, context.slots())
     filled = {s.slot_id: s for s in settled if s.status == SlotStatus.FILLED}
@@ -193,38 +229,15 @@ def finalize_round(context: RunContext, state: RoundState) -> None:
     context.log.emit(slot_status(context.working_spec().slots))
 
 
-def _analogue_checks(context: RunContext, state: RoundState) -> list[Job]:
-    findings = state.findings.analogues
-    tasks = [t for t in state.tasks if t.role == AgentRole.ANALOGUE_RESEARCHER]
-    if findings is None or not tasks:
-        return []
-    slot = context.slots()[tasks[0].slot_ids[0]]
-
-    async def check() -> None:
-        await check_analogues(context, slot, findings, state.analogues)
-
-    return [check]
-
-
-async def _research(context: RunContext, round_no: int, state: RoundState) -> None:
-    await run_together([_job(context, t, state.findings) for t in state.tasks])
-    leads = state.findings.all_leads(state.tasks)
-
-    async def extract() -> None:
-        await extract_leads(context, round_no, leads, state.checked)
-
-    await run_together([extract, *_analogue_checks(context, state)])
-
-
-async def research_round(context: RunContext, round_no: int) -> bool:
+async def research_round(context: RunContext, round_no: int, steps: RoundSteps = DEFAULT) -> bool:
     context.round_started = context.clock.monotonic()
     try:
-        return await _round(context, round_no)
+        return await _round(context, round_no, steps)
     finally:
         context.round_started = None
 
 
-async def _round(context: RunContext, round_no: int) -> bool:
+async def _round(context: RunContext, round_no: int, steps: RoundSteps) -> bool:
     tasks = await plan_round(context, round_no)
     if not tasks:
         return False
@@ -235,13 +248,13 @@ async def _round(context: RunContext, round_no: int) -> bool:
     limit = (remaining + DEADLINE_GRACE_S) * max(1.0, context.settings.replay_speed)
     try:
         async with asyncio.timeout(limit):
-            await _research(context, round_no, state)
+            await steps.research(context, round_no, state)
         state.complete = True
     except RippleError:
-        finalize_round(context, state)
+        finalize_round(context, state, steps)
         raise
     except TimeoutError:
         message = f"research round {round_no} passed its deadline"
         context.log.emit(RunError(code=ROUND_DEADLINE_CODE, message=message, recoverable=True))
-    finalize_round(context, state)
+    finalize_round(context, state, steps)
     return True

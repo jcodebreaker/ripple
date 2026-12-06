@@ -3,7 +3,6 @@ from pathlib import Path
 
 import pytest
 
-from ripple_app.view.viewer import SnapshotViewer
 from ripple_contracts.enums import ResearchMode, ShockClass, SlotKind
 from ripple_contracts.errors import ValidationFailed
 from ripple_contracts.models import EventRecord, EvidenceAdded, RunError, RunRequest, Slot
@@ -30,7 +29,13 @@ from ripple_research.text.dates import first_date, source_date
 from ripple_research.verify.events import DUPLICATE
 from ripple_research.verify.sessions import NEW_YORK
 from ripple_testing import FakeFilingSource, InMemoryKB
-from ripple_testing.research import MSFT_QUESTION, FakeClock, annual_meta, research_kb_data
+from ripple_testing.research import (
+    MSFT_QUESTION,
+    FakeClock,
+    annual_meta,
+    make_viewer,
+    research_kb_data,
+)
 
 BASE = "https://www.sec.gov/Archives/edgar/data/1/"
 DOCS = {
@@ -87,7 +92,7 @@ def context_for(
         settings=Settings(),
         kb=store_kb,
         engine=create_engine(),
-        viewer=SnapshotViewer(),
+        viewer=make_viewer(),
         filings=filings,
         clock=clock,
         log=EventLog("run_0000000000e1", clock),
@@ -96,7 +101,7 @@ def context_for(
         budget=RunBudget(1.0),
         documents=DocumentStore(filings, store_kb),
     )
-    context.spec = context.engine.build_spec(shock, store_kb, context.run_id)
+    context.spec = make_viewer().label(context.engine.build_spec(shock, store_kb, context.run_id))
     return context
 
 

@@ -36,3 +36,29 @@ def test_runtime_packages_import_only_statically() -> None:
         for line in dynamic_imports(path.read_text("utf-8"))
     ]
     assert found == []
+
+
+def imported_modules(source: str) -> set[str]:
+    found: set[str] = set()
+    for node in ast.walk(ast.parse(source)):
+        if isinstance(node, ast.Import):
+            found.update(alias.name for alias in node.names)
+        if isinstance(node, ast.ImportFrom) and node.module is not None:
+            found.add(node.module)
+    return found
+
+
+def test_tests_below_the_app_do_not_import_it() -> None:
+    paths = [
+        path
+        for package in ("contracts", "data", "engine", "research")
+        for path in sorted((REPO / package / "tests").rglob("*.py"))
+    ]
+    assert paths
+    found = [
+        f"{path.relative_to(REPO)}: {module}"
+        for path in paths
+        for module in sorted(imported_modules(path.read_text("utf-8")))
+        if module == "ripple_app" or module.startswith("ripple_app.")
+    ]
+    assert found == []

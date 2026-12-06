@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from ripple_contracts.enums import EdgeType, ShockClass
 from ripple_contracts.models import Edge, ScenarioSpec, Shock, Slot, SpecNode
 from ripple_contracts.refs import ANALOGUES, MAGNITUDE, PRICED_IN, EdgeSlot
-from ripple_engine.params.dists import mean
+from ripple_engine import dist_mean
 
 KEY_PERSON_HUB_MOVE = -6.0
 SPEND_CUT_HUB_MOVE = -1.5
@@ -25,7 +25,7 @@ def slot_mean(slots: dict[str, Slot], slot_id: str, default: float) -> float:
     slot = slots.get(slot_id)
     if slot is None or slot.dist is None:
         return default
-    return mean(slot.dist)
+    return dist_mean(slot.dist)
 
 
 def _magnitude(shock: Shock, slots: dict[str, Slot]) -> float:
