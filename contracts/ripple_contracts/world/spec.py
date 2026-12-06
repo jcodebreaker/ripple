@@ -146,6 +146,11 @@ class SelectionKept(WorldModel):
     record_weight: float = Field(ge=0.0, le=1.0)
 
 
+class ExposureFactRef(WorldModel):
+    target_id: Name
+    reason: Name
+
+
 class SelectionLeftOut(WorldModel):
     target_id: Name
     score: float = Field(ge=0.0, allow_inf_nan=False)
@@ -155,6 +160,7 @@ class SelectionReport(WorldModel):
     considered: int = Field(ge=0)
     budget_groups: int = Field(ge=0)
     budget_stocks: int = Field(ge=0)
+    budget_shared: int = Field(default=0, ge=0)
     kept: list[SelectionKept]
     left_out: list[SelectionLeftOut] = Field(default_factory=list)
 

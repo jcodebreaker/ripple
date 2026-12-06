@@ -5,7 +5,7 @@ from pathlib import Path
 from ripple_contracts.enums import Calendar
 from ripple_contracts.protocols import MarketDataSource
 from ripple_contracts.sessions import session_on_or_before
-from ripple_contracts.world import Catalogue, EventLibrary
+from ripple_contracts.world import Catalogue, EventLibrary, WorldTables
 from ripple_data.errors import DataError
 from ripple_data.market.prices import last_complete_day
 from ripple_data.world.prices import (
@@ -15,7 +15,7 @@ from ripple_data.world.prices import (
     open_world_store,
     world_symbols,
 )
-from ripple_data.world.tables import WorldTables, build_tables, write_tables
+from ripple_data.world.tables import build_tables, write_tables
 
 
 class StaleStoreError(DataError):

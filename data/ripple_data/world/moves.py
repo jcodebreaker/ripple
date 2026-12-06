@@ -184,14 +184,3 @@ def channel_priors(panel: WorldPanel) -> list[ChannelPrior]:
             if prior is not None:
                 priors.append(prior)
     return sorted(priors, key=lambda p: (p.channel.value, p.symbol))
-
-
-def preferred_priors(priors: list[ChannelPrior]) -> dict[Channel, ChannelPrior]:
-    chosen: dict[Channel, ChannelPrior] = {}
-    for channel in channels():
-        for symbol in CHANNEL_YARDSTICKS[channel]:
-            found = next((p for p in priors if p.channel is channel and p.symbol == symbol), None)
-            if found is not None:
-                chosen[channel] = found
-                break
-    return chosen

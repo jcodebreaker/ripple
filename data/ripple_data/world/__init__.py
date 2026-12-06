@@ -1,3 +1,4 @@
+from ripple_contracts.world import WorldTables
 from ripple_data.world.build import StaleStoreError, WorldBuild, world_build
 from ripple_data.world.exclusion import (
     LightNameInCompanyArmError,
@@ -20,7 +21,6 @@ from ripple_data.world.panel import WorldPanel, WorldPrices
 from ripple_data.world.prices import MappingPrices, StorePrices, load_world_prices
 from ripple_data.world.tables import (
     NoMarketPricesError,
-    WorldTables,
     build_tables,
     read_tables,
     write_tables,

@@ -33,6 +33,12 @@ from ripple_engine.spec.build import verify_hash, with_hash
 from ripple_engine.spec.judged import JudgementMismatchError
 from ripple_engine.spec.routes import link_score
 from ripple_engine.version import ENGINE_VERSION
+from ripple_engine.world.assemble import (
+    MAX_TABLES_AGE_DAYS,
+    WorldAssembly,
+    analogue_window_end,
+    assemble_world,
+)
 from ripple_engine.world.registry import (
     SHIPPED_WORLD_REGISTRY,
     WORLD_REGISTRY_FILE,
@@ -51,6 +57,15 @@ from ripple_engine.world.result import (
     unconverged_targets,
     world_converged,
 )
+from ripple_engine.world.select import (
+    LEFT_OUT_SHOWN,
+    SCOPE_BUDGETS,
+    RowScore,
+    ScopeBudget,
+    expected_channel_moves,
+    row_score,
+    select_targets,
+)
 from ripple_engine.world.simulate import (
     replay_world,
     simulate_version,
@@ -62,7 +77,10 @@ from ripple_engine.world.simulate import (
 __all__ = [
     "ENGINE_VERSION",
     "FIRST_CLOSE_HOURS",
+    "LEFT_OUT_SHOWN",
+    "MAX_TABLES_AGE_DAYS",
     "REGISTRY_FILE",
+    "SCOPE_BUDGETS",
     "SHIPPED_REGISTRY",
     "SHIPPED_WORLD_REGISTRY",
     "WORLD_REGISTRY_FILE",
@@ -84,18 +102,24 @@ __all__ = [
     "RecordPath",
     "Registry",
     "RoleName",
+    "RowScore",
+    "ScopeBudget",
     "TemplateWording",
     "Wording",
+    "WorldAssembly",
     "WorldChannelBands",
     "WorldRegistry",
     "WorldResult",
     "WorldTargetBands",
     "WorldVersionResult",
+    "analogue_window_end",
+    "assemble_world",
     "attribute",
     "compile_scenario",
     "contrast_shifts",
     "create_engine",
     "dist_mean",
+    "expected_channel_moves",
     "grid_index",
     "link_score",
     "load_registry",
@@ -104,6 +128,8 @@ __all__ = [
     "replay",
     "replay_world",
     "round_one",
+    "row_score",
+    "select_targets",
     "simulate_version",
     "simulate_world",
     "unconverged_targets",
