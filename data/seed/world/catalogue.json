@@ -1,0 +1,5013 @@
+{
+ "catalogue_version": "catalogue-1",
+ "rows": [
+  {
+   "target_id": "idx_nasdaq100",
+   "symbol": "^NDX",
+   "name": "Nasdaq 100",
+   "ring": 0,
+   "kind": "index"
+  },
+  {
+   "target_id": "idx_nyse",
+   "symbol": "^NYA",
+   "name": "NYSE Composite",
+   "ring": 0,
+   "kind": "index"
+  },
+  {
+   "target_id": "idx_russell2000",
+   "symbol": "^RUT",
+   "name": "Russell 2000",
+   "ring": 0,
+   "kind": "index"
+  },
+  {
+   "target_id": "idx_sp500",
+   "symbol": "^GSPC",
+   "name": "S&P 500",
+   "ring": 0,
+   "kind": "index",
+   "yardstick_for": "equity_risk"
+  },
+  {
+   "target_id": "idx_vix",
+   "symbol": "^VIX",
+   "name": "Volatility index",
+   "ring": 0,
+   "kind": "index",
+   "yardstick_for": "equity_risk"
+  },
+  {
+   "target_id": "ind_agribusiness",
+   "symbol": "MOO",
+   "name": "Agribusiness",
+   "ring": 1,
+   "kind": "industry_fund"
+  },
+  {
+   "target_id": "ind_airlines",
+   "symbol": "JETS",
+   "name": "Airlines",
+   "ring": 1,
+   "kind": "industry_fund",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "ind_banks",
+   "symbol": "KBE",
+   "name": "Banks",
+   "ring": 1,
+   "kind": "industry_fund",
+   "sector": "sec_financials"
+  },
+  {
+   "target_id": "ind_biotech",
+   "symbol": "XBI",
+   "name": "Biotechnology",
+   "ring": 1,
+   "kind": "industry_fund",
+   "sector": "sec_health_care"
+  },
+  {
+   "target_id": "ind_defence",
+   "symbol": "ITA",
+   "name": "Aerospace and defence",
+   "ring": 1,
+   "kind": "industry_fund",
+   "yardstick_for": "defence"
+  },
+  {
+   "target_id": "ind_gold_miners",
+   "symbol": "GDX",
+   "name": "Gold miners",
+   "ring": 1,
+   "kind": "industry_fund",
+   "sector": "sec_materials"
+  },
+  {
+   "target_id": "ind_homebuilders",
+   "symbol": "XHB",
+   "name": "Homebuilders",
+   "ring": 1,
+   "kind": "industry_fund",
+   "sector": "sec_consumer_discretionary"
+  },
+  {
+   "target_id": "ind_insurance",
+   "symbol": "KIE",
+   "name": "Insurance",
+   "ring": 1,
+   "kind": "industry_fund",
+   "sector": "sec_financials"
+  },
+  {
+   "target_id": "ind_metals_mining",
+   "symbol": "XME",
+   "name": "Metals and mining",
+   "ring": 1,
+   "kind": "industry_fund",
+   "sector": "sec_materials"
+  },
+  {
+   "target_id": "ind_oil_producers",
+   "symbol": "XOP",
+   "name": "Oil and gas producers",
+   "ring": 1,
+   "kind": "industry_fund",
+   "sector": "sec_energy"
+  },
+  {
+   "target_id": "ind_oil_services",
+   "symbol": "OIH",
+   "name": "Oil services",
+   "ring": 1,
+   "kind": "industry_fund",
+   "sector": "sec_energy"
+  },
+  {
+   "target_id": "ind_regional_banks",
+   "symbol": "KRE",
+   "name": "Regional banks",
+   "ring": 1,
+   "kind": "industry_fund",
+   "sector": "sec_financials"
+  },
+  {
+   "target_id": "ind_retail",
+   "symbol": "XRT",
+   "name": "Retail",
+   "ring": 1,
+   "kind": "industry_fund",
+   "sector": "sec_consumer_discretionary"
+  },
+  {
+   "target_id": "ind_semiconductors",
+   "symbol": "SOXX",
+   "name": "Semiconductors",
+   "ring": 1,
+   "kind": "industry_fund",
+   "yardstick_for": "chips"
+  },
+  {
+   "target_id": "ind_software",
+   "symbol": "IGV",
+   "name": "Software",
+   "ring": 1,
+   "kind": "industry_fund",
+   "sector": "sec_technology"
+  },
+  {
+   "target_id": "ind_transports",
+   "symbol": "IYT",
+   "name": "Transportation",
+   "ring": 1,
+   "kind": "industry_fund",
+   "sector": "sec_industrials"
+  },
+  {
+   "target_id": "sec_communication",
+   "symbol": "XLC",
+   "name": "Communication services sector",
+   "ring": 1,
+   "kind": "sector_fund"
+  },
+  {
+   "target_id": "sec_consumer_discretionary",
+   "symbol": "XLY",
+   "name": "Consumer discretionary sector",
+   "ring": 1,
+   "kind": "sector_fund"
+  },
+  {
+   "target_id": "sec_consumer_staples",
+   "symbol": "XLP",
+   "name": "Consumer staples sector",
+   "ring": 1,
+   "kind": "sector_fund"
+  },
+  {
+   "target_id": "sec_energy",
+   "symbol": "XLE",
+   "name": "Energy sector",
+   "ring": 1,
+   "kind": "sector_fund"
+  },
+  {
+   "target_id": "sec_financials",
+   "symbol": "XLF",
+   "name": "Financials sector",
+   "ring": 1,
+   "kind": "sector_fund"
+  },
+  {
+   "target_id": "sec_health_care",
+   "symbol": "XLV",
+   "name": "Health care sector",
+   "ring": 1,
+   "kind": "sector_fund"
+  },
+  {
+   "target_id": "sec_industrials",
+   "symbol": "XLI",
+   "name": "Industrials sector",
+   "ring": 1,
+   "kind": "sector_fund"
+  },
+  {
+   "target_id": "sec_materials",
+   "symbol": "XLB",
+   "name": "Materials sector",
+   "ring": 1,
+   "kind": "sector_fund"
+  },
+  {
+   "target_id": "sec_real_estate",
+   "symbol": "XLRE",
+   "name": "Real estate sector",
+   "ring": 1,
+   "kind": "sector_fund"
+  },
+  {
+   "target_id": "sec_technology",
+   "symbol": "XLK",
+   "name": "Technology sector",
+   "ring": 1,
+   "kind": "sector_fund"
+  },
+  {
+   "target_id": "sec_utilities",
+   "symbol": "XLU",
+   "name": "Utilities sector",
+   "ring": 1,
+   "kind": "sector_fund"
+  },
+  {
+   "target_id": "stk_000660.ks",
+   "symbol": "000660.KS",
+   "name": "SK hynix Inc.",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "deep"
+  },
+  {
+   "target_id": "stk_005930.ks",
+   "symbol": "005930.KS",
+   "name": "Samsung Electronics Co., Ltd.",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "deep"
+  },
+  {
+   "target_id": "stk_2308.tw",
+   "symbol": "2308.TW",
+   "name": "Delta Electronics, Inc.",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "deep"
+  },
+  {
+   "target_id": "stk_2317.tw",
+   "symbol": "2317.TW",
+   "name": "Hon Hai Precision Industry Co. Ltd.",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "deep"
+  },
+  {
+   "target_id": "stk_2382.tw",
+   "symbol": "2382.TW",
+   "name": "Quanta Computer Inc.",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "deep"
+  },
+  {
+   "target_id": "stk_3231.tw",
+   "symbol": "3231.TW",
+   "name": "Wistron Corporation",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "deep"
+  },
+  {
+   "target_id": "stk_4062.t",
+   "symbol": "4062.T",
+   "name": "IBIDEN Co., Ltd.",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "deep"
+  },
+  {
+   "target_id": "stk_6669.tw",
+   "symbol": "6669.TW",
+   "name": "Wiwynn Corporation",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "deep"
+  },
+  {
+   "target_id": "stk_6857.t",
+   "symbol": "6857.T",
+   "name": "Advantest Corporation",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "deep"
+  },
+  {
+   "target_id": "stk_8035.t",
+   "symbol": "8035.T",
+   "name": "Tokyo Electron Limited",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "deep"
+  },
+  {
+   "target_id": "stk_a",
+   "symbol": "A",
+   "name": "Agilent Technologies",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_health_care",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_aapl",
+   "symbol": "AAPL",
+   "name": "Apple Inc.",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "deep"
+  },
+  {
+   "target_id": "stk_abbv",
+   "symbol": "ABBV",
+   "name": "AbbVie",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_health_care",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_abnb",
+   "symbol": "ABNB",
+   "name": "Airbnb",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_consumer_discretionary",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_abt",
+   "symbol": "ABT",
+   "name": "Abbott Laboratories",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_health_care",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_acgl",
+   "symbol": "ACGL",
+   "name": "Arch Capital Group",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_financials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_acn",
+   "symbol": "ACN",
+   "name": "Accenture",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_adbe",
+   "symbol": "ADBE",
+   "name": "Adobe Inc.",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_adi",
+   "symbol": "ADI",
+   "name": "Analog Devices",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_adm",
+   "symbol": "ADM",
+   "name": "Archer Daniels Midland",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_consumer_staples",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_adp",
+   "symbol": "ADP",
+   "name": "Automatic Data Processing",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_industrials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_adsk",
+   "symbol": "ADSK",
+   "name": "Autodesk",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_aee",
+   "symbol": "AEE",
+   "name": "Ameren",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_utilities",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_aep",
+   "symbol": "AEP",
+   "name": "American Electric Power",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_utilities",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_aes",
+   "symbol": "AES",
+   "name": "AES Corporation",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_utilities",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_afl",
+   "symbol": "AFL",
+   "name": "Aflac",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_financials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_aig",
+   "symbol": "AIG",
+   "name": "American International Group",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_financials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_aiz",
+   "symbol": "AIZ",
+   "name": "Assurant",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_financials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_ajg",
+   "symbol": "AJG",
+   "name": "Arthur J. Gallagher & Co.",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_financials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_akam",
+   "symbol": "AKAM",
+   "name": "Akamai Technologies",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_alb",
+   "symbol": "ALB",
+   "name": "Albemarle Corporation",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_materials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_algn",
+   "symbol": "ALGN",
+   "name": "Align Technology",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_health_care",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_all",
+   "symbol": "ALL",
+   "name": "Allstate",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_financials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_alle",
+   "symbol": "ALLE",
+   "name": "Allegion",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_industrials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_amat",
+   "symbol": "AMAT",
+   "name": "Applied Materials, Inc.",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "deep"
+  },
+  {
+   "target_id": "stk_amcr",
+   "symbol": "AMCR",
+   "name": "Amcor",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_materials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_amd",
+   "symbol": "AMD",
+   "name": "Advanced Micro Devices, Inc.",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "deep"
+  },
+  {
+   "target_id": "stk_ame",
+   "symbol": "AME",
+   "name": "Ametek",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_industrials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_amgn",
+   "symbol": "AMGN",
+   "name": "Amgen",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_health_care",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_amkr",
+   "symbol": "AMKR",
+   "name": "Amkor Technology, Inc.",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "deep"
+  },
+  {
+   "target_id": "stk_amp",
+   "symbol": "AMP",
+   "name": "Ameriprise Financial",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_financials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_amt",
+   "symbol": "AMT",
+   "name": "American Tower",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_real_estate",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_amzn",
+   "symbol": "AMZN",
+   "name": "Amazon.com, Inc.",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_consumer_discretionary",
+   "depth": "deep"
+  },
+  {
+   "target_id": "stk_anet",
+   "symbol": "ANET",
+   "name": "Arista Networks, Inc.",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "deep"
+  },
+  {
+   "target_id": "stk_aon",
+   "symbol": "AON",
+   "name": "Aon plc",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_financials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_aos",
+   "symbol": "AOS",
+   "name": "A. O. Smith",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_industrials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_apa",
+   "symbol": "APA",
+   "name": "APA Corporation",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_energy",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_apd",
+   "symbol": "APD",
+   "name": "Air Products",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_materials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_aph",
+   "symbol": "APH",
+   "name": "Amphenol",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_apo",
+   "symbol": "APO",
+   "name": "Apollo Global Management",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_financials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_app",
+   "symbol": "APP",
+   "name": "AppLovin",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_communication",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_aptv",
+   "symbol": "APTV",
+   "name": "Aptiv",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_consumer_discretionary",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_are",
+   "symbol": "ARE",
+   "name": "Alexandria Real Estate Equities",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_real_estate",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_ares",
+   "symbol": "ARES",
+   "name": "Ares Management",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_financials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_asml",
+   "symbol": "ASML",
+   "name": "ASML Holding N.V.",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "deep"
+  },
+  {
+   "target_id": "stk_asx",
+   "symbol": "ASX",
+   "name": "ASE Technology Holding Co.",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "deep"
+  },
+  {
+   "target_id": "stk_ato",
+   "symbol": "ATO",
+   "name": "Atmos Energy",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_utilities",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_avgo",
+   "symbol": "AVGO",
+   "name": "Broadcom Inc.",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "deep"
+  },
+  {
+   "target_id": "stk_avy",
+   "symbol": "AVY",
+   "name": "Avery Dennison",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_materials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_awk",
+   "symbol": "AWK",
+   "name": "American Water Works",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_utilities",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_axon",
+   "symbol": "AXON",
+   "name": "Axon Enterprise",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_industrials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_axp",
+   "symbol": "AXP",
+   "name": "American Express",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_financials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_azo",
+   "symbol": "AZO",
+   "name": "AutoZone",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_consumer_discretionary",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_ba",
+   "symbol": "BA",
+   "name": "Boeing",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_industrials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_bac",
+   "symbol": "BAC",
+   "name": "Bank of America",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_financials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_ball",
+   "symbol": "BALL",
+   "name": "Ball Corporation",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_materials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_bax",
+   "symbol": "BAX",
+   "name": "Baxter International",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_health_care",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_bby",
+   "symbol": "BBY",
+   "name": "Best Buy",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_consumer_discretionary",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_bdx",
+   "symbol": "BDX",
+   "name": "Becton Dickinson",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_health_care",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_be",
+   "symbol": "BE",
+   "name": "Bloom Energy",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_industrials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_ben",
+   "symbol": "BEN",
+   "name": "Franklin Resources",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_financials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_bf-b",
+   "symbol": "BF-B",
+   "name": "Brown–Forman",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_consumer_staples",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_bg",
+   "symbol": "BG",
+   "name": "Bunge Global",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_consumer_staples",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_biib",
+   "symbol": "BIIB",
+   "name": "Biogen",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_health_care",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_bkng",
+   "symbol": "BKNG",
+   "name": "Booking Holdings",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_consumer_discretionary",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_bkr",
+   "symbol": "BKR",
+   "name": "Baker Hughes",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_energy",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_blk",
+   "symbol": "BLK",
+   "name": "BlackRock",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_financials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_bmy",
+   "symbol": "BMY",
+   "name": "Bristol Myers Squibb",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_health_care",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_bny",
+   "symbol": "BNY",
+   "name": "BNY Mellon",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_financials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_br",
+   "symbol": "BR",
+   "name": "Broadridge Financial Solutions",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_industrials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_brk-b",
+   "symbol": "BRK-B",
+   "name": "Berkshire Hathaway",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_financials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_bro",
+   "symbol": "BRO",
+   "name": "Brown & Brown",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_financials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_bsx",
+   "symbol": "BSX",
+   "name": "Boston Scientific",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_health_care",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_bx",
+   "symbol": "BX",
+   "name": "Blackstone Inc.",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_financials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_bxp",
+   "symbol": "BXP",
+   "name": "BXP, Inc.",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_real_estate",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_c",
+   "symbol": "C",
+   "name": "Citigroup",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_financials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_cah",
+   "symbol": "CAH",
+   "name": "Cardinal Health",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_health_care",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_carr",
+   "symbol": "CARR",
+   "name": "Carrier Global",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_industrials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_casy",
+   "symbol": "CASY",
+   "name": "Casey's",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_consumer_staples",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_cat",
+   "symbol": "CAT",
+   "name": "Caterpillar Inc.",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_industrials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_cb",
+   "symbol": "CB",
+   "name": "Chubb Limited",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_financials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_cboe",
+   "symbol": "CBOE",
+   "name": "Cboe Global Markets",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_financials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_cbre",
+   "symbol": "CBRE",
+   "name": "CBRE Group",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_real_estate",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_cci",
+   "symbol": "CCI",
+   "name": "Crown Castle",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_real_estate",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_ccl",
+   "symbol": "CCL",
+   "name": "Carnival Corporation",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_consumer_discretionary",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_cdns",
+   "symbol": "CDNS",
+   "name": "Cadence Design Systems",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_cdw",
+   "symbol": "CDW",
+   "name": "CDW Corporation",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_ceg",
+   "symbol": "CEG",
+   "name": "Constellation Energy",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_utilities",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_cf",
+   "symbol": "CF",
+   "name": "CF Industries",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_materials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_cfg",
+   "symbol": "CFG",
+   "name": "Citizens Financial Group",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_financials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_chd",
+   "symbol": "CHD",
+   "name": "Church & Dwight",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_consumer_staples",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_chrw",
+   "symbol": "CHRW",
+   "name": "C.H. Robinson",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_industrials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_chtr",
+   "symbol": "CHTR",
+   "name": "Charter Communications",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_communication",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_ci",
+   "symbol": "CI",
+   "name": "Cigna",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_health_care",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_cien",
+   "symbol": "CIEN",
+   "name": "Ciena",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_cinf",
+   "symbol": "CINF",
+   "name": "Cincinnati Financial",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_financials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_cl",
+   "symbol": "CL",
+   "name": "Colgate-Palmolive",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_consumer_staples",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_cls",
+   "symbol": "CLS",
+   "name": "Celestica Inc.",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "deep"
+  },
+  {
+   "target_id": "stk_clx",
+   "symbol": "CLX",
+   "name": "Clorox",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_consumer_staples",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_cmcsa",
+   "symbol": "CMCSA",
+   "name": "Comcast",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_communication",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_cme",
+   "symbol": "CME",
+   "name": "CME Group",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_financials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_cmg",
+   "symbol": "CMG",
+   "name": "Chipotle Mexican Grill",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_consumer_discretionary",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_cmi",
+   "symbol": "CMI",
+   "name": "Cummins",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_industrials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_cms",
+   "symbol": "CMS",
+   "name": "CMS Energy",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_utilities",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_cnc",
+   "symbol": "CNC",
+   "name": "Centene Corporation",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_health_care",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_cnp",
+   "symbol": "CNP",
+   "name": "CenterPoint Energy",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_utilities",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_cof",
+   "symbol": "COF",
+   "name": "Capital One",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_financials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_cohr",
+   "symbol": "COHR",
+   "name": "Coherent Corp.",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "deep"
+  },
+  {
+   "target_id": "stk_coin",
+   "symbol": "COIN",
+   "name": "Coinbase",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_financials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_coo",
+   "symbol": "COO",
+   "name": "Cooper Companies (The)",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_health_care",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_cop",
+   "symbol": "COP",
+   "name": "ConocoPhillips",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_energy",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_cor",
+   "symbol": "COR",
+   "name": "Cencora",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_health_care",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_cost",
+   "symbol": "COST",
+   "name": "Costco",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_consumer_staples",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_cpay",
+   "symbol": "CPAY",
+   "name": "Corpay",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_financials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_cprt",
+   "symbol": "CPRT",
+   "name": "Copart",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_industrials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_cpt",
+   "symbol": "CPT",
+   "name": "Camden Property Trust",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_real_estate",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_crdo",
+   "symbol": "CRDO",
+   "name": "Credo Technology Group Holding Ltd",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "deep"
+  },
+  {
+   "target_id": "stk_crh",
+   "symbol": "CRH",
+   "name": "CRH plc",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_materials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_crl",
+   "symbol": "CRL",
+   "name": "Charles River Laboratories",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_health_care",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_crm",
+   "symbol": "CRM",
+   "name": "Salesforce",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_crus",
+   "symbol": "CRUS",
+   "name": "Cirrus Logic, Inc.",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "deep"
+  },
+  {
+   "target_id": "stk_crwd",
+   "symbol": "CRWD",
+   "name": "CrowdStrike",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_csco",
+   "symbol": "CSCO",
+   "name": "Cisco",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_csgp",
+   "symbol": "CSGP",
+   "name": "CoStar Group",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_real_estate",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_csx",
+   "symbol": "CSX",
+   "name": "CSX Corporation",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_industrials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_ctas",
+   "symbol": "CTAS",
+   "name": "Cintas",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_industrials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_ctsh",
+   "symbol": "CTSH",
+   "name": "Cognizant",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_cvna",
+   "symbol": "CVNA",
+   "name": "Carvana",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_consumer_discretionary",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_cvs",
+   "symbol": "CVS",
+   "name": "CVS Health",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_health_care",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_cvx",
+   "symbol": "CVX",
+   "name": "Chevron Corporation",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_energy",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_d",
+   "symbol": "D",
+   "name": "Dominion Energy",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_utilities",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_dal",
+   "symbol": "DAL",
+   "name": "Delta Air Lines",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_industrials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_dash",
+   "symbol": "DASH",
+   "name": "DoorDash",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_consumer_discretionary",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_dd",
+   "symbol": "DD",
+   "name": "DuPont",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_industrials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_ddog",
+   "symbol": "DDOG",
+   "name": "Datadog",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_de",
+   "symbol": "DE",
+   "name": "Deere & Company",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_industrials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_deck",
+   "symbol": "DECK",
+   "name": "Deckers Brands",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_consumer_discretionary",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_dell",
+   "symbol": "DELL",
+   "name": "Dell Technologies Inc.",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "deep"
+  },
+  {
+   "target_id": "stk_dg",
+   "symbol": "DG",
+   "name": "Dollar General",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_consumer_staples",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_dgx",
+   "symbol": "DGX",
+   "name": "Quest Diagnostics",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_health_care",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_dhi",
+   "symbol": "DHI",
+   "name": "D. R. Horton",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_consumer_discretionary",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_dhr",
+   "symbol": "DHR",
+   "name": "Danaher Corporation",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_health_care",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_dis",
+   "symbol": "DIS",
+   "name": "Walt Disney Company (The)",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_communication",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_dlr",
+   "symbol": "DLR",
+   "name": "Digital Realty",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_real_estate",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_dltr",
+   "symbol": "DLTR",
+   "name": "Dollar Tree",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_consumer_staples",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_doc",
+   "symbol": "DOC",
+   "name": "Healthpeak Properties",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_real_estate",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_dov",
+   "symbol": "DOV",
+   "name": "Dover Corporation",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_industrials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_dow",
+   "symbol": "DOW",
+   "name": "Dow Inc.",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_materials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_dpz",
+   "symbol": "DPZ",
+   "name": "Domino's",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_consumer_discretionary",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_dri",
+   "symbol": "DRI",
+   "name": "Darden Restaurants",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_consumer_discretionary",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_dte",
+   "symbol": "DTE",
+   "name": "DTE Energy",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_utilities",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_duk",
+   "symbol": "DUK",
+   "name": "Duke Energy",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_utilities",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_dva",
+   "symbol": "DVA",
+   "name": "DaVita",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_health_care",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_dvn",
+   "symbol": "DVN",
+   "name": "Devon Energy",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_energy",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_dxcm",
+   "symbol": "DXCM",
+   "name": "Dexcom",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_health_care",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_ebay",
+   "symbol": "EBAY",
+   "name": "eBay Inc.",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_consumer_discretionary",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_echo",
+   "symbol": "ECHO",
+   "name": "EchoStar",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_communication",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_ecl",
+   "symbol": "ECL",
+   "name": "Ecolab",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_materials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_ed",
+   "symbol": "ED",
+   "name": "Consolidated Edison",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_utilities",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_efx",
+   "symbol": "EFX",
+   "name": "Equifax",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_industrials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_eg",
+   "symbol": "EG",
+   "name": "Everest Group",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_financials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_eix",
+   "symbol": "EIX",
+   "name": "Edison International",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_utilities",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_el",
+   "symbol": "EL",
+   "name": "Estée Lauder Companies (The)",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_consumer_staples",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_elv",
+   "symbol": "ELV",
+   "name": "Elevance Health",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_health_care",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_eme",
+   "symbol": "EME",
+   "name": "Emcor",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_industrials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_emr",
+   "symbol": "EMR",
+   "name": "Emerson Electric",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_industrials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_eog",
+   "symbol": "EOG",
+   "name": "EOG Resources",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_energy",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_eqix",
+   "symbol": "EQIX",
+   "name": "Equinix",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_real_estate",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_eqt",
+   "symbol": "EQT",
+   "name": "EQT Corporation",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_energy",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_erie",
+   "symbol": "ERIE",
+   "name": "Erie Indemnity",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_financials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_es",
+   "symbol": "ES",
+   "name": "Eversource Energy",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_utilities",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_ess",
+   "symbol": "ESS",
+   "name": "Essex Property Trust",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_real_estate",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_etn",
+   "symbol": "ETN",
+   "name": "Eaton Corporation",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_industrials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_etr",
+   "symbol": "ETR",
+   "name": "Entergy",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_utilities",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_evrg",
+   "symbol": "EVRG",
+   "name": "Evergy",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_utilities",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_ew",
+   "symbol": "EW",
+   "name": "Edwards Lifesciences",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_health_care",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_exc",
+   "symbol": "EXC",
+   "name": "Exelon",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_utilities",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_exe",
+   "symbol": "EXE",
+   "name": "Expand Energy",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_energy",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_expd",
+   "symbol": "EXPD",
+   "name": "Expeditors International",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_industrials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_expe",
+   "symbol": "EXPE",
+   "name": "Expedia Group",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_consumer_discretionary",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_exr",
+   "symbol": "EXR",
+   "name": "Extra Space Storage",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_real_estate",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_f",
+   "symbol": "F",
+   "name": "Ford Motor Company",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_consumer_discretionary",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_fang",
+   "symbol": "FANG",
+   "name": "Diamondback Energy",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_energy",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_fast",
+   "symbol": "FAST",
+   "name": "Fastenal",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_industrials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_fcx",
+   "symbol": "FCX",
+   "name": "Freeport-McMoRan",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_materials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_fds",
+   "symbol": "FDS",
+   "name": "FactSet",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_financials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_fdx",
+   "symbol": "FDX",
+   "name": "FedEx",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_industrials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_fdxf",
+   "symbol": "FDXF",
+   "name": "FedEx Freight",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_industrials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_fe",
+   "symbol": "FE",
+   "name": "FirstEnergy",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_utilities",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_ferg",
+   "symbol": "FERG",
+   "name": "Ferguson Enterprises",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_industrials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_ffiv",
+   "symbol": "FFIV",
+   "name": "F5, Inc.",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_fico",
+   "symbol": "FICO",
+   "name": "Fair Isaac",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_fis",
+   "symbol": "FIS",
+   "name": "Fidelity National Information Services",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_financials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_fisv",
+   "symbol": "FISV",
+   "name": "Fiserv",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_financials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_fitb",
+   "symbol": "FITB",
+   "name": "Fifth Third Bancorp",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_financials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_fix",
+   "symbol": "FIX",
+   "name": "Comfort Systems USA",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_industrials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_flex",
+   "symbol": "FLEX",
+   "name": "Flex Ltd.",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_fox",
+   "symbol": "FOX",
+   "name": "Fox Corporation (Class B)",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_communication",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_foxa",
+   "symbol": "FOXA",
+   "name": "Fox Corporation (Class A)",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_communication",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_frt",
+   "symbol": "FRT",
+   "name": "Federal Realty Investment Trust",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_real_estate",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_fslr",
+   "symbol": "FSLR",
+   "name": "First Solar",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_ftnt",
+   "symbol": "FTNT",
+   "name": "Fortinet",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_ftv",
+   "symbol": "FTV",
+   "name": "Fortive",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_industrials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_gd",
+   "symbol": "GD",
+   "name": "General Dynamics",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_industrials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_gddy",
+   "symbol": "GDDY",
+   "name": "GoDaddy",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_ge",
+   "symbol": "GE",
+   "name": "GE Aerospace",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_industrials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_gehc",
+   "symbol": "GEHC",
+   "name": "GE HealthCare",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_health_care",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_gen",
+   "symbol": "GEN",
+   "name": "Gen Digital",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_gev",
+   "symbol": "GEV",
+   "name": "GE Vernova",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_industrials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_gild",
+   "symbol": "GILD",
+   "name": "Gilead Sciences",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_health_care",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_gis",
+   "symbol": "GIS",
+   "name": "General Mills",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_consumer_staples",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_gl",
+   "symbol": "GL",
+   "name": "Globe Life",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_financials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_glw",
+   "symbol": "GLW",
+   "name": "Corning Inc.",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_gm",
+   "symbol": "GM",
+   "name": "General Motors",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_consumer_discretionary",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_gnrc",
+   "symbol": "GNRC",
+   "name": "Generac",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_industrials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_googl",
+   "symbol": "GOOGL",
+   "name": "Alphabet Inc.",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_communication",
+   "depth": "deep"
+  },
+  {
+   "target_id": "stk_gpc",
+   "symbol": "GPC",
+   "name": "Genuine Parts Company",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_consumer_discretionary",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_gpn",
+   "symbol": "GPN",
+   "name": "Global Payments",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_financials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_grmn",
+   "symbol": "GRMN",
+   "name": "Garmin",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_consumer_discretionary",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_gs",
+   "symbol": "GS",
+   "name": "Goldman Sachs",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_financials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_gww",
+   "symbol": "GWW",
+   "name": "W. W. Grainger",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_industrials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_hal",
+   "symbol": "HAL",
+   "name": "Halliburton",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_energy",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_has",
+   "symbol": "HAS",
+   "name": "Hasbro",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_consumer_discretionary",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_hban",
+   "symbol": "HBAN",
+   "name": "Huntington Bancshares",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_financials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_hca",
+   "symbol": "HCA",
+   "name": "HCA Healthcare",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_health_care",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_hd",
+   "symbol": "HD",
+   "name": "Home Depot (The)",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_consumer_discretionary",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_hig",
+   "symbol": "HIG",
+   "name": "Hartford (The)",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_financials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_hii",
+   "symbol": "HII",
+   "name": "Huntington Ingalls Industries",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_industrials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_hlt",
+   "symbol": "HLT",
+   "name": "Hilton Worldwide",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_consumer_discretionary",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_hon",
+   "symbol": "HON",
+   "name": "Honeywell Technologies",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_industrials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_hona",
+   "symbol": "HONA",
+   "name": "Honeywell Aerospace",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_industrials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_hood",
+   "symbol": "HOOD",
+   "name": "Robinhood Markets",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_financials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_hpe",
+   "symbol": "HPE",
+   "name": "Hewlett Packard Enterprise Company",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "deep"
+  },
+  {
+   "target_id": "stk_hpq",
+   "symbol": "HPQ",
+   "name": "HP Inc.",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_hrl",
+   "symbol": "HRL",
+   "name": "Hormel Foods",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_consumer_staples",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_hsic",
+   "symbol": "HSIC",
+   "name": "Henry Schein",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_health_care",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_hst",
+   "symbol": "HST",
+   "name": "Host Hotels & Resorts",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_real_estate",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_hsy",
+   "symbol": "HSY",
+   "name": "Hershey Company (The)",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_consumer_staples",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_hubb",
+   "symbol": "HUBB",
+   "name": "Hubbell Incorporated",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_industrials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_hum",
+   "symbol": "HUM",
+   "name": "Humana",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_health_care",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_hwm",
+   "symbol": "HWM",
+   "name": "Howmet Aerospace",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_industrials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_ibkr",
+   "symbol": "IBKR",
+   "name": "Interactive Brokers",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_financials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_ibm",
+   "symbol": "IBM",
+   "name": "IBM",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_ice",
+   "symbol": "ICE",
+   "name": "Intercontinental Exchange",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_financials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_idxx",
+   "symbol": "IDXX",
+   "name": "Idexx Laboratories",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_health_care",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_iex",
+   "symbol": "IEX",
+   "name": "IDEX Corporation",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_industrials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_iff",
+   "symbol": "IFF",
+   "name": "International Flavors & Fragrances",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_materials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_ilmn",
+   "symbol": "ILMN",
+   "name": "Illumina, Inc.",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_health_care",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_incy",
+   "symbol": "INCY",
+   "name": "Incyte",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_health_care",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_intc",
+   "symbol": "INTC",
+   "name": "Intel Corporation",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "deep"
+  },
+  {
+   "target_id": "stk_intu",
+   "symbol": "INTU",
+   "name": "Intuit",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_invh",
+   "symbol": "INVH",
+   "name": "Invitation Homes",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_real_estate",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_ip",
+   "symbol": "IP",
+   "name": "International Paper",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_materials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_iqv",
+   "symbol": "IQV",
+   "name": "IQVIA",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_health_care",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_ir",
+   "symbol": "IR",
+   "name": "Ingersoll Rand",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_industrials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_irm",
+   "symbol": "IRM",
+   "name": "Iron Mountain",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_real_estate",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_isrg",
+   "symbol": "ISRG",
+   "name": "Intuitive Surgical",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_health_care",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_it",
+   "symbol": "IT",
+   "name": "Gartner",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_itw",
+   "symbol": "ITW",
+   "name": "Illinois Tool Works",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_industrials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_ivz",
+   "symbol": "IVZ",
+   "name": "Invesco",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_financials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_j",
+   "symbol": "J",
+   "name": "Jacobs Solutions",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_industrials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_jbht",
+   "symbol": "JBHT",
+   "name": "J.B. Hunt",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_industrials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_jbl",
+   "symbol": "JBL",
+   "name": "Jabil",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_jci",
+   "symbol": "JCI",
+   "name": "Johnson Controls",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_industrials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_jkhy",
+   "symbol": "JKHY",
+   "name": "Jack Henry & Associates",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_financials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_jnj",
+   "symbol": "JNJ",
+   "name": "Johnson & Johnson",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_health_care",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_jpm",
+   "symbol": "JPM",
+   "name": "JPMorgan Chase",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_financials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_kdp",
+   "symbol": "KDP",
+   "name": "Keurig Dr Pepper",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_consumer_staples",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_key",
+   "symbol": "KEY",
+   "name": "KeyCorp",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_financials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_keys",
+   "symbol": "KEYS",
+   "name": "Keysight Technologies",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_khc",
+   "symbol": "KHC",
+   "name": "Kraft Heinz",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_consumer_staples",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_kim",
+   "symbol": "KIM",
+   "name": "Kimco Realty",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_real_estate",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_kkr",
+   "symbol": "KKR",
+   "name": "KKR & Co.",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_financials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_klac",
+   "symbol": "KLAC",
+   "name": "KLA Corporation",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "deep"
+  },
+  {
+   "target_id": "stk_kmb",
+   "symbol": "KMB",
+   "name": "Kimberly-Clark",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_consumer_staples",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_kmi",
+   "symbol": "KMI",
+   "name": "Kinder Morgan",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_energy",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_ko",
+   "symbol": "KO",
+   "name": "Coca-Cola Company (The)",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_consumer_staples",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_kr",
+   "symbol": "KR",
+   "name": "Kroger",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_consumer_staples",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_l",
+   "symbol": "L",
+   "name": "Loews Corporation",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_financials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_ldos",
+   "symbol": "LDOS",
+   "name": "Leidos",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_industrials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_len",
+   "symbol": "LEN",
+   "name": "Lennar",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_consumer_discretionary",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_lh",
+   "symbol": "LH",
+   "name": "Labcorp",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_health_care",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_lhx",
+   "symbol": "LHX",
+   "name": "L3Harris",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_industrials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_lii",
+   "symbol": "LII",
+   "name": "Lennox International",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_industrials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_lin",
+   "symbol": "LIN",
+   "name": "Linde plc",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_materials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_lite",
+   "symbol": "LITE",
+   "name": "Lumentum Holdings Inc.",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "deep"
+  },
+  {
+   "target_id": "stk_lly",
+   "symbol": "LLY",
+   "name": "Lilly (Eli)",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_health_care",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_lmt",
+   "symbol": "LMT",
+   "name": "Lockheed Martin",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_industrials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_lnt",
+   "symbol": "LNT",
+   "name": "Alliant Energy",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_utilities",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_low",
+   "symbol": "LOW",
+   "name": "Lowe's",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_consumer_discretionary",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_lrcx",
+   "symbol": "LRCX",
+   "name": "Lam Research Corporation",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "deep"
+  },
+  {
+   "target_id": "stk_lulu",
+   "symbol": "LULU",
+   "name": "Lululemon Athletica",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_consumer_discretionary",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_luv",
+   "symbol": "LUV",
+   "name": "Southwest Airlines",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_industrials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_lvs",
+   "symbol": "LVS",
+   "name": "Las Vegas Sands",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_consumer_discretionary",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_lyb",
+   "symbol": "LYB",
+   "name": "LyondellBasell",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_materials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_lyv",
+   "symbol": "LYV",
+   "name": "Live Nation Entertainment",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_communication",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_ma",
+   "symbol": "MA",
+   "name": "Mastercard",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_financials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_maa",
+   "symbol": "MAA",
+   "name": "Mid-America Apartment Communities",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_real_estate",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_mar",
+   "symbol": "MAR",
+   "name": "Marriott International",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_consumer_discretionary",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_mas",
+   "symbol": "MAS",
+   "name": "Masco",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_industrials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_mcd",
+   "symbol": "MCD",
+   "name": "McDonald's",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_consumer_discretionary",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_mchp",
+   "symbol": "MCHP",
+   "name": "Microchip Technology",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_mck",
+   "symbol": "MCK",
+   "name": "McKesson",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_health_care",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_mco",
+   "symbol": "MCO",
+   "name": "Moody's Corporation",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_financials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_mdlz",
+   "symbol": "MDLZ",
+   "name": "Mondelez International",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_consumer_staples",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_mdt",
+   "symbol": "MDT",
+   "name": "Medtronic",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_health_care",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_met",
+   "symbol": "MET",
+   "name": "MetLife",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_financials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_meta",
+   "symbol": "META",
+   "name": "Meta Platforms, Inc.",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_communication",
+   "depth": "deep"
+  },
+  {
+   "target_id": "stk_mgm",
+   "symbol": "MGM",
+   "name": "MGM Resorts",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_consumer_discretionary",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_mkc",
+   "symbol": "MKC",
+   "name": "McCormick & Company",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_consumer_staples",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_mlm",
+   "symbol": "MLM",
+   "name": "Martin Marietta Materials",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_materials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_mmm",
+   "symbol": "MMM",
+   "name": "3M",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_industrials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_mnst",
+   "symbol": "MNST",
+   "name": "Monster Beverage",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_consumer_staples",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_mo",
+   "symbol": "MO",
+   "name": "Altria",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_consumer_staples",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_mos",
+   "symbol": "MOS",
+   "name": "Mosaic Company (The)",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_materials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_mpc",
+   "symbol": "MPC",
+   "name": "Marathon Petroleum",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_energy",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_mpwr",
+   "symbol": "MPWR",
+   "name": "Monolithic Power Systems, Inc.",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "deep"
+  },
+  {
+   "target_id": "stk_mrk",
+   "symbol": "MRK",
+   "name": "Merck & Co.",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_health_care",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_mrna",
+   "symbol": "MRNA",
+   "name": "Moderna",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_health_care",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_mrsh",
+   "symbol": "MRSH",
+   "name": "Marsh McLennan",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_financials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_mrvl",
+   "symbol": "MRVL",
+   "name": "Marvell Technology, Inc.",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "deep"
+  },
+  {
+   "target_id": "stk_ms",
+   "symbol": "MS",
+   "name": "Morgan Stanley",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_financials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_msci",
+   "symbol": "MSCI",
+   "name": "MSCI",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_financials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_msft",
+   "symbol": "MSFT",
+   "name": "Microsoft Corporation",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "deep"
+  },
+  {
+   "target_id": "stk_msi",
+   "symbol": "MSI",
+   "name": "Motorola Solutions",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_mtb",
+   "symbol": "MTB",
+   "name": "M&T Bank",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_financials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_mtd",
+   "symbol": "MTD",
+   "name": "Mettler Toledo",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_health_care",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_mu",
+   "symbol": "MU",
+   "name": "Micron Technology, Inc.",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "deep"
+  },
+  {
+   "target_id": "stk_nclh",
+   "symbol": "NCLH",
+   "name": "Norwegian Cruise Line Holdings",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_consumer_discretionary",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_ndaq",
+   "symbol": "NDAQ",
+   "name": "Nasdaq, Inc.",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_financials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_ndsn",
+   "symbol": "NDSN",
+   "name": "Nordson Corporation",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_industrials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_nee",
+   "symbol": "NEE",
+   "name": "NextEra Energy",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_utilities",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_nem",
+   "symbol": "NEM",
+   "name": "Newmont",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_materials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_nflx",
+   "symbol": "NFLX",
+   "name": "Netflix",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_communication",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_ni",
+   "symbol": "NI",
+   "name": "NiSource",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_utilities",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_nke",
+   "symbol": "NKE",
+   "name": "Nike, Inc.",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_consumer_discretionary",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_noc",
+   "symbol": "NOC",
+   "name": "Northrop Grumman",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_industrials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_now",
+   "symbol": "NOW",
+   "name": "ServiceNow",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_nrg",
+   "symbol": "NRG",
+   "name": "NRG Energy",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_utilities",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_nsc",
+   "symbol": "NSC",
+   "name": "Norfolk Southern",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_industrials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_ntap",
+   "symbol": "NTAP",
+   "name": "NetApp",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_ntrs",
+   "symbol": "NTRS",
+   "name": "Northern Trust",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_financials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_nue",
+   "symbol": "NUE",
+   "name": "Nucor",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_materials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_nvda",
+   "symbol": "NVDA",
+   "name": "NVIDIA Corporation",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "deep"
+  },
+  {
+   "target_id": "stk_nvr",
+   "symbol": "NVR",
+   "name": "NVR, Inc.",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_consumer_discretionary",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_nws",
+   "symbol": "NWS",
+   "name": "News Corp (Class B)",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_communication",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_nwsa",
+   "symbol": "NWSA",
+   "name": "News Corp (Class A)",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_communication",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_nxpi",
+   "symbol": "NXPI",
+   "name": "NXP Semiconductors",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_o",
+   "symbol": "O",
+   "name": "Realty Income",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_real_estate",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_odfl",
+   "symbol": "ODFL",
+   "name": "Old Dominion",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_industrials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_oke",
+   "symbol": "OKE",
+   "name": "Oneok",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_energy",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_okta",
+   "symbol": "OKTA",
+   "name": "Okta, Inc.",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_omc",
+   "symbol": "OMC",
+   "name": "Omnicom Group",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_communication",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_on",
+   "symbol": "ON",
+   "name": "ON Semiconductor",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_orcl",
+   "symbol": "ORCL",
+   "name": "Oracle Corporation",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "deep"
+  },
+  {
+   "target_id": "stk_orly",
+   "symbol": "ORLY",
+   "name": "O'Reilly Automotive",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_consumer_discretionary",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_otis",
+   "symbol": "OTIS",
+   "name": "Otis Worldwide",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_industrials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_oxy",
+   "symbol": "OXY",
+   "name": "Occidental Petroleum",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_energy",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_p",
+   "symbol": "P",
+   "name": "Everpure",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_panw",
+   "symbol": "PANW",
+   "name": "Palo Alto Networks",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_payx",
+   "symbol": "PAYX",
+   "name": "Paychex",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_industrials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_pcar",
+   "symbol": "PCAR",
+   "name": "Paccar",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_industrials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_pcg",
+   "symbol": "PCG",
+   "name": "PG&E Corporation",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_utilities",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_peg",
+   "symbol": "PEG",
+   "name": "Public Service Enterprise Group",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_utilities",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_pep",
+   "symbol": "PEP",
+   "name": "PepsiCo",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_consumer_staples",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_pfe",
+   "symbol": "PFE",
+   "name": "Pfizer",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_health_care",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_pfg",
+   "symbol": "PFG",
+   "name": "Principal Financial Group",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_financials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_pg",
+   "symbol": "PG",
+   "name": "Procter & Gamble",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_consumer_staples",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_pgr",
+   "symbol": "PGR",
+   "name": "Progressive Corporation",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_financials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_ph",
+   "symbol": "PH",
+   "name": "Parker Hannifin",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_industrials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_phm",
+   "symbol": "PHM",
+   "name": "PulteGroup",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_consumer_discretionary",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_pkg",
+   "symbol": "PKG",
+   "name": "Packaging Corporation of America",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_materials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_pld",
+   "symbol": "PLD",
+   "name": "Prologis",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_real_estate",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_pltr",
+   "symbol": "PLTR",
+   "name": "Palantir Technologies",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_pm",
+   "symbol": "PM",
+   "name": "Philip Morris International",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_consumer_staples",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_pnc",
+   "symbol": "PNC",
+   "name": "PNC Financial Services",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_financials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_pnr",
+   "symbol": "PNR",
+   "name": "Pentair",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_industrials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_pnw",
+   "symbol": "PNW",
+   "name": "Pinnacle West Capital",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_utilities",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_podd",
+   "symbol": "PODD",
+   "name": "Insulet Corporation",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_health_care",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_ppg",
+   "symbol": "PPG",
+   "name": "PPG Industries",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_materials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_ppl",
+   "symbol": "PPL",
+   "name": "PPL Corporation",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_utilities",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_pru",
+   "symbol": "PRU",
+   "name": "Prudential Financial",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_financials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_psa",
+   "symbol": "PSA",
+   "name": "Public Storage",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_real_estate",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_psx",
+   "symbol": "PSX",
+   "name": "Phillips 66",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_energy",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_ptc",
+   "symbol": "PTC",
+   "name": "PTC Inc.",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_pwr",
+   "symbol": "PWR",
+   "name": "Quanta Services",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_industrials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_pypl",
+   "symbol": "PYPL",
+   "name": "PayPal",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_financials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_q",
+   "symbol": "Q",
+   "name": "Qnity Electronics",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_qcom",
+   "symbol": "QCOM",
+   "name": "QUALCOMM Incorporated",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "deep"
+  },
+  {
+   "target_id": "stk_rcl",
+   "symbol": "RCL",
+   "name": "Royal Caribbean Group",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_consumer_discretionary",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_rddt",
+   "symbol": "RDDT",
+   "name": "Reddit",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_communication",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_reg",
+   "symbol": "REG",
+   "name": "Regency Centers",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_real_estate",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_regn",
+   "symbol": "REGN",
+   "name": "Regeneron Pharmaceuticals",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_health_care",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_rf",
+   "symbol": "RF",
+   "name": "Regions Financial Corporation",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_financials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_rjf",
+   "symbol": "RJF",
+   "name": "Raymond James Financial",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_financials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_rl",
+   "symbol": "RL",
+   "name": "Ralph Lauren Corporation",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_consumer_discretionary",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_rmd",
+   "symbol": "RMD",
+   "name": "ResMed",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_health_care",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_rok",
+   "symbol": "ROK",
+   "name": "Rockwell Automation",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_industrials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_rol",
+   "symbol": "ROL",
+   "name": "Rollins, Inc.",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_industrials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_rop",
+   "symbol": "ROP",
+   "name": "Roper Technologies",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_rost",
+   "symbol": "ROST",
+   "name": "Ross Stores",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_consumer_discretionary",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_rsg",
+   "symbol": "RSG",
+   "name": "Republic Services",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_industrials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_rtx",
+   "symbol": "RTX",
+   "name": "RTX Corporation",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_industrials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_rvty",
+   "symbol": "RVTY",
+   "name": "Revvity",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_health_care",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_sbac",
+   "symbol": "SBAC",
+   "name": "SBA Communications",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_real_estate",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_sbux",
+   "symbol": "SBUX",
+   "name": "Starbucks",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_consumer_discretionary",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_schw",
+   "symbol": "SCHW",
+   "name": "Charles Schwab Corporation",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_financials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_shw",
+   "symbol": "SHW",
+   "name": "Sherwin-Williams",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_materials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_sjm",
+   "symbol": "SJM",
+   "name": "J.M. Smucker Company (The)",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_consumer_staples",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_skyd",
+   "symbol": "SKYD",
+   "name": "Skydance",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_communication",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_slb",
+   "symbol": "SLB",
+   "name": "Schlumberger",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_energy",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_smci",
+   "symbol": "SMCI",
+   "name": "Super Micro Computer, Inc.",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "deep"
+  },
+  {
+   "target_id": "stk_sna",
+   "symbol": "SNA",
+   "name": "Snap-on",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_industrials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_sndk",
+   "symbol": "SNDK",
+   "name": "Sandisk",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_snps",
+   "symbol": "SNPS",
+   "name": "Synopsys",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_so",
+   "symbol": "SO",
+   "name": "Southern Company",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_utilities",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_solv",
+   "symbol": "SOLV",
+   "name": "Solventum",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_health_care",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_spg",
+   "symbol": "SPG",
+   "name": "Simon Property Group",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_real_estate",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_spgi",
+   "symbol": "SPGI",
+   "name": "S&P Global",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_financials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_sre",
+   "symbol": "SRE",
+   "name": "Sempra",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_utilities",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_ste",
+   "symbol": "STE",
+   "name": "Steris",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_health_care",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_stld",
+   "symbol": "STLD",
+   "name": "Steel Dynamics",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_materials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_stt",
+   "symbol": "STT",
+   "name": "State Street Corporation",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_financials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_stx",
+   "symbol": "STX",
+   "name": "Seagate Technology",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_stz",
+   "symbol": "STZ",
+   "name": "Constellation Brands",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_consumer_staples",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_sw",
+   "symbol": "SW",
+   "name": "Smurfit Westrock",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_materials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_swk",
+   "symbol": "SWK",
+   "name": "Stanley Black & Decker",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_industrials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_swks",
+   "symbol": "SWKS",
+   "name": "Skyworks Solutions, Inc.",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "deep"
+  },
+  {
+   "target_id": "stk_syf",
+   "symbol": "SYF",
+   "name": "Synchrony Financial",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_financials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_syk",
+   "symbol": "SYK",
+   "name": "Stryker Corporation",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_health_care",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_syy",
+   "symbol": "SYY",
+   "name": "Sysco",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_consumer_staples",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_t",
+   "symbol": "T",
+   "name": "AT&T",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_communication",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_tdg",
+   "symbol": "TDG",
+   "name": "TransDigm Group",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_industrials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_tdy",
+   "symbol": "TDY",
+   "name": "Teledyne Technologies",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_tech",
+   "symbol": "TECH",
+   "name": "Bio-Techne",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_health_care",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_tel",
+   "symbol": "TEL",
+   "name": "TE Connectivity",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_ter",
+   "symbol": "TER",
+   "name": "Teradyne",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_tfc",
+   "symbol": "TFC",
+   "name": "Truist Financial",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_financials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_tgt",
+   "symbol": "TGT",
+   "name": "Target Corporation",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_consumer_staples",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_tjx",
+   "symbol": "TJX",
+   "name": "TJX Companies",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_consumer_discretionary",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_tko",
+   "symbol": "TKO",
+   "name": "TKO Group Holdings",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_communication",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_tmo",
+   "symbol": "TMO",
+   "name": "Thermo Fisher Scientific",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_health_care",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_tmus",
+   "symbol": "TMUS",
+   "name": "T-Mobile US",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_communication",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_tpl",
+   "symbol": "TPL",
+   "name": "Texas Pacific Land Corporation",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_energy",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_tpr",
+   "symbol": "TPR",
+   "name": "Tapestry, Inc.",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_consumer_discretionary",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_trgp",
+   "symbol": "TRGP",
+   "name": "Targa Resources",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_energy",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_trmb",
+   "symbol": "TRMB",
+   "name": "Trimble Inc.",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_trow",
+   "symbol": "TROW",
+   "name": "T. Rowe Price",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_financials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_trv",
+   "symbol": "TRV",
+   "name": "Travelers Companies (The)",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_financials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_tsco",
+   "symbol": "TSCO",
+   "name": "Tractor Supply",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_consumer_discretionary",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_tsla",
+   "symbol": "TSLA",
+   "name": "Tesla, Inc.",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_consumer_discretionary",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_tsm",
+   "symbol": "TSM",
+   "name": "Taiwan Semiconductor Manufacturing Company Limited",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "deep"
+  },
+  {
+   "target_id": "stk_tsn",
+   "symbol": "TSN",
+   "name": "Tyson Foods",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_consumer_staples",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_tt",
+   "symbol": "TT",
+   "name": "Trane Technologies",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_industrials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_ttwo",
+   "symbol": "TTWO",
+   "name": "Take-Two Interactive",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_communication",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_twlo",
+   "symbol": "TWLO",
+   "name": "Twilio",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_txn",
+   "symbol": "TXN",
+   "name": "Texas Instruments",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_txt",
+   "symbol": "TXT",
+   "name": "Textron",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_industrials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_tyl",
+   "symbol": "TYL",
+   "name": "Tyler Technologies",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_ual",
+   "symbol": "UAL",
+   "name": "United Airlines Holdings",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_industrials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_uber",
+   "symbol": "UBER",
+   "name": "Uber",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_industrials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_udr",
+   "symbol": "UDR",
+   "name": "UDR, Inc.",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_real_estate",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_uhs",
+   "symbol": "UHS",
+   "name": "Universal Health Services",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_health_care",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_ulta",
+   "symbol": "ULTA",
+   "name": "Ulta Beauty",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_consumer_discretionary",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_unh",
+   "symbol": "UNH",
+   "name": "UnitedHealth Group",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_health_care",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_unp",
+   "symbol": "UNP",
+   "name": "Union Pacific Corporation",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_industrials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_ups",
+   "symbol": "UPS",
+   "name": "United Parcel Service",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_industrials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_uri",
+   "symbol": "URI",
+   "name": "United Rentals",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_industrials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_usb",
+   "symbol": "USB",
+   "name": "U.S. Bancorp",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_financials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_v",
+   "symbol": "V",
+   "name": "Visa Inc.",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_financials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_veev",
+   "symbol": "VEEV",
+   "name": "Veeva Systems",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_health_care",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_vici",
+   "symbol": "VICI",
+   "name": "Vici Properties",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_real_estate",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_vlo",
+   "symbol": "VLO",
+   "name": "Valero Energy",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_energy",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_vlto",
+   "symbol": "VLTO",
+   "name": "Veralto",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_industrials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_vmc",
+   "symbol": "VMC",
+   "name": "Vulcan Materials Company",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_materials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_vmrk",
+   "symbol": "VMRK",
+   "name": "Vivmark Residential",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_real_estate",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_vrsk",
+   "symbol": "VRSK",
+   "name": "Verisk Analytics",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_industrials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_vrsn",
+   "symbol": "VRSN",
+   "name": "Verisign",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_vrt",
+   "symbol": "VRT",
+   "name": "Vertiv Holdings Co",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_industrials",
+   "depth": "deep"
+  },
+  {
+   "target_id": "stk_vrtx",
+   "symbol": "VRTX",
+   "name": "Vertex Pharmaceuticals",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_health_care",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_vst",
+   "symbol": "VST",
+   "name": "Vistra Corp.",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_utilities",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_vtr",
+   "symbol": "VTR",
+   "name": "Ventas",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_real_estate",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_vtrs",
+   "symbol": "VTRS",
+   "name": "Viatris",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_health_care",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_vylr",
+   "symbol": "VYLR",
+   "name": "Vylor",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_consumer_staples",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_vz",
+   "symbol": "VZ",
+   "name": "Verizon",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_communication",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_wab",
+   "symbol": "WAB",
+   "name": "Wabtec",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_industrials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_wat",
+   "symbol": "WAT",
+   "name": "Waters Corporation",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_health_care",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_wday",
+   "symbol": "WDAY",
+   "name": "Workday, Inc.",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_wdc",
+   "symbol": "WDC",
+   "name": "Western Digital",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_wec",
+   "symbol": "WEC",
+   "name": "WEC Energy Group",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_utilities",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_well",
+   "symbol": "WELL",
+   "name": "Welltower",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_real_estate",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_wfc",
+   "symbol": "WFC",
+   "name": "Wells Fargo",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_financials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_wm",
+   "symbol": "WM",
+   "name": "Waste Management",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_industrials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_wmb",
+   "symbol": "WMB",
+   "name": "Williams Companies",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_energy",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_wmt",
+   "symbol": "WMT",
+   "name": "Walmart",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_consumer_staples",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_wrb",
+   "symbol": "WRB",
+   "name": "W. R. Berkley Corporation",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_financials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_wsm",
+   "symbol": "WSM",
+   "name": "Williams-Sonoma, Inc.",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_consumer_discretionary",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_wst",
+   "symbol": "WST",
+   "name": "West Pharmaceutical Services",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_health_care",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_wtw",
+   "symbol": "WTW",
+   "name": "Willis Towers Watson",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_financials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_wy",
+   "symbol": "WY",
+   "name": "Weyerhaeuser",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_real_estate",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_wynn",
+   "symbol": "WYNN",
+   "name": "Wynn Resorts",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_consumer_discretionary",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_xel",
+   "symbol": "XEL",
+   "name": "Xcel Energy",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_utilities",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_xom",
+   "symbol": "XOM",
+   "name": "ExxonMobil",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_energy",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_xyl",
+   "symbol": "XYL",
+   "name": "Xylem Inc.",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_industrials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_xyz",
+   "symbol": "XYZ",
+   "name": "Block, Inc.",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_financials",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_yum",
+   "symbol": "YUM",
+   "name": "Yum! Brands",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_consumer_discretionary",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_zbh",
+   "symbol": "ZBH",
+   "name": "Zimmer Biomet",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_health_care",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_zbra",
+   "symbol": "ZBRA",
+   "name": "Zebra Technologies",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_technology",
+   "depth": "light"
+  },
+  {
+   "target_id": "stk_zts",
+   "symbol": "ZTS",
+   "name": "Zoetis",
+   "ring": 2,
+   "kind": "stock",
+   "sector": "sec_health_care",
+   "depth": "light"
+  },
+  {
+   "target_id": "yd_brent",
+   "symbol": "BZ=F",
+   "name": "Brent crude",
+   "ring": 1,
+   "kind": "commodity",
+   "yardstick_for": "oil"
+  },
+  {
+   "target_id": "yd_china",
+   "symbol": "FXI",
+   "name": "China large caps",
+   "ring": 1,
+   "kind": "asset_fund",
+   "yardstick_for": "china_equity"
+  },
+  {
+   "target_id": "yd_copper",
+   "symbol": "HG=F",
+   "name": "Copper",
+   "ring": 1,
+   "kind": "commodity",
+   "yardstick_for": "industrial_metals"
+  },
+  {
+   "target_id": "yd_dollar",
+   "symbol": "DX-Y.NYB",
+   "name": "US dollar index",
+   "ring": 1,
+   "kind": "currency",
+   "yardstick_for": "dollar"
+  },
+  {
+   "target_id": "yd_emerging",
+   "symbol": "EEM",
+   "name": "Emerging markets",
+   "ring": 1,
+   "kind": "asset_fund",
+   "yardstick_for": "emerging"
+  },
+  {
+   "target_id": "yd_gold",
+   "symbol": "GC=F",
+   "name": "Gold",
+   "ring": 1,
+   "kind": "commodity",
+   "yardstick_for": "gold_haven"
+  },
+  {
+   "target_id": "yd_high_yield",
+   "symbol": "HYG",
+   "name": "High-yield bonds",
+   "ring": 1,
+   "kind": "asset_fund",
+   "yardstick_for": "credit"
+  },
+  {
+   "target_id": "yd_natgas",
+   "symbol": "NG=F",
+   "name": "Natural gas",
+   "ring": 1,
+   "kind": "commodity",
+   "yardstick_for": "natural_gas"
+  },
+  {
+   "target_id": "yd_shipping",
+   "symbol": "BDRY",
+   "name": "Dry bulk shipping",
+   "ring": 1,
+   "kind": "asset_fund",
+   "yardstick_for": "shipping"
+  },
+  {
+   "target_id": "yd_us10y",
+   "symbol": "^TNX",
+   "name": "US ten-year yield",
+   "ring": 1,
+   "kind": "rate",
+   "yardstick_for": "rates"
+  },
+  {
+   "target_id": "yd_wheat",
+   "symbol": "ZW=F",
+   "name": "Wheat",
+   "ring": 1,
+   "kind": "commodity",
+   "yardstick_for": "grains"
+  },
+  {
+   "target_id": "yd_wti",
+   "symbol": "CL=F",
+   "name": "WTI crude",
+   "ring": 1,
+   "kind": "commodity",
+   "yardstick_for": "oil"
+  }
+ ]
+}

@@ -9,6 +9,7 @@ from ripple_contracts.refs import EdgeId
 from ripple_data.doc_ids import text_sha256
 from ripple_data.seeding.claim_rules import ClaimRules
 from ripple_data.seeding.files import SeedDocument, SeedFiles
+from ripple_data.seeding.light_names import light_name_problems
 from ripple_data.seeding.lock import LOCK_HEAD, chain_problems, check_lock, read_lock, version_key
 from ripple_data.seeding.models import PriorTable, SeedClaim, SeedEdge, SeedEvent
 from ripple_data.seeding.periods import year_end_problems
@@ -69,6 +70,7 @@ class SeedVerifier:
         for event in events:
             self._event(event)
         self._event_counts(events)
+        self.report.problems += light_name_problems(self.files.root, self.files.entities(), events)
         self.report.problems += self.rules.findings.problems
         self.report.pending += list(dict.fromkeys(self.rules.findings.pending))
         self.report.counts.update(
