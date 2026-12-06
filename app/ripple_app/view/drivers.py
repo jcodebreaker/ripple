@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 
 from ripple_contracts.models import Driver, ScenarioSpec, Slot
-from ripple_contracts.refs import ANALOGUES, EdgeSlot, PolicySlot, SlotRef
+from ripple_contracts.refs import ANALOGUES, THEME_GAIN, EdgeSlot, PolicySlot, SlotRef
 from ripple_contracts.results import AnalogueTerm, Contribution, LinkTerm, PlayerTerm, ThemeTerm
 from ripple_engine import round_one
 
@@ -44,7 +44,9 @@ def term(spec: ScenarioSpec, entity_id: str, found: Contribution) -> Term:
     ref: SlotRef
     match found:
         case ThemeTerm():
-            return Term(None, THEME_LABEL, found.value, THEME_CONFIDENCE, ())
+            ref = THEME_GAIN
+            slot = slots.get(str(ref))
+            label = THEME_LABEL
         case AnalogueTerm():
             ref = ANALOGUES
             slot = slots.get(str(ref))

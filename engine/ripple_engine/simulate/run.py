@@ -57,8 +57,8 @@ def primary(model: Model, given: Context, weights: FloatArray) -> Primary:
     return Primary(
         r1=hub.reaction,
         drift=hub.drift,
-        f1=sector.reaction,
-        fd=sector.drift,
+        f1=sector.reaction * draws.theme_gain,
+        fd=sector.drift * draws.theme_gain,
         g=pass_through.propagate(tilde, first, delta, layout, model.hops),
         gd=pass_through.propagate(tilde, first_drift, delta, layout, model.hops),
         demand=demand,

@@ -4,13 +4,14 @@ from dataclasses import replace
 
 import numpy as np
 
-from ripple_contracts.dists import Normal, StudentT, StudentTParams
+from ripple_contracts.dists import Dist, Normal, StudentT, StudentTParams
 from ripple_contracts.enums import DistKind, Stage, Window
 from ripple_contracts.models import ScenarioSpec
 from ripple_contracts.refs import (
     ANALOGUES,
     MAGNITUDE,
     PRICED_IN,
+    THEME_GAIN,
     EdgeField,
     EdgeSlot,
     PolicySlot,
@@ -59,20 +60,53 @@ def _t_draw(t: TParams, u: FloatArray) -> FloatArray:
     )
 
 
+def edge_dists(model: Model, field: EdgeField) -> tuple[Dist | None, ...]:
+    match field:
+        case "exposure":
+            return model.exposure
+        case "exists":
+            return model.exists
+        case "sign":
+            return model.sign
+        case "reach":
+            return model.reach
+        case "gain":
+            return model.gain
+
+
+def _edge_value(field: EdgeField, value: FloatArray) -> FloatArray:
+    match field:
+        case "sign":
+            return 2.0 * value - 1.0
+        case "gain":
+            return value
+        case "exposure" | "exists" | "reach":
+            return np.clip(value, 0.0, 1.0)
+
+
 def _edge_column(
     model: Model, streams: Streams, n: int, index: int, suffix: EdgeField
 ) -> FloatArray:
     edge = model.layout.edges[index]
-    dist = {"exposure": model.exposure, "exists": model.exists, "sign": model.sign}[suffix][index]
+    dist = edge_dists(model, suffix)[index]
     if dist is None:
         return np.ones(n)
-    value = dists.ppf(dist, streams.uniforms(str(EdgeSlot(edge.ref, suffix)), n))
-    return 2.0 * value - 1.0 if suffix == "sign" else np.clip(value, 0.0, 1.0)
+    return _edge_value(
+        suffix, dists.ppf(dist, streams.uniforms(str(EdgeSlot(edge.ref, suffix)), n))
+    )
 
 
 def _edge_matrix(model: Model, streams: Streams, n: int, suffix: EdgeField) -> FloatArray:
+    if all(d is None for d in edge_dists(model, suffix)):
+        return np.ones((n, len(model.layout.edges)))
     columns = [_edge_column(model, streams, n, i, suffix) for i in range(len(model.layout.edges))]
-    return np.column_stack(columns) if columns else np.zeros((n, 0))
+    return np.column_stack(columns)
+
+
+def _theme_gain(model: Model, streams: Streams, n: int) -> FloatArray:
+    if model.theme_gain is None:
+        return np.ones(n)
+    return dists.ppf(model.theme_gain, streams.uniforms(str(THEME_GAIN), n))
 
 
 def _priced_in(model: Model, streams: Streams, n: int) -> FloatArray:
@@ -94,6 +128,9 @@ def draw(model: Model, streams: Streams, n: int) -> Draws:
         exposure=_edge_matrix(model, streams, n, "exposure"),
         exists=_edge_matrix(model, streams, n, "exists"),
         sign=_edge_matrix(model, streams, n, "sign"),
+        reach=_edge_matrix(model, streams, n, "reach"),
+        gain=_edge_matrix(model, streams, n, "gain"),
+        theme_gain=_theme_gain(model, streams, n),
         priced_in=_priced_in(model, streams, n),
         magnitude=_magnitude(model, streams, n),
         z=_z(model, streams, n),
@@ -103,6 +140,20 @@ def draw(model: Model, streams: Streams, n: int) -> Draws:
     )
 
 
+def edge_draws(draws: Draws, field: EdgeField) -> FloatArray:
+    match field:
+        case "exposure":
+            return draws.exposure
+        case "exists":
+            return draws.exists
+        case "sign":
+            return draws.sign
+        case "reach":
+            return draws.reach
+        case "gain":
+            return draws.gain
+
+
 def _set_edge(
     draws: Draws, model: Model, ref: EdgeSlot, value: Callable[[int], FloatArray]
 ) -> Draws:
@@ -110,14 +161,19 @@ def _set_edge(
     if ref.edge not in edges:
         return draws
     index = edges.index(ref.edge)
-    matrix = {"exposure": draws.exposure, "exists": draws.exists, "sign": draws.sign}[ref.field]
-    changed = matrix.copy()
+    changed = edge_draws(draws, ref.field).copy()
     changed[:, index] = value(index)
-    if ref.field == "exposure":
-        return replace(draws, exposure=changed)
-    if ref.field == "exists":
-        return replace(draws, exists=changed)
-    return replace(draws, sign=changed)
+    match ref.field:
+        case "exposure":
+            return replace(draws, exposure=changed)
+        case "exists":
+            return replace(draws, exists=changed)
+        case "sign":
+            return replace(draws, sign=changed)
+        case "reach":
+            return replace(draws, reach=changed)
+        case "gain":
+            return replace(draws, gain=changed)
 
 
 def _redraw_edge(draws: Draws, model: Model, streams: Streams, ref: EdgeSlot) -> Draws:
@@ -136,17 +192,25 @@ def redraw(draws: Draws, model: Model, streams: Streams, ref: SlotRef) -> Draws:
             return replace(draws, z=_z(model, streams, draws.n))
         case EdgeSlot():
             return _redraw_edge(draws, model, streams, ref)
+        case ThemeSlot():
+            return replace(draws, theme_gain=_theme_gain(model, streams, draws.n))
     return draws
 
 
+def _edge_mean(field: EdgeField, dist: Dist | None) -> float:
+    if dist is None:
+        return 1.0
+    value = dists.mean(dist)
+    return 2.0 * value - 1.0 if field == "sign" else value
+
+
 def _edge_means(model: Model, suffix: EdgeField) -> FloatArray:
-    values = []
-    for exposure, exists, sign in zip(model.exposure, model.exists, model.sign, strict=True):
-        if suffix == "sign":
-            values.append(1.0 if sign is None else 2.0 * dists.mean(sign) - 1.0)
-        else:
-            values.append(dists.mean(exposure if suffix == "exposure" else exists))
+    values = [_edge_mean(suffix, d) for d in edge_dists(model, suffix)]
     return np.array([values]) if values else np.zeros((1, 0))
+
+
+def _theme_mean(model: Model) -> float:
+    return 1.0 if model.theme_gain is None else dists.mean(model.theme_gain)
 
 
 def mean_draws(model: Model) -> Draws:
@@ -155,6 +219,9 @@ def mean_draws(model: Model) -> Draws:
         exposure=_edge_means(model, "exposure"),
         exists=_edge_means(model, "exists"),
         sign=_edge_means(model, "sign"),
+        reach=_edge_means(model, "reach"),
+        gain=_edge_means(model, "gain"),
+        theme_gain=np.array([_theme_mean(model)]),
         priced_in=np.array([dists.mean(model.priced_in)]),
         magnitude=np.array([dists.mean(model.magnitude)]),
         z={k: np.array([t.mu]) for k, t in model.reaction.windows.items()},
@@ -184,4 +251,4 @@ def fix_slot(draws: Draws, model: Model, ref: SlotRef) -> Draws:
         case EdgeSlot():
             return _fix_edge(draws, model, ref)
         case ThemeSlot():
-            return draws
+            return replace(draws, theme_gain=np.full(n, _theme_mean(model)))

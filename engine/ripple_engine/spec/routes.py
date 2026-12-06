@@ -2,6 +2,7 @@ import math
 from dataclasses import dataclass
 
 from ripple_contracts.enums import Calendar, ExposureBasis, LagClass
+from ripple_contracts.judgement import NOT_IMMEDIATE
 from ripple_contracts.models import Edge, Entity
 
 MAX_HOPS = 2
@@ -55,3 +56,12 @@ def timing(entity: Entity, route: Route) -> tuple[LagClass, float]:
         fast = LagClass.IMMEDIATE if entity.calendar == Calendar.US else LagClass.NEXT_SESSION
         return fast, FAST_ONSET[entity.calendar]
     return LagClass.DRIFT, DRIFT_ONSET[entity.calendar]
+
+
+def judged_timing(entity: Entity, lag: LagClass) -> tuple[LagClass, float]:
+    calendar = entity.calendar
+    if lag is LagClass.IMMEDIATE and calendar in NOT_IMMEDIATE:
+        lag = LagClass.NEXT_SESSION
+    if lag is LagClass.DRIFT or (lag is LagClass.NEXT_SESSION and calendar not in NOT_IMMEDIATE):
+        return lag, DRIFT_ONSET[calendar]
+    return lag, FAST_ONSET[calendar]

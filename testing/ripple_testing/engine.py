@@ -104,7 +104,7 @@ def replace_graph(
     )
 
 
-def wide_kb(n_nodes: int, seed: int) -> InMemoryKB:
+def wide_kb(n_nodes: int, seed: int, first_hop: int = 15) -> InMemoryKB:
     rng = np.random.default_rng(seed)
     ids = [f"c{i:02d}" for i in range(1, n_nodes)]
     entities = [
@@ -112,7 +112,7 @@ def wide_kb(n_nodes: int, seed: int) -> InMemoryKB:
         for i, k in enumerate(ids)
     ]
     states = [state(k, float(rng.uniform(0.4, 1.5)), float(rng.uniform(0.25, 0.8))) for k in ids]
-    first, rest = ids[:15], ids[15:]
+    first, rest = ids[:first_hop], ids[first_hop:]
     kinds = (EdgeType.SUPPLIER, EdgeType.SUPPLIER, EdgeType.CUSTOMER, EdgeType.RIVAL)
     edges = [
         edge("nvda", k, kinds[i % 4], float(rng.uniform(0.02, 0.4)), ExposureBasis.DISCLOSED)

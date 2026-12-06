@@ -3,7 +3,15 @@ from dataclasses import dataclass
 from ripple_contracts.dists import Dist, Point, PointParams
 from ripple_contracts.enums import DistKind
 from ripple_contracts.models import Edge, ScenarioSpec, Slot
-from ripple_contracts.refs import MAGNITUDE, PRICED_IN, EdgeSlot, SlotRef, parse_slot_ref
+from ripple_contracts.refs import (
+    MAGNITUDE,
+    PRICED_IN,
+    THEME_GAIN,
+    EdgeField,
+    EdgeSlot,
+    SlotRef,
+    parse_slot_ref,
+)
 from ripple_contracts.registry import LinkKind, Template
 from ripple_engine.errors import InvalidSpecError
 from ripple_engine.kernels.actions import PlayerConfig, player_config
@@ -24,6 +32,9 @@ class Model:
     exposure: tuple[Dist, ...]
     exists: tuple[Dist, ...]
     sign: tuple[Dist | None, ...]
+    reach: tuple[Dist | None, ...]
+    gain: tuple[Dist | None, ...]
+    theme_gain: Dist | None
     priced_in: Dist
     magnitude: Dist
     player: PlayerConfig | None
@@ -46,10 +57,21 @@ def _slot_dist(slots: dict[str, Slot], slot_id: str) -> Dist:
     return slot.dist
 
 
+def _optional_dist(slots: dict[str, Slot], slot_id: str) -> Dist | None:
+    return _slot_dist(slots, slot_id) if slot_id in slots else None
+
+
 def _sign(slots: dict[str, Slot], edge: Edge, kinds: tuple[LinkKind, ...]) -> Dist | None:
+    slot_id = str(EdgeSlot(edge.ref, "sign"))
     if link_kind(kinds, edge.type).sign == "same":
-        return None
-    return _slot_dist(slots, str(EdgeSlot(edge.ref, "sign")))
+        return _optional_dist(slots, slot_id)
+    return _slot_dist(slots, slot_id)
+
+
+def _judged(
+    slots: dict[str, Slot], edges: tuple[Edge, ...], field: EdgeField
+) -> tuple[Dist | None, ...]:
+    return tuple(_optional_dist(slots, str(EdgeSlot(e.ref, field))) for e in edges)
 
 
 def _magnitude(spec: ScenarioSpec, slots: dict[str, Slot], template: Template) -> Dist:
@@ -83,6 +105,9 @@ def compile_model(spec: ScenarioSpec) -> Model:
         exposure=tuple(_slot_dist(slots, str(EdgeSlot(e.ref, "exposure"))) for e in layout.edges),
         exists=tuple(_slot_dist(slots, str(EdgeSlot(e.ref, "exists"))) for e in layout.edges),
         sign=tuple(_sign(slots, e, registry.link_kinds) for e in layout.edges),
+        reach=_judged(slots, layout.edges, "reach"),
+        gain=_judged(slots, layout.edges, "gain"),
+        theme_gain=_optional_dist(slots, str(THEME_GAIN)),
         priced_in=_slot_dist(slots, str(PRICED_IN)),
         magnitude=_magnitude(spec, slots, template),
         player=player_config(spec, layout, slots, template.player),

@@ -48,6 +48,9 @@ class Wording(Rule):
     exposure: dict[str, str]
     exists: str
     sign: str
+    reach: str
+    gain: str
+    theme_gain: str
     priced_in: str
     assumed: str
     policy: str
@@ -63,6 +66,9 @@ class Wording(Rule):
             check_format(f"the exposure of {kind}", text, ("src", "dst"))
         check_format("link existence", self.exists, ("src", "dst"))
         check_format("link sign", self.sign, ("src", "dst"))
+        check_format("link reach", self.reach, ("src", "dst"))
+        check_format("link gain", self.gain, ("src", "dst"))
+        check_format("theme gain", self.theme_gain, ("hub",))
         check_format("assumed sizes", self.assumed, ("label",))
         check_format("policy", self.policy, ("name",))
         return self
