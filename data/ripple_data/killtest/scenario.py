@@ -15,7 +15,7 @@ from ripple_data.killtest.arms import (
 )
 from ripple_data.killtest.models import DayObs, FloatArray, Options
 from ripple_data.killtest.table import ParamTable
-from ripple_engine.backtest import Arm, HubScenario, Points, compile_scenario
+from ripple_engine import Arm, HubScenario, Points, compile_scenario
 
 type Kappas = Mapping[EdgeType, float]
 

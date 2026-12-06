@@ -1,4 +1,3 @@
-from dataclasses import dataclass, replace
 from datetime import UTC, date, datetime
 
 import numpy as np
@@ -18,15 +17,7 @@ from ripple_contracts.enums import (
 )
 from ripple_contracts.models import Edge, Entity, MarketState, ScenarioSpec, Slot
 from ripple_contracts.refs import EdgeSlot, SlotRef, parse_slot_ref
-from ripple_engine.arrays import FloatArray
-from ripple_engine.params.draws import Streams
-from ripple_engine.params.registry import SHIPPED_REGISTRY
-from ripple_engine.plan.model import Model, compile_model
-from ripple_engine.plan.sampling import draw
-from ripple_engine.sensitivity.coverage import shock_fixed
-from ripple_engine.simulate.paths import final_effect
-from ripple_engine.simulate.run import Outcome, run
-from ripple_engine.spec.build import build_spec, with_hash
+from ripple_engine import SHIPPED_REGISTRY, create_engine, with_hash
 from ripple_testing import InMemoryKB, make_shock
 from ripple_testing.mini_kb import MiniKBData, load_mini_kb
 
@@ -186,45 +177,11 @@ def point(value: float) -> Dist:
 
 
 def fresh_spec(shock_class: ShockClass, kb: InMemoryKB | None = None) -> ScenarioSpec:
-    return build_spec(make_shock(shock_class), kb or InMemoryKB(), RUN_ID, SHIPPED_REGISTRY)
-
-
-@dataclass(frozen=True)
-class Simulated:
-    model: Model
-    outcome: Outcome
-    final: FloatArray
-
-
-def simulate_raw(spec: ScenarioSpec, n_runs: int, seed: int) -> Simulated:
-    model = compile_model(spec)
-    outcome = run(model, draw(model, Streams(seed), n_runs))
-    return Simulated(model=model, outcome=outcome, final=final_effect(model, outcome))
+    return create_engine().build_spec(make_shock(shock_class), kb or InMemoryKB(), RUN_ID)
 
 
 def few_events(spec: ScenarioSpec, count: int) -> ScenarioSpec:
     return with_hash(spec.model_copy(update={"events": spec.events[:count]}))
-
-
-def edge_component(
-    spec: ScenarioSpec, edge_id: str, entity_id: str, n_runs: int, seed: int
-) -> FloatArray:
-    model = compile_model(spec)
-    draws = shock_fixed(model, draw(model, Streams(seed), n_runs))
-    column = [e.edge_id for e in model.layout.edges].index(edge_id)
-    exists = draws.exists.copy()
-    exists[:, column] = 0.0
-    node = model.layout.index(entity_id)
-    full = final_effect(model, run(model, draws))[:, node]
-    without = final_effect(model, run(model, replace(draws, exists=exists)))[:, node]
-    return np.asarray(full - without, dtype=np.float64)
-
-
-def relative_spread(values: FloatArray) -> float | None:
-    size = float(np.mean(np.abs(values)))
-    if size <= 1e-12:
-        return None
-    return float(np.sqrt(np.mean(np.square(values)))) / size
 
 
 def column(spec: ScenarioSpec, entity_id: str) -> int:

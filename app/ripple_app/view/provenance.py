@@ -29,8 +29,7 @@ from ripple_contracts.value_refs import (
     ValueRef,
     parse_value_ref,
 )
-from ripple_engine.params import dists
-from ripple_engine.sensitivity.inputs import value_params
+from ripple_engine import dist_mean, value_params
 
 type Unit = Literal["pct", "fraction", "usd"]
 type Resolved = tuple[float, Unit, str, list[Driver]]
@@ -87,7 +86,7 @@ def _slot_value(spec: ScenarioSpec, ref: SlotRef) -> Resolved:
     if slot is None or slot.dist is None:
         raise MalformedValueIdError(f"slot {slot_id} has no number")
     driver = Driver(slot_id=ref, label=slot.label, share=1.0, evidence_ids=list(slot.evidence_ids))
-    return dists.mean(slot.dist), "fraction", slot.label, [driver]
+    return dist_mean(slot.dist), "fraction", slot.label, [driver]
 
 
 def _share(snapshot: Snapshot, ref: ShareValue) -> Resolved:

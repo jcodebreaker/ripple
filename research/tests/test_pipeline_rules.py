@@ -7,7 +7,6 @@ import anthropic
 import httpx2
 import pytest
 
-from ripple_app.view.viewer import SnapshotViewer
 from ripple_contracts.enums import AgentState, SlotStatus, Stage
 from ripple_contracts.models import (
     AgentStatus,
@@ -24,12 +23,7 @@ from ripple_research import create_orchestrator
 from ripple_research.backends.fixtures import load_manifest
 from ripple_research.run import round as research_round_module
 from ripple_testing import FakeFilingSource
-from ripple_testing.research import (
-    FIXTURES,
-    NVDA_QUESTION,
-    FakeClock,
-    research_kb,
-)
+from ripple_testing.research import FIXTURES, NVDA_QUESTION, FakeClock, make_viewer, research_kb
 
 type Json = dict[str, object]
 type Reply = Callable[[str, Json], Awaitable[httpx2.Response]]
@@ -103,7 +97,7 @@ class LiveRun:
         orchestrator = create_orchestrator(
             self.kb,
             create_engine(),
-            SnapshotViewer(),
+            make_viewer(),
             FakeFilingSource(self.tmp_path),
             self.settings,
             clock=self.clock,
@@ -253,7 +247,7 @@ async def test_closing_the_stream_cancels_and_awaits_the_run(
     orchestrator = create_orchestrator(
         research_kb(),
         create_engine(),
-        SnapshotViewer(),
+        make_viewer(),
         FakeFilingSource(tmp_path),
         offline_settings,
         clock=FakeClock(),

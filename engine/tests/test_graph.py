@@ -1,5 +1,6 @@
 import numpy as np
 import pytest
+from engine_support import simulate_raw
 
 from ripple_contracts.enums import ShockClass
 from ripple_contracts.models import ScenarioSpec
@@ -9,7 +10,7 @@ from ripple_engine.plan.model import compile_model
 from ripple_engine.plan.sampling import mean_draws
 from ripple_engine.simulate.run import channel_context
 from ripple_engine.spec.build import with_hash
-from ripple_testing.engine import chain_kb, column, fresh_spec, point, simulate_raw
+from ripple_testing.engine import chain_kb, column, fresh_spec, point
 
 
 def test_edge_weights_combine_sign_kappa_exposure_and_existence(key_spec: ScenarioSpec) -> None:

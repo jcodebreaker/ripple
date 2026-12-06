@@ -6,11 +6,11 @@ from pathlib import Path
 import pytest
 from pydantic import BaseModel
 
-from ripple_app.view.viewer import SnapshotViewer
 from ripple_contracts.enums import AgentRole, ResearchMode, SlotKind
 from ripple_contracts.models import Document, EvidenceAdded, RunRequest
 from ripple_contracts.settings import Settings
 from ripple_engine import create_engine
+from ripple_research import RoundState
 from ripple_research.agents.extract import DocumentJob, WindowCounter, extract_job
 from ripple_research.agents.findings import AnalogueFindings
 from ripple_research.agents.runner import AgentTask
@@ -19,7 +19,7 @@ from ripple_research.backends.budget import RunBudget
 from ripple_research.concurrency import run_together
 from ripple_research.question.parse import parse_question
 from ripple_research.question.shock import build_shock
-from ripple_research.run.round import RoundState, _analogue_checks, finalize_round
+from ripple_research.run.round import _analogue_checks, finalize_round
 from ripple_research.schemas import ProposedEvent
 from ripple_research.state.context import RunContext
 from ripple_research.state.documents import DocumentStore
@@ -27,7 +27,7 @@ from ripple_research.state.event_log import EventLog
 from ripple_research.text.windows import WINDOW_CHARS
 from ripple_research.verify.claims import Checked
 from ripple_testing import FakeFilingSource, InMemoryKB
-from ripple_testing.research import MSFT_QUESTION, FakeClock, research_kb_data
+from ripple_testing.research import MSFT_QUESTION, FakeClock, make_viewer, research_kb_data
 
 BASE = "https://www.sec.gov/Archives/edgar/data/1/"
 FILLER = "Switching revenue grew across regions. " * (WINDOW_CHARS // 30)
@@ -80,7 +80,7 @@ def context_for(tmp_path: Path, backend: ScriptedBackend | None = None) -> RunCo
         settings=Settings(),
         kb=kb,
         engine=create_engine(),
-        viewer=SnapshotViewer(),
+        viewer=make_viewer(),
         filings=filings,
         clock=clock,
         log=EventLog("run_0000000000f1", clock),
@@ -90,7 +90,7 @@ def context_for(tmp_path: Path, backend: ScriptedBackend | None = None) -> RunCo
         documents=DocumentStore(filings, kb),
     )
     shock = build_shock("shk_timing", MSFT_QUESTION, parsed, date(2026, 12, 4))
-    context.spec = context.engine.build_spec(shock, kb, context.run_id)
+    context.spec = make_viewer().label(context.engine.build_spec(shock, kb, context.run_id))
     return context
 
 

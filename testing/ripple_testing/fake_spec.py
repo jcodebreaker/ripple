@@ -37,8 +37,7 @@ from ripple_contracts.models import (
 )
 from ripple_contracts.protocols import KnowledgeBase
 from ripple_contracts.refs import ANALOGUES, MAGNITUDE, PRICED_IN, EdgeField, EdgeSlot
-from ripple_engine.params.priors import prior_params
-from ripple_engine.params.registry import SHIPPED_REGISTRY
+from ripple_engine import SHIPPED_REGISTRY, prior_params
 from ripple_testing.fake_players import build_player, policy_slot
 
 FAST_ONSET = {Calendar.US: 0.05, Calendar.JP: 2.5, Calendar.KR: 2.5, Calendar.TW: 3.5}

@@ -26,7 +26,7 @@ from ripple_research.roles import MAX_ROUNDS, ROUND_DEADLINE_S, max_agents
 from ripple_research.run.fork import run_fork
 from ripple_research.run.ledger import ledger_entry
 from ripple_research.run.mode import resolve_research_mode
-from ripple_research.run.round import research_round
+from ripple_research.run.round import DEFAULT, RoundSteps, research_round
 from ripple_research.run.setup import ResearchSetup, SetupConfig, live_setup, offline_setup
 from ripple_research.run.simulate import RESEARCH_SKIPPED, Simulated, simulate
 from ripple_research.run.specs import commit_spec, save_first_spec
@@ -49,6 +49,7 @@ class Services:
     settings: Settings
     setup: SetupConfig
     profiles: ProfileServices | None = None
+    steps: RoundSteps = DEFAULT
 
 
 def budget_summary(settings: Settings) -> Budget:
@@ -89,16 +90,16 @@ def recoverable(context: RunContext, error: RippleError) -> None:
     context.log.emit(RunError(code=error_code(error), message=str(error), recoverable=True))
 
 
-async def research(context: RunContext, v0: Simulated) -> Simulated:
+async def research(context: RunContext, v0: Simulated, steps: RoundSteps) -> Simulated:
     last = v0
     try:
-        if not await research_round(context, 1):
+        if not await research_round(context, 1, steps):
             return last
         last = simulate(context, Stage.V1, 1, v0)
         apply_coverage(context)
         gaps = any(gap_slot(s) for s in context.working_spec().slots)
         if gaps and not context.budget.exhausted:
-            await research_round(context, 2)
+            await research_round(context, 2, steps)
     except RippleError as error:
         recoverable(context, error)
     return last
@@ -222,7 +223,8 @@ class ResearchOrchestrator:
         context.log.emit(ShockParsed(shock=shock, notes=notes))
         if live is not None and self._services.profiles is not None:
             await refresh_target(context, self._services.profiles, shock.target_id)
-        save_first_spec(context, context.engine.build_spec(shock, context.kb, context.run_id))
+        built = context.engine.build_spec(shock, context.kb, context.run_id)
+        save_first_spec(context, context.viewer.label(built))
         v0 = simulate(context, Stage.V0, 0, None)
         apply_coverage(context)
         context.log.emit(slot_status(context.working_spec().slots))
@@ -230,7 +232,7 @@ class ResearchOrchestrator:
         if setup.backend is None:
             finish(context, v0, [RESEARCH_SKIPPED])
             return
-        last = await research(context, v0)
+        last = await research(context, v0, self._services.steps)
         self._record(context, setup)
         apply_coverage(context)
         finish(context, last, [])

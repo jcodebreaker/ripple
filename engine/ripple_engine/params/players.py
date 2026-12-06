@@ -16,7 +16,6 @@ from ripple_contracts.models import (
 from ripple_contracts.refs import PolicySlot
 from ripple_contracts.registry import PlayerRule
 from ripple_engine.arrays import FloatArray
-from ripple_engine.params.wording import PlayerWording, Wording
 
 type ActionId = Literal["hold", "trim", "counter"]
 
@@ -47,11 +46,8 @@ def members(
     ]
 
 
-def actions(wording: PlayerWording) -> list[ActionDef]:
-    return [
-        ActionDef(action_id=a, label=w.label, description=w.description)
-        for a, w in zip(ACTION_IDS, wording.actions, strict=True)
-    ]
+def actions() -> list[ActionDef]:
+    return [ActionDef(action_id=a, label="", description="") for a in ACTION_IDS]
 
 
 def build_player(
@@ -59,32 +55,30 @@ def build_player(
     entities: list[Entity],
     edges: list[Edge],
     rule: PlayerRule | None,
-    wording: PlayerWording | None,
 ) -> Player | None:
-    if rule is None or wording is None:
+    if rule is None:
         return None
     chosen = sorted(members(shock, entities, edges, rule), key=lambda e: e.entity_id)
     if not chosen:
         return None
-    hub = next((e.short_name for e in entities if e.entity_id == shock.target_id), "the company")
     return Player(
         player_id=rule.id,
-        name=wording.name({m.role_class for m in chosen}),
-        who=", ".join(m.short_name for m in chosen),
+        name="",
+        who="",
         member_ids=[m.entity_id for m in chosen],
-        sees=wording.sees.format(hub=hub),
-        actions=actions(wording),
+        sees="",
+        actions=actions(),
         decision_t_hours=rule.decision_hours,
     )
 
 
-def base_rate_policy(rule: PlayerRule, words: Wording, blend_lambda: float) -> PolicyTable:
+def base_rate_policy(rule: PlayerRule, blend_lambda: float) -> PolicyTable:
     rows = [
         PolicyRow(
             bucket=r.bucket,
             probs=list(r.probs),
-            rationale=words.rationales[r.bucket],
-            precedent=words.precedent,
+            rationale="",
+            precedent="",
         )
         for r in rule.base_rates
     ]
@@ -97,15 +91,13 @@ def base_rate_policy(rule: PlayerRule, words: Wording, blend_lambda: float) -> P
     )
 
 
-def player_policy_slot(
-    player: Player, rule: PlayerRule, words: Wording, blend_lambda: float
-) -> Slot:
+def player_policy_slot(player: Player, rule: PlayerRule, blend_lambda: float) -> Slot:
     return Slot(
         slot_id=str(PolicySlot(player.player_id)),
         kind=SlotKind.PLAYER_POLICY,
         subject_id=player.player_id,
-        label=words.policy.format(name=player.name.lower()),
-        policy=base_rate_policy(rule, words, blend_lambda),
+        label="",
+        policy=base_rate_policy(rule, blend_lambda),
         confidence=POLICY_CONFIDENCE,
         n_eff=POLICY_N_EFF,
         status=SlotStatus.KB,

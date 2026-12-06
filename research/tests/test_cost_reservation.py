@@ -6,7 +6,6 @@ import anthropic
 import httpx2
 import pytest
 
-from ripple_app.view.viewer import SnapshotViewer
 from ripple_contracts.models import RunDone, RunError, RunRequest
 from ripple_contracts.settings import Settings
 from ripple_engine import create_engine
@@ -24,7 +23,7 @@ from ripple_research.backends.pricing import (
 from ripple_research.errors import CallOverBudgetError
 from ripple_research.roles import HAIKU, OPUS, SONNET
 from ripple_testing import FakeFilingSource
-from ripple_testing.research import FIXTURES, NVDA_QUESTION, FakeClock, research_kb
+from ripple_testing.research import FIXTURES, NVDA_QUESTION, FakeClock, make_viewer, research_kb
 
 type Json = dict[str, object]
 EXTRACTOR_PROMPT_CHARS = 15_000
@@ -156,7 +155,7 @@ async def test_a_run_with_many_haiku_extractions_finishes_research_under_the_cap
     orchestrator = create_orchestrator(
         research_kb(),
         create_engine(),
-        SnapshotViewer(),
+        make_viewer(),
         FakeFilingSource(tmp_path, files),
         Settings(research_mode="live", replay_speed=0.0, v0_runs=100, final_runs=200),
         clock=FakeClock(),

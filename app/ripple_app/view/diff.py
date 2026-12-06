@@ -7,10 +7,7 @@ from ripple_app.view.texts import literal, template
 from ripple_contracts.enums import DiffField
 from ripple_contracts.models import DiffItem, ScenarioSpec, Slot, Snapshot
 from ripple_contracts.results import Attribution, FinalQuantiles
-from ripple_engine.errors import InvalidSpecError
-from ripple_engine.params import dists
-from ripple_engine.sensitivity.diff import attribute, replay
-from ripple_engine.spec.build import verify_hash
+from ripple_engine import InvalidSpecError, attribute, dist_mean, replay, verify_hash
 
 MEDIAN_THRESHOLD = 0.3
 MEDIAN_WIDTH_SHARE = 0.03
@@ -143,7 +140,7 @@ def cause_slots(
 
 
 def _mean(slot: Slot) -> float | None:
-    return None if slot.dist is None else dists.mean(slot.dist)
+    return None if slot.dist is None else dist_mean(slot.dist)
 
 
 def phrase(old: Slot, new: Slot, field: DiffField, narrowed: bool) -> str:

@@ -11,12 +11,9 @@ from ripple_app.view.snapshot import compose
 from ripple_app.view.viewer import SnapshotViewer
 from ripple_contracts.enums import Stage
 from ripple_contracts.models import CONTRACT_VERSION, ScenarioSpec, Snapshot, TextTemplate
-from ripple_contracts.refs import PRICED_IN
+from ripple_contracts.refs import PRICED_IN, parse_slot_ref
 from ripple_contracts.results import NodeResult, SimResult
-from ripple_engine import create_engine
-from ripple_engine.errors import InvalidSpecError
-from ripple_engine.plan.model import slot_ref
-from ripple_engine.spec.build import with_hash
+from ripple_engine import InvalidSpecError, create_engine, with_hash
 from ripple_testing import InMemoryKB, make_shock, make_snapshot
 from ripple_testing.engine import beta, point, set_slot
 
@@ -139,9 +136,9 @@ def test_confidence_follows_slot_confidence(
     any_spec: ScenarioSpec, data: st.DataObject, confidence: float
 ) -> None:
     slot = data.draw(st.sampled_from([s for s in any_spec.slots if s.dist is not None]))
-    surer = set_slot(
-        any_spec, slot_ref(slot.slot_id), slot.dist, confidence=max(confidence, slot.confidence)
-    )
+    ref = parse_slot_ref(slot.slot_id)
+    assert ref is not None
+    surer = set_slot(any_spec, ref, slot.dist, confidence=max(confidence, slot.confidence))
     old = {n.entity_id: n.confidence for n in make_snapshot(any_spec, Stage.V0, 0, 50).nodes}
     new = make_snapshot(surer, Stage.V0, 0, 50).nodes
     assert all(n.confidence >= old[n.entity_id] for n in new)

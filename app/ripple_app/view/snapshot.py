@@ -16,8 +16,7 @@ from ripple_contracts.models import (
     SpecNode,
 )
 from ripple_contracts.results import NodeResult, SimResult
-from ripple_engine.errors import InvalidSpecError
-from ripple_engine.spec.routes import link_score
+from ripple_engine import InvalidSpecError, link_score
 
 PROXY_LABEL = "Usual range (volatility proxy)"
 OPTIONS_LABEL = "Options range"

@@ -60,13 +60,12 @@ type = "layers"
 layers = ["ripple_app", "ripple_data | ripple_research", "ripple_engine", "ripple_contracts"]
 
 [[tool.importlinter.contracts]]
-id = "engine-users"
-name = "Data imports the engine only through its public backtest module"
+id = "engine-public-api"
+name = "Other packages use the engine only through its package root"
 type = "forbidden"
-source_modules = ["ripple_data"]
-forbidden_modules = ["ripple_engine"]
+source_modules = ["ripple_app", "ripple_data", "ripple_research", "ripple_testing"]
 allow_indirect_imports = true
-ignore_imports = ["ripple_data.** -> ripple_engine.backtest"]
+forbidden_modules = ["ripple_engine.*"]
 
 [[tool.importlinter.contracts]]
 id = "dev-only"
@@ -120,21 +119,6 @@ name = "The spec builder does not depend on the simulation"
 type = "forbidden"
 source_modules = ["ripple_engine.spec"]
 forbidden_modules = ["ripple_engine.kernels", "ripple_engine.plan", "ripple_engine.simulate"]
-
-[[tool.importlinter.contracts]]
-id = "engine-internals"
-name = "Other packages do not reach into the engine's plan or kernels, except timing"
-type = "forbidden"
-source_modules = ["ripple_app", "ripple_data", "ripple_research"]
-allow_indirect_imports = true
-forbidden_modules = [
-    "ripple_engine.plan",
-    "ripple_engine.kernels.layout",
-    "ripple_engine.kernels.pass_through",
-    "ripple_engine.kernels.sector",
-    "ripple_engine.kernels.hub_reaction",
-    "ripple_engine.kernels.actions",
-]
 
 [[tool.importlinter.contracts]]
 id = "research-layers"
@@ -280,7 +264,7 @@ addopts = [
     "-m",
     "not benchmark",
 ]
-pythonpath = ["tools"]
+pythonpath = ["tools", "engine/tests"]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
 xfail_strict = true

@@ -7,12 +7,6 @@ from ripple_contracts.enums import Stage
 from ripple_contracts.models import ScenarioSpec, Snapshot
 from ripple_contracts.refs import MAGNITUDE, PRICED_IN
 from ripple_engine import create_engine
-from ripple_engine.arrays import FloatArray
-from ripple_engine.plan.model import compile_model
-from ripple_engine.plan.sampling import mean_draws
-from ripple_engine.simulate.drivers import node_terms
-from ripple_engine.simulate.paths import final_effect
-from ripple_engine.simulate.run import run
 from ripple_testing import InMemoryKB
 from ripple_testing.engine import few_events, point, set_slot
 from ripple_testing.goldens.core import Json, dump
@@ -32,11 +26,6 @@ PROVENANCE_IDS = 20
 SLOT_KINDS = (":exposure", ":exists", ":sign")
 
 
-def array(values: FloatArray) -> Json:
-    found: Json = values.tolist()
-    return found
-
-
 def composed(
     spec: ScenarioSpec, stage: Stage, version: int, n_runs: int, previous: Snapshot | None = None
 ) -> Snapshot:
@@ -46,24 +35,6 @@ def composed(
 
 def snapshots(spec: ScenarioSpec) -> dict[str, Snapshot]:
     return {f"{s}@{n}": composed(spec, s, 1, n) for s, n in STAGE_RUNS}
-
-
-def mean_mode(spec: ScenarioSpec) -> Json:
-    model = compile_model(spec)
-    outcome = run(model, mean_draws(model))
-    shock = outcome.primary
-    primary = {"r1": shock.r1, "drift": shock.drift, "f1": shock.f1, "fd": shock.fd}
-    primary |= {"g": shock.g, "gd": shock.gd, "demand": shock.demand}
-    return {
-        "primary": {k: array(v) for k, v in primary.items()},
-        "secondary": array(outcome.sec),
-        "action_weights": array(outcome.weights),
-        "action": outcome.action.tolist(),
-        "tau": array(outcome.tau),
-        "shape": array(outcome.shape),
-        "final_effect": array(final_effect(model, outcome)),
-        "driver_terms": [[t.value for t in terms] for terms in node_terms(model)],
-    }
 
 
 def fork(spec: ScenarioSpec) -> Json:
@@ -108,7 +79,7 @@ def provenance(spec: ScenarioSpec, final: Snapshot) -> Json:
     }
 
 
-def engine_golden(spec: ScenarioSpec) -> Json:
+def engine_golden(spec: ScenarioSpec) -> dict[str, Json]:
     engine = create_engine()
     found = snapshots(spec)
     final = found[f"{Stage.FINAL}@{STAGE_RUNS[-1][1]}"]
@@ -116,7 +87,6 @@ def engine_golden(spec: ScenarioSpec) -> Json:
         "input_hash": spec.input_hash,
         "node_ids": [node.entity_id for node in final.nodes],
         "snapshots": {k: dump(v) for k, v in found.items()},
-        "mean_mode": mean_mode(spec),
         "coverage": {s.slot_id: dump(s) for s in engine.coverage(spec)},
         "fork": fork(spec),
         "provenance": provenance(spec, final),
@@ -133,6 +103,6 @@ def variants(key: ScenarioSpec, cut: ScenarioSpec) -> dict[str, ScenarioSpec]:
     }
 
 
-def variant_golden(spec: ScenarioSpec) -> Json:
+def variant_golden(spec: ScenarioSpec) -> dict[str, Json]:
     found = composed(spec, Stage.FINAL, 1, VARIANT_RUNS)
-    return {"input_hash": spec.input_hash, "snapshot": dump(found), "mean_mode": mean_mode(spec)}
+    return {"input_hash": spec.input_hash, "snapshot": dump(found)}
