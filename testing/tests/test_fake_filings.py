@@ -1,9 +1,11 @@
 import hashlib
+from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
 
 from ripple_contracts.errors import NotFoundError
+from ripple_contracts.models import FilingMeta
 from ripple_testing import FakeFilingSource
 from ripple_testing.fake_filings import FAKE_BASE_URL
 
@@ -41,3 +43,28 @@ async def test_fetch_returns_hashed_document(source: FakeFilingSource) -> None:
     assert document.title == "Annual report B"
     with pytest.raises(NotFoundError):
         await source.fetch(FAKE_BASE_URL + "ignored.md")
+
+
+async def test_filings_between_uses_acceptance_time_cik_and_form(tmp_path: Path) -> None:
+    (tmp_path / "a.txt").write_text("Current report A\n", "utf-8")
+    (tmp_path / "b.txt").write_text("Current report B\n", "utf-8")
+    (tmp_path / "c.txt").write_text("Current report C\n", "utf-8")
+    start = datetime(2026, 12, 7, 21, 0, tzinfo=UTC)
+    end = datetime(2026, 12, 8, 21, 0, tzinfo=UTC)
+
+    def meta(name: str, accepted: datetime, cik: str = "1", form: str = "8-K") -> FilingMeta:
+        return FilingMeta(
+            url=FAKE_BASE_URL + name,
+            form_type=form,
+            document_type=form,
+            registrant_cik=cik,
+            registrant_name=name,
+            filed=accepted.date(),
+            accepted_at=accepted,
+        )
+
+    metas = [meta("a.txt", end), meta("b.txt", start), meta("c.txt", end, cik="2")]
+    source = FakeFilingSource(tmp_path, meta={m.url: m for m in metas})
+    hits = await source.filings_between(["1"], start, end, ["8-K"])
+    assert [h.url for h in hits] == [FAKE_BASE_URL + "a.txt"]
+    assert await source.filings_between(["1"], start, end, ["10-K"]) == []

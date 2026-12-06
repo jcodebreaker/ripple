@@ -24,6 +24,8 @@ class Settings(BaseSettings):
     search_provider: Literal["auto", "parallel", "anthropic", "off"] = "auto"
     search_mode: Literal["turbo", "fast", "basic", "advanced"] = "basic"
     parallel_api_key: SecretStr | None = Field(default=None, validation_alias="PARALLEL_API_KEY")
+    judge_enabled: bool = True
+    judge_reserve_usd: float = Field(default=1.25, ge=0.0)
     sec_user_agent: str = "Ripple research prototype contact@example.com"
     sec_max_rps: float = 8.0
     price_start: str = "2019-01-01"

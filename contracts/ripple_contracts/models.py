@@ -17,6 +17,7 @@ from ripple_contracts.enums import (
     ExposureKind,
     GridKind,
     IvSource,
+    JudgementFlag,
     LagClass,
     Onset,
     ParamSource,
@@ -34,11 +35,13 @@ from ripple_contracts.enums import (
     TimingConfidence,
     VerifierResult,
 )
+from ripple_contracts.judgement import JudgedLink, JudgedSector
 from ripple_contracts.refs import EdgeId, SlotRefText
 from ripple_contracts.registry import KindId, SpecRegistry
 
 CONTRACT_VERSION = "1.0.0"
 PIPELINE_VERSION = "p1.0.0"
+JUDGED_PIPELINE_VERSION = "p1.1.0"
 
 Fraction = Annotated[float, Field(ge=0.0, le=1.0)]
 
@@ -610,6 +613,14 @@ class NarrativeDelta(Model):
     text: TextTemplate
 
 
+class JudgementAdded(Model):
+    type: Literal["judgement.added"] = "judgement.added"
+    judgement_set_key: str
+    links: list[JudgedLink]
+    sector: JudgedSector | None
+    flags: list[JudgementFlag] = []
+
+
 class RunError(Model):
     type: Literal["run.error"] = "run.error"
     code: str
@@ -638,6 +649,7 @@ EventPayload = Annotated[
     | SimSnapshot
     | SimDiff
     | NarrativeDelta
+    | JudgementAdded
     | RunError
     | RunDone,
     Field(discriminator="type"),

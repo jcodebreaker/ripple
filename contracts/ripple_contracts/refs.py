@@ -5,10 +5,12 @@ from typing import Annotated, Literal, get_args
 from pydantic import PlainSerializer, PlainValidator, WithJsonSchema
 
 type ShockField = Literal["priced_in", "magnitude", "analogues"]
-type EdgeField = Literal["exposure", "exists", "sign"]
+type EdgeField = Literal["exposure", "exists", "sign", "reach", "gain"]
+type ThemeField = Literal["gain"]
 
 SHOCK_FIELDS: tuple[ShockField, ...] = get_args(ShockField.__value__)
 EDGE_FIELDS: tuple[EdgeField, ...] = get_args(EdgeField.__value__)
+THEME_FIELDS: tuple[ThemeField, ...] = get_args(ThemeField.__value__)
 NAME = re.compile(r"[a-z0-9_.-]+")
 EDGE_ID = re.compile(r"([a-z0-9_.-]+)>([a-z0-9_.-]+):([a-z0-9_.-]+)")
 
@@ -70,11 +72,23 @@ class PolicySlot:
         return f"player:{self.player_id}:policy"
 
 
-type SlotRef = ShockSlot | EdgeSlot | PolicySlot
+@dataclass(frozen=True)
+class ThemeSlot:
+    field: ThemeField
+
+    def __post_init__(self) -> None:
+        require(self.field in THEME_FIELDS, "theme slot")
+
+    def __str__(self) -> str:
+        return f"theme:{self.field}"
+
+
+type SlotRef = ShockSlot | EdgeSlot | PolicySlot | ThemeSlot
 
 PRICED_IN = ShockSlot("priced_in")
 MAGNITUDE = ShockSlot("magnitude")
 ANALOGUES = ShockSlot("analogues")
+THEME_GAIN = ThemeSlot("gain")
 
 
 def parse_edge_id(text: str) -> EdgeId | None:
@@ -89,16 +103,18 @@ def parse_slot_ref(text: str) -> SlotRef | None:
     match head, rest.rpartition(":"):
         case "shock", ("", "", "priced_in" | "magnitude" | "analogues" as field):
             return ShockSlot(field)
-        case "edge", (edge_text, ":", "exposure" | "exists" | "sign" as field):
+        case "edge", (edge_text, ":", "exposure" | "exists" | "sign" | "reach" | "gain" as field):
             edge = parse_edge_id(edge_text)
             return None if edge is None else EdgeSlot(edge, field)
         case "player", (player_id, ":", "policy") if is_name(player_id):
             return PolicySlot(player_id)
+        case "theme", ("", "", "gain" as field):
+            return ThemeSlot(field)
     return None
 
 
 def _slot_input(value: object) -> SlotRef:
-    if isinstance(value, ShockSlot | EdgeSlot | PolicySlot):
+    if isinstance(value, ShockSlot | EdgeSlot | PolicySlot | ThemeSlot):
         return value
     ref = parse_slot_ref(value) if isinstance(value, str) else None
     if ref is None:

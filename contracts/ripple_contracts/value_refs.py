@@ -7,6 +7,7 @@ from ripple_contracts.refs import (
     PolicySlot,
     ShockSlot,
     SlotRef,
+    ThemeSlot,
     is_name,
     parse_slot_ref,
     require,
@@ -109,7 +110,7 @@ class SlotValue:
     slot: SlotRef
 
     def __post_init__(self) -> None:
-        require(isinstance(self.slot, ShockSlot | EdgeSlot | PolicySlot), "slot value")
+        require(isinstance(self.slot, ShockSlot | EdgeSlot | PolicySlot | ThemeSlot), "slot value")
 
     def __str__(self) -> str:
         return f"s:{self.slot}"

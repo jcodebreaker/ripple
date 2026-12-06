@@ -67,6 +67,9 @@ class SlotKind(StrEnum):
     PROFILE_STRUCTURE = "profile_structure"
     PROFILE_ALIAS = "profile_alias"
     PROFILE_PERSON = "profile_person"
+    EDGE_REACH = "edge_reach"
+    EDGE_GAIN = "edge_gain"
+    THEME_GAIN = "theme_gain"
 
 
 class SlotStatus(StrEnum):
@@ -174,6 +177,7 @@ class AgentRole(StrEnum):
     ANALOGUE_RESEARCHER = "analogue_researcher"
     PLAYER_PROFILER = "player_profiler"
     EXTRACTOR = "extractor"
+    LINK_JUDGE = "link_judge"
 
 
 class AgentState(StrEnum):
@@ -264,3 +268,84 @@ class Window(StrEnum):
     FIRM_DRIFT = "firm20"
     SECTOR_REACTION = "theme1"
     SECTOR_DRIFT = "theme20"
+
+
+class Reach(StrEnum):
+    NO = "no"
+    UNLIKELY = "unlikely"
+    POSSIBLE = "possible"
+    YES = "yes"
+
+
+class Direction(StrEnum):
+    SAME = "same"
+    OPPOSITE = "opposite"
+    UNCLEAR = "unclear"
+
+
+class Strength(StrEnum):
+    MUCH_WEAKER = "much_weaker"
+    WEAKER = "weaker"
+    TYPICAL = "typical"
+    STRONGER = "stronger"
+    MUCH_STRONGER = "much_stronger"
+
+
+class JudgedTiming(StrEnum):
+    SAME_SESSION = "same_session"
+    NEXT_SESSION = "next_session"
+    GRADUAL = "gradual"
+
+
+class JudgeConfidence(StrEnum):
+    LOW = "low"
+    MEDIUM = "medium"
+    HIGH = "high"
+
+
+class Mechanism(StrEnum):
+    DEMAND_VOLUME = "demand_volume"
+    PRICING = "pricing"
+    SUPPLY_CONSTRAINT = "supply_constraint"
+    SHARE_SHIFT = "share_shift"
+    READ_ACROSS = "read_across"
+    FINANCING = "financing"
+    NOT_AFFECTED = "not_affected"
+    MIXED = "mixed"
+
+
+class SectorCall(StrEnum):
+    WITH_HUB = "with_hub"
+    AGAINST_HUB = "against_hub"
+    NONE = "none"
+
+
+class SectorStrength(StrEnum):
+    WEAKER = "weaker"
+    TYPICAL = "typical"
+    STRONGER = "stronger"
+
+
+class JudgementFlag(StrEnum):
+    CAUSE_UNKNOWN = "cause_unknown"
+    JUDGE_FAILED = "judge_failed"
+    JUDGE_MISSING = "judge_missing"
+    JUDGE_TIMEOUT = "judge_timeout"
+    JUDGE_BUDGET = "judge_budget"
+    NO_RECORDING = "no_recording"
+    BAD_CITATION = "bad_citation"
+    UNGROUNDED = "ungrounded"
+    AMPLIFICATION_UNGROUNDED = "amplification_ungrounded"
+    FLIP_UNGROUNDED = "flip_ungrounded"
+    RATIONALE_REPLACED = "rationale_replaced"
+    NAMES_OTHER_COMPANY = "names_other_company"
+    PAIR_CONFLICT = "pair_conflict"
+    STRENGTH_RECENTRED = "strength_recentred"
+    SAMPLES_DISAGREE = "samples_disagree"
+    FROM_PARENT_RUN = "from_parent_run"
+    CACHED = "cached"
+
+
+class PackMode(StrEnum):
+    HYPOTHETICAL = "hypothetical"
+    HUB_DAY = "hub_day"

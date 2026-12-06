@@ -16,6 +16,7 @@ from ripple_contracts.refs import (
     PolicySlot,
     ShockSlot,
     SlotRef,
+    ThemeSlot,
 )
 from ripple_engine.arrays import FloatArray
 from ripple_engine.kernels.hub_reaction import TParams
@@ -182,3 +183,5 @@ def fix_slot(draws: Draws, model: Model, ref: SlotRef) -> Draws:
             return replace(draws, policy_expected=True)
         case EdgeSlot():
             return _fix_edge(draws, model, ref)
+        case ThemeSlot():
+            return draws

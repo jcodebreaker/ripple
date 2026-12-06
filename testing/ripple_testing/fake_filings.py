@@ -69,6 +69,30 @@ class FakeFilingSource:
     async def filing_meta(self, url: str) -> FilingMeta | None:
         return self._meta.get(url)
 
+    async def filings_between(
+        self, ciks: list[str], start: datetime, end: datetime, forms: list[str]
+    ) -> list[FilingHit]:
+        found = {
+            (accepted, url): meta
+            for url, meta in self._meta.items()
+            if (accepted := meta.accepted_at) is not None
+            and start < accepted <= end
+            and meta.registrant_cik in ciks
+            and meta.form_type in forms
+            and url in self._files
+        }
+        return [
+            FilingHit(
+                url=url,
+                title=meta.registrant_name,
+                form_type=meta.form_type,
+                cik=meta.registrant_cik,
+                filed_at=meta.filed,
+                snippet=self._read(url)[:SNIPPET_CHARS],
+            )
+            for (_, url), meta in sorted(found.items(), key=lambda item: item[0])
+        ]
+
     def _read(self, url: str) -> str:
         if url not in self._files:
             raise NotFoundError(f"no fake filing for {url}")

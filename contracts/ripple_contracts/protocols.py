@@ -3,6 +3,7 @@ from datetime import date, datetime
 from typing import Protocol
 
 from ripple_contracts.enums import Stage
+from ripple_contracts.judgement import JudgementSet, JudgePack
 from ripple_contracts.models import (
     Bar,
     Claim,
@@ -79,6 +80,20 @@ class FilingSource(Protocol):
     async def filing_meta(self, url: str) -> FilingMeta | None: ...
 
 
+class FilingWindow(Protocol):
+    async def filings_between(
+        self, ciks: list[str], start: datetime, end: datetime, forms: list[str]
+    ) -> list[FilingHit]: ...
+
+
+class JudgementStore(Protocol):
+    def save_judgement_set(
+        self, judgement_set: JudgementSet, pack: JudgePack, spec_hash: str
+    ) -> None: ...
+    def load_judgement_set(self, key: str) -> JudgementSet | None: ...
+    def judgement_set_for_spec(self, spec_hash: str) -> JudgementSet | None: ...
+
+
 class SearchProvider(Protocol):
     name: str
 
@@ -113,6 +128,10 @@ class Engine(Protocol):
     def build_spec(self, shock: Shock, kb: KnowledgeBase, run_id: str) -> ScenarioSpec: ...
     def coverage(self, spec: ScenarioSpec) -> list[Slot]: ...
     def simulate(self, spec: ScenarioSpec, stage: Stage, n_runs: int) -> SimResult: ...
+
+
+class JudgementApplier(Protocol):
+    def apply_judgements(self, spec: ScenarioSpec, judgement_set: JudgementSet) -> ScenarioSpec: ...
 
 
 class Orchestrator(Protocol):

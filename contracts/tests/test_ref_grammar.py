@@ -8,11 +8,13 @@ from ripple_contracts.enums import EdgeType
 from ripple_contracts.refs import (
     EDGE_FIELDS,
     SHOCK_FIELDS,
+    THEME_FIELDS,
     EdgeId,
     EdgeSlot,
     PolicySlot,
     ShockSlot,
     SlotRef,
+    ThemeSlot,
     parse_edge_id,
     parse_slot_ref,
 )
@@ -41,6 +43,7 @@ SLOTS: st.SearchStrategy[SlotRef] = st.one_of(
     st.builds(ShockSlot, st.sampled_from(SHOCK_FIELDS)),
     st.builds(EdgeSlot, EDGES, st.sampled_from(EDGE_FIELDS)),
     st.builds(PolicySlot, NAMES),
+    st.builds(ThemeSlot, st.sampled_from(THEME_FIELDS)),
 )
 VALUES: st.SearchStrategy[ValueRef] = st.one_of(
     st.builds(EffectValue, NAMES, st.sampled_from(EFFECT_QUANTILES), GRID),

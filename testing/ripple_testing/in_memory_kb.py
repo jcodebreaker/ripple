@@ -4,6 +4,7 @@ from datetime import date
 
 from ripple_contracts.errors import NotFoundError, ValidationFailed
 from ripple_contracts.evidence import scored_evidence
+from ripple_contracts.judgement import JudgementSet, JudgePack
 from ripple_contracts.models import (
     Claim,
     Document,
@@ -58,6 +59,8 @@ class InMemoryKB:
         self._specs: dict[tuple[str, int], ScenarioSpec] = {}
         self._snapshots: dict[tuple[str, int], Snapshot] = {}
         self._ledger: list[LedgerEntry] = []
+        self._judgements: dict[str, tuple[JudgementSet, JudgePack]] = {}
+        self._judged_specs: dict[str, str] = {}
 
     def list_entities(self) -> list[Entity]:
         return [self._entities[k] for k in sorted(self._entities)]
@@ -168,6 +171,20 @@ class InMemoryKB:
 
     def ledger_verify(self) -> bool:
         return chain_is_valid(self._ledger)
+
+    def save_judgement_set(
+        self, judgement_set: JudgementSet, pack: JudgePack, spec_hash: str
+    ) -> None:
+        self._judgements[judgement_set.key] = (judgement_set, pack)
+        self._judged_specs[spec_hash] = judgement_set.key
+
+    def load_judgement_set(self, key: str) -> JudgementSet | None:
+        found = self._judgements.get(key)
+        return None if found is None else found[0]
+
+    def judgement_set_for_spec(self, spec_hash: str) -> JudgementSet | None:
+        key = self._judged_specs.get(spec_hash)
+        return None if key is None else self.load_judgement_set(key)
 
     def _visible_edges(self, as_of: date | None) -> list[Edge]:
         return sorted(

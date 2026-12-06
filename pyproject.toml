@@ -92,6 +92,7 @@ layers = [
     "names | search",
     "evidence | grid | profile | results | value_refs",
     "models",
+    "judgement",
     "dists | refs | registry",
     "enums",
     "errors | hashing | settings",
