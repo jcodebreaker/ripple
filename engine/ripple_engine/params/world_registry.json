@@ -1,0 +1,195 @@
+{
+  "registry_version": "world-registry-1",
+  "record_rule": {
+    "gamma": 1.0,
+    "min_events": 3,
+    "k": 4.0,
+    "cap": 0.6
+  },
+  "prior_events": 1.0,
+  "event_types": {
+    "armed_conflict": {
+      "escalation": {
+        "intensity": 1,
+        "duration": 1,
+        "chokepoint": 1
+      },
+      "de_escalation": {
+        "intensity": -1,
+        "duration": -1,
+        "chokepoint": -1
+      },
+      "default_reach": {
+        "credit": "possible",
+        "defence": "yes",
+        "dollar": "possible",
+        "equity_risk": "yes",
+        "gold_haven": "yes",
+        "oil": "yes",
+        "rates": "possible",
+        "shipping": "yes"
+      }
+    },
+    "strike_or_attack": {
+      "escalation": {
+        "retaliation": 1,
+        "chokepoint": 1
+      },
+      "de_escalation": {
+        "retaliation": -1,
+        "chokepoint": -1
+      },
+      "default_reach": {
+        "defence": "possible",
+        "equity_risk": "yes",
+        "gold_haven": "yes",
+        "natural_gas": "possible",
+        "oil": "yes",
+        "rates": "possible",
+        "shipping": "possible"
+      }
+    },
+    "sanctions": {
+      "escalation": {
+        "breadth": 1,
+        "energy": 1,
+        "coalition": 1
+      },
+      "de_escalation": {
+        "breadth": -1,
+        "energy": -1
+      },
+      "default_reach": {
+        "dollar": "possible",
+        "emerging": "possible",
+        "equity_risk": "yes",
+        "gold_haven": "possible",
+        "grains": "possible",
+        "natural_gas": "possible",
+        "oil": "possible"
+      }
+    },
+    "export_control": {
+      "escalation": {
+        "products": 1,
+        "breadth": 1,
+        "retaliation": 1
+      },
+      "de_escalation": {
+        "products": -1,
+        "retaliation": -1
+      },
+      "default_reach": {
+        "china_equity": "yes",
+        "chips": "yes",
+        "emerging": "possible",
+        "equity_risk": "yes",
+        "industrial_metals": "possible"
+      }
+    },
+    "tariff": {
+      "escalation": {
+        "level": 1,
+        "breadth": 1,
+        "partners": 1,
+        "retaliation": 1
+      },
+      "de_escalation": {
+        "level": -1,
+        "retaliation": -1
+      },
+      "default_reach": {
+        "china_equity": "yes",
+        "chips": "possible",
+        "dollar": "possible",
+        "emerging": "possible",
+        "equity_risk": "yes",
+        "grains": "possible",
+        "industrial_metals": "possible",
+        "rates": "possible"
+      }
+    },
+    "chokepoint_disruption": {
+      "escalation": {
+        "severity": 1,
+        "duration": 1
+      },
+      "de_escalation": {
+        "severity": -1,
+        "duration": -1
+      },
+      "default_reach": {
+        "equity_risk": "possible",
+        "grains": "possible",
+        "natural_gas": "possible",
+        "oil": "yes",
+        "shipping": "yes"
+      }
+    },
+    "energy_supply_shock": {
+      "escalation": {
+        "size": 1,
+        "duration": 1
+      },
+      "de_escalation": {
+        "size": -1,
+        "duration": -1
+      },
+      "default_reach": {
+        "dollar": "possible",
+        "equity_risk": "possible",
+        "natural_gas": "yes",
+        "oil": "yes",
+        "rates": "possible"
+      }
+    },
+    "financial_stress": {
+      "escalation": {
+        "spread": 1,
+        "response": 1
+      },
+      "de_escalation": {
+        "spread": -1,
+        "response": -1
+      },
+      "default_reach": {
+        "credit": "yes",
+        "dollar": "possible",
+        "equity_risk": "yes",
+        "gold_haven": "possible",
+        "rates": "yes"
+      }
+    },
+    "political_transition": {
+      "escalation": {
+        "policy_shift": 1
+      },
+      "de_escalation": {
+        "policy_shift": -1
+      },
+      "default_reach": {
+        "dollar": "possible",
+        "emerging": "possible",
+        "equity_risk": "possible",
+        "rates": "possible"
+      }
+    },
+    "health_or_disaster": {
+      "escalation": {
+        "reach": 1,
+        "duration": 1
+      },
+      "de_escalation": {
+        "reach": -1,
+        "duration": -1
+      },
+      "default_reach": {
+        "credit": "possible",
+        "equity_risk": "yes",
+        "gold_haven": "possible",
+        "oil": "possible",
+        "rates": "possible"
+      }
+    }
+  }
+}
