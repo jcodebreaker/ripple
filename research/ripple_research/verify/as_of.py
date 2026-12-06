@@ -2,8 +2,8 @@ from dataclasses import dataclass
 from datetime import date, datetime
 
 from ripple_contracts.models import Document, Evidence, FilingMeta
+from ripple_contracts.sessions import CLOSE, NEW_YORK
 from ripple_research.state.context import RunContext
-from ripple_research.verify.sessions import CLOSE, NEW_YORK
 
 AFTER_AS_OF_CODE = "source_after_as_of"
 

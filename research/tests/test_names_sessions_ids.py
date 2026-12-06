@@ -14,12 +14,12 @@ from ripple_contracts.enums import (
     VerifierResult,
 )
 from ripple_contracts.models import Document, FilingMeta, Slot
+from ripple_contracts.sessions import NEW_YORK, half_days, reaction_session
 from ripple_research.schemas import ExtractedClaim
 from ripple_research.text.names import is_mentioned, resolve_name
 from ripple_research.verify.claims import ClaimInput, check_claim
 from ripple_research.verify.events import event_session
 from ripple_research.verify.quotes import ClaimCheck, verify_claim
-from ripple_research.verify.sessions import NEW_YORK, half_days, reaction_session
 from ripple_testing.research import analogue_entity, annual_meta, research_kb
 
 NOW = datetime(2026, 12, 4, tzinfo=UTC)

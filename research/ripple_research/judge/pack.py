@@ -28,6 +28,7 @@ from ripple_contracts.models import (
 )
 from ripple_contracts.refs import EDGE_FIELDS, EdgeSlot
 from ripple_contracts.registry import SectorChannel
+from ripple_contracts.sessions import NEW_YORK, closing_time, is_session
 from ripple_research.judge.passages import (
     MAX_DOC_CHARS,
     MAX_DOCS,
@@ -39,7 +40,6 @@ from ripple_research.judge.passages import (
     passage_id,
 )
 from ripple_research.judge.tickets import Ticket
-from ripple_research.verify.sessions import NEW_YORK, closing_time, is_session
 
 MAX_EVIDENCE_PER_LINK = 3
 HUB_DAY_FORMS = ("8-K", "6-K", "10-Q", "10-K", "20-F")

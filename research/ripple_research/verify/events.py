@@ -4,14 +4,14 @@ from datetime import date, datetime
 
 from ripple_contracts.evidence import normalise
 from ripple_contracts.models import EventRecord
-from ripple_research.text.dates import HEADER_CHARS
-from ripple_research.text.names import name_key
-from ripple_research.verify.sessions import (
+from ripple_contracts.sessions import (
     next_session,
     reaction_session,
     session_on_or_after,
     sessions_apart,
 )
+from ripple_research.text.dates import HEADER_CHARS
+from ripple_research.text.names import name_key
 
 DUPLICATE_DAYS = 3
 DUPLICATE_SESSIONS = 1

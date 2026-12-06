@@ -94,7 +94,7 @@ layers = [
     "judgement",
     "dists | refs | registry",
     "enums",
-    "errors | hashing | settings",
+    "errors | hashing | sessions | settings",
 ]
 
 [[tool.importlinter.contracts]]

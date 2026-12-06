@@ -88,6 +88,12 @@ def session_on_or_after(day: date) -> date:
     return day
 
 
+def session_on_or_before(day: date) -> date:
+    while not is_session(day):
+        day -= timedelta(days=1)
+    return day
+
+
 def next_session(day: date) -> date:
     return session_on_or_after(day + timedelta(days=1))
 

@@ -14,6 +14,7 @@ from ripple_contracts.models import (
     RunRequest,
 )
 from ripple_contracts.search import ExtractedPage
+from ripple_contracts.sessions import NEW_YORK
 from ripple_contracts.settings import Settings
 from ripple_engine import create_engine
 from ripple_research.agents.analogue_check import PROVIDER_TEXT, add_analogues
@@ -32,7 +33,6 @@ from ripple_research.state.documents import DocumentStore
 from ripple_research.state.event_log import EventLog
 from ripple_research.verify.as_of import AFTER_AS_OF_CODE, AsOfCut
 from ripple_research.verify.claims import Checked
-from ripple_research.verify.sessions import NEW_YORK
 from ripple_testing import FakeFilingSource, InMemoryKB
 from ripple_testing.fake_search import FakeSearchProvider
 from ripple_testing.research import (

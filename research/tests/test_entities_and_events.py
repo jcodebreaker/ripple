@@ -6,16 +6,16 @@ import pytest
 from ripple_contracts.enums import ShockClass, SourceTier
 from ripple_contracts.errors import ExternalSourceError
 from ripple_contracts.models import Document, EventRecord, FilingMeta
-from ripple_research.state.documents import DocumentStore
-from ripple_research.text.names import is_mentioned, resolve_name
-from ripple_research.verify.events import DUPLICATE, event_session, known_event, tag_follows_name
-from ripple_research.verify.sessions import (
+from ripple_contracts.sessions import (
     NEW_YORK,
     holidays,
     reaction_session,
     session_on_or_after,
     sessions_apart,
 )
+from ripple_research.state.documents import DocumentStore
+from ripple_research.text.names import is_mentioned, resolve_name
+from ripple_research.verify.events import DUPLICATE, event_session, known_event, tag_follows_name
 from ripple_testing import FakeFilingSource, InMemoryKB
 from ripple_testing.research import analogue_entity, annual_meta, research_kb
 

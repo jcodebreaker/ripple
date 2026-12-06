@@ -6,6 +6,7 @@ import pytest
 from ripple_contracts.enums import ResearchMode, ShockClass, SlotKind
 from ripple_contracts.errors import ValidationFailed
 from ripple_contracts.models import EventRecord, EvidenceAdded, RunError, RunRequest, Slot
+from ripple_contracts.sessions import NEW_YORK
 from ripple_contracts.settings import Settings
 from ripple_engine import create_engine
 from ripple_research.agents.analogue_check import (
@@ -27,7 +28,6 @@ from ripple_research.state.documents import DocumentStore
 from ripple_research.state.event_log import EventLog
 from ripple_research.text.dates import first_date, source_date
 from ripple_research.verify.events import DUPLICATE
-from ripple_research.verify.sessions import NEW_YORK
 from ripple_testing import FakeFilingSource, InMemoryKB
 from ripple_testing.research import (
     MSFT_QUESTION,
